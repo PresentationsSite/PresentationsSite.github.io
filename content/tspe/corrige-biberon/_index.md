@@ -190,6 +190,8 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="cg-step fragment fade-up centre" data-fragment-index="4"><span class="cg-txt">Les deux portions de droite se coupent à l'équivalence : $V_E \approx \pu{12 mL}$.</span></div>
 </div>
 
+<span class="pts fragment fade-up" data-pts="0.5">+0,5 pt</span>
+
 {{% note %}}
 - Droites ajustées sur les points de 2 à 12 mL et de 13 à 25 mL ; intersection calculée à 11.84 mL, soit environ 12 mL (le point le plus bas est à 12 mL).
 - Avant l'équivalence, des ions H3O+ très conducteurs sont consommés : la conductivité baisse. Après, on ajoute des ions sans en consommer : elle remonte.
@@ -200,7 +202,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="cg">
 <div class="cg-head"><span class="cg-num">Question 5</span><span class="cg-bareme">suite</span></div>
 <p class="cg-enonce pas-question">${\color{#FEAE00}\ce{Cr2O7^2-}}\ce{(aq)} + {\color{#FEAE00}6}\,\ce{Fe^2+(aq) + 14 H3O+(aq) -> 2 Cr^3+(aq) + 6 Fe^3+(aq) + 21 H2O}\,(\ell)$</p>
-<div class="cg-step fragment fade-up centre" data-fragment-index="1"><span class="cg-txt"><span class="cg-cle" data-etiq="Phrase clé" style="margin:.6em auto .2em">À l'équivalence, le mélange est stœchiométrique.</span></span><span class="pts" data-pts="0.5">+0,5 pt</span></div>
+<div class="cg-step fragment fade-up centre" data-fragment-index="1"><span class="cg-txt"><span class="cg-cle" data-etiq="Phrase clé" style="margin:.6em auto .2em">À l'équivalence, le mélange est stœchiométrique.</span></span></div>
 <div class="cg-step fragment fade-up centre" data-fragment-index="2"><span class="cg-txt">$\dfrac{n(\ce{Fe^2+})_\text{excès}}{6} = \dfrac{n(\ce{Cr2O7^2-})_\text{versé}}{1} = [\ce{Cr2O7^2-}] \times V_E$</span><span class="pts" data-pts="0.5">+0,5 pt</span></div>
 <div class="cg-step fragment fade-up centre" data-fragment-index="3"><span class="cg-txt">$n(\ce{Fe^2+})_\text{excès} = 6 \times \pu{5,0E-2 mol*L-1} \times \pu{12E-3 L}$ $= $ <span class="cg-res">$\pu{3,6E-3 mol}$</span></span><span class="pts" data-pts="0.5">+0,5 pt</span></div>
 <p class="cg-note fragment" data-fragment-index="2">Les nombres stœchiométriques 1 et 6 viennent de l'équation 2 :<br>une mole d'ions dichromate réagit avec six moles d'ions fer(II).</p>
