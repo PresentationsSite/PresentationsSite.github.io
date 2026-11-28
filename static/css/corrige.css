@@ -1,0 +1,924 @@
+/*
+ * Corrigés animés — surcouche de « noir moderne ».
+ *
+ * À charger en plus du thème black et de noir-moderne.css :
+ *
+ *   [reveal_hugo]
+ *   theme = "black"
+ *   custom_css = "css/noir-moderne.css"
+ *   son_css = "css/corrige.css"        (paramètre de layouts/partials/reveal-hugo/head.html)
+ *
+ * et, dans le contenu :  <script src="/js/corrige.js" defer></script>
+ *
+ * Briques disponibles (préfixe cg-) :
+ *   .cg                    conteneur d'une slide de corrigé (taille de texte réduite)
+ *   .cg-head > .cg-num + .cg-bareme      en-tête « Question n · x pt »
+ *   .cg-enonce             rappel de l'énoncé
+ *   .cg-step > .cg-txt + .pts[data-pts]  étape de réponse et son badge de points
+ *   .cg-cle                phrase clé à mettre en valeur
+ *   .cg-res                résultat final encadré
+ *   .cg-note               remarque discrète
+ *   .cg-stock …            barres de quantités de matière (stocks macroscopiques)
+ *   svg.cg-svg …           schémas ; .cg-trace (tracé progressif), .cg-pop (apparition)
+ * Les badges .pts alimentent le compteur de barème affiché en haut à droite
+ * (corrige.js). Les schémas suivent les règles des cours : traits fins, textes non gras.
+ */
+
+:root {
+  --cg-bleu: #00A2FF;
+  --cg-bleu-2: #56C1FF;
+  --cg-ambre: #FEAE00;
+  --cg-corail: #FF7A66;
+  --cg-vert: #61D836;
+  --cg-violet: #7B61FF;
+  --cg-gris: #aaa;
+  --cg-texte-2: #cfd6e0;
+  --cg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cg-rebond: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/*********************************************
+ * MISE EN PAGE GÉNÉRALE
+ *********************************************/
+.reveal .cg {
+  font-size: 0.6em;
+  line-height: 1.35;
+  width: 100%;
+}
+
+/* styles.css du site met tous les span en gras : on revient au normal ici. */
+.reveal .cg span,
+.reveal .cg-hud span,
+.reveal .cg-surtitre {
+  font-weight: normal;
+}
+
+.reveal .cg .imp {
+  font-weight: bold;
+  color: var(--cg-bleu);
+}
+
+.reveal .cg .ambre { color: var(--cg-ambre); }
+.reveal .cg .gris { color: var(--cg-gris); }
+
+/* En-tête « Question n · x pt » */
+.reveal .cg-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  margin: 0 0 0.45em;
+}
+
+.reveal .cg-num,
+.reveal .cg-bareme {
+  font-size: 0.78em;
+  padding: 0.12em 0.75em;
+  border-radius: 99px;
+  line-height: 1.4;
+}
+
+.reveal .cg-num {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cg-bleu-2);
+  box-shadow: inset 0 0 0 1px rgba(86, 193, 255, 0.6), 0 0 18px rgba(0, 162, 255, 0.2);
+}
+
+.reveal .cg-bareme {
+  color: var(--cg-vert);
+  background: rgba(97, 216, 54, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(97, 216, 54, 0.5);
+}
+
+/* Rappel de l'énoncé */
+.reveal .cg-enonce {
+  color: var(--cg-texte-2);
+  font-size: 0.92em;
+  max-width: 92%;
+  margin: 0 auto 0.6em;
+}
+
+/* Étapes de réponse */
+.reveal .cg-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8em;
+  width: 94%;
+  margin: 0.4em auto;
+  text-align: left;
+}
+
+.reveal .cg-step > .cg-txt {
+  flex: 1;
+}
+
+.reveal .cg-step.centre {
+  justify-content: center;
+  text-align: center;
+}
+
+.reveal .cg-step.centre > .cg-txt {
+  flex: none;
+}
+
+/* Badge de points */
+.reveal .pts {
+  flex: none;
+  display: inline-block;
+  font-size: 0.72em;
+  font-weight: normal;
+  color: var(--cg-vert);
+  padding: 0.08em 0.6em;
+  border-radius: 99px;
+  white-space: nowrap;
+  background: rgba(97, 216, 54, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(97, 216, 54, 0.6), 0 0 14px rgba(97, 216, 54, 0.25);
+}
+
+.reveal .slides section .fragment.visible.current-fragment .pts,
+.reveal .slides section .pts.fragment.visible.current-fragment {
+  animation: cg-pts 0.9s var(--cg-rebond);
+}
+
+@keyframes cg-pts {
+  0%   { transform: scale(0.4); box-shadow: inset 0 0 0 1px rgba(97, 216, 54, 0.6), 0 0 0 rgba(97, 216, 54, 0); }
+  45%  { transform: scale(1.18); box-shadow: inset 0 0 0 1px rgba(97, 216, 54, 1), 0 0 28px rgba(97, 216, 54, 0.75); }
+  100% { transform: scale(1); }
+}
+
+/* Phrase clé */
+.reveal .cg-cle {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 0.9em auto 0.5em;
+  padding: 0.5em 1.1em 0.45em;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(160deg, rgba(254, 174, 0, 0.24), rgba(254, 174, 0, 0.06));
+  box-shadow: inset 0 0 0 2px rgba(254, 174, 0, 0.85), 0 0 26px rgba(254, 174, 0, 0.28);
+}
+
+.reveal .cg-cle::before {
+  content: attr(data-etiq);
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -55%);
+  font-size: 0.62em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.05em 0.7em;
+  border-radius: 99px;
+  color: #241a00;
+  background: linear-gradient(135deg, #ffd166, var(--cg-ambre));
+  box-shadow: 0 0 12px rgba(254, 174, 0, 0.6);
+}
+
+.reveal .slides section .cg-cle.fragment.visible.current-fragment,
+.reveal .slides section .fragment.visible.current-fragment .cg-cle {
+  animation: cg-cle 1.2s var(--cg-ease);
+}
+
+@keyframes cg-cle {
+  0%   { box-shadow: inset 0 0 0 2px rgba(254, 174, 0, 0.85), 0 0 0 rgba(254, 174, 0, 0); }
+  40%  { box-shadow: inset 0 0 0 2px #ffd166, 0 0 46px rgba(254, 174, 0, 0.7); }
+  100% { box-shadow: inset 0 0 0 2px rgba(254, 174, 0, 0.85), 0 0 26px rgba(254, 174, 0, 0.28); }
+}
+
+/* Résultat final */
+.reveal .cg-res {
+  display: inline-block;
+  padding: 0.3em 0.9em 0.35em;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(160deg, #1d93d6, #0063a0);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.reveal .cg-res.vert {
+  background: linear-gradient(160deg, #3fae2a, #23741a);
+}
+
+/* Remarque discrète */
+.reveal .cg-note {
+  color: var(--cg-gris);
+  font-size: 0.8em;
+  margin: 0.4em auto 0;
+  max-width: 92%;
+}
+
+/* Deux colonnes */
+.reveal .cg-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8em;
+  align-items: center;
+  width: 96%;
+  margin: 0 auto;
+}
+
+.reveal .cg-cols.etire { align-items: stretch; }
+.reveal .cg-cols.haut { align-items: start; }
+.reveal .cg-cols.g40 { grid-template-columns: 40% 1fr; }
+.reveal .cg-cols.g35 { grid-template-columns: 35% 1fr; }
+
+/* Cartes (étapes du titrage, réactifs…) */
+.reveal .cg-carte {
+  padding: 0.55em 0.8em 0.6em;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 12px 30px rgba(0, 0, 0, 0.45);
+  text-align: left;
+}
+
+.reveal .cg-cols.etire .cg-carte {
+  display: flex;
+  flex-direction: column;
+}
+
+.reveal .cg-carte .bas {
+  margin-top: auto;
+  padding-top: 0.3em;
+  text-align: right;
+}
+
+.reveal .cg-carte .cg-etiq {
+  display: block;
+  font-size: 0.75em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cg-bleu-2);
+  margin-bottom: 0.2em;
+}
+
+/*********************************************
+ * PAGE DE TITRE ET TITRES DE PARTIE
+ *********************************************/
+.reveal .cg-surtitre {
+  font-size: 0.5em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cg-gris);
+  margin-bottom: 0.4em;
+}
+
+.reveal .cg-parties {
+  display: flex;
+  justify-content: center;
+  gap: 0.7em;
+  margin: 1.1em auto 0.8em;
+}
+
+.reveal .cg-partie {
+  width: 30%;
+  padding: 0.55em 0.6em 0.6em;
+  border-radius: 14px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 22%, transparent), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 70%, transparent);
+  font-size: 0.85em;
+}
+
+.reveal .cg-partie b {
+  display: block;
+  font-size: 1.6em;
+  font-weight: normal;
+  color: var(--c);
+  line-height: 1.1;
+}
+
+.reveal .cg-sous {
+  color: var(--cg-texte-2);
+  font-size: 1.15em;
+  margin: 0.9em 0 0.4em;
+}
+
+.reveal .cg-rappel {
+  width: 80%;
+  margin: 0.6em auto 0;
+  color: var(--cg-gris);
+}
+
+/*********************************************
+ * SCHÉMAS SVG
+ *********************************************/
+.reveal svg.cg-svg {
+  display: block;
+  margin: 0 auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.reveal .cg-svg text {
+  fill: #d8dde5;
+  font-size: 15px;
+  font-weight: normal;
+}
+
+.reveal .cg-svg text.var { font-style: italic; }
+.reveal .cg-svg text.petit { font-size: 13px; fill: #9aa3ad; }
+.reveal .cg-svg text.ambre { fill: var(--cg-ambre); }
+.reveal .cg-svg text.bleu { fill: var(--cg-bleu-2); }
+
+.reveal .cg-svg .axe { stroke: #c4c9d0; stroke-width: 1.1; fill: none; }
+.reveal .cg-svg .grille { stroke: rgba(255, 255, 255, 0.07); stroke-width: 1; }
+.reveal .cg-svg .grille-maj { stroke: rgba(255, 255, 255, 0.16); stroke-width: 1; }
+.reveal .cg-svg .mesure { fill: var(--cg-bleu-2); }
+.reveal .cg-svg .croix { stroke: var(--cg-bleu-2); stroke-width: 1.6; }
+.reveal .cg-svg .tendance { stroke: var(--cg-bleu-2); stroke-width: 1.4; fill: none; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+.reveal .cg-svg .lecture { stroke: var(--cg-ambre); stroke-width: 1.5; fill: none; }
+.reveal .cg-svg .droite { stroke: var(--cg-corail); stroke-width: 1.5; fill: none; }
+.reveal .cg-svg .trait { stroke: #c4c9d0; stroke-width: 1.2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.reveal .cg-svg .point-ambre { fill: var(--cg-ambre); }
+
+/* Tracé progressif : chemin avec pathLength="1" */
+.reveal .slides section .cg-trace.fragment {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.3s var(--cg-ease);
+}
+
+.reveal .slides section .cg-trace.fragment.visible {
+  stroke-dashoffset: 0;
+}
+
+/* Apparition avec rebond (points, repères) */
+.reveal .slides section .cg-pop.fragment {
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.6s var(--cg-rebond), opacity 0.3s ease;
+}
+
+.reveal .slides section .cg-pop.fragment.visible {
+  transform: scale(1);
+}
+
+/*********************************************
+ * Q1 — SPECTRE DU VISIBLE
+ *********************************************/
+.reveal .cg-spectre {
+  position: relative;
+  width: 86%;
+  height: 2.9em;
+  margin: 1.1em auto 0.2em;
+}
+
+.reveal .cg-spectre-barre {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0.9em;
+  height: 0.75em;
+  border-radius: 6px;
+  background: linear-gradient(90deg,
+    #6a00b8 0%, #3a00ff 7.5%, #0047ff 15%, #00a8ff 22.5%, #00e1a0 27.5%,
+    #3cff00 32.5%, #a8ff00 40%, #ffee00 45%, #ffaa00 50%, #ff5a00 55%,
+    #ff0000 62.5%, #c80000 75%, #7a0000 90%, #3a0000 100%);
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.12);
+}
+
+.reveal .cg-spectre .borne {
+  position: absolute;
+  top: 2.05em;
+  font-size: 0.7em;
+  color: var(--cg-gris);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.reveal .slides section .cg-bande.fragment {
+  position: absolute;
+  top: 0.65em;
+  height: 1.25em;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 2px #fff, 0 0 18px rgba(255, 255, 255, 0.5);
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition: opacity 0.6s var(--cg-ease), transform 0.8s var(--cg-ease);
+}
+
+.reveal .slides section .cg-bande.fragment.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal .cg-bande span {
+  position: absolute;
+  bottom: 100%;
+  left: 100%;                /* à droite de la bande : laisse la place au curseur */
+  margin-left: 0.4em;
+  white-space: nowrap;
+  font-size: 0.72em;
+  color: #fff;
+  margin-bottom: 0.05em;
+}
+
+.reveal .cg-tick {
+  position: absolute;
+  top: 1.65em;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 0.72em;
+  color: #fff;
+  transition: color 0.5s ease, opacity 0.5s ease;
+}
+
+.reveal .cg-tick i {
+  display: block;
+  width: 1px;
+  height: 0.55em;
+  margin: 0 auto 0.1em;
+  background: #fff;
+}
+
+.reveal .cg-spectre:has(.cg-curseur.visible) .cg-tick:not(.choisi) {
+  opacity: 0.35;
+}
+
+.reveal .cg-spectre:has(.cg-curseur.visible) .cg-tick.choisi {
+  color: var(--cg-ambre);
+}
+
+.reveal .slides section .cg-curseur.fragment {
+  position: absolute;
+  top: -0.05em;
+  left: 60%;
+  width: 0;
+  height: 0;
+  border-left: 0.42em solid transparent;
+  border-right: 0.42em solid transparent;
+  border-top: 0.62em solid var(--cg-ambre);
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 6px rgba(254, 174, 0, 0.8));
+  opacity: 0;
+  transition: left 1.6s var(--cg-ease), opacity 0.3s ease;
+}
+
+.reveal .slides section .cg-curseur.fragment.visible {
+  left: 10%;
+  opacity: 1;
+}
+
+/*********************************************
+ * INTERVALLES (Q3)
+ *********************************************/
+.reveal .cg-intervalle {
+  position: relative;
+  width: 70%;
+  height: 3.2em;
+  margin: 0.4em auto 0;
+}
+
+.reveal .cg-intervalle .axe-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.4em;
+  height: 1px;
+  background: #c4c9d0;
+}
+
+.reveal .cg-intervalle .grad {
+  position: absolute;
+  top: 2.06em;               /* 1,4 em du conteneur, la police étant réduite à 0,68 */
+  transform: translateX(-50%);
+  font-size: 0.68em;
+  color: var(--cg-gris);
+  padding-top: 0.85em;
+}
+
+.reveal .cg-intervalle .grad::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.3em;
+  width: 1px;
+  height: 0.6em;
+  background: #c4c9d0;
+}
+
+.reveal .slides section .cg-intervalle .plage.fragment {
+  position: absolute;
+  top: calc(1.4em - 0.35em);
+  height: 0.7em;
+  border-radius: 99px;
+  background: rgba(0, 162, 255, 0.35);
+  box-shadow: inset 0 0 0 1.5px var(--cg-bleu-2), 0 0 16px rgba(0, 162, 255, 0.4);
+  transform: scaleX(0);
+  transition: transform 1s var(--cg-ease), opacity 0.4s ease;
+}
+
+.reveal .slides section .cg-intervalle .plage.fragment.visible {
+  transform: scaleX(1);
+}
+
+.reveal .cg-intervalle .valeur {
+  position: absolute;
+  top: calc(1.4em - 0.25em);
+  width: 0.5em;
+  height: 0.5em;
+  margin-left: -0.25em;
+  border-radius: 50%;
+  background: var(--cg-ambre);
+  box-shadow: 0 0 10px rgba(254, 174, 0, 0.9);
+}
+
+.reveal .cg-intervalle .legende {
+  position: absolute;
+  top: -0.25em;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.72em;
+  color: var(--cg-texte-2);
+}
+
+/*********************************************
+ * STOCKS DE QUANTITÉ DE MATIÈRE (titrage indirect, Q6)
+ *********************************************/
+.reveal .cg-stock {
+  position: relative;
+  width: 88%;
+  margin: 0.2em auto 0;
+}
+
+.reveal .cg-stock-titre {
+  text-align: left;
+  margin-bottom: 0.25em;
+}
+
+.reveal .cg-stock-barre {
+  position: relative;
+  display: flex;
+  height: 1.5em;
+  border-radius: 8px;
+  overflow: hidden;
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0 6px, rgba(255, 255, 255, 0.02) 6px 12px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.reveal .slides section .cg-seg.fragment {
+  width: 0;
+  height: 100%;
+  flex: none;
+  transition: width 1.2s var(--cg-ease);
+}
+
+.reveal .slides section .cg-seg.fragment.visible {
+  width: var(--w);
+}
+
+.reveal .cg-seg.no3 { background: linear-gradient(180deg, #ff9a88, #e4553f); }
+.reveal .cg-seg.exces { background: linear-gradient(180deg, #4cc0ff, #0077c8); }
+
+/* Étiquettes accrochées à la barre */
+.reveal .cg-stock .etiq-haut,
+.reveal .cg-stock .etiq-bas {
+  position: relative;
+  text-align: left;
+  font-size: 0.82em;
+  padding-left: var(--x, 0);
+}
+
+.reveal .cg-stock .etiq-haut { margin-bottom: 0.25em; }
+.reveal .cg-stock .etiq-bas { margin-top: 0.3em; }
+
+.reveal .cg-stock .etiq-haut .fil,
+.reveal .cg-stock .etiq-bas .fil {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  vertical-align: -0.1em;
+  margin-right: 0.35em;
+  border-radius: 3px;
+}
+
+/* Zoom sur la part consommée par les ions nitrate, découpée en trois */
+.reveal .cg-zoom {
+  display: flex;
+  gap: 4px;
+  height: 1.3em;
+  width: 100%;
+}
+
+.reveal .slides section .cg-zoom > div.fragment {
+  flex: 1;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ff9a88, #e4553f);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--cg-ease), box-shadow 0.4s ease, opacity 0.3s;
+}
+
+.reveal .slides section .cg-zoom > div.fragment.visible {
+  transform: none;
+}
+
+.reveal .cg-zoom > div.un-tiers {
+  box-shadow: inset 0 0 0 2px #fff, 0 0 16px rgba(255, 255, 255, 0.45);
+}
+
+/*********************************************
+ * BARRES DE CONTRIBUTION (Q8) ET JAUGES
+ *********************************************/
+.reveal .cg-contrib {
+  width: 82%;
+  margin: 0.3em auto 0;
+}
+
+.reveal .cg-contrib .ligne {
+  display: grid;
+  grid-template-columns: 5.2em 1fr 4.2em;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.25em 0;
+  font-size: 0.85em;
+}
+
+.reveal .cg-contrib .ligne > :first-child { text-align: right; }
+.reveal .cg-contrib .ligne > :last-child { text-align: left; color: var(--cg-texte-2); }
+
+.reveal .cg-contrib .piste {
+  height: 0.7em;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.reveal .slides section .cg-contrib .piste > i.fragment {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--cg-violet), var(--cg-bleu));
+  box-shadow: 0 0 12px rgba(0, 162, 255, 0.5);
+  transition: width 1.2s var(--cg-ease);
+}
+
+.reveal .slides section .cg-contrib .piste > i.fragment.visible {
+  width: var(--w);
+}
+
+/* Titrage acide lactique : stocks qui évoluent ensemble (Q11) */
+.reveal .cg-titrage {
+  width: 86%;
+  margin: 0.2em auto 0;
+}
+
+.reveal .cg-titrage .ligne {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0.35em 0;
+  text-align: right;
+}
+
+.reveal .cg-titrage .piste {
+  position: relative;
+  height: 1.05em;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+}
+
+.reveal .cg-titrage .piste > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.reveal .cg-titrage .ah { width: 100%; background: linear-gradient(180deg, #ff9a88, #e4553f); }
+.reveal .cg-titrage .ho { width: 0; background: linear-gradient(180deg, #4cc0ff, #0077c8); }
+.reveal .cg-titrage .vol { width: 0; background: linear-gradient(90deg, rgba(254, 174, 0, 0.3), var(--cg-ambre)); }
+
+.reveal .slides section .cg-titrage.fragment.custom .piste > i {
+  transition: width 3.2s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.reveal .slides section .cg-titrage.fragment.custom.visible .ah { width: 0; }
+.reveal .slides section .cg-titrage.fragment.custom.visible .ho { width: 100%; }
+.reveal .slides section .cg-titrage.fragment.custom.visible .vol { width: 100%; }
+
+.reveal .cg-titrage .fin {
+  opacity: 0;
+  transition: opacity 0.6s ease 3.1s;
+}
+
+.reveal .slides section .cg-titrage.fragment.custom.visible .fin {
+  opacity: 1;
+}
+
+/* Jauge d'acidité Dornic (Q12) */
+.reveal .cg-dornic {
+  position: relative;
+  width: 82%;
+  height: 4.2em;
+  margin: 0.5em auto 0;
+}
+
+.reveal .cg-dornic .piste {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1.6em;
+  height: 0.9em;
+  border-radius: 99px;
+  overflow: hidden;
+  display: flex;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+}
+
+.reveal .cg-dornic .frais {
+  width: 90%;
+  background: linear-gradient(90deg, rgba(97, 216, 54, 0.25), rgba(97, 216, 54, 0.55));
+}
+
+.reveal .cg-dornic .acide {
+  flex: 1;
+  background: linear-gradient(90deg, rgba(255, 122, 102, 0.6), rgba(255, 122, 102, 0.85));
+}
+
+.reveal .cg-dornic .grad {
+  position: absolute;
+  top: 3.85em;               /* 2,7 em du conteneur, la police étant réduite à 0,7 */
+  transform: translateX(-50%);
+  font-size: 0.7em;
+  color: var(--cg-gris);
+}
+
+.reveal .cg-dornic .zone {
+  position: absolute;
+  top: 0.2em;
+  font-size: 0.72em;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.reveal .slides section .cg-dornic .marque.fragment {
+  position: absolute;
+  top: 1.2em;
+  left: 0;
+  width: 0.22em;
+  height: 1.7em;
+  margin-left: -0.11em;
+  border-radius: 3px;
+  background: var(--cg-ambre);
+  box-shadow: 0 0 12px rgba(254, 174, 0, 0.9);
+  opacity: 0;
+  transition: left 1.8s var(--cg-ease), opacity 0.3s ease;
+}
+
+.reveal .slides section .cg-dornic .marque.fragment.visible {
+  left: var(--x);
+  opacity: 1;
+}
+
+.reveal .cg-dornic .marque span {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.8em;
+  color: var(--cg-ambre);
+  margin-bottom: 0.1em;
+}
+
+/* Béchers (Q13) : niveau de liquide et jauge n(AH) */
+.reveal .slides section .cg-svg .niveau.fragment {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  transform: scaleY(1);
+  transition: transform 1.6s var(--cg-ease);
+}
+
+.reveal .slides section .cg-svg .niveau.fragment.visible {
+  transform: scaleY(var(--k));
+}
+
+/*********************************************
+ * RÉCAPITULATIF DU BARÈME
+ *********************************************/
+.reveal .cg-recap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6em 0.8em;
+  width: 94%;
+  margin: 0.4em auto 0;
+  text-align: left;
+}
+
+.reveal .cg-recap .col > .titre {
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c);
+  margin-bottom: 0.25em;
+}
+
+.reveal .cg-recap .q {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  padding: 0.22em 0.55em;
+  margin: 0.22em 0;
+  border-radius: 9px;
+  font-size: 0.82em;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 3px 0 0 var(--c);
+}
+
+.reveal .cg-recap .q span:last-child { color: var(--cg-vert); white-space: nowrap; }
+
+.reveal .cg-total {
+  margin: 0.7em auto 0;
+  font-size: 1.2em;
+}
+
+/*********************************************
+ * COMPTEUR DE BARÈME (corrige.js)
+ *********************************************/
+.reveal .cg-hud {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 12px;
+  border-radius: 99px;
+  font-family: "Source Sans Pro", Helvetica, sans-serif;
+  font-size: 15px;
+  color: #e6ebf1;
+  background: rgba(20, 23, 29, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(97, 216, 54, 0.45), 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.4s ease, transform 0.4s var(--cg-ease);
+  pointer-events: none;
+}
+
+.reveal .cg-hud.on {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal .cg-hud .lab {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: #9aa3ad;
+}
+
+.reveal .cg-hud .val b {
+  font-weight: normal;
+  color: var(--cg-vert);
+  display: inline-block;
+  min-width: 1.6em;
+  text-align: right;
+}
+
+.reveal .cg-hud .piste {
+  width: 90px;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.reveal .cg-hud .jauge {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #2f9e1d, var(--cg-vert));
+  box-shadow: 0 0 10px rgba(97, 216, 54, 0.7);
+  transition: width 0.6s var(--cg-ease);
+}
+
+.reveal .cg-hud.monte .val b {
+  animation: cg-hud 0.8s var(--cg-rebond);
+}
+
+@keyframes cg-hud {
+  0%   { transform: scale(1); text-shadow: none; }
+  40%  { transform: scale(1.35); text-shadow: 0 0 12px rgba(97, 216, 54, 0.9); }
+  100% { transform: scale(1); text-shadow: none; }
+}
+
+@media (max-width: 600px) {
+  .reveal .cg-hud { top: 8px; right: 8px; font-size: 13px; padding: 4px 10px; gap: 6px; }
+  .reveal .cg-hud .piste { width: 50px; }
+  .reveal .cg-hud .lab { display: none; }
+}
+
+@media print {
+  .reveal .cg-hud { display: none; }
+}
