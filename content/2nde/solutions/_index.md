@@ -453,7 +453,7 @@ $$\Rightarrow V_{mère}=\frac{V_{fille}}{F}=\frac{\pu{250 mL}}{5} =\pu{50 mL}$$
 <ul style="color:#45B53C">
 <li class="fragment fade-up">On prélève la solution mère avec la pipette,</li> 
 <li class="fragment fade-up">on verse le contenu de la pipette dans la fiole vide,</li> 
-<li class="fragment fade-up">on complète par de l'eau distillée jusqu'au trait de jauge en pensant à agiter à mitan.</li></ul>
+<li class="fragment fade-up">on complète par de l'eau distillée jusqu'au trait de jauge en pensant à agiter à la moitié.</li></ul>
 
 {{% /section %}}
 
