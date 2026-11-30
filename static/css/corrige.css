@@ -221,6 +221,7 @@
 }
 
 .reveal .cg-cols.etire { align-items: stretch; }
+.reveal .cg-pile { display: flex; flex-direction: column; gap: 0.9em; }
 .reveal .cg-cols.haut { align-items: start; }
 .reveal .cg-cols.g40 { grid-template-columns: 40% 1fr; }
 .reveal .cg-cols.g35 { grid-template-columns: 35% 1fr; }
@@ -630,7 +631,7 @@
 
 .reveal .cg-contrib .ligne {
   display: grid;
-  grid-template-columns: 5.2em 1fr 4.2em;
+  grid-template-columns: 5.2em 1fr 9em;
   align-items: center;
   gap: 0.5em;
   margin: 0.25em 0;
@@ -660,6 +661,26 @@
 .reveal .slides section .cg-contrib .piste > i.fragment.visible {
   width: var(--w);
 }
+
+/* Une couleur par source ; la barre « Σ » empile les trois parts (100 %) */
+.reveal .slides section .cg-contrib .piste > i.c1 { background: var(--cg-violet); box-shadow: none; }
+.reveal .slides section .cg-contrib .piste > i.c2 { background: var(--cg-bleu); box-shadow: none; }
+.reveal .slides section .cg-contrib .piste > i.c3 { background: var(--cg-corail); box-shadow: none; }
+
+.reveal .cg-contrib .ligne.total {
+  margin-top: 0.55em;
+  padding-top: 0.45em;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.reveal .cg-contrib .piste.cumul { display: flex; }
+
+.reveal .slides section .cg-contrib .piste.cumul > i.fragment {
+  flex: none;
+  border-radius: 0;
+}
+
+.reveal .cg-contrib .ligne.total > :last-child { color: var(--cg-vert); }
 
 /* Titrage acide lactique : stocks qui évoluent ensemble (Q11) */
 .reveal .cg-titrage {
