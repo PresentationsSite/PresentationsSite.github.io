@@ -480,9 +480,8 @@ $$
 
 <div class="carte savoir">
 <span class="ct">À savoir : le facteur 3,6</span>
-<p>$\pu{1 m/s} = \dfrac{10^{-3}\ \mathrm{km}}{\dfrac{1}{3600}\ \mathrm{h}} = \pu{3,6 km/h}$</p>
-<p class="fragment fade-up">Pour passer des <b>m/s</b> aux <b>km/h</b> : on <b>multiplie</b> par 3,6.</p>
-<p class="fragment fade-up">Pour passer des <b>km/h</b> aux <b>m/s</b> :<br>on <b>divise</b> par 3,6. &nbsp;Ex. : $\dfrac{72}{3{,}6}=20$ m/s.</p>
+<p class="fragment fade-up">Pour passer des <b>m/s</b>&nbsp;aux&nbsp;<b>km/h</b>&nbsp;: on <b>multiplie</b> par 3,6.</p>
+<p class="fragment fade-up">Pour passer des <b>km/h</b> aux <b>m/s</b> :<br>on <b>divise</b> par 3,6.</p>
 </div>
 
 ---
