@@ -266,7 +266,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="ligne"><span>$\dfrac{u(C)}{C}$</span><span class="piste"><i class="fragment custom c1" data-fragment-index="1" style="--w:47.95%"></i></span><span><span class="gris">4,0 % → </span>48,0 %</span></div>
 <div class="ligne"><span>$\dfrac{u(V_E)}{V_E}$</span><span class="piste"><i class="fragment custom c2" data-fragment-index="1" style="--w:52.03%;transition-delay:.2s"></i></span><span><span class="gris">4,2 % → </span>52,0 %</span></div>
 <div class="ligne"><span>$\dfrac{u(V)}{V}$</span><span class="piste"><i class="fragment custom c3" data-fragment-index="1" style="--w:0.02%;transition-delay:.4s"></i></span><span><span class="gris">0,08 % → </span>0,02 %</span></div>
-<div class="ligne total"><span>$\Sigma$</span><span class="piste cumul"><i class="fragment custom c1" data-fragment-index="1" style="--w:47.95%;transition-delay:.7s"></i><i class="fragment custom c2" data-fragment-index="1" style="--w:52.03%;transition-delay:1s"></i><i class="fragment custom c3" data-fragment-index="1" style="--w:0.02%;transition-delay:1.3s"></i></span><span>= 100 %</span></div>
+
 </div>
 <div class="cg-step fragment fade-up centre" data-fragment-index="2"><span class="cg-txt">$\begin{aligned}u(t_2) &= \pu{33 mg*L-1} \times \sqrt{\left(\dfrac{0{,}2}{5{,}0}\right)^2 + \left(\dfrac{0{,}5}{12}\right)^2 + \left(\dfrac{0{,}2}{250{,}0}\right)^2} \\ &= \pu{1,9 mg*L-1}\\ &\approx \pu{2 mg*L-1}\end{aligned}$</span><span class="pts" data-pts="0.5">+0,5 pt</span></div>
 <div class="cg-step fragment fade-up centre" data-fragment-index="3"><span class="cg-txt"><span class="cg-res">$\pu{31 mg*L-1} < t_2 < \pu{35 mg*L-1}$</span></span><span class="pts" data-pts="0.5">+0,5 pt</span></div>
