@@ -226,3 +226,107 @@ body.reveal-viewport,
   position: relative;
   z-index: 1;
 }
+
+/*********************************************
+ * QCM (shortcode qcm-ciel) : cartes numérotées, réponse révélée au clic sur « Voir la réponse »
+ *********************************************/
+.reveal .qc {
+  max-width: 94%;
+  margin: 0 auto;
+  text-align: left;
+}
+.reveal .qc-q {
+  margin-bottom: 0.5em;
+  font-size: 0.95em;
+  font-weight: 600;
+  text-align: center;
+  color: var(--cm-nuit);
+}
+.reveal .qc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5em 0.7em;
+}
+.reveal .qc-opt {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 0;
+  padding: 0.45em 0.7em;
+  font: inherit;
+  font-size: 0.58em;
+  line-height: 1.25;
+  text-align: left;
+  color: var(--cm-encre);
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid transparent;
+  border-radius: 0.8em;
+  box-shadow: 0 8px 22px rgba(11, 24, 48, 0.14);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.reveal .qc-opt:hover { transform: translateY(-2px); }
+.reveal .qc-opt.choisi { border-color: var(--cm-nuit); background: rgba(255, 255, 255, 0.96); }
+.reveal .qc-n {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  background: var(--cm-nuit);
+  color: #fff;
+  font-weight: 700;
+}
+.reveal .qc-t { font-weight: 600; }
+.reveal .qc.revele .qc-opt { cursor: default; transform: none; opacity: 0.62; }
+.reveal .qc.revele .qc-opt.ok { opacity: 1; border-color: #1fa593; background: rgba(231, 252, 247, 0.97); }
+.reveal .qc.revele .qc-opt.ok .qc-n { background: #1fa593; }
+.reveal .qc.revele .qc-opt.ko { opacity: 1; border-color: var(--cm-rose); background: rgba(255, 235, 243, 0.97); }
+.reveal .qc.revele .qc-opt.ko .qc-n { background: var(--cm-rose); }
+.reveal .qc-expl {
+  display: none;
+  margin-top: 0.7em;
+  padding: 0.4em 1em;
+  font-size: 0.52em;
+  background: rgba(255, 255, 255, 0.8);
+  border-left: 0.4em solid var(--cm-voile);
+  border-radius: 0.6em;
+  box-shadow: 0 8px 22px rgba(11, 24, 48, 0.14);
+}
+.reveal .qc.revele .qc-expl { display: block; }
+.reveal .qc-go {
+  display: block;
+  margin: 0.8em auto 0;
+  padding: 0.35em 1.4em;
+  font: inherit;
+  font-size: 0.62em;
+  font-weight: 600;
+  color: #fff;
+  background: var(--cm-rose);
+  border: 0;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(255, 94, 153, 0.4);
+  cursor: pointer;
+}
+.reveal .qc-go:hover { background: #ff7aad; }
+
+/* Encadré « Pour aller plus loin » */
+.reveal .plus {
+  display: block;
+  width: fit-content;
+  max-width: 92%;
+  margin: 0.5em auto;
+  padding: 0.5em 1.2em;
+  font-size: 1em;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px dashed rgba(11, 24, 48, 0.45);
+  border-radius: 0.9em;
+}
+.reveal .plus .plus-t {
+  display: block;
+  margin-bottom: 0.3em;
+  font-weight: 700;
+  color: #6a3fcf;
+}

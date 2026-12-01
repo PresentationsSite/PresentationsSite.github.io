@@ -1,0 +1,30 @@
+{{- /*
+  Shortcode : qcm-ciel  (pour reveal-hugo, thème « ciel moderne » : static/css/ciel-moderne.css)
+  -------------------------------------------------------------------------------------------
+  QCM de 2 à 5 propositions. Un clic choisit une proposition ; le bouton « Voir la réponse » révèle
+  la bonne réponse (vert), signale l'erreur éventuelle (rouge) et affiche l'explication.
+  Sans paramètre « bonne », c'est un simple vote : on choisit, rien n'est révélé.
+  Le comportement est dans static/js/qcm-ciel.js (à charger une fois dans la présentation).
+
+    {{< qcm-ciel
+        q=`Question (HTML et formules $...$ acceptés)`
+        a1=`Proposition 1` a2=`Proposition 2` a3=`Proposition 3` a4=`Proposition 4` a5=`Proposition 5`
+        bonne="2"
+        expl=`Explication affichée avec la réponse` >}}
+*/ -}}
+{{- $b := int (.Get "bonne") -}}
+<div class="qc" data-bonne="{{ $b }}">
+<div class="qc-q">{{ .Get "q" | safeHTML }}</div>
+<div class="qc-grid">
+{{- range $i, $k := slice "a1" "a2" "a3" "a4" "a5" }}
+{{- $m := add $i 1 }}
+{{- if $.Get $k }}
+<button type="button" class="qc-opt" data-n="{{ $m }}"><span class="qc-n">{{ $m }}</span><span class="qc-t">{{ $.Get $k | safeHTML }}</span></button>
+{{- end }}
+{{- end }}
+</div>
+{{- if gt $b 0 }}
+<div class="qc-expl">{{ with .Get "expl" }}{{ . | safeHTML }}{{ else }}Bonne réponse : {{ $b }}.{{ end }}</div>
+<button type="button" class="qc-go">Voir la réponse ▸</button>
+{{- end }}
+</div>
