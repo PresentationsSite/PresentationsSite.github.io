@@ -12,7 +12,7 @@
  *   parachute-forces   la chute avec le poids, la force de frottement et, à
  *                      l'arrivée, la réaction du sol ; graphes à côté
  *
- * Même modèle que le programme VPython d'origine : poids + frottement quadratique
+ * Même modèle que le programme VPython d'origine (masse : 80 kg, comme dans l'énoncé) : poids + frottement quadratique
  * −½ cx ρ A v² (intégration d'Euler, pas de 1 ms) ; la voile s'ouvre de façon linéaire
  * entre t = 25 s et t = 30 s (cx passe de 0,6 à 1,35 et la surface de 1 m² à 81 m²).
  * Le moteur (barre de commandes, curseur de temps, mise en page) est celui de
@@ -23,12 +23,12 @@ import { creerScene, fmt, borne } from './anim-newton.js';
 
 /* ====================== Modèle physique ====================== */
 
-const M = 95, G0 = 9.81, RHO = 1.2, Y0 = 1200;          // kg, m·s⁻², kg·m⁻³, m
+const M = 80, G0 = 9.81, RHO = 1.2, Y0 = 1200;          // kg, m·s⁻², kg·m⁻³, m
 const T_OUV = 25, T_DEP = 5, A_FIN = 81;                // début et durée de l'ouverture ; surface finale (m²)
 const PIED = 1.85;                                      // altitude du centre de masse quand les pieds touchent le sol (m)
 const DT = 0.001, ECH = 0.01;                           // pas de calcul ; pas d'enregistrement (s)
 const POIDS = M * G0;                                   // N
-const T_AXE = 50;                                       // durée affichée sur les graphes (s)
+const T_AXE = 70;                                       // durée affichée sur les graphes (s)
 
 let SIM = null;
 function simuler() {
@@ -146,7 +146,8 @@ function vent(S, gx, gy, alt, v) {
 /* ====================== Parachutiste en fil de fer ====================== */
 
 /**
- * Dessine le parachutiste (centre de masse en (gx, gy)) et sa voile. t : date (s).
+ * Dessine le parachutiste (centre de masse en (gx, gy)) et sa voile, en fil de fer
+ * façon xkcd : un rond pour la tête, des traits pour le reste. t : date (s).
  * Taille : 3,6 m (agrandi) ; voile : diamètre déduit de la surface A (m²).
  */
 function parachutiste(S, gx, gy, t, A) {
@@ -154,27 +155,39 @@ function parachutiste(S, gx, gy, t, A) {
   const P = (x, y) => [gx + x * s, gy - y * s];
   const p = lisse(borne((t - T_OUV) / 2.5, 0, 1));          // 0 : chute libre, 1 : suspendu sous la voile
   const dir = (sg, deg) => [sg * Math.sin(deg * Math.PI / 180), -Math.cos(deg * Math.PI / 180)];   // 0° : vers le bas, 90° : vers l'extérieur
-  const trait = (pts, couleur, ep, alpha) => {
-    ctx.strokeStyle = couleur; ctx.globalAlpha = alpha === undefined ? 1 : alpha; ctx.lineWidth = ep * k;
-    ctx.beginPath(); pts.forEach(function (q, i) { const c = P(q[0], q[1]); if (i) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); }); ctx.stroke();
-    ctx.globalAlpha = 1;
-  };
+  const pts = (q) => q.map(function (c) { return P(c[0], c[1]); });
+  const ligne = (q) => { const c = pts(q); ctx.beginPath(); c.forEach(function (u, i) { if (i) ctx.lineTo(u[0], u[1]); else ctx.moveTo(u[0], u[1]); }); ctx.stroke(); };
+
+  /* --- articulations : bras partant d'un même point du tronc, jambes d'un même point --- */
+  const epaule = [0, 0.95], hanche = [0, -0.3];
+  const bras = [melange(95, 135, p), melange(140, 160, p)];             // épaule→coude, coude→main (en V sous la voile)
+  const jambes = [melange(26, 12, p), melange(14, 5, p)];               // hanche→genou, genou→pied
+  const membres = [], mains = [];
+  [-1, 1].forEach(function (sg) {
+    const d1 = dir(sg, bras[0]), d2 = dir(sg, bras[1]);
+    const co = [epaule[0] + 0.55 * d1[0], epaule[1] + 0.55 * d1[1]], ma = [co[0] + 0.6 * d2[0], co[1] + 0.6 * d2[1]];
+    const e1 = dir(sg, jambes[0]), e2 = dir(sg, jambes[1]);
+    const ge = [hanche[0] + 0.77 * e1[0], hanche[1] + 0.77 * e1[1]], pi = [ge[0] + 0.77 * e2[0], ge[1] + 0.77 * e2[1]];
+    membres.push([epaule, co, ma], [hanche, ge, pi]);
+    mains.push(ma);
+  });
+
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 
-  /* --- voile : dôme, bord festonné, nervures, suspentes --- */
+  /* --- voile : dôme, bord festonné, nervures ; suspentes jusqu'aux mains --- */
   if (t > T_OUV) {
     const L = 0.2 + 6.0 * lisse(borne((t - T_OUV) / 1.3, 0, 1));           // longueur des suspentes (m)
+    const hy = (mains[0][1] + mains[1][1]) / 2;
     const W = 2 * Math.sqrt(A / Math.PI), rx = W / 2 * s, ry = 0.55 * rx;
-    const bx = gx, by = gy - (1.0 + L) * s, N = 6, xs = [];
+    const bx = gx, by = gy - (hy + L) * s, N = 6, xs = [];
     for (let i = 0; i <= N; i++) xs.push(bx - rx + i * 2 * rx / N);
     const sag = Math.min(0.9 * s, rx / N * 0.45);
-    // suspentes : de chaque point du bord vers l'épaule de son côté
-    ctx.strokeStyle = 'rgba(244,250,255,0.75)'; ctx.lineWidth = 1.3 * k;
+    const mg = P(mains[0][0], mains[0][1]), md = P(mains[1][0], mains[1][1]), mc = P(0, hy);
+    ctx.strokeStyle = 'rgba(244,250,255,0.8)'; ctx.lineWidth = 1.4 * k;
     xs.forEach(function (x, i) {
-      const epaule = i < N / 2 ? P(-0.38, 1.0) : (i > N / 2 ? P(0.38, 1.0) : P(0, 1.05));
-      ctx.beginPath(); ctx.moveTo(x, by); ctx.lineTo(epaule[0], epaule[1]); ctx.stroke();
+      const m = i < N / 2 ? mg : (i > N / 2 ? md : mc);
+      ctx.beginPath(); ctx.moveTo(x, by); ctx.lineTo(m[0], m[1]); ctx.stroke();
     });
-    // dôme + bord festonné
     ctx.beginPath();
     ctx.ellipse(bx, by, rx, ry, 0, Math.PI, 2 * Math.PI);
     for (let i = N - 1; i >= 0; i--) ctx.quadraticCurveTo((xs[i] + xs[i + 1]) / 2, by + sag, xs[i], by);
@@ -182,7 +195,6 @@ function parachutiste(S, gx, gy, t, A) {
     ctx.fillStyle = 'rgba(94,234,212,0.13)'; ctx.fill();
     ctx.strokeStyle = C.voile; ctx.lineWidth = 2.6 * k; ctx.shadowColor = C.voile; ctx.shadowBlur = 6 * k; ctx.stroke();
     ctx.shadowBlur = 0;
-    // nervures : méridiens du dôme
     ctx.lineWidth = 1.5 * k; ctx.strokeStyle = 'rgba(94,234,212,0.85)';
     for (let i = 1; i < N; i++) {
       const dx = Math.abs(xs[i] - bx);
@@ -193,33 +205,13 @@ function parachutiste(S, gx, gy, t, A) {
     }
   }
 
-  /* --- corps : poses interpolées entre chute libre et suspendu --- */
-  ctx.shadowColor = 'rgba(160,220,255,0.9)'; ctx.shadowBlur = 5 * k;
-  const bras = [melange(95, 150, p), melange(140, 175, p)];             // épaule→coude, coude→main
-  const jambes = [melange(26, 6, p), melange(14, 2, p)];                // hanche→genou, genou→pied
-  [-1, 1].forEach(function (sg) {
-    const sh = [sg * 0.38, 1.0], d1 = dir(sg, bras[0]), d2 = dir(sg, bras[1]);
-    const co = [sh[0] + 0.55 * d1[0], sh[1] + 0.55 * d1[1]], ma = [co[0] + 0.6 * d2[0], co[1] + 0.6 * d2[1]];
-    trait([sh, co, ma], C.trait, 2.8);
-    const hi = [sg * 0.26, -0.35], e1 = dir(sg, jambes[0]), e2 = dir(sg, jambes[1]);
-    const ge = [hi[0] + 0.75 * e1[0], hi[1] + 0.75 * e1[1]], pi = [ge[0] + 0.75 * e2[0], ge[1] + 0.75 * e2[1]];
-    trait([hi, ge, pi], C.trait, 2.8);
-    [co, ge].forEach(function (q) { const c = P(q[0], q[1]); ctx.fillStyle = C.trait; ctx.beginPath(); ctx.arc(c[0], c[1], 2.6 * k, 0, 2 * Math.PI); ctx.fill(); });
-  });
-  // tronc : trapèze, colonne vertébrale, cou
-  trait([[-0.38, 1.0], [0.38, 1.0], [0.26, -0.35], [-0.26, -0.35], [-0.38, 1.0]], C.trait, 2.6);
-  trait([[0, 1.0], [0, -0.35]], C.trait, 1.4, 0.55);
-  trait([[-0.38, 1.0], [0.26, -0.35]], C.trait, 1.1, 0.35);
-  trait([[0.38, 1.0], [-0.26, -0.35]], C.trait, 1.1, 0.35);
-  trait([[0, 1.0], [0, 1.22]], C.trait, 2.6);
-  // tête : sphère en fil de fer (cercle, équateur, méridien)
-  const hc = P(0, 1.48), r = 0.26 * s;
-  ctx.strokeStyle = C.trait; ctx.lineWidth = 2.4 * k;
-  ctx.beginPath(); ctx.arc(hc[0], hc[1], r, 0, 2 * Math.PI); ctx.stroke();
-  ctx.lineWidth = 1.2 * k; ctx.globalAlpha = 0.6;
-  ctx.beginPath(); ctx.ellipse(hc[0], hc[1], r, r * 0.32, 0, 0, 2 * Math.PI); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(hc[0], hc[1], r * 0.36, r, 0, 0, 2 * Math.PI); ctx.stroke();
-  ctx.globalAlpha = 1;
+  /* --- bonhomme : traits de même épaisseur, sans articulations ni volume --- */
+  ctx.strokeStyle = C.trait; ctx.lineWidth = 3.2 * k;
+  ctx.shadowColor = 'rgba(8,30,70,0.5)'; ctx.shadowBlur = 3 * k;
+  ligne([[0, 0.98], hanche]);                                // tronc
+  membres.forEach(ligne);
+  const tete = P(0, 1.28);
+  ctx.beginPath(); ctx.arc(tete[0], tete[1], 0.3 * s, 0, 2 * Math.PI); ctx.stroke();
   ctx.restore();
 }
 
@@ -316,7 +308,7 @@ function sceneChute() {
     monde: function (S) { return { w: borne(24 * S.zone.w / S.zone.h, 14, 60), h: 24 }; },
     construire: function (S) {
       S.aide('Lignes de niveau tous les 10 m · personnage agrandi');
-      S.vitesse(S.groupe(), [1, 2, 4], 2);
+      S.vitesse(S.groupe(), [1, 2, 4], 4);
       sortie = S.sortie(S.groupe());
       sortie.style.minWidth = '11ch';
       sortie.textContent = 'y = 1200 m';
@@ -347,7 +339,7 @@ function sceneGraphes() {
     monde: { w: 10, h: 6 },
     construire: function (S) {
       S.aide('Axe vertical dirigé vers le haut');
-      S.vitesse(S.groupe(), [1, 2, 4], 2);
+      S.vitesse(S.groupe(), [1, 2, 4], 4);
       sortie = S.sortie(S.groupe());
       sortie.style.minWidth = '30ch';
       sortie.textContent = 'y = 1200 m  ·  v = 0,0 m/s  ·  a = −9,8 m/s²';
@@ -377,7 +369,7 @@ function sceneGraphes() {
 /* ====================== Scène 3 : les forces ====================== */
 
 function sceneForces() {
-  const L = {}, T_REAC = 2.5;
+  const T_REAC = 2.5;
   let hPan = 0;
   return {
     alt: 'Le parachutiste en fil de fer tombe ; son poids (vers le bas) et la force de frottement de l\'air (vers le haut) sont représentés par des flèches proportionnelles à leurs valeurs. À l\'arrivée, la réaction du sol apparaît. Les graphes de y, v et a se tracent à côté.',
@@ -387,10 +379,7 @@ function sceneForces() {
     monde: function (S) { return { w: borne(24 * S.zone.w / S.zone.h, 14, 60), h: 24 }; },
     construire: function (S) {
       S.aide('Les longueurs des flèches sont proportionnelles aux valeurs des forces · personnage agrandi');
-      S.vitesse(S.groupe(), [1, 2, 4], 2);
-      L.P = S.etiquette('\\vec{P}', C.poids, 36, 'P');
-      L.f = S.etiquette('\\vec{f}', C.frott, 36, 'f');
-      L.R = S.etiquette('\\vec{R}', C.reac, 36, 'R');
+      S.vitesse(S.groupe(), [1, 2, 4], 4);
     },
     dessiner: function (S, t) {
       const e = lire(t), k = S.k, D = simuler(), p = panneau(S, 1.05);
@@ -398,19 +387,15 @@ function sceneForces() {
       const gy = S.zone.y + 0.64 * S.zone.h;
       decor(S, gy, e.y);
       vent(S, gx, gy, e.y, e.v);
+      parachutiste(S, gx, gy, t, e.A);
 
-      /* forces : toutes issues du centre de masse, échelle commune ; la plus grande
-         (ouverture de la voile) occupe 60 % de la hauteur de la zone */
+      /* forces, devant le personnage : toutes issues du centre de masse, échelle commune ;
+         la plus grande (ouverture de la voile) occupe 60 % de la hauteur de la zone */
       const ech = 0.6 * S.zone.h / D.fmax, lP = POIDS * ech, lf = e.fz * ech;
       S.fleche(gx, gy, gx, gy + lP, C.poids, 6);
       if (lf > 3) S.fleche(gx, gy, gx, gy - lf, C.frott, 6);
       if (e.sol) S.fleche(gx, gy, gx, gy - POIDS * ech * (1 + 3 * Math.exp(-(t - D.T) / 0.4)), C.reac, 6);   // choc, puis la réaction compense le poids
-
-      parachutiste(S, gx, gy, t, e.A);
       cible(S, gx, gy);
-      S.place(L.P, gx + 22 * k, gy + lP + 4 * k, 'l');
-      if (lf > 3) S.place(L.f, gx + 22 * k, Math.max(gy - lf, S.zone.y - 4 * k) + 2 * k, 'l');
-      if (e.sol) S.place(L.R, gx + 22 * k, gy - POIDS * ech * (1 + 3 * Math.exp(-(t - D.T) / 0.4)) - 2 * k, 'l');
 
       /* graphes y, v, a empilés */
       const pw = p.w * k, ph = p.large ? S.zone.h : hPan, m = 8 * k, hh = (ph - 2 * m) / 3;
