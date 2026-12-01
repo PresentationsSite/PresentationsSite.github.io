@@ -1,9 +1,11 @@
 {{- /*
   Shortcode : qcm-ciel  (pour reveal-hugo, thème « ciel moderne » : static/css/ciel-moderne.css)
   -------------------------------------------------------------------------------------------
-  QCM de 2 à 5 propositions. Un clic choisit une proposition ; le bouton « Voir la réponse » révèle
-  la bonne réponse (vert), signale l'erreur éventuelle (rouge) et affiche l'explication.
-  Sans paramètre « bonne », c'est un simple vote : on choisit, rien n'est révélé.
+  QCM de 2 à 5 propositions, pour voter aux doigts. Chaque vote (clic sur une proposition, ou touche 1 à 5)
+  s'ajoute au décompte : une barre de progression proportionnelle et un compteur s'affichent sur la proposition.
+  Maj ou Alt + clic (ou Maj + touche) retire un vote ; le bouton « ↺ votes » remet le décompte à zéro.
+  Une pression sur → (ou le bouton « Voir la réponse ») révèle la bonne réponse et l'explication.
+  Sans paramètre « bonne », c'est un simple vote : on compte, rien n'est révélé.
   Le comportement est dans static/js/qcm-ciel.js (à charger une fois dans la présentation).
 
     {{< qcm-ciel
@@ -25,7 +27,7 @@
 {{- end }}
 </div>
 {{- if gt $b 0 }}
-<div class="qc-expl">{{ with .Get "expl" }}{{ . | safeHTML }}{{ else }}Bonne réponse : {{ $b }}.{{ end }}</div>
+<div class="qc-expl fragment fade-up">{{ with .Get "expl" }}{{ . | safeHTML }}{{ else }}Bonne réponse : {{ $b }}.{{ end }}</div>
 <button type="button" class="qc-go">Voir la réponse ▸</button>
 {{- end }}
 </div>
