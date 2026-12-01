@@ -14,7 +14,7 @@
  *
  * Même modèle que le programme VPython d'origine (masse : 80 kg, comme dans l'énoncé) : poids + frottement quadratique
  * −½ cx ρ A v² (intégration d'Euler, pas de 1 ms) ; la voile s'ouvre de façon linéaire
- * entre t = 25 s et t = 30 s (cx passe de 0,6 à 1,35 et la surface de 1 m² à 81 m²).
+ * entre t = 25 s et t = 30 s (cx passe de 0,52 à 1,35 et la surface de 1 m² à 81 m²).
  * Le moteur (barre de commandes, curseur de temps, mise en page) est celui de
  * anim-newton.js : une scène est une fonction pure du temps t.
  */
@@ -25,16 +25,17 @@ import { creerScene, fmt, borne } from './anim-newton.js';
 
 const M = 80, G0 = 9.81, RHO = 1.2, Y0 = 1200;          // kg, m·s⁻², kg·m⁻³, m
 const T_OUV = 25, T_DEP = 5, A_FIN = 81;                // début et durée de l'ouverture ; surface finale (m²)
+const CX0 = 0.52;                                       // coefficient de traînée du parachutiste en chute libre (v limite ≈ 50 m/s)
 const PIED = 1.85;                                      // altitude du centre de masse quand les pieds touchent le sol (m)
 const DT = 0.001, ECH = 0.01;                           // pas de calcul ; pas d'enregistrement (s)
 const POIDS = M * G0;                                   // N
-const T_AXE = 70;                                       // durée affichée sur les graphes (s)
+const T_AXE = 60;                                       // durée affichée sur les graphes (s)
 
 let SIM = null;
 function simuler() {
   if (SIM) return SIM;
   const y = [], v = [], a = [], A = [], fz = [];
-  let yy = Y0, vv = 0, cx = 0.6, S = 1, n = 0;
+  let yy = Y0, vv = 0, cx = CX0, S = 1, n = 0;
   while (yy > PIED) {
     const t = n * DT;
     if (t > T_OUV && t < T_OUV + T_DEP) { cx = 1.35; S = 1 + (A_FIN - 1) * (t - T_OUV) / T_DEP; }
@@ -304,7 +305,7 @@ function panneau(S, ratio) {
 const GRAPHES = {
   y: { titre: ['y', '', 'm'], couleur: C.y, ymin: 0, ymax: Y0, f: (tt) => lire(tt).y },
   v: { titre: ['v', 'y', 'm/s'], couleur: C.v, ymin: -60, ymax: 0, f: (tt) => lire(tt).v },
-  a: { titre: ['a', 'y', 'm/s²'], couleur: C.a, ymin: -10, ymax: 60, f: (tt) => lire(tt).a }
+  a: { titre: ['a', 'y', 'm/s²'], couleur: C.a, ymin: -10, ymax: 70, f: (tt) => lire(tt).a }
 };
 
 /* ====================== Scène 1 : la chute et y(t) ====================== */
@@ -366,12 +367,12 @@ function sceneGraphes() {
         const wl = Math.round((z.w - 3 * m) * 0.46), wr = z.w - 3 * m - wl, hh = (z.h - m) / 2;
         graphe(S, { x: m, y: z.y, w: wl, h: z.h }, Object.assign({ axeX: true, ticks: [0, 200, 400, 600, 800, 1000, 1200] }, base, GRAPHES.y));
         graphe(S, { x: 2 * m + wl, y: z.y, w: wr, h: hh }, Object.assign({ axeX: false, ticks: [-60, -50, -40, -30, -20, -10, 0] }, base, GRAPHES.v));
-        graphe(S, { x: 2 * m + wl, y: z.y + hh + m, w: wr, h: hh }, Object.assign({ axeX: true, ticks: [-10, 0, 10, 20, 30, 40, 50, 60] }, base, GRAPHES.a));
+        graphe(S, { x: 2 * m + wl, y: z.y + hh + m, w: wr, h: hh }, Object.assign({ axeX: true, ticks: [-10, 0, 10, 20, 30, 40, 50, 60, 70] }, base, GRAPHES.a));
       } else {
         const hh = (z.h - 2 * m) / 3;
         graphe(S, { x: m, y: z.y, w: z.w - 2 * m, h: hh }, Object.assign({ axeX: false, ticks: [0, 400, 800, 1200] }, base, GRAPHES.y));
         graphe(S, { x: m, y: z.y + hh + m, w: z.w - 2 * m, h: hh }, Object.assign({ axeX: false, ticks: [-60, -40, -20, 0] }, base, GRAPHES.v));
-        graphe(S, { x: m, y: z.y + 2 * (hh + m), w: z.w - 2 * m, h: hh }, Object.assign({ axeX: true, ticks: [-10, 0, 20, 40, 60] }, base, GRAPHES.a));
+        graphe(S, { x: m, y: z.y + 2 * (hh + m), w: z.w - 2 * m, h: hh }, Object.assign({ axeX: true, ticks: [-10, 0, 20, 40, 60, 70] }, base, GRAPHES.a));
       }
       sortie.textContent = 'y = ' + Math.round(e.y) + ' m  ·  v = ' + fmt(e.v, 1) + ' m/s  ·  a = ' + fmt(e.a, 1) + ' m/s²';
     }

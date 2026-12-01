@@ -97,7 +97,7 @@ $\vec{F}=m\,\vec{a}\Rightarrow F \approx 80\times 10 \approx \pu{800 N}$
 
 6. Que vaut la force de frottement $f$ au moment de l'ouverture du parachute ?
 <br><br>
-<p class="fragment fade-up"><span style="font-weight:normal;color:green">d'après le graphique, $a_y \approx\pu{+57 m*s-2}$<br>(soit environ $6g$).</p>
+<p class="fragment fade-up"><span style="font-weight:normal;color:green">d'après le graphique, $a_y \approx\pu{+63 m*s-2}$<br>(soit environ $6g$).</p>
 
 <p class="fragment fade-up" style="font-weight:normal;color:green">
 L'utilisation du PFD nous donne alors :<br>(en appelant $\vec{f}$ la force de frottement et $\vec{u}_y$<br>le vecteur unitaire vertical dirigé vers le haut) :</p>
@@ -110,14 +110,14 @@ $$
 \vec{P}+\vec{f} &=m\,\vec{a}\\
 -m\,g\,\vec{u}_y+f\,\vec{u}_y &=m \, a_y\,\vec{u}_y\\
 f\,\vec{u}_y &= (m \,a_y + m\, g)\vec{u}_y\\
-\Rightarrow f &\approx  80\times 57  + 80\times 10\\
-f &\approx  \pu{5,4E3 N}
+\Rightarrow f &\approx  80\times 63  + 80\times 10\\
+f &\approx  \pu{5,8E3 N}
 \end{aligned}
 $$
 </div>
 
 <p class="fragment fade-up" style="font-weight:normal;color:green">
-Au moment de l'ouverture du parachute,<br>les frottements produisent une force<br>d'environ 5,4 kN vers le haut (près de 7 fois<br>plus importante que le poids).
+Au moment de l'ouverture du parachute,<br>les frottements produisent une force<br>d'environ 5,8 kN vers le haut (plus de 7 fois<br>plus importante que le poids).
 </p>
 
 ---
