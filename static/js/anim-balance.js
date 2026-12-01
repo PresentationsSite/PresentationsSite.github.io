@@ -158,9 +158,14 @@ function cadran(S, cx, cy, R, I) {
   ctx.beginPath(); ctx.moveTo(cx - R * 0.16 * Math.cos(a), cy - R * 0.16 * Math.sin(a)); ctx.lineTo(cx + R * 0.86 * Math.cos(a), cy + R * 0.86 * Math.sin(a)); ctx.stroke();
   ctx.restore();
   ctx.fillStyle = C.nuit; ctx.beginPath(); ctx.arc(cx, cy, R * 0.07, 0, 2 * Math.PI); ctx.fill();
-  // valeur numérique
-  S.rect(cx - R * 0.38, cy + R * 0.5, R * 0.76, R * 0.3, C.nuit, null, 6 * k);
-  S.texte(fmt(I, 1) + ' kg', cx, cy + R * 0.65, 17, '#FFFFFF', 'center', false);
+  // afficheur numérique, sous le cadran : la même valeur que l'aiguille, en kg
+  const bw = R * 1.5, bh = R * 0.62, bx = cx - bw / 2, by = cy + R + 12 * k;
+  ctx.save();
+  ctx.shadowColor = 'rgba(11,24,48,0.35)'; ctx.shadowBlur = 10 * k; ctx.shadowOffsetY = 4 * k;
+  S.rect(bx, by, bw, bh, C.nuit, 'rgba(255,255,255,0.35)', 10 * k);
+  ctx.restore();
+  S.texte('indication', cx, by + bh * 0.24, 14, 'rgba(255,255,255,0.7)', 'center', false);
+  S.texte(fmt(I, 1) + ' kg', cx, by + bh * 0.66, 24, '#FFFFFF', 'center', false);
 }
 
 /** Câble courbe entre l'appareil et le cadran. */
