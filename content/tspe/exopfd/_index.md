@@ -63,13 +63,6 @@ custom_css = "css/ciel-moderne.css"
 
 <div class="anim-pe" data-anim="parachute-graphes"></div>
 
----
-
-{{< slide  background-image="/vitpara.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-image="/accpara.png" background-size="contain" background-transition="concave">}}
 
 ---
 
