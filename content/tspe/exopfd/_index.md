@@ -40,7 +40,7 @@ custom_css = "css/ciel-moderne.css"
 
 {{%section%}}
 
-## Parachutiste
+## Parachutiste {.exo data-n="1"}
 
 <div style="position:relative;margin-left:auto;margin-right:auto;width:350px;max-width:100%;margin-bottom:-1em;margin-top:1em;">
 <img src="/newtonparachute.png" style="box-shadow:none;background:none;border:none;">
@@ -84,16 +84,16 @@ custom_css = "css/ciel-moderne.css"
 5. Que vaut la résultante des forces<br>au moment du saut ?<br>
 <small class="note">La masse du parachutiste avec son parachute est de 80 kg.</small>
 <div class="corr fragment fade-up">On a au départ : $a_y\approx\pu{-10 m*s-2}$<br>Donc d'après la 2<sup>e</sup> loi de Newton,<br>en appelant $\vec{F}$ la résultante des forces :<br> 
-$\vec{F}=m\,\vec{a}\Rightarrow F \approx 80\times 10 \approx \pu{800 N}$
+$\vec{F}=m\,\vec{a}\Rightarrow$ <span class="cle fragment">$F \approx 80\times 10 \approx \pu{800 N}$</span>
 </div>
 
-<div class="corr corr-rq fragment fade-up"><u>Rq</u> : on retrouve qu'au départ,<br>l'unique force subie est le poids <br>(puisque $m\times g=\pu{800 N}$).</div>
+<div class="corr corr-rq fragment fade-up"><u>Rq</u> : on retrouve qu'au départ,<br>l'unique force subie est <span class="cle fragment">le poids</span> <br>(puisque $m\times g=\pu{800 N}$).</div>
 
 ---
 
 6. Que vaut la force de frottement $f$ au moment de l'ouverture du parachute ?
 <br><br>
-<div class="corr fragment fade-up">d'après le graphique, $a_y \approx\pu{+63 m*s-2}$<br>(soit environ $6g$).</div>
+<div class="corr fragment fade-up">d'après le graphique, <span class="cle fragment">$a_y \approx\pu{+60 m*s-2}$</span><br>(soit environ $6g$).</div>
 
 <div class="corr fragment fade-up">
 L'utilisation du PFD nous donne alors :<br>(en appelant $\vec{f}$ la force de frottement et $\vec{u}_y$<br>le vecteur unitaire vertical dirigé vers le haut) :</div>
@@ -106,14 +106,14 @@ $$
 \vec{P}+\vec{f} &=m\,\vec{a}\\
 -m\,g\,\vec{u}_y+f\,\vec{u}_y &=m \, a_y\,\vec{u}_y\\
 f\,\vec{u}_y &= (m \,a_y + m\, g)\vec{u}_y\\
-\Rightarrow f &\approx  80\times 63  + 80\times 10\\
-f &\approx  \pu{5,8E3 N}
+\Rightarrow f &\approx  80\times 60  + 80\times 10\\
+f &\approx  \pu{5,6E3 N}
 \end{aligned}
 $$
 </div>
 
 <div class="corr corr-rq fragment fade-up">
-Au moment de l'ouverture du parachute,<br>les frottements produisent une force<br>d'environ 5,8 kN vers le haut (plus de 7 fois<br>plus importante que le poids).
+Au moment de l'ouverture du parachute,<br>les frottements produisent une force<br>d'environ <span class="cle fragment">5,6 kN</span> vers le haut (<span class="cle fragment">7 fois</span><br>plus importante que le poids).
 </div>
 
 ---
@@ -131,7 +131,7 @@ Au moment de l'ouverture du parachute,<br>les frottements produisent une force<b
 
 {{%section%}}
 
-### Coup de poing
+## Coup de poing {.exo data-n="2"}
 
 <div style="position:relative;margin-left:auto;margin-right:auto;width:400px;max-width:100%;margin-bottom:-1em;margin-top:1em;">
 <img src="/newtonpoing.png" style="box-shadow:none;background:none;border-radius:10px;border:none;">
@@ -145,21 +145,61 @@ On tient fermement son téléphone dans la main pendant qu'on envoie un coup de 
 
 ---
 
-L'accéléromètre du smartphone<br>a enregistré le graphe suivant :
+L'accéléromètre du smartphone<br>a enregistré le graphe suivant&nbsp;:
 
-<div style="border-radius:15px;">                           
-<iframe src="/plotacc.html" width="100%" height="500"></iframe>                                             
+<img class="graphe" src="/poing-acc.png" alt="Accélération du smartphone en fonction du temps pendant le coup de poing : positive puis fortement négative" style="display:block;margin:0 auto;max-height:480px;">
+
+---
+
+<div class="question fragment fade-up"><span class="qn">1</span><span>À quel instant le smartphone va-t-il le plus vite<br>(sachant qu'il est initialement immobile)&nbsp;?</span></div>
+
+<div class="question fragment fade-up"><span class="qn">2</span><span>Que vaut au maximum la force reçue par le smartphone<br>vers l'avant (masse du smartphone&nbsp;: 200&nbsp;g)&nbsp;?</span></div>
+
+<div class="question fragment fade-up"><span class="qn">3</span><span>Et vers l'arrière&nbsp;?</span></div>
+
+---
+
+<div class="question"><span class="qn">1</span><span>À quel instant le smartphone va-t-il le plus vite&nbsp;?</span></div>
+
+<img class="graphe" src="/poing-acc-corr.png" alt="Graphe annoté : accélération maximale 35 m/s², minimale −90 m/s², vitesse maximale à t ≈ 0,5 s" style="display:block;margin:0 auto;max-height:250px;">
+
+<div class="compact">
+
+<div class="corr fragment fade-up">Départ au repos&nbsp;: $v$ augmente si $a\gt 0$, diminue si $a\lt 0$.</div>
+
+<div class="corr fragment fade-up"><b>$v$ maximale</b> quand $a$ s'annule&nbsp;: <span class="cle fragment">$t\approx\pu{0,5 s}$</span></div>
+
 </div>
 
 ---
 
-- À quel instant le smartphone va-t-il le plus vite (sachant qu'il est initialement immobile) ?
+<div class="question"><span class="qn">2</span><span>Force maximale vers l'avant&nbsp;?</span></div>
 
+<img class="graphe" src="/poing-acc-corr.png" alt="Graphe annoté du coup de poing" style="display:block;margin:0 auto;max-height:250px;">
 
-- Que vaut au maximum la force reçue par le smartphone vers l'avant (masse du smartphone : 200 g) ?
+<div class="compact">
 
+<div class="corr fragment fade-up">$\sum\vec{F}=m\,\vec{a}$ avec $a_{\max}\approx\pu{35 m*s-2}$</div>
 
-- Et vers l'arrière ?
+<div class="corr fragment fade-up">$F_{\max}\approx 0{,}200\times 35$ $\Rightarrow$ <span class="cle fragment">$F\approx\pu{7 N}$ vers l'avant</span></div>
+
+</div>
+
+---
+
+<div class="question"><span class="qn">3</span><span>Et vers l'arrière&nbsp;?</span></div>
+
+<img class="graphe" src="/poing-acc-corr.png" alt="Graphe annoté du coup de poing" style="display:block;margin:0 auto;max-height:200px;">
+
+<div class="compact">
+
+<div class="corr fragment fade-up">$a_{\min}\approx\pu{-90 m*s-2}$, donc $|F|\approx 0{,}200\times 90$</div>
+
+<div class="corr fragment fade-up"><span class="cle fragment">$F\approx\pu{18 N}$ vers l'arrière</span></div>
+
+<div class="corr corr-rq fragment fade-up">soit environ <b>9 fois</b> le poids du smartphone ($m\,g\approx\pu{2 N}$)</div>
+
+</div>
 
 {{%/section%}}
 
@@ -167,7 +207,7 @@ L'accéléromètre du smartphone<br>a enregistré le graphe suivant :
 
 {{%section%}}
 
-### Skieur
+## Skieur {.exo data-n="3"}
 
 <div style="position:relative;margin-left:auto;margin-right:auto;width:400px;max-width:100%;margin-bottom:-1em;margin-top:1em;">
 <img src="/newtonski.png" style="box-shadow:none;background:none;border-radius:10px;border:none;">
@@ -180,9 +220,11 @@ Un skieur de $m=\pu{80 kg}$<br>dévale une pente de $\alpha = 30°$.
 
 ---
 
-- Faire le bilan des forces s'exerçant<br>sur le skieur.
-- Déterminer la valeur de ces forces.
-- Déterminer l'accélération du skieur.
+<div class="question fragment fade-up"><span class="qn">1</span><span>Faire le bilan des forces s'exerçant<br>sur le skieur.</span></div>
+
+<div class="question fragment fade-up"><span class="qn">2</span><span>Déterminer la valeur de ces forces.</span></div>
+
+<div class="question fragment fade-up"><span class="qn">3</span><span>Déterminer l'accélération du skieur.</span></div>
 
 {{%note%}}
 On est dans la situation d'un plan incliné.
@@ -201,7 +243,7 @@ Au final on a un mouvement uniformément accéléré d'accélération g sin α
 
 {{%section%}}
 
-## Pèse-personne
+## Pèse-personne {.exo data-n="4"}
 
 <svg viewBox="0 0 300 250" style="width:300px;max-width:100%;margin:0.4em auto 0;display:block;" role="img" aria-label="Un bonhomme en fil de fer debout sur un pèse-personne">
 <g fill="none" stroke="#0b1830" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
@@ -244,11 +286,11 @@ Qu'indique l'aiguille d'un pèse-personne<br>lorsqu'on s'accroupit&nbsp;?
 
 Bonhomme immobile&nbsp;:
 
-<div class="corr fragment fade-up"><b>1<sup>re</sup> loi</b> (bonhomme immobile)&nbsp;:<br>$\vec{P}+\vec{F}_{\mathrm{pp/b}}=\vec{0}\ \Rightarrow\ F_{\mathrm{pp/b}}=m\,g$</div>
+<div class="corr fragment fade-up"><b>1<sup>re</sup> loi</b> (bonhomme immobile)&nbsp;:<br>$\vec{P}+\vec{F}_{\mathrm{pp/b}}=\vec{0}$ <span class="cle fragment">$\Rightarrow\ F_{\mathrm{pp/b}}=m\,g$</span></div>
 
-<div class="corr fragment fade-up"><b>3<sup>e</sup> loi</b>&nbsp;: $\vec{F}_{\mathrm{b/pp}}=-\vec{F}_{\mathrm{pp/b}}$<br>donc $\|\vec{F}_{\mathrm{b/pp}}\|=m\,g$</div>
+<div class="corr fragment fade-up"><b>3<sup>e</sup> loi</b>&nbsp;: $\vec{F}_{\mathrm{b/pp}}=-\vec{F}_{\mathrm{pp/b}}$<br>donc <span class="cle fragment">$\|\vec{F}_{\mathrm{b/pp}}\|=m\,g$</span></div>
 
-<div class="corr fragment fade-up">Indication $=\dfrac{\|\vec{F}_{\mathrm{b/pp}}\|}{g}=m$</div>
+<div class="corr fragment fade-up">Indication $=\dfrac{\|\vec{F}_{\mathrm{b/pp}}\|}{g}=$ <span class="cle fragment">$m$</span></div>
 
 ---
 
@@ -261,7 +303,7 @@ Passer de «&nbsp;le bonhomme est immobile&nbsp;» à $\sum\vec{F}=\vec{0}$ est 
 
 3. Que devient l'indication si le centre de masse<br>du bonhomme descend à vitesse constante&nbsp;?
 
-<div class="corr fragment fade-up">Elle reste la même&nbsp;: <b>$m$</b>.</div>
+<div class="corr fragment fade-up">Elle reste la même&nbsp;: <span class="cle fragment">$m$</span></div>
 
 <div class="corr corr-rq fragment fade-up">Mouvement rectiligne uniforme $\Rightarrow\ \sum\vec{F}=\vec{0}$<br>(1<sup>re</sup> loi ou, plus rigoureusement,<br>2<sup>e</sup> loi avec $\vec{a}=\vec{0}$)&nbsp;: le bilan est celui de l'arrêt.</div>
 
@@ -293,15 +335,15 @@ Bilan avec la <b>2<sup>e</sup> loi</b>&nbsp;:
 
 <div class="corr">3<sup>e</sup> loi&nbsp;: $\|\vec{F}_{\mathrm{b/pp}}\|=F_{\mathrm{pp/b}}=m\,(g+a_y)$</div>
 
-<div class="corr fragment fade-up">Indication $=\dfrac{\|\vec{F}_{\mathrm{b/pp}}\|}{g}=m+\dfrac{m\,a_y}{g}$<br>$=m\left(1+\dfrac{a_y}{g}\right)$</div>
+<div class="corr fragment fade-up">Indication $=\dfrac{\|\vec{F}_{\mathrm{b/pp}}\|}{g}=m+\dfrac{m\,a_y}{g}$<br>$=$ <span class="cle fragment">$m\left(1+\dfrac{a_y}{g}\right)$</span></div>
 
 ---
 
 6. Quel est le signe de $a_y$ sur la zone <b style="color:#2468c8">bleue</b>&nbsp;?<br>Que peut-on en déduire&nbsp;?
 
-<div class="corr fragment fade-up">$v_y$ passe de $0$ à une valeur négative&nbsp;: elle diminue, donc $a_y\lt 0$.</div>
+<div class="corr fragment fade-up">$v_y$ passe de $0$ à une valeur négative&nbsp;: elle diminue, donc <span class="cle fragment">$a_y\lt 0$</span></div>
 
-<div class="corr fragment fade-up">Indication $=m\left(1+\dfrac{a_y}{g}\right)\lt m$</div>
+<div class="corr fragment fade-up">Indication $=m\left(1+\dfrac{a_y}{g}\right)$ <span class="cle fragment">$\lt m$</span></div>
 
 <div class="corr corr-rq fragment fade-up">Pire des cas&nbsp;: chute libre, $a_y=-g$, l'indication est nulle.</div>
 
@@ -309,11 +351,11 @@ Bilan avec la <b>2<sup>e</sup> loi</b>&nbsp;:
 
 7. Même question sur la zone <b style="color:#d43a2e">rouge</b>.
 
-<div class="corr fragment fade-up">$v_y$ passe d'une valeur négative à $0$&nbsp;: elle augmente, donc $a_y\gt 0$.</div>
+<div class="corr fragment fade-up">$v_y$ passe d'une valeur négative à $0$&nbsp;: elle augmente, donc <span class="cle fragment">$a_y\gt 0$</span></div>
 
-<div class="corr fragment fade-up">Indication $=m\left(1+\dfrac{a_y}{g}\right)\gt m$</div>
+<div class="corr fragment fade-up">Indication $=m\left(1+\dfrac{a_y}{g}\right)$ <span class="cle fragment">$\gt m$</span></div>
 
-<div class="corr corr-rq fragment fade-up">Pour $m=\pu{70 kg}$ et $|a_y|=\pu{2,5 m*s-2}$&nbsp;:<br>$\pu{52 kg}$ (zone bleue) puis $\pu{88 kg}$ (zone rouge).</div>
+<div class="corr corr-rq fragment fade-up">Pour $m=\pu{70 kg}$ et $|a_y|=\pu{2,5 m*s-2}$&nbsp;:<br><span class="cle fragment">$\pu{52 kg}$</span> (zone bleue) puis <span class="cle fragment">$\pu{88 kg}$</span> (zone rouge).</div>
 
 ---
 
@@ -325,7 +367,7 @@ Bilan avec la <b>2<sup>e</sup> loi</b>&nbsp;:
 
 ---
 
-<div class="corr">Lorsqu'on s'accroupit, l'aiguille<br><b>descend</b> (indication $\lt m$),<br>revient à $m$ (vitesse constante),<br>puis <b>monte</b> (indication $\gt m$)<br>avant de revenir à $m$.</div>
+<div class="corr">Lorsqu'on s'accroupit, l'aiguille<br><span class="cle fragment">descend</span> (indication $\lt m$),<br>revient à $m$ (vitesse constante),<br>puis <span class="cle fragment">monte</span> (indication $\gt m$)<br>avant de revenir à $m$.</div>
 
 ---
 
