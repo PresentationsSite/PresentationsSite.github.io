@@ -173,13 +173,22 @@ function creerScene(hote, fabrique) {
       boutons.forEach(function (b) { b.el.setAttribute('aria-pressed', String(b.x === x)); });
     }
     valeurs.forEach(function (x) {
-      const b = creer('button', 'pe-bascule pe-choix', g, '×' + x);
+      const b = creer('button', 'pe-bascule pe-choix', g, '×' + String(x).replace('.', ','));
       b.type = 'button'; b.title = 'Lecture à la vitesse ×' + x;
       b.addEventListener('click', function () { choisir(x); });
       rendreFocus(b);
       boutons.push({ el: b, x: x });
     });
     choisir(defaut);
+  };
+  /** Bouton à bascule (afficher / masquer un élément) : ne revient pas à t = 0. */
+  S.bascule = function (g, cle, label, defaut, titre) {
+    const b = creer('button', 'pe-bascule', g, label);
+    b.type = 'button'; b.title = titre || '';
+    function maj() { b.setAttribute('aria-pressed', String(!!S.v[cle])); }
+    S.v[cle] = !!defaut; maj();
+    b.addEventListener('click', function () { S.v[cle] = !S.v[cle]; maj(); dirty = true; });
+    rendreFocus(b);
   };
   S.sortie = function (g) { return creer('span', 'pe-sortie', g); };
   S.etiquette = function (tex, couleur, taille, repli) {
