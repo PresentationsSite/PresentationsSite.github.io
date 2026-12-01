@@ -4,6 +4,7 @@ outputs = ["Reveal"]
 [reveal_hugo]
 theme = "sky"
 highlight_theme = "atom-one-dark-reasonable"
+custom_css = "css/ciel-moderne.css"
 +++
 
 
@@ -86,25 +87,25 @@ highlight_theme = "atom-one-dark-reasonable"
 
 
 5. Que vaut la résultante des forces<br>au moment du saut ?<br>
-<small style="color:gray">La masse du parachutiste avec son parachute est de 80 kg.</small>
-<p class="fragment fade-up"><span style="font-weight:normal;color:green">On a au départ : $a_y\approx\pu{-10 m*s-2}$<br>Donc d'après la 2<sup>e</sup> loi de Newton,<br>en appelant $\vec{F}$ la résultante des forces :<br> 
+<small class="note">La masse du parachutiste avec son parachute est de 80 kg.</small>
+<div class="corr fragment fade-up">On a au départ : $a_y\approx\pu{-10 m*s-2}$<br>Donc d'après la 2<sup>e</sup> loi de Newton,<br>en appelant $\vec{F}$ la résultante des forces :<br> 
 $\vec{F}=m\,\vec{a}\Rightarrow F \approx 80\times 10 \approx \pu{800 N}$
-</p>
+</div>
 
-<p class="fragment fade-up" span style="font-weight:normal;color:green"><u>Rq</u> : on retrouve qu'au départ,<br>l'unique force subie est le poids <br>(puisque $m\times g=\pu{800 N}$).</span></p>
+<div class="corr corr-rq fragment fade-up"><u>Rq</u> : on retrouve qu'au départ,<br>l'unique force subie est le poids <br>(puisque $m\times g=\pu{800 N}$).</div>
 
 ---
 
 6. Que vaut la force de frottement $f$ au moment de l'ouverture du parachute ?
 <br><br>
-<p class="fragment fade-up"><span style="font-weight:normal;color:green">d'après le graphique, $a_y \approx\pu{+63 m*s-2}$<br>(soit environ $6g$).</p>
+<div class="corr fragment fade-up">d'après le graphique, $a_y \approx\pu{+63 m*s-2}$<br>(soit environ $6g$).</div>
 
-<p class="fragment fade-up" style="font-weight:normal;color:green">
-L'utilisation du PFD nous donne alors :<br>(en appelant $\vec{f}$ la force de frottement et $\vec{u}_y$<br>le vecteur unitaire vertical dirigé vers le haut) :</p>
+<div class="corr fragment fade-up">
+L'utilisation du PFD nous donne alors :<br>(en appelant $\vec{f}$ la force de frottement et $\vec{u}_y$<br>le vecteur unitaire vertical dirigé vers le haut) :</div>
 
 ---
 
-<div span style="font-weight:normal;color:green">
+<div class="corr">
 $$
 \begin{aligned}
 \vec{P}+\vec{f} &=m\,\vec{a}\\
@@ -116,9 +117,9 @@ f &\approx  \pu{5,8E3 N}
 $$
 </div>
 
-<p class="fragment fade-up" style="font-weight:normal;color:green">
+<div class="corr corr-rq fragment fade-up">
 Au moment de l'ouverture du parachute,<br>les frottements produisent une force<br>d'environ 5,8 kN vers le haut (plus de 7 fois<br>plus importante que le poids).
-</p>
+</div>
 
 ---
 

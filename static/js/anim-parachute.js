@@ -13,8 +13,8 @@
  *                      l'arrivée, la réaction du sol ; graphes à côté
  *
  * Même modèle que le programme VPython d'origine (masse : 80 kg, comme dans l'énoncé) : poids + frottement quadratique
- * −½ cx ρ A v² (intégration d'Euler, pas de 1 ms) ; la voile s'ouvre de façon linéaire
- * entre t = 25 s et t = 30 s (cx passe de 0,52 à 1,35 et la surface de 1 m² à 81 m²).
+ * −½ cx ρ A v² (intégration d'Euler, pas de 1 ms) ; la voile s'ouvre à partir de
+ * t = 25 s (cx passe de 0,52 à 1,35 et la surface de 1 m² à 81 m² en 5,5 s, voir surface()).
  * Le moteur (barre de commandes, curseur de temps, mise en page) est celui de
  * anim-newton.js : une scène est une fonction pure du temps t.
  */
@@ -24,12 +24,24 @@ import { creerScene, fmt, borne } from './anim-newton.js';
 /* ====================== Modèle physique ====================== */
 
 const M = 80, G0 = 9.81, RHO = 1.2, Y0 = 1200;          // kg, m·s⁻², kg·m⁻³, m
-const T_OUV = 25, T_DEP = 5, A_FIN = 81;                // début et durée de l'ouverture ; surface finale (m²)
+const T_OUV = 25, A_FIN = 81;                           // début de l'ouverture (s) ; surface finale (m²)
 const CX0 = 0.52;                                       // coefficient de traînée du parachutiste en chute libre (v limite ≈ 50 m/s)
 const PIED = 1.85;                                      // altitude du centre de masse quand les pieds touchent le sol (m)
 const DT = 0.001, ECH = 0.01;                           // pas de calcul ; pas d'enregistrement (s)
 const POIDS = M * G0;                                   // N
-const T_AXE = 60;                                       // durée affichée sur les graphes (s)
+
+/**
+ * Surface frontale (m²) pendant l'ouverture : elle croît à vitesse constante (16 m²/s)
+ * pendant 4,5 s, puis la fin de l'ouverture est adoucie sur 1 s jusqu'à 81 m²
+ * (la pente ne s'annule pas brutalement : pas de cassure sur les graphes à t = 30 s).
+ */
+function surface(t) {
+  const u = t - T_OUV;
+  if (u <= 0) return 1;
+  if (u <= 4.5) return 1 + 16 * u;
+  if (u <= 5.5) { const w = u - 4.5; return 73 + 16 * (w - w * w / 2); }
+  return A_FIN;
+}
 
 let SIM = null;
 function simuler() {
@@ -38,7 +50,7 @@ function simuler() {
   let yy = Y0, vv = 0, cx = CX0, S = 1, n = 0;
   while (yy > PIED) {
     const t = n * DT;
-    if (t > T_OUV && t < T_OUV + T_DEP) { cx = 1.35; S = 1 + (A_FIN - 1) * (t - T_OUV) / T_DEP; }
+    if (t > T_OUV) { cx = 1.35; S = surface(t); }
     const f = -0.5 * cx * RHO * S * Math.abs(vv) * vv;    // frottement, vers le haut quand on descend (N)
     const acc = (f - POIDS) / M;
     if (n % Math.round(ECH / DT) === 0) { y.push(yy); v.push(vv); a.push(acc); A.push(S); fz.push(f); }
@@ -47,6 +59,8 @@ function simuler() {
   SIM = { y: y, v: v, a: a, A: A, fz: fz, T: n * DT, fmax: Math.max.apply(null, fz) };
   return SIM;
 }
+
+const T_AXE = simuler().T;                              // l'axe des temps des graphes s'arrête à l'atterrissage (s)
 
 /** État à la date t (interpolé). Après l'atterrissage : à l'arrêt, plus de frottement. */
 function lire(t) {
