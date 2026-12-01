@@ -76,8 +76,8 @@ function lire(t) {
 
 const C = {
   y: '#5AA9FF', v: '#FF7A5C', a: '#7BE04F',                 // graphes (comme les images de la correction)
-  poids: '#FFE45C', frott: '#F58EC8', reac: '#7CC4FF',      // forces
-  voile: '#5EEAD4', trait: '#F4FAFF', cdm: '#FF5E99'
+  poids: '#F2B600', frott: '#E0449A', reac: '#2F7BE5',      // forces (teintes soutenues : lisibles sur le ciel clair)
+  voile: '#14A592', trait: '#0B1830', cdm: '#FF5E99'
 };
 
 const lisse = (x) => x * x * (3 - 2 * x);
@@ -95,10 +95,11 @@ function decor(S, gy, alt) {
   const Y = (h) => gy + (alt - h) * s;                      // altitude → ordonnée écran
   const hHaut = alt + gy / s, hBas = alt - (H - gy) / s;    // altitudes des bords haut et bas de la fenêtre
 
-  /* ciel : plus sombre en altitude */
+  /* ciel du thème de la présentation : bleu soutenu en altitude, bleu très pâle près du sol */
   const ciel = (h) => {
-    const u = borne(h / 1400, 0, 1);
-    return 'rgb(' + Math.round(melange(150, 24, u)) + ',' + Math.round(melange(205, 70, u)) + ',' + Math.round(melange(255, 150, u)) + ')';
+    const u = borne(h / 1400, 0, 1), A = [230, 244, 255], B = [168, 212, 248], Cc = [93, 166, 234];
+    const [p, q, w] = u < 0.5 ? [A, B, u / 0.5] : [B, Cc, (u - 0.5) / 0.5];
+    return 'rgb(' + Math.round(melange(p[0], q[0], w)) + ',' + Math.round(melange(p[1], q[1], w)) + ',' + Math.round(melange(p[2], q[2], w)) + ')';
   };
   const g = ctx.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, ciel(hHaut)); g.addColorStop(1, ciel(hBas));
@@ -110,7 +111,7 @@ function decor(S, gy, alt) {
     const h = j * 45 + alea(j) * 30;
     if (h < 90) continue;
     const cx = (0.08 + 0.84 * alea(j + 50)) * W, r = (2.5 + 3 * alea(j + 90)) * s;
-    ctx.fillStyle = 'rgba(255,255,255,0.15)';
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
     [[0, 0, 1.4, 0.5], [-0.9, 0.12, 1, 0.38], [0.95, 0.1, 1.1, 0.4], [0.2, -0.22, 0.9, 0.38]].forEach(function (b) {
       ctx.beginPath(); ctx.ellipse(cx + b[0] * r, Y(h) + b[1] * r, b[2] * r, b[3] * r, 0, 0, 2 * Math.PI); ctx.fill();
     });
@@ -121,9 +122,9 @@ function decor(S, gy, alt) {
   ctx.textBaseline = 'bottom'; ctx.textAlign = 'left';
   for (let h = Math.max(10, Math.ceil(hBas / 10) * 10); h <= hHaut; h += 10) {
     const y = Y(h), fort = h % 50 === 0;
-    ctx.strokeStyle = 'rgba(255,255,255,' + (fort ? 0.55 : 0.32) + ')'; ctx.lineWidth = (fort ? 1.8 : 1.2) * k;
+    ctx.strokeStyle = 'rgba(11,24,48,' + (fort ? 0.38 : 0.2) + ')'; ctx.lineWidth = (fort ? 1.8 : 1.2) * k;
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-    ctx.fillStyle = 'rgba(255,255,255,' + (fort ? 0.95 : 0.8) + ')';
+    ctx.fillStyle = 'rgba(11,24,48,' + (fort ? 0.9 : 0.7) + ')';
     ctx.font = (fort ? '700 ' : '') + 16 * k + 'px system-ui, sans-serif';
     ctx.fillText(h + ' m', 12 * k, y - 4 * k);
   }
@@ -199,7 +200,7 @@ function parachutiste(S, gx, gy, t, A) {
     for (let i = 0; i <= N; i++) xs.push(bx - rx + i * 2 * rx / N);
     const sag = Math.min(0.9 * s, rx / N * 0.45);
     const mg = P(mains[0][0], mains[0][1]), md = P(mains[1][0], mains[1][1]), mc = P(0, hy);
-    ctx.strokeStyle = 'rgba(244,250,255,0.8)'; ctx.lineWidth = 1.4 * k;
+    ctx.strokeStyle = 'rgba(11,24,48,0.6)'; ctx.lineWidth = 1.4 * k;
     xs.forEach(function (x, i) {
       const m = i < N / 2 ? mg : (i > N / 2 ? md : mc);
       ctx.beginPath(); ctx.moveTo(x, by); ctx.lineTo(m[0], m[1]); ctx.stroke();
@@ -208,10 +209,10 @@ function parachutiste(S, gx, gy, t, A) {
     ctx.ellipse(bx, by, rx, ry, 0, Math.PI, 2 * Math.PI);
     for (let i = N - 1; i >= 0; i--) ctx.quadraticCurveTo((xs[i] + xs[i + 1]) / 2, by + sag, xs[i], by);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(94,234,212,0.13)'; ctx.fill();
+    ctx.fillStyle = 'rgba(43,183,163,0.22)'; ctx.fill();
     ctx.strokeStyle = C.voile; ctx.lineWidth = 2.6 * k; ctx.shadowColor = C.voile; ctx.shadowBlur = 6 * k; ctx.stroke();
     ctx.shadowBlur = 0;
-    ctx.lineWidth = 1.5 * k; ctx.strokeStyle = 'rgba(94,234,212,0.85)';
+    ctx.lineWidth = 1.5 * k; ctx.strokeStyle = 'rgba(14,140,122,0.85)';
     for (let i = 1; i < N; i++) {
       const dx = Math.abs(xs[i] - bx);
       ctx.beginPath();
@@ -223,7 +224,7 @@ function parachutiste(S, gx, gy, t, A) {
 
   /* --- bonhomme : traits de même épaisseur, sans articulations ni volume --- */
   ctx.strokeStyle = C.trait; ctx.lineWidth = 3.2 * k;
-  ctx.shadowColor = 'rgba(8,30,70,0.5)'; ctx.shadowBlur = 3 * k;
+  ctx.shadowColor = 'rgba(255,255,255,0.85)'; ctx.shadowBlur = 4 * k;
   ligne([[0, 0.98], hanche]);                                // tronc
   membres.forEach(ligne);
   const tete = P(0, 1.28);
@@ -375,7 +376,7 @@ function sceneGraphes() {
     dessiner: function (S, t) {
       const ctx = S.ctx, k = S.k, e = lire(t), z = S.zone, m = 16 * k;
       const fond = ctx.createLinearGradient(0, 0, 0, S.H);
-      fond.addColorStop(0, '#16355F'); fond.addColorStop(1, '#0C1D38');
+      fond.addColorStop(0, '#5DA6EA'); fond.addColorStop(0.55, '#A8D4F8'); fond.addColorStop(1, '#E6F4FF');
       ctx.fillStyle = fond; ctx.fillRect(0, 0, S.W, S.H);
       const tfin = simuler().T, base = { t: t, tfin: tfin };
       if (S.W / S.H >= 1.1) {
