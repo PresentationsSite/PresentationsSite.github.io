@@ -27,6 +27,10 @@ highlight_theme = "atom-one-dark-reasonable"
 }
 </style>
 
+<!-- Animations du parachutiste (static/js/anim-parachute.js, moteur : static/js/anim-newton.js) -->
+<link rel="stylesheet" href="/css/anim-plein-ecran.css">
+<script type="module" src="/js/anim-parachute.js"></script>
+
 ## Trois exercices sur<br>la deuxième loi<br>de Newton
 
 ---
@@ -41,8 +45,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-{{< runpython lang="vpython" mode="output" width="970" file="parachute.py" >}}
-{{< /runpython >}}
+<div class="anim-pe" data-anim="parachute"></div>
 
 ---
 
@@ -57,8 +60,7 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 
-{{< runpython lang="vpython" mode="output" width="960" height="650" file="parachutegraphes.py" >}}
-{{< /runpython >}}
+<div class="anim-pe" data-anim="parachute-graphes"></div>
 
 ---
 
@@ -120,8 +122,7 @@ Au moment de l'ouverture du parachute,<br>les frottements produisent une force<b
 
 ---
 
-{{< runpython lang="vpython" mode="output" width="970" file="parachuteforces.py" >}}
-{{< /runpython >}}
+<div class="anim-pe" data-anim="parachute-forces"></div>
 
 ---
 
