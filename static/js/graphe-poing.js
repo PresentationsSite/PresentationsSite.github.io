@@ -7,6 +7,7 @@
  *   <div class="gpoing" data-mode="max"></div>       + accélération maximale (vers l'avant)
  *   <div class="gpoing" data-mode="min"></div>       + accélération minimale (vers l'arrière)
  *
+ * Pour les modes vmax / max / min, le repère de la réponse est un fragment reveal.js : il apparaît à l'étape suivante.
  * En survolant (ou en touchant) la courbe, on lit la valeur du point le plus proche.
  */
 (function () {
@@ -56,19 +57,21 @@
     var d = D.map(function (p, i) { return (i ? 'L' : 'M') + GX(p[0]).toFixed(1) + ' ' + GY(p[1]).toFixed(1); }).join('');
     el('path', { d: d, class: 'gp-courbe' }, svg);
 
-    // repères selon le mode
+    // repères de la réponse : le graphe s'affiche d'abord seul ; ils apparaissent à l'étape suivante (fragment reveal.js)
+    var ans = null;
+    if (mode !== 'base') { ans = el('g', { class: 'fragment' }, svg); }
     if (mode === 'vmax') {
-      el('line', { x1: GX(tv), y1: MT, x2: GX(tv), y2: MT + GH, class: 'gp-vmax' }, svg);
-      el('circle', { cx: GX(tv), cy: GY(0), r: 11, class: 'gp-pt-vmax' }, svg);
-      el('text', { x: GX(tv) + 16, y: MT + 36, class: 'gp-leg gp-leg-vmax' }, svg, 'v maximale : t \u2248 ' + fr(tv, 2) + ' s');
+      el('line', { x1: GX(tv), y1: MT, x2: GX(tv), y2: MT + GH, class: 'gp-vmax' }, ans);
+      el('circle', { cx: GX(tv), cy: GY(0), r: 11, class: 'gp-pt-vmax' }, ans);
+      el('text', { x: GX(tv) + 16, y: MT + 36, class: 'gp-leg gp-leg-vmax' }, ans, 'v maximale : t \u2248 ' + fr(tv, 2) + ' s');
     } else if (mode === 'max') {
-      el('line', { x1: ML, y1: GY(D[imax][1]), x2: GX(D[imax][0]), y2: GY(D[imax][1]), class: 'gp-guide gp-guide-max' }, svg);
-      el('circle', { cx: GX(D[imax][0]), cy: GY(D[imax][1]), r: 12, class: 'gp-pt-max' }, svg);
-      el('text', { x: GX(D[imax][0]) + 22, y: GY(D[imax][1]) + 8, class: 'gp-leg gp-leg-max' }, svg, 'a max \u2248 ' + fr(D[imax][1], 0) + ' m/s\u00b2');
+      el('line', { x1: ML, y1: GY(D[imax][1]), x2: GX(D[imax][0]), y2: GY(D[imax][1]), class: 'gp-guide gp-guide-max' }, ans);
+      el('circle', { cx: GX(D[imax][0]), cy: GY(D[imax][1]), r: 12, class: 'gp-pt-max' }, ans);
+      el('text', { x: GX(D[imax][0]) + 22, y: GY(D[imax][1]) + 8, class: 'gp-leg gp-leg-max' }, ans, 'a max \u2248 ' + fr(D[imax][1], 0) + ' m/s\u00b2');
     } else if (mode === 'min') {
-      el('line', { x1: ML, y1: GY(D[imin][1]), x2: GX(D[imin][0]), y2: GY(D[imin][1]), class: 'gp-guide gp-guide-min' }, svg);
-      el('circle', { cx: GX(D[imin][0]), cy: GY(D[imin][1]), r: 12, class: 'gp-pt-min' }, svg);
-      el('text', { x: GX(D[imin][0]) + 22, y: GY(D[imin][1]) + 8, class: 'gp-leg gp-leg-min' }, svg, 'a min \u2248 ' + fr(D[imin][1], 0) + ' m/s\u00b2');
+      el('line', { x1: ML, y1: GY(D[imin][1]), x2: GX(D[imin][0]), y2: GY(D[imin][1]), class: 'gp-guide gp-guide-min' }, ans);
+      el('circle', { cx: GX(D[imin][0]), cy: GY(D[imin][1]), r: 12, class: 'gp-pt-min' }, ans);
+      el('text', { x: GX(D[imin][0]) + 22, y: GY(D[imin][1]) + 8, class: 'gp-leg gp-leg-min' }, ans, 'a min \u2248 ' + fr(D[imin][1], 0) + ' m/s\u00b2');
     }
 
     // lecture au survol : repère vertical, point, bulle
@@ -100,6 +103,12 @@
     svg.addEventListener('pointerleave', cacher);
   }
 
-  function lancer() { Array.prototype.forEach.call(document.querySelectorAll('.gpoing'), creer); }
+  function lancer() {
+    Array.prototype.forEach.call(document.querySelectorAll('.gpoing'), creer);
+    // les fragments ont été créés par ce script : reveal.js doit les (re)compter
+    if (window.Reveal && Reveal.sync) {
+      if (Reveal.isReady && Reveal.isReady()) Reveal.sync(); else Reveal.on('ready', function () { Reveal.sync(); });
+    }
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lancer); else lancer();
 })();
