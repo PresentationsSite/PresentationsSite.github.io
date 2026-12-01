@@ -391,6 +391,7 @@ body::after {                                   /* soleil (halo) et seconde couc
 .reveal .controls { color: var(--acc); }
 .reveal .slide-number { color: var(--mut); background: transparent; font-size: 14px; }
 .reveal .anim-pe { position: relative; z-index: 1; }
+.reveal .anim-pe .pe-scene .pe-aide { color: rgba(11, 24, 48, 0.75); }   /* légende sous l'animation, sur le ciel clair */
 
 /*********************************************
  * GRAPHE INTERACTIF DU COUP DE POING (static/js/graphe-poing.js) : fond transparent
