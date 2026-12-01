@@ -226,6 +226,18 @@ function cible(S, gx, gy) {
   ctx.restore();
 }
 
+/**
+ * Flèche trop longue pour l'écran : on l'interrompt par un signe de coupure (deux
+ * petits traits obliques), puis elle reprend jusqu'à la pointe (ytip, en haut).
+ */
+function flecheCoupee(S, x, y0, ytip, couleur) {
+  const k = S.k, L = y0 - ytip, a = y0 - 0.5 * L, b = y0 - 0.5 * L - 16 * k;
+  S.ligne(x, y0, x, a, couleur, 6);
+  S.ligne(x - 11 * k, a + 4 * k, x + 11 * k, a - 4 * k, couleur, 3);
+  S.ligne(x - 11 * k, b + 4 * k, x + 11 * k, b - 4 * k, couleur, 3);
+  S.fleche(x, b, x, ytip, couleur, 6);
+}
+
 /* ====================== Graphes ====================== */
 
 /** Titre d'axe « v_y (m/s) » : lettre en italique, indice, unité. */
@@ -378,23 +390,27 @@ function sceneForces() {
     reserve: function (S) { const p = panneau(S, 1.05); hPan = Math.min(p.h * S.k, S.zone.h * 0.5 - 12 * S.k); return p.large ? 0 : hPan + 12 * S.k; },
     monde: function (S) { return { w: borne(24 * S.zone.w / S.zone.h, 14, 60), h: 24 }; },
     construire: function (S) {
-      S.aide('Les longueurs des flèches sont proportionnelles aux valeurs des forces · personnage agrandi');
+      S.aide('Longueurs des flèches proportionnelles aux forces (coupure : flèche trop longue pour l\'écran) · personnage agrandi');
       S.vitesse(S.groupe(), [1, 2, 4], 4);
     },
     dessiner: function (S, t) {
       const e = lire(t), k = S.k, D = simuler(), p = panneau(S, 1.05);
       const gx = p.large ? (S.W - p.w * k - 20 * k) / 2 : S.W / 2;
-      const gy = S.zone.y + 0.64 * S.zone.h;
+      const lP = 0.19 * S.zone.h;                               // longueur de la flèche du poids
+      const gy = S.zone.y + S.zone.h - lP - 12 * k;             // centre de masse bas : le poids tient en dessous, la place est au-dessus
       decor(S, gy, e.y);
       vent(S, gx, gy, e.y, e.v);
       parachutiste(S, gx, gy, t, e.A);
 
-      /* forces, devant le personnage : toutes issues du centre de masse, échelle commune ;
-         la plus grande (ouverture de la voile) occupe 60 % de la hauteur de la zone */
-      const ech = 0.6 * S.zone.h / D.fmax, lP = POIDS * ech, lf = e.fz * ech;
+      /* forces, devant le personnage : toutes issues du centre de masse, échelle commune.
+         Le poids mesure 19 % de la hauteur de la zone (plus de deux fois l'ancienne échelle) ; la force de frottement à l'ouverture
+         (près de 7 fois plus grande) dépasse alors l'écran : sa flèche est coupée. */
+      const ech = lP / POIDS, lf = e.fz * ech;
+      const haut = (p.large ? 10 * k : S.zone.y) + 6 * k, place = gy - haut;
       S.fleche(gx, gy, gx, gy + lP, C.poids, 6);
-      if (lf > 3) S.fleche(gx, gy, gx, gy - lf, C.frott, 6);
-      if (e.sol) S.fleche(gx, gy, gx, gy - POIDS * ech * (1 + 3 * Math.exp(-(t - D.T) / 0.4)), C.reac, 6);   // choc, puis la réaction compense le poids
+      if (lf > place) flecheCoupee(S, gx, gy, haut, C.frott);
+      else if (lf > 3) S.fleche(gx, gy, gx, gy - lf, C.frott, 6);
+      if (e.sol) S.fleche(gx, gy, gx, gy - lP * (1 + 3 * Math.exp(-(t - D.T) / 0.4)), C.reac, 6);   // choc, puis la réaction compense le poids
       cible(S, gx, gy);
 
       /* graphes y, v, a empilés */
