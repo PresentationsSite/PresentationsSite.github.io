@@ -127,8 +127,8 @@ body::after {                                   /* soleil (halo) et seconde couc
   line-height: 1.1;
   text-transform: none;
   text-shadow: none;
-  background: linear-gradient(100deg, #0b2a63, #1d56b3 30%, #7b61ff 62%, #ff5e99 85%, #1d56b3);
-  background-size: 220% 100%;
+  background: linear-gradient(100deg, #1d56b3, #7b61ff 33%, #ff5e99 66%, #1d56b3);   /* première et dernière couleurs identiques : la boucle est continue */
+  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -136,7 +136,7 @@ body::after {                                   /* soleil (halo) et seconde couc
   filter: drop-shadow(0 4px 18px rgba(255, 255, 255, 0.7));
   animation: cm-brille 12s linear infinite;
 }
-@keyframes cm-brille { to { background-position: 220% 0; } }
+@keyframes cm-brille { to { background-position: 200% 0; } }   /* 200 % = exactement une largeur de motif */
 .reveal h2.exo,
 .reveal h3.exo {
   font-size: 2.4em;
@@ -295,8 +295,14 @@ body::after {                                   /* soleil (halo) et seconde couc
 
 /* Point important : lumineux. Avec .fragment, il apparaît après le reste de la carte. */
 .reveal .cle {
-  display: inline-block;
-  padding: 0.02em 0.45em;
+  display: inline-flex;
+  align-items: center;                 /* texte et formule centrés verticalement dans la pastille */
+  gap: 0.3em;                          /* remplace l'espace avalé entre formule et texte (flex) */
+  box-sizing: border-box;
+  min-height: 1.5em;                   /* même hauteur pour toutes les pastilles */
+  vertical-align: middle;
+  padding: 0.16em 0.5em;
+  line-height: 1.2;
   border-radius: 0.55em;
   font-weight: 600;
   color: var(--jaune);
@@ -305,7 +311,10 @@ body::after {                                   /* soleil (halo) et seconde couc
   text-shadow: 0 0 14px rgba(255, 228, 92, 0.6);
 }
 .reveal .cle mjx-container,
-.reveal .cle .MathJax { color: var(--jaune); }
+.reveal .cle .MathJax { color: var(--jaune); margin: 0 !important; }
+/* la formule est centrée par sa boîte, sans ligne de base ni interligne qui la décalent vers le bas */
+.reveal .cle mjx-container { display: flex !important; align-items: center; line-height: 0 !important; }
+.reveal .cle mjx-container svg { vertical-align: 0 !important; }
 
 /*********************************************
  * DÉVOILEMENT PROGRESSIF : apparition douce (flou, glissement, léger zoom)
