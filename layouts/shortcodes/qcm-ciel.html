@@ -14,6 +14,7 @@
 */ -}}
 {{- $b := int (.Get "bonne") -}}
 <div class="qc" data-bonne="{{ $b }}">
+<div class="qc-tag"><span class="qc-hand">☝</span> {{ if gt $b 0 }}QCM{{ else }}Vote{{ end }}</div>
 <div class="qc-q">{{ .Get "q" | safeHTML }}</div>
 <div class="qc-grid">
 {{- range $i, $k := slice "a1" "a2" "a3" "a4" "a5" }}
