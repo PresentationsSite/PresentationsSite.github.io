@@ -50,7 +50,7 @@
 }
 
 /*********************************************
- * FOND : ciel dégradé, nuages qui dérivent, soleil qui respire, lignes de niveau discrètes
+ * FOND : ciel dégradé, nuages qui dérivent, soleil qui respire
  *********************************************/
 html {
   background: linear-gradient(180deg, #5da6ea 0%, #a8d4f8 52%, #e6f4ff 100%) fixed;
@@ -58,14 +58,6 @@ html {
 body,
 .reveal-viewport {
   background: transparent !important;
-}
-html::before {                                  /* lignes de niveau, comme dans les animations */
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -3;
-  pointer-events: none;
-  background: repeating-linear-gradient(180deg, transparent 0 127px, rgba(255, 255, 255, 0.2) 127px 128px);
 }
 body::before {                                  /* nuages, première couche */
   content: "";
@@ -127,7 +119,7 @@ body::after {                                   /* soleil (halo) et seconde couc
   line-height: 1.1;
   text-transform: none;
   text-shadow: none;
-  background: linear-gradient(100deg, #1d56b3, #7b61ff 33%, #ff5e99 66%, #1d56b3);   /* première et dernière couleurs identiques : la boucle est continue */
+  background: linear-gradient(90deg, #1d56b3, #7b61ff 33%, #ff5e99 66%, #1d56b3);   /* horizontal (90°) : sinon les bords du motif, obliques, ne se raccordent pas ; première et dernière couleurs identiques */
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -593,4 +585,4 @@ body::after {                                   /* soleil (halo) et seconde couc
   body::before, body::after, .reveal h1, .reveal h2, .reveal h3, .reveal .corr,
   .reveal .hero-sun::before, .reveal .hero-sun::after, .reveal .qc-tag, .reveal h2.exo::before { animation: none; }
 }
-@media print { body::before, body::after, html::before, .reveal .hero-sun { display: none; } }
+@media print { body::before, body::after, .reveal .hero-sun { display: none; } }
