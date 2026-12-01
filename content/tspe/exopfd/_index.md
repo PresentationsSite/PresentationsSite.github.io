@@ -253,7 +253,7 @@ Au final on a un mouvement uniformément accéléré d'accélération g sin α
 <path d="M130 205 L148 130 L166 205"/>
 <path d="M148 130 L148 62"/>
 <path d="M148 78 L112 112 M148 78 L184 112"/>
-<circle cx="148" cy="44" r="20"/>
+<circle cx="148" cy="40" r="20"/>
 <path d="M92 27 C106 23 116 30 124 41" stroke-width="4"/>
 <path d="M113 40 L124 42 L121 29" stroke-width="4"/>
 <path d="M215 215 C238 215 244 190 252 168"/>
