@@ -10,7 +10,7 @@
  *   balance-graphe    la même scène, avec le tracé de la hauteur y_G du centre de masse
  *                     (zones d'accélération en bleu puis en rouge)
  *   balance-aiguille  la même scène, avec l'aiguille du pèse-personne et le tracé de l'indication ;
- *                     s'accroupir / se relever, forces au choix
+ *                     s'accroupir / se relever
  *
  * Modèle : le centre de masse G, à la hauteur y_G, descend de 1,00 m à 0,50 m. Mouvement en trois
  * temps : accélération vers le bas (a_y = −2,5 m·s⁻², zone bleue), vitesse constante, accélération
@@ -48,8 +48,7 @@ function cinemat(t, sens) {
 
 const C = {
   trait: '#F4FAFF', nuit: '#0B1830', cdm: '#FF5E99', aiguille: '#FF5E99',
-  bleu: '#4C9AFF', rouge: '#FF6B6B', voile: '#5EEAD4',
-  poids: '#FFD21F', reac: '#2F7BE5', presse: '#F0609F'      // P, F_pp/b, F_b/pp
+  bleu: '#4C9AFF', rouge: '#FF6B6B', voile: '#5EEAD4'
 };
 const zoneCoul = (a) => a < -1e-9 ? C.bleu : (a > 1e-9 ? C.rouge : C.trait);
 const lisse = (x) => x * x * (3 - 2 * x);
@@ -151,11 +150,6 @@ function cadran(S, cx, cy, R, I) {
     ctx.beginPath(); ctx.moveTo(cx + r0 * Math.cos(a), cy + r0 * Math.sin(a)); ctx.lineTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)); ctx.stroke();
     if (v % 20 === 0) S.texte(String(v), cx + R * 0.66 * Math.cos(a), cy + R * 0.66 * Math.sin(a), 15, C.nuit, 'center', false);
   }
-  // repère de la masse m (immobile)
-  const am = ang(M);
-  ctx.strokeStyle = '#1FA593'; ctx.lineWidth = 4 * k;
-  ctx.beginPath(); ctx.moveTo(cx + R * 0.74 * Math.cos(am), cy + R * 0.74 * Math.sin(am)); ctx.lineTo(cx + R * 0.97 * Math.cos(am), cy + R * 0.97 * Math.sin(am)); ctx.stroke();
-  S.texte('m', cx + R * 1.12 * Math.cos(am), cy + R * 1.12 * Math.sin(am), 17, '#0E6F61', 'center', true);
   // aiguille
   const a = ang(borne(I, 0, 120));
   ctx.save();
@@ -218,8 +212,8 @@ function graphe(S, r, o) {
   S.ligne(GX(0), GY(o.ymin), GX(0), GY(o.ymax), '#fff', 2, 0.8);
   S.texte('t (s)', GX(T_FIN), GY(o.ymin) + 35 * k, 18, 'rgba(255,255,255,0.9)', 'right');
   if (o.repere !== undefined) {
-    S.ligne(GX(0), GY(o.repere), GX(T_FIN), GY(o.repere), '#9DF0E1', 1.6, 0.9, 6);
-    S.texte(o.repereLabel || '', GX(T_FIN) - 4 * k, GY(o.repere) - 11 * k, 17, '#9DF0E1', 'right', true);
+    S.ligne(GX(0), GY(o.repere), GX(T_FIN), GY(o.repere), '#FFFFFF', 1.6, 0.7, 6);
+    S.texte(o.repereLabel || '', GX(T_FIN) - 4 * k, GY(o.repere) - 11 * k, 17, '#FFFFFF', 'right', true);
   }
   ctx.save();
   ctx.beginPath(); ctx.rect(gx - 2 * k, gy - 4 * k, gw + 4 * k, gh + 8 * k); ctx.clip();
@@ -315,25 +309,20 @@ function sceneGraphe() {
 /* ====================== Scène 3 : l'aiguille et l'indication ====================== */
 
 function sceneAiguille() {
-  const L = {};
   let hPan = 0;
   return {
-    alt: 'Le bonhomme s\'accroupit (ou se relève) sur le pèse-personne ; l\'aiguille du cadran indique la masse apparente, qui est d\'abord inférieure à la masse du bonhomme, puis égale, puis supérieure, puis de nouveau égale. À côté, l\'indication se trace en fonction du temps. Les forces peuvent être affichées.',
+    alt: 'Le bonhomme s\'accroupit (ou se relève) sur le pèse-personne ; l\'aiguille du cadran indique la masse apparente, qui est d\'abord inférieure à la masse du bonhomme, puis égale, puis supérieure, puis de nouveau égale. À côté, l\'indication se trace en fonction du temps.',
     duree: T_FIN + 0.5,
     haut: 14,
     reserve: function (S) { const p = panneau(S, 0.72); hPan = Math.min(p.h * S.k, S.zone.h * 0.5 - 12 * S.k); return p.large ? 0 : hPan + 12 * S.k; },
     monde: function (S) { return { w: borne(2.1 * S.zone.w / S.zone.h, 1.5, 9), h: 2.1 }; },
     construire: function (S) {
-      S.aide('Indication = norme de la force sur le pèse-personne divisée par g · aire bleue = aire rouge');
+      S.aide('Indication = norme de la force exercée sur le pèse-personne, divisée par g');
       S.vitesse(S.groupe(), [0.25, 0.5, 1], 0.5);
       S.choix(S.groupe('Mouvement'), 'sens', [
         { cle: 'bas', html: 'S\'accroupir', titre: 'Le centre de masse descend' },
         { cle: 'haut', html: 'Se relever', titre: 'Le centre de masse remonte' }
       ], 'bas');
-      S.bascule(S.groupe(), 'forces', 'Forces', false, 'Afficher le poids et les forces du pèse-personne');
-      L.P = S.etiquette('\\vec{P}', C.poids, 34, 'P');
-      L.R = S.etiquette('\\vec{F}_{\\mathrm{pp/b}}', C.reac, 34, 'F pp/b');
-      L.F = S.etiquette('\\vec{F}_{\\mathrm{b/pp}}', C.presse, 34, 'F b/pp');
     },
     dessiner: function (S, t) {
       const sens = S.v.sens === 'haut' ? 1 : -1, e = cinemat(t, sens), k = S.k, p = panneau(S, 0.72);
@@ -347,17 +336,6 @@ function sceneAiguille() {
       cadran(S, cx, cy, rc, e.I);
       const g = bonhomme(S, R.X, R.Y, e.y);
 
-      if (S.v.forces) {                                         // P (jaune) et F_pp/b (bleu) sur le bonhomme ; F_b/pp (rose) sur le pèse-personne
-        const lP = 0.13 * S.zone.h, lN = lP * e.N / (M * G0), xP = g[0] - 13 * k, xN = g[0] + 13 * k, xp = R.X(0.3);
-        S.fleche(xP, g[1], xP, g[1] + lP, C.poids, 6);
-        S.fleche(xN, g[1], xN, g[1] - lN, C.reac, 6);
-        S.fleche(xp, R.Y(0), xp, R.Y(0) + lN, C.presse, 6);
-        S.place(L.P, xP - 16 * k, g[1] + lP * 0.7, 'r');
-        S.place(L.R, xN + 18 * k, g[1] - lN - 6 * k, 'l');
-        S.place(L.F, xp + 20 * k, R.Y(0) + lN * 0.85, 'l');
-      } else {
-        [L.P, L.R, L.F].forEach(function (l) { l.vu = false; });
-      }
       cible(S, g[0], g[1]);
 
       const pw = p.w * k, ph = p.large ? S.zone.h : hPan;

@@ -33,8 +33,13 @@ custom_css = "css/ciel-moderne.css"
 <script type="module" src="/js/anim-parachute.js"></script>
 <script type="module" src="/js/anim-balance.js"></script>
 <script src="/js/qcm-ciel.js" defer></script>
+<script src="/js/graphe-poing.js" defer></script>
 
-## Quatre exercices sur<br>les lois<br>de Newton
+<div class="hero">
+<div class="hero-sun"></div>
+<h1>Quatre exercices<br>sur les lois de Newton</h1>
+<p class="sub">Terminale spécialité · mécanique</p>
+</div>
 
 ---
 
@@ -147,7 +152,9 @@ On tient fermement son téléphone dans la main pendant qu'on envoie un coup de 
 
 L'accéléromètre du smartphone<br>a enregistré le graphe suivant&nbsp;:
 
-<img class="graphe" src="/poing-acc.png" alt="Accélération du smartphone en fonction du temps pendant le coup de poing : positive puis fortement négative" style="display:block;margin:0 auto;max-height:480px;">
+<div class="gpoing" data-mode="base"></div>
+
+<small class="note">Survolez la courbe pour lire les valeurs.</small>
 
 ---
 
@@ -159,47 +166,47 @@ L'accéléromètre du smartphone<br>a enregistré le graphe suivant&nbsp;:
 
 ---
 
-<div class="question"><span class="qn">1</span><span>À quel instant le smartphone va-t-il le plus vite&nbsp;?</span></div>
+<div class="question qtitre"><span class="qn">1</span><span>À quel instant le smartphone va-t-il le plus vite&nbsp;?</span></div>
 
-<img class="graphe" src="/poing-acc-corr.png" alt="Graphe annoté : accélération maximale 35 m/s², minimale −90 m/s², vitesse maximale à t ≈ 0,5 s" style="display:block;margin:0 auto;max-height:250px;">
-
-<div class="compact">
-
-<div class="corr fragment fade-up">Départ au repos&nbsp;: $v$ augmente si $a\gt 0$, diminue si $a\lt 0$.</div>
-
-<div class="corr fragment fade-up"><b>$v$ maximale</b> quand $a$ s'annule&nbsp;: <span class="cle fragment">$t\approx\pu{0,5 s}$</span></div>
-
-</div>
+<div class="gpoing" data-mode="vmax"></div>
 
 ---
 
-<div class="question"><span class="qn">2</span><span>Force maximale vers l'avant&nbsp;?</span></div>
+<div class="question qtitre"><span class="qn">1</span><span>À quel instant le smartphone va-t-il le plus vite&nbsp;?</span></div>
 
-<img class="graphe" src="/poing-acc-corr.png" alt="Graphe annoté du coup de poing" style="display:block;margin:0 auto;max-height:250px;">
+<div class="corr fragment fade-up">Le smartphone part du repos&nbsp;:<br>$v$ augmente tant que $a\gt 0$, puis diminue dès que $a\lt 0$.</div>
 
-<div class="compact">
+<div class="corr fragment fade-up"><b>$v$ est maximale</b> quand $a$ s'annule&nbsp;:<br><span class="cle fragment">$t\approx\pu{0,5 s}$</span></div>
 
-<div class="corr fragment fade-up">$\sum\vec{F}=m\,\vec{a}$ avec $a_{\max}\approx\pu{35 m*s-2}$</div>
+---
+
+<div class="question qtitre"><span class="qn">2</span><span>Force maximale vers l'avant&nbsp;?</span></div>
+
+<div class="gpoing" data-mode="max"></div>
+
+---
+
+<div class="question qtitre"><span class="qn">2</span><span>Force maximale vers l'avant&nbsp;?</span></div>
+
+<div class="corr fragment fade-up">2<sup>e</sup> loi&nbsp;: $\sum\vec{F}=m\,\vec{a}$<br>avec $a_{\max}\approx\pu{35 m*s-2}$ (vers l'avant)</div>
 
 <div class="corr fragment fade-up">$F_{\max}\approx 0{,}200\times 35$ $\Rightarrow$ <span class="cle fragment">$F\approx\pu{7 N}$ vers l'avant</span></div>
 
-</div>
+---
+
+<div class="question qtitre"><span class="qn">3</span><span>Et vers l'arrière&nbsp;?</span></div>
+
+<div class="gpoing" data-mode="min"></div>
 
 ---
 
-<div class="question"><span class="qn">3</span><span>Et vers l'arrière&nbsp;?</span></div>
+<div class="question qtitre"><span class="qn">3</span><span>Et vers l'arrière&nbsp;?</span></div>
 
-<img class="graphe" src="/poing-acc-corr.png" alt="Graphe annoté du coup de poing" style="display:block;margin:0 auto;max-height:200px;">
-
-<div class="compact">
-
-<div class="corr fragment fade-up">$a_{\min}\approx\pu{-90 m*s-2}$, donc $|F|\approx 0{,}200\times 90$</div>
+<div class="corr fragment fade-up">$a_{\min}\approx\pu{-90 m*s-2}$<br>donc $|F|\approx 0{,}200\times 90$</div>
 
 <div class="corr fragment fade-up"><span class="cle fragment">$F\approx\pu{18 N}$ vers l'arrière</span></div>
 
 <div class="corr corr-rq fragment fade-up">soit environ <b>9 fois</b> le poids du smartphone ($m\,g\approx\pu{2 N}$)</div>
-
-</div>
 
 {{%/section%}}
 
@@ -289,18 +296,11 @@ Qu'indique l'aiguille d'un pèse-personne<br>lorsqu'on s'accroupit&nbsp;?
 
 Bonhomme immobile&nbsp;:
 
-<div class="corr fragment fade-up"><b>1<sup>re</sup> loi</b> (bonhomme immobile)&nbsp;:<br>$\vec{P}+\vec{F}_{\mathrm{pp/b}}=\vec{0}$ <span class="cle fragment">$\Rightarrow\ F_{\mathrm{pp/b}}=m\,g$</span></div>
+<div class="corr fragment fade-up"><b>1<sup>re</sup> loi</b> (ou 2<sup>e</sup> loi)&nbsp;:<br>$\vec{P}+\vec{F}_{\mathrm{pp/b}}=\vec{0}$ <span class="cle fragment">$\Rightarrow\ F_{\mathrm{pp/b}}=m\,g$</span></div>
 
 <div class="corr fragment fade-up"><b>3<sup>e</sup> loi</b>&nbsp;: $\vec{F}_{\mathrm{b/pp}}=-\vec{F}_{\mathrm{pp/b}}$<br>donc <span class="cle fragment">$\|\vec{F}_{\mathrm{b/pp}}\|=m\,g$</span></div>
 
 <div class="corr fragment fade-up">Indication $=\dfrac{\|\vec{F}_{\mathrm{b/pp}}\|}{g}=$ <span class="cle fragment">$m$</span></div>
-
----
-
-<div class="plus"><span class="plus-t">💡 Pour aller plus loin</span>
-En toute rigueur, la 1<sup>re</sup> loi ne donne que l'implication $\sum\vec{F}=\vec{0}\Rightarrow$ MRU.<br>
-Passer de «&nbsp;le bonhomme est immobile&nbsp;» à $\sum\vec{F}=\vec{0}$ est la réciproque,<br>apportée par la 2<sup>e</sup> loi.<br>
-<small>Pour le bac, on peut considérer que c'est une équivalence.</small></div>
 
 ---
 
@@ -374,18 +374,10 @@ Bilan avec la <b>2<sup>e</sup> loi</b>&nbsp;:
 
 ---
 
-9. Que se passe-t-il lorsqu'on se relève&nbsp;?<br>Et dans un ascenseur qui démarre vers le haut&nbsp;?
+9. Que se passe-t-il lorsqu'on se relève&nbsp;?
 
 <div class="corr fragment fade-up">On se relève&nbsp;: d'abord $a_y\gt 0$ (indication $\gt m$),<br>puis $a_y\lt 0$ (indication $\lt m$)&nbsp;: l'aiguille <b>monte</b> puis <b>descend</b>.</div>
 
-<div class="corr corr-rq fragment fade-up">Ascenseur&nbsp;: au démarrage vers le haut $a_y\gt 0$ (indication $\gt m$),<br>à vitesse constante indication $=m$, à l'arrêt $a_y\lt 0$ (indication $\lt m$).</div>
-
----
-
-<div class="plus"><span class="plus-t">💡 Pour aller plus loin</span>
-Sur la courbe, l'aire bleue est égale à l'aire rouge.<br>
-$$\begin{aligned}\int \left(\text{indication}-m\right)\mathrm{d}t&=\frac{m}{g}\int a_y\,\mathrm{d}t\\&=\frac{m}{g}\,\Delta v_y=0\end{aligned}$$
-<small>Le bonhomme est immobile au début et à la fin&nbsp;: $\Delta v_y=0$.</small></div>
 
 {{%/section%}}
 
