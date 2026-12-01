@@ -101,7 +101,7 @@ $\vec{F}=m\,\vec{a}\Rightarrow$ <span class="cle fragment">$F \approx 80\times 1
 <div class="corr fragment fade-up">d'après le graphique, <span class="cle fragment">$a_y \approx\pu{+60 m*s-2}$</span><br>(soit environ $6g$).</div>
 
 <div class="corr fragment fade-up">
-L'utilisation du PFD nous donne alors :<br>(en appelant $\vec{f}$ la force de frottement et $\vec{u}_y$<br>le vecteur unitaire vertical dirigé vers le haut) :</div>
+L'utilisation de la 2<sup>e</sup> loi de Newton donne alors :<br>(en appelant $\vec{f}$ la force de frottement et $\vec{u}_y$<br>le vecteur unitaire vertical dirigé vers le haut) :</div>
 
 ---
 
@@ -158,11 +158,9 @@ L'accéléromètre du smartphone<br>a enregistré le graphe suivant&nbsp;:
 
 ---
 
-<div class="question fragment fade-up"><span class="qn">1</span><span>À quel instant le smartphone va-t-il le plus vite<br>(sachant qu'il est initialement immobile)&nbsp;?</span></div>
+<div class="question"><span class="qn">1</span><span>À quel instant le smartphone va-t-il le plus vite (sachant qu'il est initialement immobile)&nbsp;?</span></div>
 
-<div class="question fragment fade-up"><span class="qn">2</span><span>Que vaut au maximum la force reçue par le smartphone<br>vers l'avant (masse du smartphone&nbsp;: 200&nbsp;g)&nbsp;?</span></div>
-
-<div class="question fragment fade-up"><span class="qn">3</span><span>Et vers l'arrière&nbsp;?</span></div>
+<div class="question fragment fade-up"><span class="qn">2</span><span>Que vaut au maximum la force reçue par le smartphone vers l'avant (masse du smartphone&nbsp;: 200&nbsp;g)&nbsp;? Et vers l'arrière&nbsp;?</span></div>
 
 ---
 
@@ -174,7 +172,7 @@ L'accéléromètre du smartphone<br>a enregistré le graphe suivant&nbsp;:
 
 <div class="question qtitre"><span class="qn">1</span><span>À quel instant le smartphone va-t-il le plus vite&nbsp;?</span></div>
 
-<div class="corr fragment fade-up">Le smartphone part du repos&nbsp;:<br>$v$ augmente tant que $a\gt 0$, puis diminue dès que $a\lt 0$.</div>
+<div class="corr fragment fade-up">Le smartphone part du repos&nbsp;:<br>$v$ augmente tant que $a\gt 0$,<br>puis diminue dès que $a\lt 0$.</div>
 
 <div class="corr fragment fade-up"><b>$v$ est maximale</b> quand $a$ s'annule&nbsp;:<br><span class="cle fragment">$t\approx\pu{0,5 s}$</span></div>
 
@@ -186,27 +184,23 @@ L'accéléromètre du smartphone<br>a enregistré le graphe suivant&nbsp;:
 
 ---
 
-<div class="question qtitre"><span class="qn">2</span><span>Force maximale vers l'avant&nbsp;?</span></div>
-
-<div class="corr fragment fade-up">2<sup>e</sup> loi&nbsp;: $\sum\vec{F}=m\,\vec{a}$<br>avec $a_{\max}\approx\pu{35 m*s-2}$ (vers l'avant)</div>
+<div class="corr">2<sup>e</sup> loi&nbsp;: $\sum\vec{F}=m\,\vec{a}$<br>avec $a_{\max}\approx\pu{35 m*s-2}$ (vers l'avant)</div>
 
 <div class="corr fragment fade-up">$F_{\max}\approx 0{,}200\times 35$ $\Rightarrow$ <span class="cle fragment">$F\approx\pu{7 N}$ vers l'avant</span></div>
 
 ---
 
-<div class="question qtitre"><span class="qn">3</span><span>Et vers l'arrière&nbsp;?</span></div>
+<span>Et vers l'arrière&nbsp;?</span>
 
 <div class="gpoing" data-mode="min"></div>
 
 ---
 
-<div class="question qtitre"><span class="qn">3</span><span>Et vers l'arrière&nbsp;?</span></div>
+<div class="corr">$a_{\min}\approx\pu{-90 m*s-2}$<br>donc $|F|\approx 0{,}200\times 90$<br>
+<span class="cle fragment" style="margin-top:0.5em;">$F\approx\pu{18 N}$ vers l'arrière</span></div>
 
-<div class="corr fragment fade-up">$a_{\min}\approx\pu{-90 m*s-2}$<br>donc $|F|\approx 0{,}200\times 90$</div>
 
-<div class="corr fragment fade-up"><span class="cle fragment">$F\approx\pu{18 N}$ vers l'arrière</span></div>
-
-<div class="corr corr-rq fragment fade-up">soit environ <b>9 fois</b> le poids du smartphone ($m\,g\approx\pu{2 N}$)</div>
+<div class="corr corr-rq fragment fade-up">soit environ <b>9 fois</b> le poids du smartphone<br>($m\,g\approx\pu{2 N}$)</div>
 
 {{%/section%}}
 
@@ -227,7 +221,7 @@ Un skieur de $m=\pu{80 kg}$<br>dévale une pente de $\alpha = 30°$.
 
 ---
 
-<div class="question fragment fade-up"><span class="qn">1</span><span>Faire le bilan des forces s'exerçant<br>sur le skieur.</span></div>
+<div class="question"><span class="qn">1</span><span>Faire le bilan des forces s'exerçant<br>sur le skieur.</span></div>
 
 <div class="question fragment fade-up"><span class="qn">2</span><span>Déterminer la valeur de ces forces.</span></div>
 
@@ -284,7 +278,7 @@ Qu'indique l'aiguille d'un pèse-personne<br>lorsqu'on s'accroupit&nbsp;?
 
 ---
 
-{{< qcm-ciel q=`1. Que mesure le pèse-personne&nbsp;?<br><small style="font-weight:300;">b : le bonhomme · pp : le pèse-personne · $\vec{F}_{A/B}$ : force exercée par $A$ sur $B$</small>` a1=`Le poids du bonhomme` a2=`La force exercée par le bonhomme sur le pèse-personne, $\vec{F}_{\mathrm{b/pp}}$` a3=`La force exercée par le pèse-personne sur le bonhomme, $\vec{F}_{\mathrm{pp/b}}$` a4=`Le poids du pèse-personne` bonne="2" expl=`Le pèse-personne se déforme sous la force que le bonhomme exerce sur lui&nbsp;: $\vec{F}_{\mathrm{b/pp}}$. Plus précisément, il indique $\dfrac{\|\vec{F}_{\mathrm{b/pp}}\|}{g}$ (en kg).<br>Le poids s'exerce sur le bonhomme, pas sur l'appareil&nbsp;; $\vec{F}_{\mathrm{pp/b}}$ s'exerce aussi sur le bonhomme (elle a la même norme grâce à la 3<sup>e</sup> loi).` >}}
+{{< qcm-ciel q=`1. Que mesure le pèse-personne&nbsp;?<br><small style="font-weight:300;">b : le bonhomme · pp : le pèse-personne · $\vec{F}_{A/B}$ : force exercée par A sur B</small>` a1=`Le poids du bonhomme` a2=`La force exercée par le bonhomme sur le pèse-personne, $\vec{F}_{\mathrm{b/pp}}$` a3=`La force exercée par le pèse-personne sur le bonhomme, $\vec{F}_{\mathrm{pp/b}}$` a4=`Le poids du pèse-personne` bonne="2" expl=`Le pèse-personne se déforme sous la force que le bonhomme exerce sur lui&nbsp;: $\vec{F}_{\mathrm{b/pp}}$. Plus précisément, il indique $\dfrac{\|\vec{F}_{\mathrm{b/pp}}\|}{g}$ (en kg).<br>Le poids s'exerce sur le bonhomme, pas sur l'appareil&nbsp;; $\vec{F}_{\mathrm{pp/b}}$ s'exerce aussi sur le bonhomme (elle a la même norme grâce à la 3<sup>e</sup> loi).` >}}
 
 ---
 
@@ -328,11 +322,14 @@ Bonhomme immobile&nbsp;:
 
 ---
 
-Bilan avec la <b>2<sup>e</sup> loi</b>&nbsp;:
+<b>2<sup>e</sup> loi</b> appliquée au bonhomme&nbsp;:
 
 <div class="corr fragment fade-up">$\vec{P}+\vec{F}_{\mathrm{pp/b}}=m\,\vec{a}$</div>
 
-<div class="corr fragment fade-up">Projection sur un axe vertical ascendant&nbsp;:<br>$-m\,g+F_{\mathrm{pp/b}}=m\,a_y$</div>
+<div class="corr fragment fade-up">En choisissant $\vec{u}_y$ orienté vers le haut&nbsp;:<br>
+<span class="fragment">$-m\,g\,\vec{u}_y+F_{\mathrm{pp/b}}\,\vec{u}_y=m\,a_y\,\vec{u}_y$</span><br>
+<span class="fragment">$\Rightarrow -m\,g+F_{\mathrm{pp/b}} =m\,a_y$</span>
+</div>
 
 ---
 
@@ -344,17 +341,17 @@ Bilan avec la <b>2<sup>e</sup> loi</b>&nbsp;:
 
 6. Quel est le signe de $a_y$ sur la zone <b style="color:#2468c8">bleue</b>&nbsp;?<br>Que peut-on en déduire&nbsp;?
 
-<div class="corr fragment fade-up">$v_y$ passe de $0$ à une valeur négative&nbsp;: elle diminue, donc <span class="cle fragment">$a_y\lt 0$</span></div>
+<div class="corr fragment fade-up">$v_y$ passe de $0$ à une valeur négative&nbsp;:<br>elle diminue, donc <span class="cle fragment">$a_y\lt 0$</span></div>
 
 <div class="corr fragment fade-up">Indication $=m\left(1+\dfrac{a_y}{g}\right)$ <span class="cle fragment">$\lt m$</span></div>
 
-<div class="corr corr-rq fragment fade-up">Pire des cas&nbsp;: chute libre, $a_y=-g$, l'indication est nulle.</div>
+<div class="corr corr-rq fragment fade-up">Pire des cas&nbsp;: chute libre, $a_y=-g$,<br>l'indication est nulle.</div>
 
 ---
 
 7. Même question sur la zone <b style="color:#d43a2e">rouge</b>.
 
-<div class="corr fragment fade-up">$v_y$ passe d'une valeur négative à $0$&nbsp;: elle augmente, donc <span class="cle fragment">$a_y\gt 0$</span></div>
+<div class="corr fragment fade-up">$v_y$ passe d'une valeur négative à $0$&nbsp;:<br>elle augmente, donc <span class="cle fragment">$a_y\gt 0$</span></div>
 
 <div class="corr fragment fade-up">Indication $=m\left(1+\dfrac{a_y}{g}\right)$ <span class="cle fragment">$\gt m$</span></div>
 
@@ -376,7 +373,8 @@ Bilan avec la <b>2<sup>e</sup> loi</b>&nbsp;:
 
 9. Que se passe-t-il lorsqu'on se relève&nbsp;?
 
-<div class="corr fragment fade-up">On se relève&nbsp;: d'abord $a_y\gt 0$ (indication $\gt m$),<br>puis $a_y\lt 0$ (indication $\lt m$)&nbsp;: l'aiguille <b>monte</b> puis <b>descend</b>.</div>
+<div class="corr fragment fade-up">On se relève&nbsp;: d'abord $a_y\gt 0$ (indication $\gt m$),<br>puis $a_y\lt 0$ (indication $\lt m$)&nbsp;:<br>
+l'aiguille <b>monte</b> puis <b>descend</b>.</div>
 
 
 {{%/section%}}
