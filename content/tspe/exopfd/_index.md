@@ -245,7 +245,7 @@ Au final on a un mouvement uniformément accéléré d'accélération g sin α
 
 ## Pèse-personne {.exo data-n="4"}
 
-<svg viewBox="0 0 300 250" style="width:300px;max-width:100%;margin:0.4em auto 0;display:block;" role="img" aria-label="Un bonhomme en fil de fer debout sur un pèse-personne">
+<svg viewBox="0 0 300 250" style="width:300px;max-width:100%;margin:0.4em auto 0;display:block;" role="img" aria-label="Un bonhomme en fil de fer debout sur un pèse-personne, désigné par une flèche portant l'étiquette Newton">
 <g fill="none" stroke="#0b1830" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
 <rect x="45" y="205" width="170" height="20" rx="8" fill="#fff"/>
 <rect x="150" y="211" width="34" height="8" rx="3" fill="#0b1830" stroke="none"/>
@@ -253,11 +253,14 @@ Au final on a un mouvement uniformément accéléré d'accélération g sin α
 <path d="M148 130 L148 62"/>
 <path d="M148 78 L112 112 M148 78 L184 112"/>
 <circle cx="148" cy="44" r="20"/>
+<path d="M92 27 C106 23 116 30 124 41" stroke-width="4"/>
+<path d="M113 40 L124 42 L121 29" stroke-width="4"/>
 <path d="M215 215 C238 215 244 190 252 168"/>
 </g>
 <circle cx="252" cy="134" r="38" fill="#fff" stroke="#0b1830" stroke-width="6"/>
 <path d="M252 134 L274 118" stroke="#ff5e99" stroke-width="6" stroke-linecap="round"/>
 <circle cx="252" cy="134" r="5" fill="#0b1830"/>
+<text x="0" y="33" font-family="Sora, Inter, sans-serif" font-size="23" font-weight="700" fill="#0b1830" stroke="none">Newton</text>
 </svg>
 
 ---
