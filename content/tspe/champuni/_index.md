@@ -51,9 +51,19 @@ font-weight:normal;
 }
 </style>
 
-{{%note%}}
-Penser à recharger la page après exécution des trinkets sinon ça rame...
-{{%/note%}}
+<!-- Animations JavaScript (remplacent les programmes VPython et l'applet GeoGebra) :
+     2D : static/js/anim-champ.js (moteur : static/js/anim-newton.js) · 3D (three.js) : static/js/anim-champ-3d.js -->
+<link rel="stylesheet" href="/css/anim-plein-ecran.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<script type="module" src="/js/anim-champ.js"></script>
+<script type="module" src="/js/anim-champ-3d.js"></script>
 
 # Mouvement dans un champ uniforme
 
@@ -100,8 +110,7 @@ Au voisinage de la surface d'une planète, sur des distances faibles par rapport
 
 ---
 
-{{< runpython lang="vpython" mode="output" file="champg.py" width="900" height="600" mode="output"  autorun="false">}}
-{{< /runpython >}}
+<div class="anim-pe" data-anim="terre"></div>
 
 {{%note%}}
 Cliquer sur la Terre pour se poser dessus.
@@ -376,13 +385,12 @@ Le mouvement de chute libre est <span class="imp">parabolique</span><br>(la traj
 
 ---
 
-<iframe scrolling="no" title="Chute libre" src="https://www.geogebra.org/material/iframe/id/gbaatmty/width/849/height/599/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/false/ctl/false" width="849px" height="599px" style="border:0px;border-radius:10px;"> </iframe>
+<div class="anim-pe" data-anim="chute-libre"></div>
 
 
 ---
 
-{{< runpython lang="vpython" mode="output" file="parabole.py" width="800" height="600" mode="output"  autorun="false">}}
-{{< /runpython >}}
+<div class="anim-pe" data-anim="parabole"></div>
 
 ---
 
@@ -622,8 +630,7 @@ L'<b style="color:#FFF056">énergie cinétique</b> est ainsi convertie en <b sty
 
 ---
 
-{{< runpython lang="vpython" mode="output" file="consem.py" width="800" height="600" mode="output"  autorun="false">}}
-{{< /runpython >}}
+<div class="anim-pe" data-anim="energies"></div>
 
 ---
 
@@ -654,8 +661,7 @@ Un <span class="imp">condensateur plan</span> est constitué de deux plaques mé
 
 ---
 
-{{< runpython lang="vpython" mode="output" file="condensateur.py" width="800" height="500" mode="output"  autorun="false">}}
-{{< /runpython >}}
+<div class="anim-pe" data-anim="condensateur"></div>
 
 ---
 
