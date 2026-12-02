@@ -12,6 +12,8 @@
  *   parabole      51 balles lancées à 10 m·s⁻¹ dans toutes les directions : toutes les trajectoires
  *                 sont des paraboles (programme parabole.py)
  *   energies      balle lancée à 15 m·s⁻¹ sous 60° : Ec, Epp et Em en fonction du temps (programme consem.py)
+ *   service-volley  service au volley (v₀ réglable) : le ballon passe-t-il le filet ? retombe-t-il dans le terrain ?
+ *                 (même situation que l'animation de la page de cours coursphychi.github.io/tspe/cours/champuni/)
  *
  * Les scènes 3D (champ de pesanteur de la Terre, condensateur plan) sont dans anim-champ-3d.js.
  * Le moteur (barre de commandes, curseur de temps, mise en page) est celui de anim-newton.js.
@@ -357,9 +359,114 @@ function sceneEnergies() {
   };
 }
 
+
+/* ====================================================================
+ *  Scène 4 — Le service au volley (même situation que sur la page de cours)
+ * ==================================================================== */
+
+function sceneServiceVolley() {
+  const HH = 3.5, HN = 2.40, LC = 18, RB = 0.1;            // hauteur de frappe, hauteur du filet, longueur du terrain, rayon de la balle (m)
+  let sortie;
+  /** Grandeurs du service pour la vitesse v0 (vitesse initiale horizontale : z(x) = h − g x² / (2 v0²)). */
+  function service(v0) {
+    const z = (x) => HH - G / (2 * v0 * v0) * x * x;
+    const zNet = z(LC / 2), xs = v0 * Math.sqrt(2 * (HH - RB) / G);
+    const ok1 = zNet > HN + RB, ok2 = xs < LC;
+    const xEnd = ok1 ? xs : LC / 2 - RB;                    // le ballon s'arrête au filet s'il le touche, sinon au sol
+    return { z: z, zNet: zNet, xs: xs, ok1: ok1, ok2: ok2, xEnd: xEnd, T: xEnd / v0 };
+  }
+  return {
+    alt: 'Un joueur de volley frappe la balle à 3,50 mètres de hauteur avec une vitesse horizontale réglable. Le ballon décrit une portion de parabole : il passe ou non au-dessus du filet de 2,40 mètres, situé à mi-terrain, et retombe ou non dans les limites du terrain de 18 mètres.',
+    get duree() { return this._S ? service(this._S.v.v0).T : 1; },
+    haut: 14,
+    monde: { w: 22, h: 4.9, x0: -1.2 },
+    construire: function (S) {
+      this._S = S;
+      S.aide('Service au volley : le ballon part de 3,50 m de haut, à l\'horizontale, du fond du terrain (18 m) · filet à 2,40 m · rayon du ballon : 10 cm');
+      S.curseur(S.groupe(), { cle: 'v0', label: 'Vitesse du service v₀', nom: 'Vitesse du service v zéro en mètres par seconde', min: 12, max: 28, pas: 0.1, val: 17, fmt: (x) => fmt(x) + ' m·s⁻¹' });
+      sortie = S.sortie(S.groupe());
+      sortie.style.whiteSpace = 'normal'; sortie.style.maxWidth = '44em'; sortie.style.textAlign = 'center'; sortie.style.minWidth = '30em';
+      sortie.textContent = ' ';
+    },
+    dessiner: function (S, t) {
+      const ctx = S.ctx, k = S.k, v0 = S.v.v0, P = service(v0), X = S.X, Y = (y) => S.Y(y + 0.55), s = S.s;
+      const COL_OK = '#61D836', COL_KO = '#FF968D';
+
+      /* --- sol : parquet, aire de jeu (orange), lignes de fond et de fin de terrain --- */
+      const gy = Y(0), bas = Math.min(S.zone.y + S.zone.h + 6 * k, gy + 96 * k);
+      const parquet = ctx.createLinearGradient(0, gy, 0, bas);
+      parquet.addColorStop(0, '#B07C3F'); parquet.addColorStop(1, '#5E3F20');
+      S.rect(0, gy, S.W, Math.max(0, bas - gy), parquet, null, 0);
+      ctx.save(); ctx.strokeStyle = 'rgba(255,220,160,0.14)'; ctx.lineWidth = 1 * k;
+      for (let px = -20; px < S.W + 40; px += 46 * k) { ctx.beginPath(); ctx.moveTo(px, gy + 1); ctx.lineTo(px - 22 * k, bas); ctx.stroke(); }
+      ctx.restore();
+      S.rect(X(0), gy, LC * s, 4 * k, '#F97316', null, 0);
+      [0, LC].forEach(function (xl) { S.rect(X(xl) - 2 * k, gy, 4 * k, 9 * k, '#FFFFFF', null, 0); });
+      S.texte('ligne de fond', Math.max(60 * k, X(0)), gy + 26 * k, 15, 'rgba(255,240,215,0.9)', 'center', false);
+      S.texte('fin du terrain (18 m)', Math.min(S.W - 80 * k, X(LC)), gy + 26 * k, 15, 'rgba(255,240,215,0.9)', 'center', false);
+
+      /* --- filet : poteau, maillage, bande blanche (le haut de la bande est à 2,40 m) --- */
+      const xn = X(LC / 2), ytop = Y(HN), ybot = Y(HN - 1.0);
+      S.rect(xn - 2.5 * k, ytop, 5 * k, gy - ytop, '#94A3B8', null, 0);
+      ctx.save(); ctx.strokeStyle = 'rgba(226,232,240,0.55)'; ctx.lineWidth = 0.9 * k;
+      for (let yy = ybot; yy >= ytop; yy -= 5 * k) { ctx.beginPath(); ctx.moveTo(xn - 3.5 * k, yy); ctx.lineTo(xn + 3.5 * k, yy); ctx.stroke(); }
+      ctx.beginPath(); ctx.moveTo(xn - 3.5 * k, ytop); ctx.lineTo(xn - 3.5 * k, ybot); ctx.moveTo(xn + 3.5 * k, ytop); ctx.lineTo(xn + 3.5 * k, ybot); ctx.stroke();
+      ctx.restore();
+      S.rect(xn - 5 * k, ytop, 10 * k, 6 * k, '#F8FAFC', '#94A3B8', 0);
+
+      /* --- cotes : 2,40 m (filet) et h = 3,50 m (frappe) --- */
+      function cote(x, y0, y1, txt) {
+        S.ligne(x, y0, x, y1, 'rgba(255,255,255,0.75)', 1.4);
+        const sg = y1 < y0 ? -1 : 1;
+        [[y0, sg], [y1, -sg]].forEach(function (p) {
+          ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.beginPath();
+          ctx.moveTo(x, p[0]); ctx.lineTo(x - 4 * k, p[0] + p[1] * 8 * k); ctx.lineTo(x + 4 * k, p[0] + p[1] * 8 * k); ctx.closePath(); ctx.fill();
+        });
+        ctx.save(); ctx.translate(x - 9 * k, (y0 + y1) / 2); ctx.rotate(-Math.PI / 2);
+        S.texte(txt, 0, 0, 16, 'rgba(255,255,255,0.92)', 'center', false);
+        ctx.restore();
+      }
+      cote(xn - 16 * k, gy, ytop, '2,40 m');
+      cote(X(-0.55), gy, Y(HH), 'h = 3,50 m');
+
+      /* --- trajectoire (pointillés : verte si le service est réussi, rose sinon) --- */
+      const bon = P.ok1 && P.ok2, coul = bon ? COL_OK : COL_KO;
+      ctx.save();
+      ctx.strokeStyle = coul; ctx.lineWidth = 2.4 * k; ctx.setLineDash([7 * k, 5 * k]); ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let x = 0; x <= P.xEnd + 1e-9; x += 0.1) x ? ctx.lineTo(X(x), Y(P.z(x))) : ctx.moveTo(X(x), Y(P.z(x)));
+      ctx.lineTo(X(P.xEnd), Y(P.z(P.xEnd)));
+      ctx.stroke(); ctx.restore();
+      S.disque(X(P.xEnd), Y(P.ok1 ? 0 : P.z(P.xEnd)), 4 * k, coul);        // point d'arrivée : sol ou filet
+
+      /* --- ballon (motif de volley qui tourne) et son ombre --- */
+      const ts = Math.min(t, P.T), xb = v0 * ts, zb = P.z(xb), bx = X(xb), by = Y(zb), R = Math.max(7 * k, RB * s * 1.7);
+      ctx.save(); ctx.fillStyle = 'rgba(0,0,0,' + (0.18 + 0.2 * (1 - zb / HH)) + ')';
+      ctx.beginPath(); ctx.ellipse(bx, gy + 3 * k, R * (1.4 - 0.5 * zb / HH), R * 0.32, 0, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+      const bg = ctx.createRadialGradient(bx - R * 0.35, by - R * 0.35, R * 0.1, bx, by, R);
+      bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(1, '#D5DEE9');
+      S.disque(bx, by, R, bg);
+      ctx.save(); ctx.beginPath(); ctx.arc(bx, by, R, 0, 2 * Math.PI); ctx.clip();
+      const rot = xb * 1.8; ctx.lineWidth = R * 0.42;
+      [['#FACC15', 0], ['#2563EB', 2.1]].forEach(function (c) {
+        ctx.strokeStyle = c[0]; ctx.beginPath();
+        ctx.arc(bx + R * Math.cos(rot + c[1]) * 0.9, by + R * Math.sin(rot + c[1]) * 0.9, R * 0.95, 0, 2 * Math.PI); ctx.stroke();
+      });
+      ctx.restore();
+      S.disque(bx, by, R, null, '#475569', 1, 1.2);
+
+      /* --- verdict --- */
+      sortie.style.color = bon ? COL_OK : COL_KO;
+      sortie.textContent = !P.ok1 ? 'Le ballon touche le filet : à 9 m, son centre est à ' + fmt(P.zNet, 2) + ' m (il faudrait plus de 2,50 m).'
+        : (!P.ok2 ? 'Le ballon passe le filet mais sort du terrain : il touche le sol à ' + fmt(P.xs, 1) + ' m du serveur.'
+          : 'Service réussi : le ballon passe le filet (centre à ' + fmt(P.zNet, 2) + ' m) et retombe à ' + fmt(P.xs, 1) + ' m.');
+    }
+  };
+}
+
 /* ---------- Lancement ---------- */
 
-const SCENES = { 'chute-libre': sceneChuteLibre, 'parabole': sceneParabole, 'energies': sceneEnergies };
+const SCENES = { 'chute-libre': sceneChuteLibre, 'parabole': sceneParabole, 'energies': sceneEnergies, 'service-volley': sceneServiceVolley };
 
 function lancer() {
   document.querySelectorAll('.anim-pe').forEach(function (h) {
