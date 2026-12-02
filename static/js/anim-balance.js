@@ -148,7 +148,7 @@ function cadran(S, cx, cy, R, I) {
     const major = v % 10 === 0, a = ang(v), r1 = R * 0.9, r0 = R * (major ? 0.8 : 0.85);
     ctx.strokeStyle = C.nuit; ctx.lineWidth = (major ? 2.4 : 1.2) * k;
     ctx.beginPath(); ctx.moveTo(cx + r0 * Math.cos(a), cy + r0 * Math.sin(a)); ctx.lineTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a)); ctx.stroke();
-    if (v % 20 === 0) S.texte(String(v), cx + R * 0.66 * Math.cos(a), cy + R * 0.66 * Math.sin(a), 15, C.nuit, 'center', false);
+    if (v % 20 === 0) S.texte(String(v), cx + R * 0.62 * Math.cos(a), cy + R * 0.62 * Math.sin(a), R * 0.16 / k, C.nuit, 'center', false);
   }
   // aiguille
   const a = ang(borne(I, 0, 120));
@@ -158,9 +158,14 @@ function cadran(S, cx, cy, R, I) {
   ctx.beginPath(); ctx.moveTo(cx - R * 0.16 * Math.cos(a), cy - R * 0.16 * Math.sin(a)); ctx.lineTo(cx + R * 0.86 * Math.cos(a), cy + R * 0.86 * Math.sin(a)); ctx.stroke();
   ctx.restore();
   ctx.fillStyle = C.nuit; ctx.beginPath(); ctx.arc(cx, cy, R * 0.07, 0, 2 * Math.PI); ctx.fill();
-  // valeur numérique
-  S.rect(cx - R * 0.38, cy + R * 0.5, R * 0.76, R * 0.3, C.nuit, null, 6 * k);
-  S.texte(fmt(I, 1) + ' kg', cx, cy + R * 0.65, 17, '#FFFFFF', 'center', false);
+  // afficheur numérique, sous le cadran : la même valeur que l'aiguille, en kg
+  const bw = R * 1.55, bh = R * 0.66, bx = cx - bw / 2, by = cy + R + R * 0.12;
+  ctx.save();
+  ctx.shadowColor = 'rgba(11,24,48,0.35)'; ctx.shadowBlur = 10 * k; ctx.shadowOffsetY = 4 * k;
+  S.rect(bx, by, bw, bh, C.nuit, 'rgba(255,255,255,0.35)', R * 0.12);
+  ctx.restore();
+  S.texte('indication', cx, by + bh * 0.25, R * 0.15 / k, 'rgba(255,255,255,0.7)', 'center', false);
+  S.texte(fmt(I, 1) + ' kg', cx, by + bh * 0.67, R * 0.27 / k, '#FFFFFF', 'center', false);
 }
 
 /** Câble courbe entre l'appareil et le cadran. */
