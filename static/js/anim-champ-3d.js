@@ -178,6 +178,8 @@ function sceneTerre() {
   const POLE = new THREE.Vector3(0, R * 1.02, 0);                    // observateur « au sol » : près du pôle Nord
   const VUE_ESPACE = { pos: new THREE.Vector3(3.2, 1.9, 4.2), cible: new THREE.Vector3(0, 0, 0) };
   const AVANT = new THREE.Vector3(1, 0, 0);                          // au sol, on regarde vers l'horizon (+x)
+  const AIDE_ESPACE = 'Glisser : tourner · Maj + glisser : déplacer la vue · molette : zoomer · cliquer sur la Terre (ou sur le bouton) pour se poser dessus';
+  const AIDE_SOL = 'Vue depuis la surface : sur de petites distances, les vecteurs sont tous parallèles et de même longueur (champ uniforme) · glisser : regarder autour · Maj + glisser : se déplacer';
   let terre, bAller, Sref = null, etat = 'espace', transition = null, enfonce = null;
 
   /** Orientation de la caméra regardant `cible` depuis `pos` (up = +y). */
@@ -191,7 +193,7 @@ function sceneTerre() {
     construire: function (S) {
       Sref = S;
       const { monde, camera, controles } = S;
-      S.aide('Glisser : tourner · molette : zoomer · cliquer sur la Terre (ou sur le bouton) pour se poser dessus');
+      S.aide(AIDE_ESPACE);
 
       /* globe texturé, éclairé de biais */
       const tex = new THREE.TextureLoader().load('/textures/terre.jpg');
@@ -233,6 +235,26 @@ function sceneTerre() {
       const g = S.groupe();
       bAller = S.bouton(g, 'Se poser sur la Terre', 'pe-lancer', basculer);
       bAller.style.minWidth = '14em';
+
+      /* à la surface, Maj + glisser déplace l'observateur (OrbitControls ne sait pas translater à si faible distance) */
+      let derniere = null;
+      const dr = new THREE.Vector3(), hr = new THREE.Vector3();
+      S.domElement.addEventListener('pointerdown', function (e) { derniere = e.shiftKey ? [e.clientX, e.clientY] : null; });
+      S.domElement.addEventListener('pointermove', function (e) {
+        if (etat !== 'sol' || transition || !derniere || !(e.buttons & 1)) return;
+        const dx = e.clientX - derniere[0], dy = e.clientY - derniere[1];
+        derniere = [e.clientX, e.clientY];
+        dr.set(1, 0, 0).applyQuaternion(camera.quaternion);                         // droite de l'écran
+        hr.set(0, 1, 0).applyQuaternion(camera.quaternion);                         // haut de l'écran
+        const pas = 0.0007 * (controles.rotateSpeed ? 1 : 1);
+        const d = new THREE.Vector3().addScaledVector(dr, -dx * pas).addScaledVector(hr, dy * pas);
+        camera.position.add(d); controles.target.add(d);
+        if (camera.position.length() < R * 1.004) {                                  // jamais sous la surface
+          const c = camera.position.clone().setLength(R * 1.004).sub(camera.position);
+          camera.position.add(c); controles.target.add(c);
+        }
+      });
+      window.addEventListener('pointerup', function () { derniere = null; });
 
       /* clic (sans glissement) sur le globe : on se pose */
       const cv = S.domElement, ray = new THREE.Raycaster(), p = new THREE.Vector2();
@@ -279,13 +301,13 @@ function sceneTerre() {
       camera.lookAt(controles.target);
       controles.rotateSpeed = -Math.abs(controles.rotateSpeed || 1) * 0.5;
       bAller.textContent = 'Retour dans l’espace';
-      S.aide('Vue depuis la surface : sur de petites distances, les vecteurs sont tous parallèles et de même longueur (champ uniforme) · glisser : regarder autour');
+      S.aide(AIDE_SOL);
     } else {
       controles.minDistance = 1.4; controles.maxDistance = 14;
       controles.enableZoom = true; controles.enablePan = true;
       controles.rotateSpeed = Math.abs(controles.rotateSpeed || 1) * 2;
       bAller.textContent = 'Se poser sur la Terre';
-      S.aide('Glisser : tourner · molette : zoomer · cliquer sur la Terre (ou sur le bouton) pour se poser dessus');
+      S.aide(AIDE_ESPACE);
     }
     controles.update();
   }
