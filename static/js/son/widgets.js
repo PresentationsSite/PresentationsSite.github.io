@@ -492,12 +492,15 @@
   SonW.def('oscillation', {
     build: function (el, I) {
       var s = I.s, cv = mk(900, 350);
-      s.cv = cv; s.f = 0.5; s.tt = 0; s.play = true; s.TW = 5;
+      s.cv = cv; s.f = 0.5; s.tt = 0; s.play = true;
+      // fenêtre de 4 s et fréquences multiples de 0,25 Hz : f × TW est toujours un entier, donc un nombre entier de périodes
+      // est représenté et l'animation se reboucle sans à-coup (le point retrouve exactement sa position au bout de TW)
+      s.TW = 4;
       el.innerHTML = '<div class="w-box"></div>';
       var box = $('.w-box', el);
       box.appendChild(cv.c);
       box.insertAdjacentHTML('beforeend',
-        '<div class="w-ctrl long"><span class="w-lab">Fréquence</span><input class="w-range osc-f" type="range" min="0.2" max="5" step="0.05" value="0.5"><span class="w-val osc-v"></span></div>' +
+        '<div class="w-ctrl long"><span class="w-lab">Fréquence</span><input class="w-range osc-f" type="range" min="0.25" max="5" step="0.25" value="0.5"><span class="w-val osc-v"></span></div>' +
         '<div class="w-row"><span class="w-lab">$T=\\dfrac{1}{f}=$</span><span class="w-val osc-t"></span>' + btn('⏸ Pause', '', 'data-p="1"') + '</div>');
       var rng = $('.osc-f', box);
       function aff() { s.f = +rng.value; $('.osc-v', box).textContent = fmt(s.f, 2) + ' Hz'; $('.osc-t', box).textContent = fmt(1 / s.f, 2) + ' s'; }
