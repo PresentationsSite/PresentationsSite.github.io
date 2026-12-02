@@ -438,6 +438,10 @@ rayon de la balle : $r=\pu{10 cm}$
 
 ---
 
+<div class="anim-pe" data-anim="service-volley"></div>
+
+---
+
 <p style="color:#61D836;">
 Ici, la vitesse initiale est purement horizontale<br>($\Rightarrow \alpha=0$)
 </p>
