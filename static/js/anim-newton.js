@@ -106,7 +106,7 @@ function creerScene(hote, fabrique) {
 
   /* Contexte passé à la scène */
   const S = {
-    ctx: ctx, v: {}, t: 0, W: 0, H: 0, k: 1, s: 1, ox: 0, oy: 0,
+    ctx: ctx, v: {}, t: 0, rythme: 1, W: 0, H: 0, k: 1, s: 1, ox: 0, oy: 0,
     zone: { x: 0, y: 0, w: 0, h: 0 }, monde: null, X: null, Y: null, L: null
   };
   let spec, dirty = true, enCours = false, derniere = 0, raf = 0, actif = false;
@@ -163,6 +163,32 @@ function creerScene(hote, fabrique) {
       boutons[o.cle] = b;
     });
     choisir(defaut);
+  };
+  /** Vitesse de lecture (×1, ×2…) : change le rythme sans revenir à t = 0. */
+  S.vitesse = function (g, valeurs, defaut) {
+    creer('span', 'pe-titre', g, 'Vitesse');
+    const boutons = [];
+    function choisir(x) {
+      S.rythme = x;
+      boutons.forEach(function (b) { b.el.setAttribute('aria-pressed', String(b.x === x)); });
+    }
+    valeurs.forEach(function (x) {
+      const b = creer('button', 'pe-bascule pe-choix', g, '×' + String(x).replace('.', ','));
+      b.type = 'button'; b.title = 'Lecture à la vitesse ×' + x;
+      b.addEventListener('click', function () { choisir(x); });
+      rendreFocus(b);
+      boutons.push({ el: b, x: x });
+    });
+    choisir(defaut);
+  };
+  /** Bouton à bascule (afficher / masquer un élément) : ne revient pas à t = 0. */
+  S.bascule = function (g, cle, label, defaut, titre) {
+    const b = creer('button', 'pe-bascule', g, label);
+    b.type = 'button'; b.title = titre || '';
+    function maj() { b.setAttribute('aria-pressed', String(!!S.v[cle])); }
+    S.v[cle] = !!defaut; maj();
+    b.addEventListener('click', function () { S.v[cle] = !S.v[cle]; maj(); dirty = true; });
+    rendreFocus(b);
   };
   S.sortie = function (g) { return creer('span', 'pe-sortie', g); };
   S.etiquette = function (tex, couleur, taille, repli) {
@@ -303,7 +329,7 @@ function creerScene(hote, fabrique) {
     // Hauteur de la barre : offsetHeight ignore les transformations CSS, contrairement à
     // getBoundingClientRect() qui, pendant la transition 3D de reveal.js, renvoie une valeur faussée.
     const hb = barre.offsetHeight * k;
-    const haut = 78 * k;                                       // bandeau de formule
+    const haut = (spec.haut === undefined ? 78 : spec.haut) * k;   // bandeau de formule (réglable par la scène)
     const hAide = 30 * k;                                      // légende sous la scène
     S.zone = { x: 0, y: haut, w: W, h: Math.max(50, H - haut - hb - bas - 14 * k - hAide) };
     aide.style.top = (S.zone.y + S.zone.h + 6 * k) + 'px';
@@ -336,7 +362,7 @@ function creerScene(hote, fabrique) {
     const dt = Math.min(0.05, (maintenant - derniere) / 1000);
     derniere = maintenant;
     if (enCours) {
-      S.t = Math.min(spec.duree, S.t + dt);
+      S.t = Math.min(spec.duree, S.t + dt * S.rythme);
       if (S.t >= spec.duree) enCours = false;
       dirty = true;
       majBoutons();
@@ -622,6 +648,9 @@ function scenePFD() {
     }
   };
 }
+
+/* Moteur réutilisable par d'autres fichiers de scènes (ex. anim-parachute.js) */
+export { creerScene, COUL, fmt, borne };
 
 /* ---------- Lancement ---------- */
 
