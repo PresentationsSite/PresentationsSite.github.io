@@ -264,6 +264,8 @@
     UI.chips(ctrl, Object.keys(PRE).map(function (k) { return { id: k, label: PRE[k].l }; }), {
       value: 'bp', color: GOLD, onchange: function (id) { var P = PRE[id]; A = P.a.slice(); B = P.b.slice(); names = P.n.slice(); sync(); recenter(); }
     });
+    var opt = { plan: true, axes: true };
+    UI.chips(ctrl, [{ id: 'plan', label: 'Plan OAB' }, { id: 'axes', label: 'Axes' }], { multi: true, value: ['plan', 'axes'], color: VIOL, onchange: function (id, v) { opt.plan = v.indexOf('plan') >= 0; opt.axes = v.indexOf('axes') >= 0; } });
     function latFmt(v) { return SP.fmtLat(v); }
     function lonFmt(v) { return SP.fmtLon(v); }
     function mk(row, label, col, idx, k, mn, mx) { return UI.slider(row, { label: label, min: mn, max: mx, step: 0.1, value: (idx ? B : A)[k], color: col, w: 6, fmt: k ? lonFmt : latFmt, oninput: function (v) { (idx ? B : A)[k] = v; names[idx] = idx ? 'B' : 'A'; } }); }
@@ -315,8 +317,15 @@
         g.save(); g.globalAlpha = .6; G.draw(g, CX, CY, view.lat0, view.lon0, { halo: false }); g.restore();
         g.strokeStyle = 'rgba(140,215,255,.55)'; g.lineWidth = 1.6; g.beginPath(); g.arc(CX, CY, R, 0, TAU); g.stroke();
         G.grat(g, CX, CY, view.lat0, view.lon0, 30, { eq: 'rgba(255,255,255,.55)', gw: 'rgba(255,255,255,.55)' });
+        // plan (O, A, B) et grand cercle complet, comme dans l'applet GeoGebra d'origine
+        var arc = [], i, u3 = [b[0] - c * a[0], b[1] - c * a[1], b[2] - c * a[2]], ul = Math.hypot(u3[0], u3[1], u3[2]) || 1, full = [];
+        u3 = u3.map(function (x) { return x / ul; });
+        for (i = 0; i <= 120; i++) { var th = i / 120 * TAU, cs = Math.cos(th), sn = Math.sin(th); full.push([cs * a[0] + sn * u3[0], cs * a[1] + sn * u3[1], cs * a[2] + sn * u3[2]]); }
+        if (opt.plan && ul > 1e-3) {
+          g.fillStyle = 'rgba(167,148,255,.16)'; g.beginPath(); full.forEach(function (v, k) { var q = proj(v); if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.closePath(); g.fill();
+        }
+        if (ul > 1e-3) G.line(g, CX, CY, full.map(SP.toLL), view.lat0, view.lon0, { color: 'rgba(255,209,102,.5)', lw: 1.6, back: true });
         // secteur O-A-B
-        var arc = [], i;
         for (i = 0; i <= 40; i++) arc.push(proj(slerp(a, b, i / 40)));
         g.fillStyle = 'rgba(255,209,102,.17)'; g.beginPath(); g.moveTo(CX, CY); arc.forEach(function (q) { g.lineTo(q[0], q[1]); }); g.closePath(); g.fill();
         // route « droite » en latitude/longitude et grand cercle
@@ -331,6 +340,9 @@
         g.strokeStyle = ROSE; g.lineWidth = 3; g.beginPath(); ap.forEach(function (q, k) { if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.stroke();
         var qm = proj(slerp(a, b, .5), .46); txt(g, 'α', qm[0], qm[1] + 5, ROSE, 19, 'center', 800, 'rgba(4,6,20,.9)');
         g.fillStyle = '#fff'; g.beginPath(); g.arc(CX, CY, 4.5, 0, TAU); g.fill(); txt(g, 'O', CX - 9, CY + 18, INK, 14, 'right', 700, 'rgba(4,6,20,.9)');
+        if (opt.axes) [[[1, 0, 0], 'x', '#ff6b6b'], [[0, 1, 0], 'y', '#6bd66b'], [[0, 0, 1], 'z', '#6aa6ff']].forEach(function (ax) {
+          var q = proj(ax[0], 1.32); g.save(); g.globalAlpha = .85; arrow(g, CX, CY, q[0], q[1], ax[2], 1.8); g.restore(); txt(g, ax[1], q[0] + 6, q[1] - 4, ax[2], 14, 'left', 700, 'rgba(4,6,20,.9)');
+        });
         pt(a, BLUE, names[0], 'left'); pt(b, MINT, names[1], 'left');
         // légende du globe
         txt(g, 'glisser : tourner le globe · déplacer A ou B', 265, Hh - 12, 'rgba(255,255,255,.6)', 12, 'center', 400);
