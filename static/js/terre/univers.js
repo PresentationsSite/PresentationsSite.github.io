@@ -177,62 +177,78 @@
     };
   });
 
+  function rightAngle(g, vx, vy, ax, ay, bx, by, s) { // petit carré d'angle droit au sommet (vx,vy), côtés vers a et b
+    var la = Math.hypot(ax - vx, ay - vy) || 1, lb = Math.hypot(bx - vx, by - vy) || 1, ua = [(ax - vx) / la * s, (ay - vy) / la * s], ub = [(bx - vx) / lb * s, (by - vy) / lb * s];
+    g.save(); g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(vx + ua[0], vy + ua[1]); g.lineTo(vx + ua[0] + ub[0], vy + ua[1] + ub[1]); g.lineTo(vx + ub[0], vy + ub[1]); g.stroke(); g.restore();
+  }
+  function wedge(g, cx, cy, r, a0, a1, col, label, lr, lsz) { // secteur d'angle coloré + son nom
+    var da = a1 - a0; while (da > Math.PI) da -= TAU; while (da < -Math.PI) da += TAU; a1 = a0 + da; g.save(); g.fillStyle = col; g.globalAlpha = .28; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, a0, a1, da < 0); g.closePath(); g.fill(); g.restore();
+    g.save(); g.strokeStyle = col; g.lineWidth = 3.2; g.beginPath(); g.arc(cx, cy, r, a0, a1, da < 0); g.stroke(); g.restore();
+    var am = (a0 + a1) / 2; txt(g, label, cx + lr * Math.cos(am), cy + lr * Math.sin(am) + (lsz || 20) * .33, col, lsz || 20, 'center', 800, 'rgba(4,6,20,.9)', 3);
+  }
+  function brk(g, x, y, ang) { g.save(); g.strokeStyle = '#fff'; g.lineWidth = 1.6; g.translate(x, y); g.rotate(ang); [-3, 3].forEach(function (o) { g.beginPath(); g.moveTo(-8, o + 3); g.lineTo(8, o - 3); g.stroke(); }); g.restore(); }
+
   /* ====================================================== Parallaxe d'une étoile */
   S.register('parallaxe-etoile', function (root) {
-    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, logd = Math.log10(1 / 0.287), tt = 0, playing = true;
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, logd = Math.log10(1 / 0.287), tt = 0;
     var STAR = { acen: ['α Cen', 0.769], sirius: ['Sirius', 0.379], cyg: ['61 Cygni', 0.287], arc: ['Arcturus', 0.089], pol: ['Polaire', 0.0076] };
     var ctrl = UI.row(root), sl;
     UI.chips(ctrl, Object.keys(STAR).map(function (k) { return { id: k, label: STAR[k][0] }; }), { value: 'cyg', color: GOLD, onchange: function (id) { logd = Math.log10(1 / STAR[id][1]); sl.set(logd); } });
     sl = UI.slider(ctrl, { label: 'distance de l’étoile', min: 0, max: 3, step: 0.01, value: logd, color: BLUE, w: 7.4, fmt: function (v) { return fr(Math.pow(10, v), v < 1 ? 2 : 1) + ' pc'; }, oninput: function (v) { logd = v; } });
     var read = UI.readout(root);
-    read.innerHTML = 'La <b>parallaxe</b> p est l’angle sous lequel on verrait <b>1 ua</b> depuis l’étoile : p (″) = 1 / d (pc). Plus l’étoile est loin, plus son déplacement apparent est faible.';
-    var TYCHO = 60, BESSEL = 0.3, HIPP = 0.001;
+    read.innerHTML = 'La <b>parallaxe</b> p est l’angle sous lequel on verrait <b>1 ua</b> (Soleil-Terre) depuis l’étoile : p (″) = 1 / d (pc). Plus l’étoile est loin, plus p est petit, et plus son déplacement apparent au cours de l’année est faible.';
+    var TYCHO = 60, BESSEL = 0.25, HIPP = 0.002, LD0 = Math.log10(1.3), LD1 = Math.log10(132);
     return {
       frame: function (t, dt) {
-        if (!st.fit()) return; tt += dt / 7; g.clearRect(0, 0, W, Hh);
+        if (!st.fit()) return; tt += dt / 8; g.clearRect(0, 0, W, Hh);
         var d = Math.pow(10, logd), p = 1 / d, ph = TAU * tt;
-        // gauche : plan de l'orbite (schématique)
+        // ---- gauche : l'étoile est dans l'axe de l'orbite (vue en perspective)
         g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 446, Hh, 18); g.fill();
-        var SXc = 223, SYc = 318, RO = 92, STX = 223, STY = 70;
-        for (var i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(14 + STARS[i][0] * 418, 12 + STARS[i][1] * 30, STARS[i][2] * .7, 0, TAU); g.fill(); }
-        txt(g, 'étoiles très lointaines (fond fixe)', 223, 24, MUT, 12, 'center', 500);
-        ring(g, SXc, SYc, RO, 'rgba(92,200,255,.5)', 1.3, [4, 5]); sun(g, SXc, SYc, 9);
-        var ex = SXc + RO * Math.cos(ph), ey = SYc - RO * Math.sin(ph) * .42;
-        // les deux positions extrêmes (à six mois)
-        [[-1, ROSE], [1, MINT]].forEach(function (s0) { var x = SXc + s0[0] * RO; g.save(); g.setLineDash([5, 5]); g.strokeStyle = s0[1]; g.lineWidth = 1.4; g.globalAlpha = .7; g.beginPath(); g.moveTo(x, SYc); g.lineTo(STX, STY); g.stroke(); g.restore(); dot(g, x, SYc, 4, s0[1]); });
-        g.strokeStyle = 'rgba(255,255,255,.4)'; g.setLineDash([2, 4]); g.beginPath(); g.moveTo(SXc, SYc); g.lineTo(STX, STY); g.stroke(); g.setLineDash([]);
-        dot(g, STX, STY, 6, GOLD); txt(g, 'étoile proche', STX + 12, STY + 4, GOLD, 13, 'left', 700, 'rgba(4,6,20,.9)');
-        earth(g, ex, ey, 7);
-        arcAng(g, STX, STY, 60, Math.PI / 2 + .02, Math.PI / 2 + 0.2, ROSE, 3); txt(g, 'p', STX - 18, STY + 70, ROSE, 18, 'center', 800, 'rgba(4,6,20,.9)');
-        txt(g, 'Terre en janvier', SXc - RO - 4, SYc + 24, ROSE, 12, 'center', 600, 'rgba(4,6,20,.9)'); txt(g, 'Terre en juillet', SXc + RO + 4, SYc + 24, MINT, 12, 'center', 600, 'rgba(4,6,20,.9)');
-        txt(g, 'Soleil', SXc + 14, SYc + 24, GOLD, 12, 'left', 600, 'rgba(4,6,20,.9)');
-        txt(g, 'angle p très exagéré, orbite non à l’échelle', 223, Hh - 12, 'rgba(255,255,255,.5)', 11, 'center', 400);
-        // droite : le ciel, fenêtre de ±1″
-        var X0 = 456, WW = 436, cx = X0 + WW / 2, cy = 168, KS = 150;
-        g.fillStyle = 'rgba(8,12,40,.6)'; panel(g, X0, 0, WW, 290, 18); g.fill();
-        txt(g, 'Position de l’étoile sur le fond d’étoiles (fenêtre de ±1″)', cx, 24, MUT, 13, 'center', 600);
-        g.save(); panel(g, X0 + 6, 38, WW - 12, 244, 12); g.clip();
+        var SX = 223, SY = 376, RO = 100, RY = 28, u = U.clamp((logd - LD0) / (LD1 - LD0), 0, 1), Ls = 130 + 180 * u, STY = SY - Ls;
+        for (var i = 0; i < 26; i++) { g.fillStyle = 'rgba(255,255,255,.28)'; g.beginPath(); g.arc(14 + STARS[i][0] * 418, 40 + STARS[i][1] * 190, STARS[i][2] * .6, 0, TAU); g.fill(); }
+        var pd = Math.atan2(RO, Ls);
+        // axe Soleil-étoile et rayon vers la position de plus grand écart
+        g.save(); g.setLineDash([4, 5]); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(SX, SY); g.lineTo(SX, STY); g.stroke(); g.restore();
+        g.strokeStyle = ROSE; g.lineWidth = 2.6; g.beginPath(); g.moveTo(SX + RO, SY); g.lineTo(SX, STY); g.stroke();
+        // orbite (ellipse : le cercle vu en perspective), arrière puis avant
+        g.save(); g.strokeStyle = 'rgba(92,200,255,.55)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(SX, SY, RO, RY, 0, Math.PI, TAU); g.stroke(); g.restore();
+        sun(g, SX, SY, 9);
+        g.save(); g.strokeStyle = 'rgba(92,200,255,.55)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(SX, SY, RO, RY, 0, 0, Math.PI); g.stroke(); g.restore();
+        // base de 1 ua et angle droit au Soleil
+        g.strokeStyle = BLUE; g.lineWidth = 2.4; g.beginPath(); g.moveTo(SX, SY); g.lineTo(SX + RO, SY); g.stroke(); txt(g, '1 ua', SX + RO / 2, SY + 20, BLUE, 13, 'center', 700, 'rgba(4,6,20,.9)');
+        rightAngle(g, SX, SY, SX, STY, SX + RO, SY, 11);
+        // Terre qui parcourt l'orbite (fine ligne de visée vers l'étoile)
+        var ex = SX + RO * Math.cos(ph), ey = SY + RY * Math.sin(ph);
+        g.strokeStyle = 'rgba(255,209,102,.3)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(ex, ey); g.lineTo(SX, STY); g.stroke();
+        earth(g, ex, ey, 8);
+        // coupures : l'étoile est (beaucoup) plus loin que dessiné
+        if (u > .3) { var yb = SY - Ls * .5; brk(g, SX, yb, 0); var xr = SX + RO * (1 - .5); brk(g, xr, yb, Math.atan2(-Ls, -RO) + Math.PI / 2 - .0); }
+        // étoile
+        dot(g, SX, STY, 7 - 2 * u, GOLD, '#ffe9a0'); txt(g, 'étoile · ' + fr(d, d < 10 ? 2 : d < 100 ? 1 : 0) + ' pc', SX + 14, STY + 4, GOLD, 13, 'left', 700, 'rgba(4,6,20,.9)');
+        // angle p au niveau de l'étoile
+        wedge(g, SX, STY, 70, Math.PI / 2 - pd, Math.PI / 2, ROSE, 'p', 98, 22);
+        txt(g, 'Soleil', SX - 14, SY + 22, GOLD, 12, 'right', 600, 'rgba(4,6,20,.9)');
+        txt(g, 'angle p exagéré · distances non respectées', 223, Hh - 12, 'rgba(255,255,255,.5)', 11, 'center', 400);
+        // ---- droite : le ciel
+        var X0 = 456, WW = 436, cx = X0 + WW / 2, cy = 150, KS = 150;
+        g.fillStyle = 'rgba(8,12,40,.6)'; panel(g, X0, 0, WW, 286, 18); g.fill();
+        txt(g, 'Position apparente de l’étoile sur le fond d’étoiles', cx, 24, MUT, 13, 'center', 600);
+        g.save(); panel(g, X0 + 6, 38, WW - 12, 242, 12); g.clip();
         for (i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,' + (.2 + STARS[i][2] * .2) + ')'; g.beginPath(); g.arc(X0 + 16 + STARS[i][1] * (WW - 32), 46 + STARS[i][0] * 228, STARS[i][2] * .9, 0, TAU); g.fill(); }
-        var b = Math.sin(60 * D2R), a0 = p * KS, b0 = p * KS * b;
-        g.strokeStyle = 'rgba(255,209,102,.5)'; g.lineWidth = 1.4; g.setLineDash([3, 4]); g.beginPath(); g.ellipse(cx, cy, Math.max(a0, .3), Math.max(b0, .3), 0, 0, TAU); g.stroke(); g.setLineDash([]);
-        dot(g, cx + a0 * Math.cos(ph + Math.PI), cy - b0 * Math.sin(ph + Math.PI), 6, GOLD);
+        var a0 = Math.max(p * KS, .3);
+        g.strokeStyle = 'rgba(255,209,102,.5)'; g.lineWidth = 1.4; g.setLineDash([3, 4]); g.beginPath(); g.arc(cx, cy, a0, 0, TAU); g.stroke(); g.setLineDash([]);
+        dot(g, cx - p * KS * Math.cos(ph), cy - p * KS * Math.sin(ph), 6, GOLD);
         g.restore();
-        g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(X0 + 22, 268); g.lineTo(X0 + 22 + KS, 268); g.stroke(); txt(g, '1″', X0 + 22 + KS / 2, 262, '#fff', 13, 'center', 700);
-        if (p < 0.04) pill(g, 'déplacement invisible à cette échelle', cx, 230, ROSE, 13, 'center', 600);
-        // réglette logarithmique des précisions
-        var lx0 = 478, lx1 = 872, ly = 342, LX = function (v) { return lx0 + (Math.log10(v) + 3) / 5 * (lx1 - lx0); };
-        txt(g, 'Précision des mesures d’angle (échelle logarithmique)', 674, 316, MUT, 13, 'center', 600);
-        g.fillStyle = 'rgba(255,255,255,.1)'; panel(g, lx0, ly - 5, lx1 - lx0, 10, 5); g.fill();
-        [[HIPP, 'Hipparcos', MINT, -1], [BESSEL, 'Bessel 1838', BLUE, 1], [TYCHO, 'Tycho (1′)', ROSE, -1]].forEach(function (s0) {
-          var x = LX(s0[0]); g.fillStyle = s0[2]; g.fillRect(x - 1.5, ly - 12, 3, 24); txt(g, s0[1], x, ly + (s0[3] > 0 ? 30 : -18), s0[2], 12, 'center', 700, 'rgba(4,6,20,.9)');
-        });
-        var xp = U.clamp(LX(p), lx0, lx1); g.fillStyle = GOLD; g.beginPath(); g.moveTo(xp, ly + 8); g.lineTo(xp - 7, ly + 21); g.lineTo(xp + 7, ly + 21); g.closePath(); g.fill();
-        txt(g, 'p', xp, ly + 38, GOLD, 13, 'center', 800);
+        g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(X0 + 22, 262); g.lineTo(X0 + 22 + KS, 262); g.stroke(); txt(g, '1″', X0 + 22 + KS / 2, 254, '#fff', 13, 'center', 700);
+        if (p < 0.04) pill(g, 'déplacement invisible à cette échelle', cx, 222, ROSE, 13, 'center', 600);
         // valeurs
-        card(g, 464, 372, 420, 56, GOLD);
-        txt(g, 'd = ' + fr(d, d < 10 ? 2 : 1) + ' pc = ' + fr(d * 3.2616, d < 10 ? 1 : 0) + ' a.l.', 480, 398, GOLD, 18, 'left', 800);
-        txt(g, 'p = ' + (p >= .01 ? fr(p, 3) : fr(p, 4)) + '″', 480 + 210, 398, INK, 18, 'left', 800);
-        txt(g, p < TYCHO ? ('p est ' + fr(TYCHO / p, 0) + ' fois plus petite que la précision de Tycho') : 'visible', 480, 418, p < TYCHO ? ROSE : MINT, 12, 'left', 600);
+        card(g, 464, 298, 420, 60, GOLD);
+        txt(g, 'd = ' + fr(d, d < 10 ? 2 : 1) + ' pc = ' + fr(d * 3.2616, d < 10 ? 1 : 0) + ' a.l.', 480, 334, GOLD, 19, 'left', 800);
+        txt(g, 'p = ' + (p >= .01 ? fr(p, 3) : fr(p, 4)) + '″', 876, 334, INK, 19, 'right', 800);
+        var ok = p >= BESSEL ? ['mesurable dès 1838 (Bessel)', MINT] : p >= HIPP ? ['mesurable depuis Hipparcos (1989-1993)', BLUE] : ['trop petite même pour Hipparcos', ROSE];
+        card(g, 464, 368, 420, 62, ok[1]);
+        txt(g, ok[0], 480, 392, ok[1], 15, 'left', 700);
+        txt(g, 'p est ' + fr(TYCHO / p, 0) + ' fois plus petite que la précision de Tycho (1′)', 480, 416, MUT, 12, 'left', 500);
       }
     };
   });
@@ -256,37 +272,31 @@
         var d, X = 576, w = 316;
         if (mode === 'par') {
           var pi = piArc / 60 * D2R; d = RT / Math.sin(pi);
-          // triangle O - P - M, avec π très exagéré (9°)
-          var pd = 9 * D2R, R = 82, O = [128, 238], dm = R / Math.sin(pd), M = [O[0] + dm, O[1]];
-          if (M[0] > 520) { M = [520, O[1]]; }
+          // triangle centre de la Terre O - observateur P - Lune M ; angle π très exagéré (14°)
+          var pd = 14 * D2R, R = 78, O = [104, 250], dm = R / Math.sin(pd), M = [O[0] + dm, O[1]];
           var P = [O[0] + R * Math.sin(pd), O[1] - R * Math.cos(pd)];
-          ring(g, O[0], O[1], R, 'rgba(160,210,255,.9)', 2); earth(g, O[0], O[1], R - 2);
-          g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.5; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(O[0], O[1]); g.lineTo(M[0], M[1]); g.stroke(); g.setLineDash([]);
+          earth(g, O[0], O[1], R);
+          g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.5; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(O[0], O[1]); g.lineTo(M[0], M[1]); g.stroke(); g.setLineDash([]);
           g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(P[0], P[1]); g.lineTo(M[0], M[1]); g.stroke();
           g.strokeStyle = BLUE; g.lineWidth = 3; g.beginPath(); g.moveTo(O[0], O[1]); g.lineTo(P[0], P[1]); g.stroke();
-          g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(P[0] - 80, P[1] + 80 * Math.tan(pd) * 0 + 0); g.lineTo(P[0] - 80, P[1]); g.stroke();
-          dot(g, P[0], P[1], 5, '#fff'); pill(g, 'observateur', P[0] - 36, P[1] - 18, '#fff', 13, 'center', 600);
-          dot(g, M[0], M[1], 11, '#dfe3f0'); txt(g, 'Lune', M[0], M[1] - 22, '#dfe3f0', 14, 'center', 700, 'rgba(4,6,20,.9)');
-          txt(g, 'O', O[0] - 8, O[1] + 20, INK, 14, 'right', 700);
-          // angle droit en P et angle π en M
-          var u1 = [(O[0] - P[0]), (O[1] - P[1])], u2 = [(M[0] - P[0]), (M[1] - P[1])], l1 = Math.hypot(u1[0], u1[1]), l2 = Math.hypot(u2[0], u2[1]);
-          u1 = [u1[0] / l1 * 12, u1[1] / l1 * 12]; u2 = [u2[0] / l2 * 12, u2[1] / l2 * 12];
-          g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(P[0] + u1[0], P[1] + u1[1]); g.lineTo(P[0] + u1[0] + u2[0], P[1] + u1[1] + u2[1]); g.lineTo(P[0] + u2[0], P[1] + u2[1]); g.stroke();
-          arcAng(g, M[0], M[1], 56, Math.PI, Math.PI - pd, ROSE, 3); txt(g, 'π', M[0] - 78, M[1] - 8, ROSE, 20, 'center', 800, 'rgba(4,6,20,.9)');
-          txt(g, 'R_T', (O[0] + P[0]) / 2 - 14, (O[1] + P[1]) / 2 - 2, BLUE, 15, 'right', 800, 'rgba(4,6,20,.9)');
-          txt(g, 'la Lune est à l’horizon de l’observateur', 280, 40, MUT, 14, 'center', 600);
+          rightAngle(g, P[0], P[1], O[0], O[1], M[0], M[1], 12);
+          dot(g, P[0], P[1], 5, '#fff'); txt(g, 'observateur', P[0] - 10, P[1] - 14, '#fff', 13, 'center', 700, 'rgba(4,6,20,.9)');
+          dot(g, O[0], O[1], 3, '#fff'); txt(g, 'R_T', (O[0] + P[0]) / 2 - 12, (O[1] + P[1]) / 2 + 2, BLUE, 15, 'right', 800, 'rgba(4,6,20,.9)');
+          dot(g, M[0], M[1], 12, '#dfe3f0'); txt(g, 'Lune', M[0], M[1] + 36, '#dfe3f0', 14, 'center', 700, 'rgba(4,6,20,.9)');
+          // l'angle π : en M, entre la direction du centre O et celle de l'observateur P
+          wedge(g, M[0], M[1], 150, Math.PI, Math.PI + pd, ROSE, 'π', 178, 22);
+          txt(g, 'la Lune est à l’horizon de l’observateur', 280, 34, MUT, 14, 'center', 600);
           txt(g, 'angle π très exagéré : en réalité moins de 1°', 280, Hh - 14, 'rgba(255,255,255,.5)', 12, 'center', 400);
           card(g, X, 14, w, 92, ROSE); txt(g, 'Parallaxe horizontale mesurée', X + 16, 36, MUT, 13, 'left', 500); txt(g, 'π = ' + fr(Math.floor(piArc), 0) + '′ ' + fr(Math.round((piArc % 1) * 60), 0) + '″  = ' + fr(piArc / 60, 3) + '°', X + 16, 66, ROSE, 22, 'left', 800); txt(g, 'sin π = R_T / d', X + 16, 92, INK, 15, 'left', 600);
           card(g, X, 118, w, 100, GOLD); txt(g, 'Distance Terre-Lune', X + 16, 140, MUT, 13, 'left', 500); txt(g, 'd = R_T / sin π', X + 16, 168, INK, 16, 'left', 600);
           txt(g, fr(d, 0) + ' km', X + 16, 204, GOLD, 26, 'left', 800); txt(g, '= ' + fr(d / RT, 1) + ' R_T', X + w - 14, 204, INK, 16, 'right', 600);
-          card(g, X, 230, w, 80, BLUE); txt(g, 'Ptolémée (≈ 150) : 59 R_T', X + 16, 254, MUT, 13, 'left', 500); txt(g, 'Lacaille (Le Cap) et Lalande (Berlin), 1751 : ≈ 60 R_T', X + 16, 276, INK, 13, 'left', 500); txt(g, 'on mesure l’angle depuis deux villes éloignées', X + 16, 298, MUT, 12, 'left', 400);
+          txt(g, 'Lacaille (Le Cap) et Lalande (Berlin), 1751 : ≈ 60 R_T', X + w / 2, 252, MUT, 12, 'center', 500);
           read.innerHTML = 'Vue de deux lieux éloignés, la Lune se projette sur des étoiles différentes. La <b>parallaxe</b> π est l’angle sous lequel on verrait le <b>rayon terrestre</b> depuis la Lune ; R<sub>T</sub> étant connu (Ératosthène), <b>d = R<sub>T</sub>/sin π</b>.';
         } else {
           d = CC * dtm / 2 / 1000;
           var xe = 110, xm = 500, y0 = 238, T = 4.2, ph = (tt % T) / T, prog = ph < .5 ? ph * 2 : 2 - ph * 2;
           earth(g, xe, y0, 46); dot(g, xm, y0, 18, '#dfe3f0'); txt(g, 'Lune', xm, y0 - 30, '#dfe3f0', 14, 'center', 700, 'rgba(4,6,20,.9)'); txt(g, 'Terre', xe, y0 + 72, BLUE, 14, 'center', 700, 'rgba(4,6,20,.9)');
-          // réflecteurs
-          g.fillStyle = '#9aa3bd'; g.fillRect(xm - 24, y0 + 10, 8, 6); txt(g, 'réflecteurs Apollo', xm - 20, y0 + 36, MUT, 12, 'center', 500);
+          g.fillStyle = '#9aa3bd'; g.fillRect(xm - 24, y0 + 10, 8, 6);
           g.strokeStyle = 'rgba(255,255,255,.25)'; g.setLineDash([4, 6]); g.beginPath(); g.moveTo(xe + 50, y0); g.lineTo(xm - 22, y0); g.stroke(); g.setLineDash([]);
           var px = xe + 52 + (xm - 22 - xe - 52) * prog, back = ph >= .5;
           g.save(); g.shadowColor = back ? ROSE : MINT; g.shadowBlur = 16; g.fillStyle = back ? ROSE : MINT; g.fillRect(px - 16, y0 - 3, 32, 6); g.restore();
@@ -296,10 +306,9 @@
           card(g, X, 14, w, 92, MINT); txt(g, 'Durée aller-retour de l’impulsion', X + 16, 36, MUT, 13, 'left', 500); txt(g, 'Δt = ' + fr(dtm, 2) + ' s', X + 16, 66, MINT, 22, 'left', 800); txt(g, 'c = 299 792 458 m/s', X + 16, 92, INK, 15, 'left', 600);
           card(g, X, 118, w, 100, GOLD); txt(g, 'Distance Terre-Lune', X + 16, 140, MUT, 13, 'left', 500); txt(g, 'd = c × Δt / 2', X + 16, 168, INK, 16, 'left', 600);
           txt(g, fr(d, 0) + ' km', X + 16, 204, GOLD, 26, 'left', 800); txt(g, '= ' + fr(d / RT, 1) + ' R_T', X + w - 14, 204, INK, 16, 'right', 600);
-          card(g, X, 230, w, 80, BLUE); txt(g, 'Distance moyenne : 384 400 km', X + 16, 254, INK, 14, 'left', 600); txt(g, 'de 356 400 km (périgée) à 406 700 km (apogée)', X + 16, 276, MUT, 13, 'left', 500); txt(g, 'précision actuelle : environ 1 mm', X + 16, 298, MUT, 12, 'left', 400);
+          txt(g, 'précision actuelle : environ 1 mm', X + w / 2, 252, MUT, 12, 'center', 500);
           read.innerHTML = 'Des astronomes visent depuis la Terre les <b>réflecteurs laissés par les missions Apollo</b> : la lumière revient après environ <b>2,5 s</b>. La distance vaut <b>d = c·Δt/2</b>. La Lune s’éloigne de la Terre d’environ 3,8 cm par an.';
         }
-        txt(g, 'La lumière met ' + fr(d / 299792.458, 2) + ' s pour aller de la Lune à la Terre.', X + w / 2, 340, 'rgba(255,255,255,.7)', 13, 'center', 500);
       }
     };
   });
@@ -316,35 +325,24 @@
       frame: function (t, dt) {
         if (!st.fit()) return; g.clearRect(0, 0, W, Hh);
         var c = Math.cos(th * D2R), ratio = 1 / c, ds = DL * ratio;
-        g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 470, Hh, 18); g.fill();
-        var E = [70, 330], L = 150, M = [E[0] + L * Math.cos(th * D2R), E[1] - L * Math.sin(th * D2R)], far = L / c, SX = Math.min(E[0] + far, 420);
+        g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 560, Hh, 18); g.fill();
+        var E = [70, 340], L = 170, M = [E[0] + L * Math.cos(th * D2R), E[1] - L * Math.sin(th * D2R)], far = L / c, SX = Math.min(E[0] + far, 520);
         earth(g, E[0], E[1], 14); dot(g, M[0], M[1], 9, '#dfe3f0');
         g.save(); g.fillStyle = 'rgba(255,233,160,.9)'; g.beginPath(); g.arc(M[0], M[1], 9, -Math.PI / 2 - .05, Math.PI / 2 - .05); g.fill(); g.restore();
         txt(g, 'Terre', E[0], E[1] + 34, BLUE, 14, 'center', 700, 'rgba(4,6,20,.9)'); txt(g, 'Lune', M[0] + 16, M[1] - 8, '#dfe3f0', 14, 'left', 700, 'rgba(4,6,20,.9)');
         g.strokeStyle = BLUE; g.lineWidth = 3; g.beginPath(); g.moveTo(E[0], E[1]); g.lineTo(M[0], M[1]); g.stroke();
         g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(M[0], M[1]); g.lineTo(SX, E[1]); g.stroke();
         g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(E[0], E[1]); g.lineTo(SX, E[1]); g.stroke();
-        if (far > 350) { pill(g, '→ Soleil, ' + fr(ratio, 0) + ' fois plus loin que la Lune', 250, E[1] + 40, GOLD, 14, 'center', 700); g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(396, E[1] - 8); g.lineTo(404, E[1] + 8); g.moveTo(404, E[1] - 8); g.lineTo(412, E[1] + 8); g.stroke(); }
+        if (far > 450) { pill(g, '→ Soleil, ' + fr(ratio, 0) + ' fois plus loin que la Lune', 300, E[1] + 44, GOLD, 14, 'center', 700); g.strokeStyle = '#fff'; g.lineWidth = 3; g.beginPath(); g.moveTo(SX - 24, E[1] - 8); g.lineTo(SX - 16, E[1] + 8); g.moveTo(SX - 16, E[1] - 8); g.lineTo(SX - 8, E[1] + 8); g.stroke(); }
         else { sun(g, SX, E[1], 14); txt(g, 'Soleil', SX, E[1] + 40, GOLD, 14, 'center', 700, 'rgba(4,6,20,.9)'); }
-        arcAng(g, E[0], E[1], 48, 0, -th * D2R, ROSE, 3); txt(g, 'θ', E[0] + 60, E[1] - 18, ROSE, 20, 'left', 800, 'rgba(4,6,20,.9)');
-        // angle droit en L
-        var a1 = Math.atan2(E[1] - M[1], E[0] - M[0]), a2 = Math.atan2(E[1] - M[1], SX - M[0]);
-        g.strokeStyle = '#fff'; g.lineWidth = 1.5; var q1 = [M[0] + 13 * Math.cos(a1), M[1] + 13 * Math.sin(a1)], q2 = [M[0] + 13 * Math.cos(a2), M[1] + 13 * Math.sin(a2)];
-        g.beginPath(); g.moveTo(q1[0], q1[1]); g.lineTo(q1[0] + q2[0] - M[0], q1[1] + q2[1] - M[1]); g.lineTo(q2[0], q2[1]); g.stroke();
-        txt(g, 'Lune à moitié éclairée = premier quartier', 235, 26, MUT, 13, 'center', 600); txt(g, 'schéma non à l’échelle', 235, Hh - 12, 'rgba(255,255,255,.5)', 11, 'center', 400);
-        // courbe : rapport des distances en fonction de θ
-        var X0 = 500, X1 = 880, Y0 = 70, Y1 = 330, PX = function (a) { return X0 + (a - 80) / 10 * (X1 - X0); }, PY = function (r) { return Y1 - Math.log10(r) / 3 * (Y1 - Y0); };
-        g.fillStyle = 'rgba(8,12,40,.55)'; panel(g, 480, 0, 420, Hh, 18); g.fill();
-        txt(g, 'd_TS / d_TL = 1 / cos θ', 690, 28, MUT, 14, 'center', 700);
-        g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1;
-        [1, 10, 100, 1000].forEach(function (r) { g.beginPath(); g.moveTo(X0, PY(r)); g.lineTo(X1, PY(r)); g.stroke(); txt(g, '×' + fr(r, 0), X0 - 4, PY(r) + 4, MUT, 11, 'right', 500); });
-        [80, 82, 84, 86, 88, 90].forEach(function (a) { txt(g, a + '°', PX(a), Y1 + 18, MUT, 11, 'center', 500); });
-        g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); for (var a = 80; a <= 89.99; a += 0.05) { var r = 1 / Math.cos(a * D2R); if (a > 80) g.lineTo(PX(a), PY(r)); else g.moveTo(PX(a), PY(r)); } g.stroke();
-        [[87, 'Aristarque ×19', ROSE, -1], [89.853, 'réel ×390', MINT, 1]].forEach(function (p0) { var x = PX(p0[0]), y = PY(1 / Math.cos(p0[0] * D2R)); dot(g, x, y, 6, p0[2]); txt(g, p0[1], x + (p0[3] > 0 ? -10 : 10), y + (p0[3] > 0 ? -12 : -2), p0[2], 12, p0[3] > 0 ? 'right' : 'left', 700, 'rgba(4,6,20,.9)'); });
-        var xc = PX(th), yc = PY(ratio); g.strokeStyle = 'rgba(255,255,255,.5)'; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(xc, Y1); g.lineTo(xc, yc); g.stroke(); g.setLineDash([]); dot(g, xc, yc, 7, '#fff');
-        card(g, 492, 356, 396, 74, GOLD);
-        txt(g, 'd_TS = d_TL / cos θ = ' + fr(ratio, ratio < 100 ? 1 : 0) + ' × 384 400 km', 508, 382, INK, 14, 'left', 600);
-        txt(g, '≈ ' + sci(ds, 2) + ' km', 508, 414, GOLD, 24, 'left', 800); txt(g, '(réel : 1,496×10^{8} km = 1 ua)', 880, 414, MUT, 12, 'right', 500);
+        wedge(g, E[0], E[1], 56, -th * D2R, 0, ROSE, 'θ', 78, 20);
+        rightAngle(g, M[0], M[1], E[0], E[1], SX, E[1], 13);
+        txt(g, 'Lune à moitié éclairée = premier quartier', 280, 26, MUT, 13, 'center', 600); txt(g, 'schéma non à l’échelle', 280, Hh - 12, 'rgba(255,255,255,.5)', 11, 'center', 400);
+        // cartes
+        var X = 576, w = 316;
+        card(g, X, 14, w, 78, ROSE); txt(g, 'Angle Soleil-Terre-Lune mesuré', X + 16, 36, MUT, 13, 'left', 500); txt(g, 'θ = ' + fr(th, th > 89 ? 3 : 1) + '°', X + 16, 72, ROSE, 26, 'left', 800);
+        card(g, X, 104, w, 100, GOLD); txt(g, 'cos θ = d_TL / d_TS', X + 16, 130, INK, 15, 'left', 600); txt(g, 'd_TS = d_TL / cos θ', X + 16, 156, INK, 15, 'left', 600); txt(g, '= ' + fr(ratio, ratio < 100 ? 1 : 0) + ' × d_TL', X + 16, 190, GOLD, 24, 'left', 800);
+        card(g, X, 216, w, 90, MINT); txt(g, 'Distance Terre-Soleil', X + 16, 238, MUT, 13, 'left', 500); txt(g, '≈ ' + sci(ds, 2) + ' km', X + 16, 274, MINT, 24, 'left', 800); txt(g, '(réel : 1,496×10^{8} km = 1 ua)', X + 16, 297, MUT, 12, 'left', 500);
       }
     };
   });
@@ -359,65 +357,75 @@
   S.register('planetes-soleil', function (root) {
     var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, key = 'venus', phi = 0.5, tj = 0, auto = true, best = 0, touched = false, TE = 365.25;
     var ctrl = UI.row(root);
-    UI.chips(ctrl, Object.keys(PLAN).map(function (k) { return { id: k, label: PLAN[k].n }; }), { value: 'venus', color: GOLD, onchange: function (id) { key = id; best = 0; touched = false; auto = true; phi = 0.5; tj = 0; sl.set(PLAN[key].inf ? 0 : 0); sync(); } });
+    UI.chips(ctrl, Object.keys(PLAN).map(function (k) { return { id: k, label: PLAN[k].n }; }), { value: 'venus', color: GOLD, onchange: function (id) { key = id; best = 0; touched = false; auto = true; phi = 0.5; tj = 0; sl.set(0); sync(); } });
     var ctrl2 = UI.row(root);
-    var sl = UI.slider(ctrl2, { label: 'position', min: 0, max: 360, step: 1, value: 0, color: BLUE, w: 5.5, fmt: function (v) { var P = PLAN[key]; return P.inf ? fr(v, 0) + '°' : 'jour ' + fr(v * P.S / 360 * 1.0, 0); }, oninput: function (v) { auto = false; touched = true; if (PLAN[key].inf) phi = v * D2R; else tj = v / 360 * PLAN[key].S; } });
+    var sl = UI.slider(ctrl2, { label: 'position', min: 0, max: 360, step: 1, value: 0, color: BLUE, w: 5.5, fmt: function (v) { var P = PLAN[key]; return P.inf ? fr(v, 0) + '°' : 'jour ' + fr(v * P.S / 360, 0); }, oninput: function (v) { auto = false; touched = true; if (PLAN[key].inf) phi = v * D2R; else tj = v / 360 * PLAN[key].S; } });
     UI.btn(ctrl2, '↻ Relancer', function () { best = 0; touched = false; auto = true; phi = 0.5; tj = 0; sl.set(0); });
-    UI.btn(ctrl2, 'Trouver le maximum', function () { var P = PLAN[key]; auto = false; touched = true; if (P.inf) { phi = Math.acos(P.a) ; } else { tj = Math.acos(1 / P.a) / TAU * P.S; } sync(); });
+    UI.btn(ctrl2, 'Trouver le maximum', function () { var P = PLAN[key]; auto = false; touched = true; if (P.inf) { phi = Math.acos(P.a); } else { tj = Math.acos(1 / P.a) / TAU * P.S; } sync(); });
     var read = UI.readout(root);
     function sync() { var P = PLAN[key]; if (P.inf) sl.set(Math.round(((phi % TAU + TAU) % TAU) / D2R)); else sl.set(Math.round(((tj % P.S) / P.S) * 360)); }
     return {
       frame: function (t, dt) {
         if (!st.fit()) return; g.clearRect(0, 0, W, Hh);
-        var P = PLAN[key], CX = 238, CY = 224, K = P.inf ? 150 : 176 / Math.max(P.a, 1), e, p, ang, qv = false;
+        var P = PLAN[key], CX = 238, CY = 224, K = P.inf ? 150 : 176 / Math.max(P.a, 1), e, p, ang;
         if (auto) { if (P.inf) phi += dt * 0.35; else tj += dt * 16; sync(); }
-        // positions héliocentriques
         var ae, ap;
-        if (P.inf) { // Terre fixe (à l'est), planète en phi
-          ae = 0; ap = phi; var TPd = TE * Math.pow(P.a, 1.5); void TPd;
-        } else { ae = TAU * tj / TE; var TP = 1 / (1 / TE - 1 / P.S); ap = TAU * tj / TP; }
+        if (P.inf) { ae = 0; ap = phi; } else { ae = TAU * tj / TE; var TP = 1 / (1 / TE - 1 / P.S); ap = TAU * tj / TP; }
         e = [Math.cos(ae), Math.sin(ae)]; p = [P.a * Math.cos(ap), P.a * Math.sin(ap)];
         var rel = [p[0] - e[0], p[1] - e[1]], toSun = [-e[0], -e[1]];
         var cosE = (rel[0] * toSun[0] + rel[1] * toSun[1]) / (Math.hypot(rel[0], rel[1]) * 1);
         ang = Math.acos(U.clamp(cosE, -1, 1)) / D2R; // élongation (angle Soleil-Terre-planète)
         if (P.inf) best = Math.max(best, ang);
+        var isMax = P.inf ? Math.abs(ang - P.em) < 0.8 : Math.abs(ang - 90) < 1.2;
         g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 476, Hh, 18); g.fill();
         function SXf(v) { return CX + K * v[0]; } function SYf(v) { return CY - K * v[1]; }
         ring(g, CX, CY, K, 'rgba(92,200,255,.5)', 1.3, [4, 5]); ring(g, CX, CY, K * P.a, P.col, 1.3, [4, 5]);
-        sun(g, CX, CY, 10);
         var ex = SXf(e), ey = SYf(e), px = SXf(p), py = SYf(p);
-        // droites Soleil-Terre et Terre-planète
-        g.strokeStyle = 'rgba(255,209,102,.7)'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(CX, CY); g.lineTo(ex, ey); g.stroke();
-        g.strokeStyle = '#fff'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(ex, ey); g.lineTo(px, py); g.stroke();
-        var isMax = P.inf ? Math.abs(ang - P.em) < 0.8 : Math.abs(ang - 90) < 1.2;
-        if (isMax) { g.strokeStyle = MINT; g.lineWidth = 3; g.beginPath(); g.moveTo(CX, CY); g.lineTo(px, py); g.stroke(); }
-        earth(g, ex, ey, 8); dot(g, px, py, 6.5, P.col);
-        txt(g, P.n, px + 11, py - 9, P.col, 13, 'left', 700, 'rgba(4,6,20,.9)'); txt(g, 'Terre', ex + 11, ey + 20, BLUE, 12, 'left', 700, 'rgba(4,6,20,.9)'); txt(g, 'Soleil', CX + 13, CY + 22, GOLD, 12, 'left', 600, 'rgba(4,6,20,.9)');
-        // angle d'élongation à la Terre
-        var a1 = Math.atan2(-(CY - ey), CX - ex) , a2 = Math.atan2(py - ey, px - ex), a1s = Math.atan2(CY - ey, CX - ex);
-        arcAng(g, ex, ey, 32, a1s, a2, ROSE, 3);
+        // Soleil -> planète : le trait « vert » est la distance cherchée ; il n'apparaît (plein) qu'au moment particulier
+        if (isMax) { g.strokeStyle = MINT; g.lineWidth = 3.6; g.beginPath(); g.moveTo(CX, CY); g.lineTo(px, py); g.stroke(); }
+        else { g.save(); g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1.2; g.setLineDash([4, 5]); g.beginPath(); g.moveTo(CX, CY); g.lineTo(px, py); g.stroke(); g.restore(); }
+        // Soleil -> Terre (1 ua)
+        g.strokeStyle = GOLD; g.lineWidth = 2.4; g.beginPath(); g.moveTo(CX, CY); g.lineTo(ex, ey); g.stroke();
+        // visée Terre -> planète (prolongée au maximum : tangente à l'orbite)
+        var vl = Math.hypot(px - ex, py - ey) || 1, vx = (px - ex) / vl, vy = (py - ey) / vl, ext = isMax && P.inf ? 70 : 0;
+        g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(ex, ey); g.lineTo(px + vx * ext, py + vy * ext); g.stroke();
+        sun(g, CX, CY, 10); earth(g, ex, ey, 8); dot(g, px, py, 6.5, P.col);
+        txt(g, P.n, px + 11, py - 9, P.col, 13, 'left', 700, 'rgba(4,6,20,.9)'); txt(g, 'Terre', ex + 11, ey + 20, BLUE, 12, 'left', 700, 'rgba(4,6,20,.9)'); txt(g, 'Soleil', CX - 13, CY + 24, GOLD, 12, 'right', 600, 'rgba(4,6,20,.9)');
+        txt(g, '1 ua', (CX + ex) / 2 + 2, (CY + ey) / 2 + 17, GOLD, 12, 'center', 700, 'rgba(4,6,20,.9)');
+        txt(g, 'd', (CX + px) / 2 - 12 * Math.sign(py - CY || 1) * 0 - 8, (CY + py) / 2 - 8, isMax ? MINT : 'rgba(255,255,255,.4)', isMax ? 17 : 14, 'center', 800, 'rgba(4,6,20,.9)');
+        var aSun = Math.atan2(CY - ey, CX - ex), aPl = Math.atan2(py - ey, px - ex);
+        if (P.inf) {
+          wedge(g, ex, ey, 34, aSun, aPl, ROSE, 'ε', 52, 17);
+          if (isMax) { rightAngle(g, px, py, CX, CY, ex, ey, 12); txt(g, 'visée tangente à l’orbite', px + vx * 60 + 4, py + vy * 60 - 12, 'rgba(255,255,255,.75)', 11, 'left', 600, 'rgba(4,6,20,.9)'); }
+        } else {
+          if (isMax) rightAngle(g, ex, ey, CX, CY, px, py, 12); else wedge(g, ex, ey, 30, aSun, aPl, 'rgba(255,111,181,.85)', 'ε', 46, 15);
+          wedge(g, CX, CY, 32, Math.atan2(ey - CY, ex - CX), Math.atan2(py - CY, px - CX), ROSE, 'θ', 50, 17);
+        }
         txt(g, 'orbites circulaires et coplanaires : modèle de Copernic', 238, Hh - 12, 'rgba(255,255,255,.5)', 11, 'center', 400);
         // panneau droit
         var X = 492, w = 394; g.fillStyle = 'rgba(8,12,40,.55)'; panel(g, 484, 0, 416, Hh, 18); g.fill();
+        function step(n, s, y, on) { txt(g, n + ' ' + s, X + 16, y, on ? INK : 'rgba(169,178,214,.65)', 13, 'left', on ? 600 : 500); }
         if (P.inf) {
-          card(g, X, 14, w, 86, ROSE); txt(g, 'Élongation (angle Soleil-Terre-' + P.n + ')', X + 16, 36, MUT, 13, 'left', 500); txt(g, 'ε = ' + fr(ang, 1) + '°', X + 16, 70, ROSE, 26, 'left', 800); txt(g, 'maximum observé : ' + fr(best, 1) + '°', X + 16, 92, INK, 13, 'left', 600);
-          card(g, X, 112, w, 100, GOLD); txt(g, 'ε maximal : visée tangente à l’orbite,', X + 16, 129, MUT, 12, 'left', 500); txt(g, 'triangle rectangle en ' + P.n, X + 16, 145, MUT, 12, 'left', 500);
-          txt(g, 'sin ε_{max} = d / d_T  ⇒  d = sin ε_{max} × 1 ua', X + 16, 170, INK, 15, 'left', 600);
-          txt(g, 'd = ' + fr(Math.sin(Math.max(best, 0.01) * D2R), 2) + ' ua', X + 16, 198, GOLD, 24, 'left', 800); txt(g, '≈ ' + fr(Math.sin(Math.max(best, 0.01) * D2R) * 149.6, 0) + ' millions de km', X + w - 14, 198, INK, 14, 'right', 600);
-          card(g, X, 224, w, 70, MINT); txt(g, 'Valeur actuelle : ' + fr(P.a, 3) + ' ua', X + 16, 250, MINT, 17, 'left', 800); txt(g, 'ε_{max} réel : ' + fr(P.em, 1) + '° (la planète n’a pas une orbite exactement circulaire)', X + 16, 276, MUT, 12, 'left', 500);
-          read.innerHTML = 'Copernic mesure l’<b>élongation maximale</b> de ' + P.n + ' (angle entre ' + P.n + ' et le Soleil vus de la Terre). Il en déduit sa distance au Soleil en <b>unités astronomiques</b> : d = sin ε<sub>max</sub> × 1 ua. Déplacez la planète pour trouver le maximum.';
+          card(g, X, 14, w, 86, ROSE); txt(g, 'Élongation ε (angle Soleil-Terre-' + P.n + ')', X + 16, 36, MUT, 13, 'left', 500); txt(g, 'ε = ' + fr(ang, 1) + '°', X + 16, 70, ROSE, 26, 'left', 800); txt(g, 'maximum observé : ' + fr(best, 1) + '°', X + 16, 92, INK, 13, 'left', 600);
+          card(g, X, 112, w, 180, isMax ? MINT : GOLD);
+          txt(g, 'Quand ε est maximal :', X + 16, 136, isMax ? MINT : GOLD, 14, 'left', 800);
+          step('①', 'la visée Terre-' + P.n + ' est tangente à l’orbite,', 160, isMax); step('②', 'donc perpendiculaire au rayon Soleil-' + P.n, 182, isMax);
+          txt(g, '     (le trait vert : c’est la distance d cherchée),', X + 16, 200, isMax ? INK : 'rgba(169,178,214,.65)', 13, 'left', 500);
+          step('③', 'triangle rectangle en ' + P.n + ', hypoténuse = 1 ua.', 222, isMax);
+          txt(g, isMax ? 'd = sin ε_{max} × 1 ua = ' + fr(Math.sin(ang * D2R), 2) + ' ua' : 'd = sin ε_{max} × 1 ua', X + 16, 258, isMax ? MINT : MUT, isMax ? 20 : 16, 'left', 800);
+          txt(g, isMax ? '≈ ' + fr(Math.sin(ang * D2R) * 149.6, 0) + ' millions de km  ·  valeur actuelle : ' + fr(P.a, 3) + ' ua' : 'déplacez la planète pour trouver le maximum', X + 16, 280, MUT, 12, 'left', 500);
+          read.innerHTML = 'Copernic mesure l’<b>élongation maximale</b> de ' + P.n + '. À cet instant la droite de visée est <b>tangente à l’orbite</b> : l’angle en ' + P.n + ' est droit (trait vert = distance Soleil-' + P.n + '), et sin ε<sub>max</sub> = d / 1 ua.';
         } else {
-          var TP2 = 1 / (1 / TE - 1 / P.S), th = ((ap - ae) % TAU + TAU) % TAU; var dang = Math.min(th, TAU - th) / D2R;
-          card(g, X, 14, w, 78, BLUE); txt(g, 'Période synodique observée : ' + fr(P.S, 0) + ' jours', X + 16, 36, MUT, 13, 'left', 500); txt(g, 'T = 1 / (1/T_T − 1/S) = ' + fr(TP2, 0) + ' jours', X + 16, 68, BLUE, 18, 'left', 800);
-          card(g, X, 102, w, 80, ROSE); txt(g, 'jour ' + fr(tj % P.S, 0) + ' après l’opposition', X + 16, 124, MUT, 13, 'left', 500); txt(g, 'ε = ' + fr(ang, 1) + '°     θ = ' + fr(dang, 1) + '°', X + 16, 158, ROSE, 22, 'left', 800);
-          card(g, X, 194, w, 100, GOLD);
-          txt(g, 'À la quadrature (ε = 90°), triangle rectangle en la Terre :', X + 16, 216, MUT, 12, 'left', 500);
-          txt(g, 'cos θ = 1 ua / d  ⇒  d = 1 / cos θ', X + 16, 244, INK, 15, 'left', 600);
-          var dd = 1 / Math.cos(Math.acos(1 / P.a)); txt(g, isMax ? 'd = 1 / cos ' + fr(dang, 1) + '° = ' + fr(1 / Math.cos(dang * D2R), 2) + ' ua' : 'cherchez ε = 90°', X + 16, 280, isMax ? GOLD : MUT, 22, 'left', 800);
-          card(g, X, 306, w, 56, MINT); txt(g, 'Valeur actuelle : ' + fr(P.a, 3) + ' ua', X + 16, 340, MINT, 17, 'left', 800);
-          read.innerHTML = 'Pour une planète <b>plus éloignée que la Terre</b>, on connaît la période synodique S (entre deux oppositions), donc sa période de révolution. On repère ensuite la date où la planète est à <b>90° du Soleil</b> (quadrature) : l’angle θ en découle et <b>d = 1 ua / cos θ</b>.';
-          // position d'arrivée de θ
-          if (isMax) { g.strokeStyle = MINT; g.lineWidth = 2.4; g.beginPath(); g.moveTo(ex, ey); g.lineTo(px, py); g.stroke(); }
+          var TP2 = 1 / (1 / TE - 1 / P.S), thv = ((ap - ae) % TAU + TAU) % TAU, dang = Math.min(thv, TAU - thv) / D2R;
+          card(g, X, 14, w, 74, BLUE); txt(g, 'Période synodique observée : S = ' + fr(P.S, 0) + ' j', X + 16, 36, MUT, 13, 'left', 500); txt(g, 'T = 1 / (1/T_T − 1/S) = ' + fr(TP2, 0) + ' jours', X + 16, 68, BLUE, 17, 'left', 800);
+          card(g, X, 98, w, 66, ROSE); txt(g, 'jour ' + fr(tj % P.S, 0) + ' après l’opposition', X + 16, 120, MUT, 13, 'left', 500); txt(g, 'ε = ' + fr(ang, 1) + '°     θ = ' + fr(dang, 1) + '°', X + 16, 150, ROSE, 20, 'left', 800);
+          card(g, X, 176, w, 170, isMax ? MINT : GOLD);
+          txt(g, 'À la quadrature (ε = 90°) :', X + 16, 200, isMax ? MINT : GOLD, 14, 'left', 800);
+          step('①', 'angle droit en Terre : Soleil-Terre ⟂ visée,', 224, isMax); step('②', 'hypoténuse = Soleil-' + P.n + ' (trait vert, distance d),', 246, isMax);
+          step('③', 'θ se déduit des dates : cos θ = 1 ua / d.', 268, isMax);
+          txt(g, isMax ? 'd = 1 / cos ' + fr(dang, 1) + '° = ' + fr(1 / Math.cos(dang * D2R), 2) + ' ua' : 'cherchez ε = 90°', X + 16, 304, isMax ? MINT : MUT, isMax ? 20 : 16, 'left', 800);
+          txt(g, isMax ? 'valeur actuelle : ' + fr(P.a, 3) + ' ua' : 'déplacez la planète ou cliquez sur « Trouver le maximum »', X + 16, 326, MUT, 12, 'left', 500);
+          read.innerHTML = 'Pour une planète <b>plus éloignée que la Terre</b>, S donne sa période T. À la <b>quadrature</b> (ε = 90°) le triangle est rectangle en la Terre : θ se déduit des jours écoulés et <b>d = 1 ua / cos θ</b> (trait vert).';
         }
       }
     };
