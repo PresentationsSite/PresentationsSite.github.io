@@ -103,14 +103,9 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <h3>Peut-on piéger la lumière autour de la Terre ?</h3>
-<div class="fragment fade-up">Un rayon est courbé <span class="imp">vers les forts indices</span> :
-$$\frac{1}{\rho}=-\frac{1}{n}\,\frac{\mathrm{d}n}{\mathrm{d}z}$$</div>
-<div class="fragment fade-up">Il suit la courbure de la Terre si $\rho\le R_T$ :
-$$-\frac{\mathrm{d}n}{\mathrm{d}z}\ \ge\ \frac{n}{R_T}\approx 1{,}6\times10^{-7}\ \mathrm{m^{-1}}$$</div>
-<div class="fragment fade-up">Pour l’air, $n-1\propto \dfrac{P}{T}$ : un air plus chaud est moins dense, donc
-$\dfrac{\mathrm{d}n}{\mathrm{d}T}\approx-\dfrac{n-1}{T}\approx-10^{-6}\ \mathrm{K^{-1}}$ et il faut
-<span class="imp">$\dfrac{\mathrm{d}T}{\mathrm{d}z}\gtrsim +0{,}13\ \mathrm{K/m}$</span>
-(l’atmosphère normale : $-0{,}0065\ \mathrm{K/m}$).</div>
+<p class="fragment fade-up">La lumière se courbe <span class="imp">vers l’air le plus dense</span> (le plus froid).</p>
+<p class="fragment fade-up">Pour suivre la rondeur de la Terre, il faudrait que l’air <span class="imp">se réchauffe très vite</span> quand on monte.</p>
+<div class="fragment fade-up"><div class="encadre or">Valeur limite : <b>+0,13 °C par mètre</b> d’altitude<span class="pt">soit +13 °C sur 100 m, alors que l’air normal se refroidit de 0,0065 °C par mètre</span></div></div>
 
 ---
 

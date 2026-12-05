@@ -271,7 +271,7 @@
       (fan ? ELEV : [0]).forEach(function (e) { rays.push(ring(kap, e, reflect)); });
       head = 0; hold = 0;
       var r0 = rays[0];
-      read.innerHTML = 'Rayon tiré horizontalement à 0,1 de hauteur (<b>échelle très exagérée</b> : Terre de rayon 5, couche d’épaisseur 1). La lumière est guidée si son rayon de courbure est <b>inférieur ou égal</b> à celui de la Terre : <b>κ = (−dn/dz)·R<sub>T</sub>/n ≥ 1</b>, soit <b>dT/dz ≥ ' + sgn(G_LIM, 2) + ' K/m</b> (à 15 °C, 1 atm). Atmosphère normale : −0,0065 K/m, soit κ ≈ ' + fr(kappaOf(G_NORM), 2) + '.';
+      read.innerHTML = 'La lumière reste guidée autour de la Terre si l’air se réchauffe d’au moins <b>' + sgn(G_LIM, 2) + ' °C par mètre</b> (κ ≥ 1 : le rayon se courbe au moins autant que la surface de la Terre). Épaisseur de la couche très exagérée.';
     }
     compute();
 
