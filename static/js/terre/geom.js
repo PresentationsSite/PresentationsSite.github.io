@@ -80,8 +80,8 @@
 
   /* ---------------------------------------------------------------- globe orthographique */
   /** Globe de rayon R (px logiques) : rendu pixel par pixel mis en cache, puis tracés vectoriels. */
-  S.makeGlobe = function (R) {
-    var RES = 1.35, D = Math.ceil(2 * R * RES), cvs = document.createElement('canvas');
+  S.makeGlobe = function (R, res) {
+    var RES = res || 1.35, D = Math.ceil(2 * R * RES), cvs = document.createElement('canvas');
     cvs.width = cvs.height = D;
     var cg = cvs.getContext('2d'), img = cg.createImageData(D, D), data = img.data;
     var n = 0, px = new Float32Array(D * D), py = new Float32Array(D * D), pz = new Float32Array(D * D), sh = new Float32Array(D * D), idx = new Int32Array(D * D);
@@ -97,6 +97,7 @@
     var G = { R: R };
     G.render = function (lat0, lon0) {
       var k = lat0.toFixed(2) + '|' + lon0.toFixed(2); if (k === key) return; key = k;
+      if (S.earth) { S.earth.render(n, px, py, pz, sh, idx, data, lat0, lon0, lon0 * .06); cg.putImageData(img, 0, 0); return; }
       if (!mask) mask = S.geo.mask();
       var p0 = lat0 * D2R, s0 = Math.sin(p0), c0 = Math.cos(p0), MW = S.geo.W, MH = S.geo.H;
       for (var m = 0; m < n; m++) {

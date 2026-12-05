@@ -348,13 +348,13 @@
   });
   /* ======================================================= Globe de la page de titre */
   S.register('hero-globe', function (root) {
-    var st = S.stage(root, 700, 700), g = st.g, G = S.makeGlobe(170), lon = -20, acc = 1;
+    var st = S.stage(root, 700, 700), g = st.g, G = S.makeGlobe(300, 1.05), lon = -20, acc = 1;
     return {
       frame: function (t, dt) {
         if (!st.fit()) return;
-        lon += dt * 5; acc += dt; if (acc < .09) return; acc = 0;
+        lon += dt * 5; acc += dt; if (acc < .12) return; acc = 0;
         g.clearRect(0, 0, 700, 700);
-        G.draw(g, 350, 350, 22, lon, { R: 300 });
+        G.draw(g, 350, 350, 22, lon, { R: 285 });
       }
     };
   });
