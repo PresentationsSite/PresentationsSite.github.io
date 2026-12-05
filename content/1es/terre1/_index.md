@@ -266,7 +266,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <h3>Correction</h3>
 <p style="font-size:.8em"><span class="imp">Bonne réponse : 2.</span></p>
-<p style="font-size:.74em">Si les angles sont exacts, un réseau de triangles est une figure de <span class="imp">forme</span> connue : seule son <span class="imp">échelle</span> reste à fixer, et c’est la base qui la donne.</p>
+<p style="font-size:.74em">Si les angles sont exacts, un réseau de triangles est une figure de <span class="imp">forme</span> connue : seule son <span class="imp">échelle</span> reste à fixer,<br>et c’est la base qui la donne.</p>
 <p style="font-size:.74em" class="fragment fade-up">Une erreur de 1 / 10 000 sur la base se retrouve donc sur <span class="imp">toutes</span> les longueurs : 100 m d’erreur sur 1 000 km de méridien.</p>
 <p style="font-size:.74em" class="fragment fade-up">À l’inverse, des erreurs d’angle (quelques secondes d’arc) se compensent en partie d’un triangle à l’autre : la base est mesurée avec un soin extrême, puis on <span class="imp">ne mesure plus que des angles</span>.</p>
 
