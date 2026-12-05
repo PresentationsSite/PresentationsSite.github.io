@@ -456,7 +456,14 @@
   }
 
   function relayout() { if (window.Reveal && Reveal.layout) { try { Reveal.layout(); } catch (e) { } } }
+  /* Les filtres SVG des contours de numéros (#num-…) sont déclarés dans la 1re diapositive : reveal.js la masque (display:none)
+     dès qu'on s'en éloigne, et un filtre situé dans un élément masqué cesse de fonctionner (contour noir). On les place dans <body>. */
+  function hoistFilters() {
+    var f = document.querySelector('filter[id^="num-"], filter[id^="ter-o"]'), svg = f && f.ownerSVGElement;
+    if (svg && svg.parentNode !== document.body) document.body.appendChild(svg);
+  }
   function boot() {
+    hoistFilters();
     scan();
     // le DOM des animations est construit d'emblée (pour que reveal.js centre correctement les slides) ;
     // seul leur dessin est paresseux (voir tick)
