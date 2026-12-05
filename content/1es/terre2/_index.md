@@ -113,7 +113,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="citation fragment fade-up" style="font-size:.7em;max-width:860px;margin:.4em auto">
 « Si la Terre possédait le mouvement annuel, les observateurs d’une étoile proche devraient constater que sa position par rapport aux étoiles « fixes » varie au cours du temps. »
 </div>
-<p class="petit fragment fade-up">Aucun astronome n’a pu détecter ce déplacement. Galilée (<i>Dialogue</i>, 1632) répond : <span class="imp">les étoiles sont tellement lointaines</span> que l’effet est inobservable avec les instruments de l’époque.</p>
+<p class="petit fragment fade-up">Aucun astronome n’a pu détecter ce déplacement. Galilée (<i>Dialogue</i>, 1632) répond : <span class="imp">les étoiles sont tellement lointaines</span> que l’effet est inobservable<br>avec les instruments de l’époque.</p>
 
 ---
 
@@ -141,7 +141,7 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <h3>Le parsec</h3>
-<p class="petit">Distance à laquelle on voit la distance Terre-Soleil (1 ua $=1{,}496\times10^{11}$ m) sous un angle de 1″ :</p>
+<p class="petit">Distance à laquelle on voit la distance<br>Terre-Soleil (1 ua $=1{,}496\times10^{11}$ m) sous un angle de 1″ :</p>
 <div class="formule fragment fade-up" style="font-size:.85em">$1\ \text{pc}=\dfrac{1\ \text{ua}}{\tan 1''}\approx\dfrac{1{,}496\times10^{11}}{4{,}85\times10^{-6}}\approx 3{,}09\times10^{16}\ \text{m}$</div>
 <div class="formule fragment fade-up">$1\ \text{pc}\approx\dfrac{3{,}09\times10^{16}}{9{,}46\times10^{15}}\approx 3{,}26\ \text{a.l.}$</div>
 <div class="formule fragment fade-up">$d\,(\text{pc})=\dfrac{1}{p\,('')}$</div>
@@ -160,7 +160,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <tr><td>Polaire (α UMi)</td><td>0,0076″</td><td>132</td><td>430</td></tr>
 </tbody>
 </table>
-<p class="petit">Mesures du satellite Hipparcos. Première parallaxe stellaire : 61 Cygni par Bessel (1838).</p>
+<p class="petit">Mesures du satellite Hipparcos.<br>Première parallaxe stellaire : 61 Cygni par Bessel (1838).</p>
 
 {{% /section %}}
 
@@ -202,7 +202,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="fragment fade-up"><b>149 597 870 700 m</b><span>valeur fixée par définition (2012)</span></div>
 <div class="fragment fade-up"><b>8 min 19 s</b><span>durée de trajet de la lumière du Soleil</span></div>
 </div>
-<p class="petit fragment fade-up">Mesures par <span class="imp">radar</span> sur Vénus, par les sondes spatiales, après les passages de Vénus devant le Soleil (1761, 1769).</p>
+<p class="petit fragment fade-up">Mesures par <span class="imp">radar</span> sur Vénus, par les sondes spatiales,<br>après les passages de Vénus devant le Soleil (1761, 1769).</p>
 
 ---
 
