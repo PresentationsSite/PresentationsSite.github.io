@@ -48,7 +48,7 @@
    * Syntaxe : _x ou _{...} pour un indice, ^x ou ^{...} pour un exposant.
    * halo : couleur d'un contour sombre derrière le texte (lisibilité sur fond chargé).
    */
-  U.rich = function (g, str, x, y, col, size, al, w, halo) {
+  U.rich = function (g, str, x, y, col, size, al, w, halo, haloW) {
     var segs = [], re = /([_^])(\{[^}]*\}|[A-Za-z0-9λπσεδΔαβγ])|([^_^]+)/g, m;
     while ((m = re.exec(str))) {
       if (m[3] != null) segs.push([m[3], 0]);
@@ -62,7 +62,7 @@
     segs.forEach(function (sg) {
       g.font = fs(sg[1]);
       var yy = y + (sg[1] === 1 ? size * 0.22 : sg[1] === 2 ? -size * 0.38 : 0);
-      if (halo) { g.lineWidth = Math.max(3, size * 0.28); g.lineJoin = 'round'; g.strokeStyle = halo; g.strokeText(sg[0], cx, yy); }
+      if (halo) { g.lineWidth = haloW || Math.max(3, size * 0.28); g.lineJoin = 'round'; g.strokeStyle = halo; g.strokeText(sg[0], cx, yy); }
       g.fillStyle = col; g.fillText(sg[0], cx, yy); cx += sg.w;
     });
     return tot;

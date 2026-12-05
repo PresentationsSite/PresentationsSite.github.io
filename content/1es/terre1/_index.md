@@ -225,6 +225,32 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="formule fragment fade-up">$\text{méridien}=4\times 10\,000\ \text{km}$</div>
 <p class="fragment fade-up" style="font-size:.7em">Delambre et Méchain mesurent l’arc Dunkerque–Barcelone par triangulation (1792–1799). C’est pour cela que la circonférence de la Terre vaut <span class="imp">presque exactement 40 000 km</span>.</p>
 
+---
+
+<h3>Comment mesurer 1 000 km ?</h3>
+<p style="font-size:.78em">On ne peut pas dérouler une chaîne d’arpenteur de Dunkerque à Barcelone…</p>
+<div class="cartes">
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Une base</b>Une <span class="imp">seule</span> distance est mesurée directement, sur un terrain plat, avec une précision extrême.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Des angles</b>Depuis chaque extrémité, on <span class="imp">vise</span> un point éloigné : un angle se mesure à distance, très précisément.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>La loi des sinus</b>$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$ : on <span class="imp">calcule</span> tous les autres côtés.</div>
+</div>
+
+---
+
+<h3>La triangulation</h3>
+<div class="sw" data-w="triangulation" data-prevent-swipe></div>
+
+---
+
+{{< qcm
+    q=`Pourquoi mesure-t-on <b>la base</b> avec une précision extrême, alors que tout le reste est calculé à partir d’angles ?`
+    a1=`Parce que les angles sont impossibles à mesurer précisément`
+    a2=`Parce que toutes les longueurs du réseau sont proportionnelles à la base : son erreur relative se retrouve partout`
+    a3=`Parce qu’une grande distance est plus facile à mesurer qu’un angle`
+    a4=`Parce que la base est le seul côté qui compte dans le calcul du méridien`
+    bonne="2"
+    expl=`Si les angles sont exacts, un réseau de triangles est une figure de <b>forme</b> connue : seule son <b>échelle</b> reste à fixer, et c’est la base qui la donne. Une erreur de 1 / 10 000 sur la base donne une erreur de 1 / 10 000 sur tout le méridien (soit 100 m sur 1 000 km).` >}}
+
 
 {{% /section %}}
 
@@ -294,7 +320,7 @@ Un <span class="imp">grand cercle</span> est l’intersection de la sphère avec
 
 <p style="font-size:.85em">Une carte plate ne peut pas conserver à la fois…</p>
 <div class="cartes">
-<div class="fragment fade-up"><b class="t"><span class="n">∠</span>les angles</b>projection <span class="imp">conforme</span> : les formes locales sont respectées.</div>
+<div class="fragment fade-up"><b class="t"><span class="n"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-label="angle" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 18H5L15 6"/><path d="M11.5 18a5 5 0 0 0-1.6-3.6" stroke-width="2"/></svg></span>les angles</b>projection <span class="imp">conforme</span> : les formes locales sont respectées.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">▣</span>les aires</b>projection <span class="imp">équivalente</span> : les surfaces sont proportionnelles.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">↔</span>les distances</b>projection <span class="imp">équidistante</span> (au mieux depuis un point ou le long de certaines lignes).</div>
 </div>
@@ -371,3 +397,4 @@ Un <span class="imp">grand cercle</span> est l’intersection de la sphère avec
 <script src="/js/terre/geom.js"></script>
 <script src="/js/terre/preuves.js"></script>
 <script src="/js/terre/carte.js"></script>
+<script src="/js/terre/metre.js"></script>

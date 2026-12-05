@@ -67,15 +67,17 @@
         var ths = tho + Dm * a / Rd, B = P(ths, Rd);
         g.save(); g.translate(B[0], B[1]); g.rotate(ths);
         ship(g, 0, 0, 2.3, b, 1);
-        // partie cachée : sous le rayon rasant
         g.restore();
-        if (Dm > dobs) {
-          g.save(); g.beginPath();
-          g.moveTo(T[0], T[1]); g.lineTo(T[0] + dir[0] * 420, T[1] + dir[1] * 420); g.lineTo(T[0] + dir[0] * 420, Hh); g.lineTo(T[0], Hh); g.closePath(); g.clip();
-          g.translate(B[0], B[1]); g.rotate(ths);
-          g.fillStyle = 'rgba(8,14,48,.78)'; g.fillRect(-40, -40 * b, 80, 40 * b + 3);
-          g.restore();
-        }
+        // zone cachée à l'observateur : entre le rayon rasant (au-delà de l'horizon) et la surface de la mer (fixe)
+        var E2 = [T[0] + dir[0] * 1400, T[1] + dir[1] * 1400], th2 = Math.atan2(E2[0] - cx0, cy0 - E2[1]);
+        g.save(); g.beginPath(); g.moveTo(T[0], T[1]); g.lineTo(E2[0], E2[1]);
+        for (var q = 0; q <= 60; q++) { var tq = th2 + (thT - th2) * q / 60, Pq = P(tq, Rd); g.lineTo(Pq[0], Pq[1]); }
+        g.closePath();
+        var zg = g.createLinearGradient(T[0], 0, E2[0], 0); zg.addColorStop(0, 'rgba(6,10,40,.30)'); zg.addColorStop(1, 'rgba(6,10,40,.62)');
+        g.fillStyle = zg; g.fill();
+        g.setLineDash([3, 5]); g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.2; g.stroke(); g.setLineDash([]);
+        g.restore();
+        var dz = .62, Zm = P(thT + dz, Rd + .5 * Rd * (1 / Math.cos(dz) - 1)); txt(g, 'zone cachée à l’observateur', Zm[0], Zm[1] + 5, 'rgba(255,255,255,.85)', 14, 'center', 600, 'rgba(4,8,34,.6)');
         // observateur (personnage)
         g.strokeStyle = '#fff'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(F[0], F[1]); g.lineTo(E[0], E[1]); g.stroke();
         g.fillStyle = '#fff'; g.beginPath(); g.arc(E[0], E[1], 5, 0, TAU); g.fill();
@@ -146,9 +148,11 @@
         // Lune : trajectoire verticale
         var mx = 470, rm = 22, xm = (p - .5) * 2 * 112, ym = ey + xm * (22 / 28);
         g.strokeStyle = 'rgba(255,255,255,.25)'; g.setLineDash([4, 6]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(mx, ey - 110); g.lineTo(mx, ey + 110); g.stroke(); g.setLineDash([]);
-        var inSh = Math.abs(ym - ey) < sw - rm * .0;
         g.save(); g.shadowColor = 'rgba(255,255,255,.5)'; g.shadowBlur = 14;
-        g.fillStyle = Math.abs(ym - ey) + rm < sw ? '#8a3b2c' : '#d9dbe6'; g.beginPath(); g.arc(mx, ym, rm, 0, TAU); g.fill(); g.restore();
+        var lg = g.createRadialGradient(mx - 7, ym - 7, 2, mx, ym, rm); lg.addColorStop(0, '#f4f4fa'); lg.addColorStop(1, '#bfc2d2');
+        g.fillStyle = lg; g.beginPath(); g.arc(mx, ym, rm, 0, TAU); g.fill(); g.restore();
+        g.save(); g.beginPath(); g.arc(mx, ym, rm, 0, TAU); g.clip(); // la partie de la Lune dans l'ombre se teinte progressivement
+        g.fillStyle = 'rgba(122,40,24,.88)'; g.fillRect(mx - rm - 2, ey - sw, 2 * rm + 4, 2 * sw); g.restore();
         txt(g, 'Lune', mx + rm + 8, ym + 5, '#fff', 14, 'left', 600);
         // vue depuis la Terre
         var cx = 745, cy = 200, rM = 28, mxv = cx + xm, Rs = rM * 2.6;
@@ -181,9 +185,11 @@
   /* ======================================================= Aristote 3 : les étoiles changent avec la latitude */
   S.register('etoiles-lat', function (root) {
     var W = 900, Hh = 430, st = S.stage(root, W, Hh), g = st.g;
-    var lat = 49, tgt = 49, tm = 0;
+    var lat = 49, tgt = 49, tm = 1.1, play = true;
     var ctrl = UI.row(root);
     var sl = UI.slider(ctrl, { label: 'latitude', min: -90, max: 90, step: 1, value: 49, color: BLUE, fmt: function (v) { return U.fr(Math.abs(v), 0) + '° ' + (v >= 0 ? 'N' : 'S'); }, w: 3.8, oninput: function (v) { lat = tgt = v; } });
+    var rotBtn = UI.btn(ctrl, '⏸ Arrêter la rotation', function () { play = !play; rotBtn.textContent = play ? '⏸ Arrêter la rotation' : '▶ Relancer la rotation'; }, 'main');
+    var hSl = UI.slider(ctrl, { label: 'heure', min: 0, max: 24, step: .1, value: 0, color: GOLD, fmt: function (v) { return U.fr(v, 1) + ' h'; }, w: 3.4, oninput: function (v) { tm = v / 24 * TAU; if (play) { play = false; rotBtn.textContent = '▶ Relancer la rotation'; } } });
     var ctrl2 = UI.row(root);
     UI.chips(ctrl2, [
       { id: '49', label: 'Paris 49° N' }, { id: '38', label: 'Athènes 38° N' }, { id: '31', label: 'Alexandrie 31° N' }, { id: '0', label: 'Équateur' },
@@ -191,16 +197,23 @@
       value: '49', onchange: function (id) { tgt = parseFloat(id); }
     });
     var read = UI.readout(root);
-    // étoiles : [déclinaison °, ascension droite rad, magnitude, nom]
-    var stars = [[89.26, 0, 3.2, 'Polaire'], [-52.7, 1.68, 3.4, 'Canopus'], [-63.1, 3.9, 3.0, 'Croix du Sud'], [-16.7, 1.76, 3.0, 'Sirius'], [61.8, 2.9, 2.6, ''], [56, 3.3, 2.2, ''], [49.3, 3.7, 2.2, '']];
+    // constellations : étoiles [ascension droite (h), déclinaison (°)] et segments (indices)
+    var CONS = [
+      { n: 'Grande Ourse', c: '#ffd166', s: [[11.062, 61.75], [11.031, 56.38], [11.897, 53.69], [12.257, 57.03], [12.9, 55.96], [13.399, 54.93], [13.792, 49.31]], l: [[0, 1], [1, 2], [2, 3], [3, 0], [3, 4], [4, 5], [5, 6]] },
+      { n: 'Petite Ourse', c: '#7fe3ff', s: [[2.53, 89.26], [17.537, 86.59], [16.766, 82.04], [15.734, 77.79], [16.292, 75.76], [15.345, 71.83], [14.845, 74.16]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 3]] },
+      { n: 'Cassiopée', c: '#ff9ecb', s: [[0.153, 59.15], [0.675, 56.54], [0.945, 60.72], [1.43, 60.24], [1.907, 63.67]], l: [[0, 1], [1, 2], [2, 3], [3, 4]] },
+      { n: 'Orion', c: '#b69cff', s: [[5.919, 7.41], [5.419, 6.35], [5.533, -0.3], [5.604, -1.2], [5.679, -1.94], [5.796, -9.67], [5.242, -8.2]], l: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [4, 5], [2, 6], [5, 6]] },
+      { n: 'Croix du Sud', c: '#7dffb0', s: [[12.443, -63.1], [12.519, -57.11], [12.795, -59.69], [12.252, -58.75]], l: [[0, 1], [2, 3]] }
+    ];
+    var NAMED = [[6.399, -52.7, 'Canopus'], [6.752, -16.72, 'Sirius']];
     var seed = 7; function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-    for (var i = 0; i < 80; i++) stars.push([Math.asin(2 * rnd() - 1) / D2R, rnd() * TAU, 1 + rnd() * 1.4, '']);
+    var bg = []; for (var i = 0; i < 110; i++) bg.push([Math.asin(2 * rnd() - 1) / D2R, rnd() * 24, 1 + rnd() * 1.4]);
     var CX = 685, CY = 215, RS = 170, ECX = 215, ECY = 220, ER = 130;
     return {
       frame: function (t, dt) {
         if (!st.fit()) return;
         lat += (tgt - lat) * Math.min(1, dt * 6); if (Math.abs(tgt - lat) < .02) lat = tgt;
-        tm += dt * .55;
+        if (play) { tm += dt * .5; hSl.set(((tm / TAU) * 24) % 24); }
         g.clearRect(0, 0, W, Hh);
         var phi = lat * D2R;
         // ---- coupe de la Terre
@@ -237,26 +250,50 @@
           var rho = RS * (Math.PI / 2 - alt) / (Math.PI / 2);
           return [CX - rho * Math.sin(A), CY - rho * Math.cos(A), alt];
         }
-        var visib = {};
-        stars.forEach(function (s, i) {
-          var dec = s[0] * D2R, tr = [], vis = false;
-          for (var j = 0; j <= 14; j++) { var q = skyXY(dec, s[1] + tm - j * .09); tr.push(q); }
-          var cur = tr[0];
-          if (cur[2] > 0) vis = true;
-          if (s[3]) visib[s[3]] = tr.some(function (q) { return q[2] > 0; }) || skyAny(dec);
-          g.strokeStyle = 'rgba(255,255,255,' + (s[3] === 'Polaire' ? .5 : .32) + ')'; g.lineWidth = Math.max(.8, 2.2 - s[2] * .5);
-          g.beginPath(); var on = false;
-          tr.forEach(function (q) { if (q[2] > 0) { if (!on) { g.moveTo(q[0], q[1]); on = true; } else g.lineTo(q[0], q[1]); } else on = false; });
+        function pos(ra, dec, k) { return skyXY(dec * D2R, tm - ra / 24 * TAU - (k || 0) * .09); }
+        function trail(ra, dec, col, lw, n) {
+          g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); var on = false;
+          for (var j = 0; j <= n; j++) { var q = pos(ra, dec, j); if (q[2] > 0) { if (!on) { g.moveTo(q[0], q[1]); on = true; } else g.lineTo(q[0], q[1]); } else on = false; }
           g.stroke();
-          if (vis) {
-            var named = s[3] === 'Polaire' || s[3] === 'Canopus' || s[3] === 'Croix du Sud';
-            g.fillStyle = s[3] === 'Polaire' ? GOLD : (named ? '#fff' : 'rgba(255,255,255,.9)');
-            if (named) { g.shadowColor = s[3] === 'Polaire' ? GOLD : '#fff'; g.shadowBlur = 12; }
-            g.beginPath(); g.arc(cur[0], cur[1], named ? 3.6 : Math.max(1, 2.3 - s[2] * .45), 0, TAU); g.fill(); g.shadowBlur = 0;
-            if (s[3] === 'Polaire' || s[3] === 'Canopus' || s[3] === 'Croix du Sud') txt(g, s[3], cur[0] + 7, cur[1] - 6, s[3] === 'Polaire' ? GOLD : '#fff', 13, 'left', 600, 'rgba(4,6,30,.9)');
-          }
+        }
+        function skyAny(dec) { for (var j = 0; j < 24; j++) if (skyXY(dec * D2R, j / 24 * TAU)[2] > 0) return true; return false; }
+        function skyAll(dec) { for (var j = 0; j < 24; j++) if (skyXY(dec * D2R, j / 24 * TAU)[2] <= 0) return false; return true; }
+        // étoiles de fond
+        bg.forEach(function (b) {
+          trail(b[1], b[0], 'rgba(255,255,255,.13)', .8, 12);
+          var q = pos(b[1], b[0], 0); if (q[2] > 0) { g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.arc(q[0], q[1], Math.max(.9, 2.1 - b[2] * .42), 0, TAU); g.fill(); }
         });
-        function skyAny(dec) { for (var j = 0; j < 24; j++) if (skyXY(dec, j / 24 * TAU)[2] > 0) return true; return false; }
+        // étoiles nommées
+        var visib = {};
+        NAMED.forEach(function (s) {
+          visib[s[2]] = skyAny(s[1]);
+          trail(s[0], s[1], 'rgba(255,255,255,.22)', 1, 12);
+          var q = pos(s[0], s[1], 0);
+          if (q[2] > 0) { g.fillStyle = '#fff'; g.shadowColor = '#fff'; g.shadowBlur = 12; g.beginPath(); g.arc(q[0], q[1], 3.4, 0, TAU); g.fill(); g.shadowBlur = 0; txt(g, s[2], q[0] + 7, q[1] - 6, '#fff', 12, 'left', 600, 'rgba(4,6,30,.9)'); }
+        });
+        // constellations
+        CONS.forEach(function (c) {
+          var P = c.s.map(function (s) { return pos(s[0], s[1], 0); });
+          visib[c.n] = c.s.some(function (s) { return skyAny(s[1]); });
+          visib[c.n + '!'] = c.s.every(function (s) { return skyAll(s[1]); });
+          g.strokeStyle = c.c; g.globalAlpha = .75; g.lineWidth = 1.8; g.lineJoin = 'round';
+          c.l.forEach(function (e) { var p = P[e[0]], q = P[e[1]]; if (p[2] > 0 && q[2] > 0) { g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); } });
+          g.globalAlpha = 1;
+          var sx = 0, sy = 0, k = 0;
+          P.forEach(function (p, i) {
+            if (p[2] <= 0) return;
+            sx += p[0]; sy += p[1]; k++;
+            var big = (c.n === 'Petite Ourse' && i === 0);
+            g.fillStyle = big ? GOLD : '#fff'; g.shadowColor = c.c; g.shadowBlur = 10; g.beginPath(); g.arc(p[0], p[1], big ? 3.8 : 2.9, 0, TAU); g.fill(); g.shadowBlur = 0;
+            if (big) txt(g, 'Polaire', p[0] + 7, p[1] - 6, GOLD, 12, 'left', 700, 'rgba(4,6,30,.9)');
+          });
+          if (k >= Math.ceil(c.s.length / 2)) txt(g, c.n, sx / k, sy / k + (c.n === 'Petite Ourse' ? -34 : 34), c.c, 12, 'center', 700, 'rgba(4,6,30,.85)');
+        });
+        // pointeurs de la Grande Ourse vers la Polaire (pointillés)
+        (function () {
+          var m = pos(CONS[0].s[1][0], CONS[0].s[1][1], 0), d = pos(CONS[0].s[0][0], CONS[0].s[0][1], 0), p = pos(CONS[1].s[0][0], CONS[1].s[0][1], 0);
+          if (m[2] > 0 && d[2] > 0 && p[2] > 0) { g.save(); g.setLineDash([3, 5]); g.strokeStyle = 'rgba(255,209,102,.6)'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(m[0], m[1]); g.lineTo(p[0], p[1]); g.stroke(); g.restore(); }
+        })();
         // pôle céleste nord / sud
         function pole(dec, lab) { var q = skyXY(dec, 0); if (q[2] > 0) { g.strokeStyle = ROSE; g.lineWidth = 1.5; g.beginPath(); g.moveTo(q[0] - 7, q[1]); g.lineTo(q[0] + 7, q[1]); g.moveTo(q[0], q[1] - 7); g.lineTo(q[0], q[1] + 7); g.stroke(); if (lab) txt(g, lab, q[0] + 10, q[1] + 16, ROSE, 12, 'left', 600, 'rgba(4,6,30,.9)'); } }
         pole(Math.PI / 2, 'pôle nord céleste'); pole(-Math.PI / 2, 'pôle sud céleste');
@@ -264,8 +301,8 @@
         g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 2; g.beginPath(); g.arc(CX, CY, RS, 0, TAU); g.stroke();
         txt(g, 'N', CX, CY - RS - 8, '#fff', 15, 'center', 700); txt(g, 'S', CX, CY + RS + 20, '#fff', 15, 'center', 700);
         txt(g, 'E', CX - RS - 14, CY + 5, '#fff', 15, 'center', 700); txt(g, 'O', CX + RS + 14, CY + 5, '#fff', 15, 'center', 700);
-        var can = visib['Canopus'], cru = visib['Croix du Sud'];
-        read.innerHTML = 'La hauteur de l’étoile polaire au-dessus de l’horizon vaut <b>la latitude</b> (' + U.fr(Math.abs(lat), 0) + '°' + (lat < 0 ? ', mais elle est alors <b>sous</b> l’horizon' : '') + '). Canopus : <b>' + (can ? 'visible' : 'jamais visible') + '</b> · Croix du Sud : <b>' + (cru ? 'visible' : 'jamais visible') + '</b>.';
+        function etat(n) { return visib[n + '!'] ? 'toujours visible' : (visib[n] ? 'visible une partie de la nuit' : 'jamais visible'); }
+        read.innerHTML = 'La hauteur de l’étoile polaire vaut <b>la latitude</b> (' + U.fr(Math.abs(lat), 0) + '°' + (lat < 0 ? ', mais elle est alors <b>sous</b> l’horizon' : '') + '). Grande Ourse : <b>' + etat('Grande Ourse') + '</b> · Orion : <b>' + (visib['Orion'] ? 'visible' : 'jamais visible') + '</b> · Croix du Sud : <b>' + (visib['Croix du Sud'] ? 'visible' : 'jamais visible') + '</b>.';
       }
     };
   });
@@ -333,34 +370,85 @@
   });
 
   /* ======================================================= Ératosthène */
-  function inset(g, x, y, w, h, alpha, tag) {
-    g.save(); panel(g, x, y, w, h, 18); g.clip();
-    var sk = g.createLinearGradient(0, y, 0, y + h); sk.addColorStop(0, '#16285e'); sk.addColorStop(1, '#3a68b8'); g.fillStyle = sk; g.fillRect(x, y, w, h);
-    var gy = y + h - 50, bx = x + w * .62, H = 170, al = alpha * D2R;
-    g.fillStyle = '#7a5c3a'; g.fillRect(x, gy, w, 50);
-    g.strokeStyle = 'rgba(255,255,255,.25)'; g.setLineDash([5, 5]); g.lineWidth = 1.2; g.beginPath(); g.moveTo(bx, gy - H - 40); g.lineTo(bx, gy); g.stroke(); g.setLineDash([]);
-    // rayon (vient de la droite, en haut) et ombre (à gauche)
-    var sx = bx + Math.tan(al) * 230 + 0, sy = gy - H - 0;
-    var rx = bx + Math.sin(al) * 260, ry = gy - H - Math.cos(al) * 260;
-    g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(rx, ry); g.lineTo(bx, gy - H); g.stroke();
-    g.strokeStyle = 'rgba(255,210,100,.45)'; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(bx, gy - H); g.lineTo(bx - Math.tan(al) * H, gy); g.stroke(); g.setLineDash([]);
-    arrow(g, rx, ry, rx + (bx - rx) * .55, ry + (gy - H - ry) * .55, GOLD, 3, 11);
-    g.strokeStyle = '#e9d5b0'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx, gy); g.lineTo(bx, gy - H); g.stroke();
-    g.strokeStyle = '#2a1d10'; g.lineWidth = 6; g.beginPath(); g.moveTo(bx, gy + 1); g.lineTo(bx - Math.tan(al) * H, gy + 1); g.stroke();
-    g.strokeStyle = ROSE; g.lineWidth = 2.5; g.beginPath(); g.arc(bx, gy - H, 52, -Math.PI / 2, -Math.PI / 2 + al); g.stroke();
-    txt(g, 'α', bx + 26, gy - H - 44 + (al > .2 ? 0 : 0), ROSE, 20, 'left', 700);
-    txt(g, 'ombre', bx - Math.tan(al) * H / 2, gy + 24, '#fff', 13, 'center', 600);
-    txt(g, 'gnomon', bx + 12, gy - H / 2, '#fff', 13, 'left', 600);
-    txt(g, tag, x + w / 2, y + 26, MUT, 14, 'center', 600);
+  function tw(g, s, size, wt) { g.font = (wt || 600) + ' ' + size + 'px Outfit, sans-serif'; return g.measureText(s).width; }
+  /** étiquette dans une pastille sombre ; y = centre vertical */
+  function pill(g, s, x, y, col, size, al, wt) {
+    size = size || 14; var w = tw(g, s, size, wt || 600) + 18, h = size + 11, x0 = al === 'center' ? x - w / 2 : al === 'right' ? x - w : x;
+    g.save(); g.fillStyle = 'rgba(8,12,40,.74)'; g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1; g.beginPath(); g.roundRect(x0, y - h / 2, w, h, h / 2); g.fill(); g.stroke(); g.restore();
+    txt(g, s, x0 + 9, y + size * .35, col || '#fff', size, 'left', wt || 600);
+  }
+  /** étiquette d'angle centrée sur la bissectrice de l'arc (contour blanc léger) */
+  function angLabel(g, s, cx, cy, r, a, col, size) {
+    size = size || 21; var x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+    txt(g, s, x, y + size * .36, col || ROSE, size, 'center', 700, 'rgba(255,255,255,.92)', 2.6);
+  }
+  function glowLine(g, x0, y0, x1, y1, col, lw, glow) {
+    g.save(); g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.shadowColor = col; g.shadowBlur = glow || 10; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.restore();
+  }
+  function stick(g, x, y, ang, len, w) { // bâton planté en (x, y), orienté vers ang (canvas) ; contour sombre puis couleur bois clair
+    var ex = x + len * Math.cos(ang), ey = y + len * Math.sin(ang);
+    g.save(); g.lineCap = 'round';
+    g.strokeStyle = 'rgba(30,18,6,.75)'; g.lineWidth = (w || 5) + 3; g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
+    g.strokeStyle = '#f6e8c6'; g.lineWidth = w || 5; g.beginPath(); g.moveTo(x, y); g.lineTo(ex, ey); g.stroke();
     g.restore();
-    g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.5; panel(g, x, y, w, h, 18); g.stroke();
+  }
+  function pin(g, x, y) { g.save(); g.fillStyle = '#fff'; g.shadowColor = '#fff'; g.shadowBlur = 10; g.beginPath(); g.arc(x, y, 4.2, 0, TAU); g.fill(); g.restore(); }
+  var starsBg = []; (function () { var sd = 11; function r() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; } for (var i = 0; i < 70; i++) starsBg.push([r(), r(), .5 + r() * 1.1, .3 + r() * .6]); })();
+  function space(g, x, y, w, h) {
+    var bg = g.createLinearGradient(0, y, 0, y + h); bg.addColorStop(0, '#060a22'); bg.addColorStop(1, '#0c1440');
+    g.fillStyle = bg; g.beginPath(); g.roundRect(x, y, w, h, 18); g.fill();
+    g.save(); g.beginPath(); g.roundRect(x, y, w, h, 18); g.clip();
+    starsBg.forEach(function (s) { g.fillStyle = 'rgba(255,255,255,' + s[3] * .7 + ')'; g.beginPath(); g.arc(x + s[0] * w, y + s[1] * h, s[2], 0, TAU); g.fill(); });
+    g.restore();
+  }
+  function earthDisk(g, cx, cy, R, flat) {
+    var gr = g.createRadialGradient(cx + R * .45, cy - R * .15, R * .08, cx, cy, R * 1.04);
+    gr.addColorStop(0, '#86d4ff'); gr.addColorStop(.35, '#3592e6'); gr.addColorStop(.8, '#134aa4'); gr.addColorStop(1, '#0a2260');
+    g.save(); g.shadowColor = 'rgba(110,200,255,.55)'; g.shadowBlur = 26; g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); g.restore();
+    g.save(); g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.clip();
+    var nt = g.createLinearGradient(cx - R, 0, cx + R * .2, 0); nt.addColorStop(0, 'rgba(0,4,30,.5)'); nt.addColorStop(1, 'rgba(0,4,30,0)'); g.fillStyle = nt; g.fillRect(cx - R, cy - R, 2 * R, 2 * R);
+    g.restore();
+    g.strokeStyle = 'rgba(170,230,255,.85)'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
+  }
+
+  /** zoom sur Alexandrie : bâton vertical, rayon incliné de α par rapport à la verticale, ombre */
+  function inset(g, x, y, w, h, alpha, tag) {
+    var al = alpha * D2R;
+    g.save(); g.beginPath(); g.roundRect(x, y, w, h, 18); g.clip();
+    var sk = g.createLinearGradient(0, y, 0, y + h); sk.addColorStop(0, '#12235f'); sk.addColorStop(.62, '#3d73c4'); sk.addColorStop(1, '#f0b36b'); g.fillStyle = sk; g.fillRect(x, y, w, h);
+    var gy = y + h - 64, bx = x + w * .62, Hg = 150, ty = gy - Hg;
+    // phare d'Alexandrie en silhouette
+    g.fillStyle = 'rgba(20,34,80,.5)'; g.beginPath(); g.moveTo(x + 22, gy); g.lineTo(x + 30, gy - 70); g.lineTo(x + 38, gy - 70); g.lineTo(x + 44, gy); g.closePath(); g.fill();
+    g.fillRect(x + 28, gy - 98, 12, 28); g.beginPath(); g.moveTo(x + 27, gy - 98); g.lineTo(x + 34, gy - 118); g.lineTo(x + 41, gy - 98); g.closePath(); g.fill();
+    // sol
+    var gg = g.createLinearGradient(0, gy, 0, y + h); gg.addColorStop(0, '#d2ad72'); gg.addColorStop(1, '#6f522f'); g.fillStyle = gg; g.fillRect(x, gy, w, y + h - gy);
+    g.strokeStyle = 'rgba(255,240,200,.55)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, gy); g.lineTo(x + w, gy); g.stroke();
+    // prolongement vertical du bâton (pointillés)
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.setLineDash([5, 6]); g.lineWidth = 1.4; g.beginPath(); g.moveTo(bx, ty); g.lineTo(bx, ty - 128); g.stroke(); g.setLineDash([]);
+    // rayon du Soleil : arrive du haut à droite, passe par le sommet du bâton, atteint le sol (bout de l'ombre)
+    var sx0 = bx + Math.sin(al) * 270, sy0 = ty - Math.cos(al) * 270, ex = bx - Math.tan(al) * Hg;
+    glowLine(g, sx0, sy0, bx, ty, GOLD, 3.2, 12);
+    g.save(); g.strokeStyle = 'rgba(255,214,120,.7)'; g.lineWidth = 2.2; g.setLineDash([6, 6]); g.beginPath(); g.moveTo(bx, ty); g.lineTo(ex, gy); g.stroke(); g.restore();
+    arrow(g, sx0 - (sx0 - bx) * .18 + 0, sy0 + (ty - sy0) * .18, sx0 + (bx - sx0) * .5, sy0 + (ty - sy0) * .5, GOLD, 3.2, 12);
+    // ombre
+    g.strokeStyle = 'rgba(30,16,4,.8)'; g.lineWidth = 7; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx, gy + 1); g.lineTo(ex, gy + 1); g.stroke();
+    stick(g, bx, gy, -Math.PI / 2, Hg, 7);
+    // angle α entre le prolongement vertical et le rayon
+    var ra = 84; g.strokeStyle = ROSE; g.lineWidth = 3; g.beginPath(); g.arc(bx, ty, ra, -Math.PI / 2, -Math.PI / 2 + al); g.stroke();
+    angLabel(g, 'α', bx, ty, ra + 20, -Math.PI / 2 + al / 2, ROSE, 22);
+    pill(g, 'gnomon', bx + 14, gy - Hg * .45, '#fff', 13, 'left');
+    pill(g, 'ombre', (bx + ex) / 2, gy + 30, '#fff', 13, 'center');
+    pill(g, 'rayon du Soleil', bx - 10, ty - 120, GOLD, 12, 'right');
+    pill(g, tag, x + 12, y + 24, 'rgba(255,255,255,.9)', 12, 'left', 600);
+    g.restore();
+    g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.5; g.beginPath(); g.roundRect(x, y, w, h, 18); g.stroke();
   }
 
   S.register('erato', function (root) {
     var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g;
     var step = 1, alpha = 7.2, STADE = 0.1575, DIST = 5000;
     var ctrl = UI.row(root);
-    var chips = UI.chips(ctrl, [{ id: '1', label: '① Observations' }, { id: '2', label: '② Soleil très lointain' }, { id: '3', label: '③ L’angle au centre' }, { id: '4', label: '④ Le tour de la Terre' }], { value: '1', onchange: function (id) { step = +id; } });
+    UI.chips(ctrl, [{ id: '1', label: '① Observations' }, { id: '2', label: '② Soleil très lointain' }, { id: '3', label: '③ L’angle au centre' }, { id: '4', label: '④ Le tour de la Terre' }], { value: '1', onchange: function (id) { step = +id; } });
     var ctrl2 = UI.row(root);
     UI.slider(ctrl2, { label: 'angle de l’ombre α', min: 1, max: 40, step: .1, value: 7.2, color: ROSE, fmt: function (v) { return U.fr(v, 1) + '°'; }, w: 3.6, oninput: function (v) { alpha = v; } });
     var read = UI.readout(root);
@@ -368,75 +456,73 @@
       frame: function (t) {
         if (!st.fit()) return;
         g.clearRect(0, 0, W, Hh);
-        var cx = 320, cy = 255, R = 175, al = alpha * D2R;
-        g.fillStyle = 'rgba(6,10,36,.55)'; panel(g, 0, 0, 600, Hh, 18); g.fill();
+        var cx = 270, cy = 236, R = 166, al = alpha * D2R, L = 38, PW = 600;
         var n = 360 / alpha;
-        // rayons du Soleil (tombent de la droite : parallèles)
-        var sy = [], i2;
-        for (i2 = -4; i2 <= 4; i2++) sy.push(cx + i2 * 62);
-        var pulse = (t * 30) % 22;
-        // le Soleil est à droite : rayons horizontaux ; Syène à droite (zénith), Alexandrie plus haut
-        g.strokeStyle = 'rgba(255,209,102,.8)'; g.lineWidth = 2.4; g.setLineDash([9, 7]); g.lineDashOffset = -pulse;
-        var ys = [];
-        for (i2 = -4; i2 <= 4; i2++) ys.push(cy + i2 * 36);
-        var Sy = [cx + R, cy], Al = [cx + R * Math.cos(al), cy - R * Math.sin(al)];
-        ys.forEach(function (yy) {
-          var dy = yy - cy; if (Math.abs(dy) > R - 1) { g.beginPath(); g.moveTo(W, yy); g.lineTo(cx + R + 30, yy); g.stroke(); return; }
-          g.beginPath(); g.moveTo(596, yy); g.lineTo(cx + Math.sqrt(R * R - dy * dy), yy); g.stroke();
-        });
+        space(g, 0, 0, PW, Hh);
+        g.save(); g.beginPath(); g.roundRect(0, 0, PW, Hh, 18); g.clip();
+        // Soleil (très loin, à droite) : halo
+        var sg = g.createRadialGradient(PW + 30, cy, 4, PW + 30, cy, 190); sg.addColorStop(0, 'rgba(255,230,150,.95)'); sg.addColorStop(.25, 'rgba(255,190,80,.45)'); sg.addColorStop(1, 'rgba(255,160,40,0)');
+        g.fillStyle = sg; g.fillRect(PW - 200, 0, 200, Hh);
+        // rayons parallèles (tirets qui défilent régulièrement)
+        var Sy = [cx + R, cy], Al = [cx + R * Math.cos(al), cy - R * Math.sin(al)], tipY = Al[1] - L * Math.sin(al);
+        var P1 = 18, off = -((t * 42) % P1);
+        g.setLineDash([10, 8]); g.lineDashOffset = off; g.lineWidth = 1.8; g.lineCap = 'butt';
+        for (var k = -6; k <= 6; k++) {
+          var yy = cy + k * 34; if (Math.abs(yy - cy) < 14 || Math.abs(yy - tipY) < 12) continue;
+          var dx = Math.abs(yy - cy), xe = dx < R ? cx + Math.sqrt(R * R - dx * dx) : 24;
+          g.strokeStyle = dx < R ? 'rgba(255,214,120,.62)' : 'rgba(255,214,120,.3)';
+          g.beginPath(); g.moveTo(PW - 6, yy); g.lineTo(xe, yy); g.stroke();
+        }
         g.setLineDash([]); g.lineDashOffset = 0;
-        arrow(g, 560, cy - 5, 520, cy - 5, GOLD, 3, 11);
-        txt(g, 'Soleil, très loin →', 590, 30, GOLD, 15, 'right', 700);
         // Terre
-        var gr = g.createRadialGradient(cx - 40, cy - 50, 20, cx, cy, R); gr.addColorStop(0, '#59b1f2'); gr.addColorStop(1, '#14449a');
-        g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill();
-        g.strokeStyle = 'rgba(160,225,255,.9)'; g.lineWidth = 2.2; g.stroke();
-        // secteurs (étape 4)
+        earthDisk(g, cx, cy, R);
+        // secteurs identiques : le premier est exactement entre les deux rayons (Syène → Alexandrie)
         if (step >= 4) {
           var m = Math.ceil(n);
           for (var i = 0; i < m; i++) {
-            var a0 = -Math.PI / 2 - i * al, a1 = Math.max(-Math.PI / 2 - (i + 1) * al, -Math.PI / 2 - TAU);
-            g.fillStyle = i % 2 ? 'rgba(92,200,255,.16)' : 'rgba(255,209,102,.22)';
+            var a0 = -i * al, a1 = Math.max(-(i + 1) * al, -TAU);
+            g.fillStyle = i === 0 ? 'rgba(255,209,102,.55)' : (i % 2 ? 'rgba(92,200,255,.17)' : 'rgba(255,209,102,.2)');
             g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R, a1, a0); g.closePath(); g.fill();
           }
-          g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1;
-          for (i = 0; i < m; i++) { var aa = -Math.PI / 2 - i * al; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + R * Math.cos(aa), cy + R * Math.sin(aa)); g.stroke(); }
+          g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1;
+          for (i = 0; i < m; i++) { var aa = -i * al; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + R * Math.cos(aa), cy + R * Math.sin(aa)); g.stroke(); }
+          g.save(); g.shadowColor = GOLD; g.shadowBlur = 14; g.strokeStyle = GOLD; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy, R, -al, 0); g.stroke(); g.restore();
         }
-        if (step === 4) { g.save(); g.shadowColor = GOLD; g.shadowBlur = 12; g.strokeStyle = GOLD; g.lineWidth = 3.5; g.beginPath(); g.arc(cx, cy, R, -al, 0); g.stroke(); g.restore(); }
-        // rayons radiaux (étapes ≥ 2)
+        // rayons du Soleil qui touchent les gnomons (alignés avec les bâtons)
+        var tipS = Sy[0] + L;
+        glowLine(g, PW - 6, cy, Sy[0], cy, GOLD, 3, 10);
+        glowLine(g, PW - 6, tipY, Math.sqrt(Math.max(0, R * R - Math.pow(cy - tipY, 2))) + cx, tipY, GOLD, 3, 10);
+        arrow(g, tipS + 58, cy, tipS + 10, cy, GOLD, 3.4, 12);
+        arrow(g, Al[0] + L * Math.cos(al) + 58, tipY, Al[0] + L * Math.cos(al) + 10, tipY, GOLD, 3.4, 12);
+        // rayons radiaux (étapes ≥ 2) : les verticales des deux villes se coupent au centre
         if (step >= 2) {
-          g.strokeStyle = 'rgba(255,255,255,.7)'; g.setLineDash([5, 5]); g.lineWidth = 1.6;
-          g.beginPath(); g.moveTo(cx, cy); g.lineTo(Sy[0] + 38, Sy[1]); g.moveTo(cx, cy); g.lineTo(cx + (R + 38) * Math.cos(al), cy - (R + 38) * Math.sin(al)); g.stroke(); g.setLineDash([]);
+          g.strokeStyle = 'rgba(255,255,255,.75)'; g.setLineDash([6, 5]); g.lineWidth = 1.6;
+          g.beginPath(); g.moveTo(cx, cy); g.lineTo(Sy[0] + L + 14, cy); g.moveTo(cx, cy); g.lineTo(cx + (R + L + 14) * Math.cos(al), cy - (R + L + 14) * Math.sin(al)); g.stroke(); g.setLineDash([]);
+          pin(g, cx, cy); pill(g, 'centre O', cx - 12, cy + 24, '#fff', 12, 'right');
         }
-        // villes + gnomons
-        function city(P, ang, name, shadow) {
-          g.save(); g.translate(P[0], P[1]); g.rotate(-ang);
-          g.strokeStyle = '#f3e6c4'; g.lineWidth = 5; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, 0); g.lineTo(28, 0); g.stroke();
-          g.restore();
-          g.fillStyle = '#fff'; g.shadowColor = '#fff'; g.shadowBlur = 10; g.beginPath(); g.arc(P[0], P[1], 4.5, 0, TAU); g.fill(); g.shadowBlur = 0;
-        }
-        city(Sy, 0, 'Syène'); city(Al, al, 'Alexandrie');
-        // rayons qui touchent les gnomons
-        // étiquettes avec traits de rappel (les deux villes sont proches)
-        g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.2;
-        g.beginPath(); g.moveTo(Sy[0] + 6, Sy[1] + 4); g.lineTo(Sy[0] + 44, Sy[1] + 40); g.moveTo(Al[0] + 6, Al[1] - 4); g.lineTo(Al[0] + 44, Al[1] - 46); g.stroke();
-        txt(g, 'Syène', Sy[0] + 48, Sy[1] + 50, '#fff', 15, 'left', 700, 'rgba(4,6,20,.9)'); txt(g, 'pas d’ombre', Sy[0] + 48, Sy[1] + 68, MINT, 13, 'left', 600, 'rgba(4,6,20,.9)');
-        txt(g, 'Alexandrie', Al[0] + 48, Al[1] - 52, '#fff', 15, 'left', 700, 'rgba(4,6,20,.9)'); txt(g, 'ombre', Al[0] + 48, Al[1] - 36, ROSE, 13, 'left', 600, 'rgba(4,6,20,.9)');
+        // gnomons (dans le prolongement des rayons de la Terre)
+        stick(g, Sy[0], Sy[1], 0, L, 5.5); stick(g, Al[0], Al[1], -al, L, 5.5); pin(g, Sy[0], Sy[1]); pin(g, Al[0], Al[1]);
+        // étiquettes avec traits de rappel
+        g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.2; g.beginPath();
+        g.moveTo(Sy[0] + 2, Sy[1] + 8); g.lineTo(Sy[0] + 34, Sy[1] + 52); g.moveTo(Al[0] + 2, Al[1] - 8 - 6); g.lineTo(Al[0] + 36, Al[1] - 62); g.stroke();
+        pill(g, 'Syène', Sy[0] + 36, Sy[1] + 62, '#fff', 14, 'left', 700); pill(g, 'pas d’ombre', Sy[0] + 36, Sy[1] + 90, MINT, 12, 'left');
+        pill(g, 'Alexandrie', Al[0] + 38, Al[1] - 72, '#fff', 14, 'left', 700); pill(g, 'ombre', Al[0] + 38, Al[1] - 100, ROSE, 12, 'left');
         // angle au centre (étapes ≥ 3)
         if (step >= 3) {
-          g.strokeStyle = ROSE; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, 52, -al, 0); g.stroke();
-          txt(g, 'α', cx + 70, cy - 8, ROSE, 20, 'left', 700, 'rgba(4,6,20,.9)');
+          var rr = 104; g.strokeStyle = ROSE; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, rr, -al, 0); g.stroke();
+          angLabel(g, 'α', cx, cy, rr + 20, -al / 2, ROSE, 22);
         }
         if (step >= 4) {
-          txt(g, 'arc Syène–Alexandrie = 5 000 stades', cx - 10, cy - R - 12, GOLD, 15, 'center', 700, 'rgba(4,6,20,.9)');
-          txt(g, U.fr(n, 1) + ' arcs identiques', cx - 60, cy + 6, '#fff', 17, 'center', 700, 'rgba(4,6,20,.7)');
+          pill(g, 'arc Syène–Alexandrie = 5 000 stades', cx + R * .55, cy - R - 8, GOLD, 14, 'center', 700);
+          pill(g, U.fr(n, 1) + ' arcs identiques', cx - 50, cy + 60, '#fff', 16, 'center', 700);
         }
-        // zoom sur Alexandrie
+        txt(g, 'Soleil, très loin →', PW - 14, 32, GOLD, 15, 'right', 700);
+        g.restore();
         inset(g, 625, 10, 265, 420, alpha, 'Alexandrie, vue de près');
         var C = n * DIST * STADE, Rm = C / TAU;
         var msg = ['À midi, au solstice d’été : <b>aucune ombre à Syène</b> (le Soleil est au zénith), mais <b>une ombre à Alexandrie</b>, située à ' + U.fr(DIST, 0) + ' stades au nord. L’ombre correspond à un angle de <b>' + U.fr(alpha, 1) + '°</b>.',
           'Le Soleil est si éloigné que ses rayons arrivent <b>parallèles</b> sur la Terre. Les deux verticales (rayons de la Terre) ne le sont pas.',
-          'Angles alternes-internes : l’angle entre le gnomon et le rayon à Alexandrie est égal à l’<b>angle au centre de la Terre</b> entre les deux villes : <b>α = ' + U.fr(alpha, 1) + '°</b>.',
+          'Angles correspondants : l’angle entre le gnomon et le rayon à Alexandrie est égal à l’<b>angle au centre de la Terre</b> entre les deux villes : <b>α = ' + U.fr(alpha, 1) + '°</b>.',
           'Il y a ' + U.fr(n, 1) + ' fois α dans 360° : la circonférence vaut ' + U.fr(n, 1) + ' × 5 000 stades = <b>' + U.fr(n * DIST, 0) + ' stades</b> ≈ <b>' + U.fr(C, 0) + ' km</b> (1 stade ≈ 157,5 m) ; soit un rayon de <b>' + U.fr(Rm, 0) + ' km</b>.'][step - 1];
         read.innerHTML = msg;
       }
@@ -452,57 +538,86 @@
       value: 'sphere', onchange: function (id) { mode = id; }
     });
     var ctrl2 = UI.row(root);
-    UI.slider(ctrl2, { label: 'angle de l’ombre α', min: 3, max: 20, step: .1, value: 7.2, color: GOLD, fmt: function (v) { return U.fr(v, 1) + '°'; }, w: 3.6, oninput: function (v) { alpha = v; } });
+    UI.slider(ctrl2, { label: 'angle de l’ombre α', min: 6, max: 20, step: .1, value: 7.2, color: GOLD, fmt: function (v) { return U.fr(v, 1) + '°'; }, w: 3.6, oninput: function (v) { alpha = v; } });
     var read = UI.readout(root);
-    var SC = 25, DKM = 5000 * 0.1575; // 25 km par pixel ; distance Syène–Alexandrie
+    var SC = 40, DKM = 5000 * 0.1575, PW = 600; // 40 km par pixel ; distance Syène–Alexandrie
     return {
       frame: function (t, dt) {
         if (!st.fit()) return;
         var target = mode === 'plate' ? 1 : 0; mix += (target - mix) * Math.min(1, dt * 5);
         g.clearRect(0, 0, W, Hh);
-        var al = alpha * D2R, yg = 345, sx = 340;
-        g.fillStyle = 'rgba(6,10,36,.55)'; panel(g, 0, 0, 600, Hh, 18); g.fill();
-        function sticks(Pa, tiltA, Ps) {
-          [[Ps, 0], [Pa, tiltA]].forEach(function (c) {
-            g.save(); g.translate(c[0][0], c[0][1]); g.rotate(-c[1]); g.strokeStyle = '#f3e6c4'; g.lineWidth = 4.5; g.lineCap = 'round';
-            g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -26); g.stroke(); g.restore();
-            g.fillStyle = '#fff'; g.beginPath(); g.arc(c[0][0], c[0][1], 3.6, 0, TAU); g.fill();
-          });
-        }
-        var Rpx = RT / SC, cyS = yg + Rpx;
-        // ---- modèle sphérique
+        var al = alpha * D2R, yg = 262, sx = 330, Rpx = RT / SC, cyS = yg + Rpx, dpx = DKM / SC;
+        space(g, 0, 0, PW, Hh);
+        g.save(); g.beginPath(); g.roundRect(0, 0, PW, Hh, 18); g.clip();
+        var P1 = 16, off = -((t * 36) % P1);
+        // ---------------- modèle sphérique
         if (1 - mix > .01) {
           g.save(); g.globalAlpha = 1 - mix;
-          for (var k = -4; k <= 4; k++) { var xx = sx + k * 55; var yy = cyS - Math.sqrt(Math.max(0, Rpx * Rpx - (xx - sx) * (xx - sx))); if (xx > 30 && xx < 570) arrow(g, xx, 20, xx, Math.min(yy - 6, 150), 'rgba(255,209,102,.75)', 2, 9); }
-          txt(g, 'rayons parallèles : Soleil très lointain (150 millions de km)', 300, 18, GOLD, 14, 'center', 600);
-          var gr = g.createLinearGradient(0, yg, 0, Hh); gr.addColorStop(0, '#2b86d6'); gr.addColorStop(1, '#0b2c6b');
-          g.beginPath(); g.arc(sx, cyS, Rpx, 0, TAU); g.fillStyle = gr; g.fill(); g.strokeStyle = 'rgba(160,225,255,.9)'; g.lineWidth = 2.2; g.stroke();
-          var Sy = [sx, yg], Al = [sx - Rpx * Math.sin(al), cyS - Rpx * Math.cos(al)];
-          sticks(Al, -al, Sy);
-          g.strokeStyle = 'rgba(255,255,255,.6)'; g.setLineDash([5, 5]); g.lineWidth = 1.4; g.beginPath(); g.moveTo(sx, cyS); g.lineTo(Sy[0], Sy[1] - 40); g.moveTo(sx, cyS); g.lineTo(sx - (Rpx + 40) * Math.sin(al), cyS - (Rpx + 40) * Math.cos(al)); g.stroke(); g.setLineDash([]);
-          txt(g, 'Syène', Sy[0] + 18, Sy[1] - 22, '#fff', 14, 'left', 700, 'rgba(4,6,20,.9)'); txt(g, 'Alexandrie', Al[0] - 14, Al[1] - 34, '#fff', 14, 'right', 700, 'rgba(4,6,20,.9)');
-          g.strokeStyle = ROSE; g.lineWidth = 2.5; g.beginPath(); g.arc(sx, cyS, 120, -Math.PI / 2 - al, -Math.PI / 2); g.stroke(); txt(g, 'α', sx - 14, cyS - 126, ROSE, 20, 'right', 700, 'rgba(4,6,20,.9)');
+          var Sy = [sx, yg], Al = [sx - Rpx * Math.sin(al), cyS - Rpx * Math.cos(al)], L = 30;
+          var tipAx = Al[0] - L * Math.sin(al), tipAy = Al[1] - L * Math.cos(al);
+          // rayons parallèles (verticaux)
+          g.setLineDash([9, 7]); g.lineDashOffset = off; g.lineWidth = 1.7;
+          for (var k = -5; k <= 5; k++) {
+            var xx = sx - 30 + k * 52; if (Math.abs(xx - sx) < 12 || Math.abs(xx - tipAx) < 12) continue;
+            var yy = Math.abs(xx - sx) < Rpx ? cyS - Math.sqrt(Rpx * Rpx - (xx - sx) * (xx - sx)) : 150;
+            g.strokeStyle = 'rgba(255,214,120,.55)'; g.beginPath(); g.moveTo(xx, 8); g.lineTo(xx, Math.min(yy, 190)); g.stroke();
+          }
+          g.setLineDash([]); g.lineDashOffset = 0;
+          pill(g, 'rayons parallèles : Soleil très lointain (150 millions de km)', PW / 2, 24, GOLD, 13, 'center');
+          earthDisk(g, sx, cyS, Rpx);
+          // rayons du Soleil qui touchent les bâtons
+          glowLine(g, Sy[0], 40, Sy[0], Sy[1] - L, GOLD, 3, 10); glowLine(g, tipAx, 40, tipAx, tipAy, GOLD, 3, 10);
+          arrow(g, Sy[0], 62, Sy[0], 100, GOLD, 3, 11); arrow(g, tipAx, 62, tipAx, 100, GOLD, 3, 11);
+          // verticales (rayons de la Terre) jusqu'au centre
+          g.strokeStyle = 'rgba(255,255,255,.7)'; g.setLineDash([6, 5]); g.lineWidth = 1.5;
+          g.beginPath(); g.moveTo(sx, cyS); g.lineTo(Sy[0], Sy[1] - L - 8); g.moveTo(sx, cyS); g.lineTo(sx - (Rpx + L + 8) * Math.sin(al), cyS - (Rpx + L + 8) * Math.cos(al)); g.stroke(); g.setLineDash([]);
+          pin(g, sx, cyS); pill(g, 'O', sx + 10, cyS - 4, '#fff', 13, 'left', 700);
+          // bâtons perpendiculaires à la surface (dans le prolongement des rayons de la Terre)
+          stick(g, Sy[0], Sy[1], -Math.PI / 2, L, 5); stick(g, Al[0], Al[1], -Math.PI / 2 - al, L, 5); pin(g, Sy[0], Sy[1]); pin(g, Al[0], Al[1]);
+          // arc d entre les deux villes
+          g.save(); g.shadowColor = GOLD; g.shadowBlur = 10; g.strokeStyle = GOLD; g.lineWidth = 4; g.beginPath(); g.arc(sx, cyS, Rpx, -Math.PI / 2 - al, -Math.PI / 2); g.stroke(); g.restore();
+          g.strokeStyle = 'rgba(255,209,102,.8)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo((Al[0] + Sy[0]) / 2, yg + 4); g.lineTo((Al[0] + Sy[0]) / 2 - 6, yg + 28); g.stroke();
+          pill(g, 'd = ' + U.fr(DKM, 0) + ' km', (Al[0] + Sy[0]) / 2 - 6, yg + 40, GOLD, 14, 'center', 700);
+          // angle au centre
+          var rr = 72; g.strokeStyle = ROSE; g.lineWidth = 3; g.beginPath(); g.arc(sx, cyS, rr, -Math.PI / 2 - al, -Math.PI / 2); g.stroke();
+          angLabel(g, 'α', sx, cyS, rr + 22, -Math.PI / 2 - al / 2, ROSE, 22);
+          pill(g, 'R', sx + 14, cyS - Rpx * .6, '#fff', 14, 'left', 700);
+          pill(g, 'Syène', Sy[0] + 22, Sy[1] - 22, '#fff', 13, 'left', 700); pill(g, 'Alexandrie', Al[0] - 22, Al[1] - 40, '#fff', 13, 'right', 700);
+          pill(g, 'd = R × α  (α en radians)', 150, 392, '#fff', 14, 'center', 600);
           g.restore();
         }
-        // ---- modèle plat
+        // ---------------- modèle plat
         if (mix > .01) {
           g.save(); g.globalAlpha = mix;
-          var H = DKM / Math.tan(al) / SC, sunY = yg - H, Sy2 = [sx, yg], Al2 = [sx - DKM / SC, yg];
-          var gg = g.createLinearGradient(0, yg, 0, Hh); gg.addColorStop(0, '#9a7a4a'); gg.addColorStop(1, '#3d2d18');
-          g.fillStyle = gg; g.fillRect(20, yg, 560, Hh - yg);
-          g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(20, yg); g.lineTo(580, yg); g.stroke();
+          var Hpx = dpx / Math.tan(al), sunY = Math.max(yg - Hpx, 44), clipped = yg - Hpx < 44, Sy2 = [sx, yg], Al2 = [sx - dpx, yg], Ls = 30;
+          var gg = g.createLinearGradient(0, yg, 0, Hh); gg.addColorStop(0, '#b8955c'); gg.addColorStop(1, '#3a2a15');
+          g.fillStyle = gg; g.fillRect(0, yg, PW, Hh - yg);
+          g.strokeStyle = 'rgba(255,240,200,.6)'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, yg); g.lineTo(PW, yg); g.stroke();
           // rayons divergents du Soleil proche
-          for (var j = -5; j <= 5; j++) { var tx = sx - 20 + j * 55; g.strokeStyle = 'rgba(255,209,102,.35)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(sx, sunY); g.lineTo(tx, yg); g.stroke(); }
-          g.strokeStyle = GOLD; g.lineWidth = 2.6; g.beginPath(); g.moveTo(sx, sunY); g.lineTo(Sy2[0], yg - 26); g.moveTo(sx, sunY); g.lineTo(Al2[0], yg - 26); g.stroke();
-          var sunR = 15; g.save(); g.shadowColor = '#ffb938'; g.shadowBlur = 30; g.fillStyle = '#ffd86b'; g.beginPath(); g.arc(sx, Math.max(sunY, 30), sunR, 0, TAU); g.fill(); g.restore();
-          sticks(Al2, 0, Sy2);
-          txt(g, 'Syène', Sy2[0] + 14, yg + 24, '#fff', 14, 'left', 700); txt(g, 'Alexandrie', Al2[0] - 8, yg + 24, '#fff', 14, 'right', 700);
-          g.strokeStyle = ROSE; g.lineWidth = 2.5; g.beginPath(); g.arc(Sy2[0], sunY, 60, Math.PI / 2, Math.PI / 2 + al); g.stroke(); txt(g, 'α', Sy2[0] - 14, sunY + 76, ROSE, 20, 'right', 700, 'rgba(4,6,20,.9)');
-          arrow(g, sx + 60, sunY + 5, sx + 60, yg - 5, MUT, 1.5, 8); arrow(g, sx + 60, yg - 5, sx + 60, sunY + 5, MUT, 1.5, 8);
-          txt(g, 'H ≈ ' + U.fr(DKM / Math.tan(al), 0) + ' km', sx + 70, (sunY + yg) / 2, GOLD, 16, 'left', 700, 'rgba(4,6,20,.8)');
+          g.setLineDash([9, 7]); g.lineDashOffset = off; g.lineWidth = 1.6;
+          for (var j = -5; j <= 5; j++) { var tx = sx - 24 + j * 58; if (Math.abs(tx - sx) < 12 || Math.abs(tx - Al2[0]) < 12) continue; g.strokeStyle = 'rgba(255,214,120,.42)'; g.beginPath(); g.moveTo(sx, sunY); g.lineTo(tx, yg); g.stroke(); }
+          g.setLineDash([]); g.lineDashOffset = 0;
+          // triangle Soleil–Syène–Alexandrie
+          g.fillStyle = 'rgba(255,209,102,.13)'; g.beginPath(); g.moveTo(sx, sunY); g.lineTo(Sy2[0], yg); g.lineTo(Al2[0], yg); g.closePath(); g.fill();
+          glowLine(g, sx, sunY, Sy2[0], yg - Ls, GOLD, 3, 10); glowLine(g, sx, sunY, Al2[0], yg - Ls, GOLD, 3, 10);
+          var sg2 = g.createRadialGradient(sx, sunY, 2, sx, sunY, 46); sg2.addColorStop(0, 'rgba(255,240,170,1)'); sg2.addColorStop(.4, 'rgba(255,190,70,.6)'); sg2.addColorStop(1, 'rgba(255,160,40,0)');
+          g.fillStyle = sg2; g.beginPath(); g.arc(sx, sunY, 46, 0, TAU); g.fill(); g.fillStyle = '#ffe9a0'; g.beginPath(); g.arc(sx, sunY, 13, 0, TAU); g.fill();
+          stick(g, Sy2[0], yg, -Math.PI / 2, Ls, 5); stick(g, Al2[0], yg, -Math.PI / 2, Ls, 5); pin(g, Sy2[0], yg); pin(g, Al2[0], yg);
+          // cotes : d (sur le sol), H (verticale), angle α au Soleil
+          var yd = yg + 20; g.strokeStyle = GOLD; g.lineWidth = 2.2; g.beginPath(); g.moveTo(Al2[0], yd); g.lineTo(Sy2[0], yd); g.moveTo(Al2[0], yd - 6); g.lineTo(Al2[0], yd + 6); g.moveTo(Sy2[0], yd - 6); g.lineTo(Sy2[0], yd + 6); g.stroke();
+          g.lineWidth = 1.2; g.beginPath(); g.moveTo((Al2[0] + Sy2[0]) / 2, yd + 2); g.lineTo((Al2[0] + Sy2[0]) / 2 - 8, yd + 30); g.stroke();
+          pill(g, 'd = ' + U.fr(DKM, 0) + ' km', (Al2[0] + Sy2[0]) / 2 - 8, yd + 42, GOLD, 14, 'center', 700);
+          g.setLineDash([6, 5]); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(sx, sunY + 14); g.lineTo(sx, yg - Ls - 4); g.stroke(); g.setLineDash([]);
+          var xh = sx + 34; arrow(g, xh, yg - 6, xh, sunY + 16, MUT, 1.6, 8); arrow(g, xh, sunY + 16, xh, yg - 6, MUT, 1.6, 8);
+          pill(g, 'H ≈ ' + U.fr(DKM / Math.tan(al), 0) + ' km' + (clipped ? ' (hors cadre)' : ''), xh + 10, (sunY + yg) / 2 + 10, GOLD, 15, 'left', 700);
+          var rr = 76; g.strokeStyle = ROSE; g.lineWidth = 3; g.beginPath(); g.arc(sx, sunY, rr, Math.PI / 2, Math.PI / 2 + al); g.stroke();
+          angLabel(g, 'α', sx, sunY, rr + 20, Math.PI / 2 + al / 2, ROSE, 22);
+          pill(g, 'Syène', Sy2[0] + 14, yg - 40, '#fff', 13, 'left', 700); pill(g, 'Alexandrie', Al2[0] - 8, yg - 40, '#fff', 13, 'right', 700);
+          pill(g, 'tan α = d / H', 150, 392, '#fff', 14, 'center', 600);
           g.restore();
         }
-        txt(g, '1 px = 25 km (même échelle)', 16, Hh - 14, 'rgba(255,255,255,.7)', 13);
+        pill(g, '1 px = 40 km (même échelle dans les deux modèles)', 14, Hh - 20, 'rgba(255,255,255,.8)', 12, 'left', 500);
+        g.restore();
         inset(g, 625, 10, 265, 420, alpha, 'les observations (identiques)');
         read.innerHTML = mode === 'sphere' ? 'Terre <b>sphérique</b> + Soleil <b>très lointain</b> : R<sub>T</sub> = d / α = ' + U.fr(DKM, 0) + ' km / ' + U.fr(al, 3) + ' rad ≈ <b>' + U.fr(DKM / al, 0) + ' km</b>.'
           : 'Terre <b>plate</b> + Soleil <b>proche</b> : tan α = d / H, donc H = d / tan α ≈ <b>' + U.fr(DKM / Math.tan(al), 0) + ' km</b> au-dessus de Syène — les <b>mêmes observations</b> donnent un autre « résultat ».';
