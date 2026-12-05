@@ -97,6 +97,7 @@
     }
     cg.putImageData(im, 0, 0); return (landMap = c);
   }
+  S.landImage = landImage;
 
   S.register('plus-court', function (root) {
     var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, G = S.makeGlobe(168);
