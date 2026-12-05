@@ -153,7 +153,7 @@ La Lune s’éloigne d’environ <b>3,8 cm par an</b>.</p>
     a3=`$3{,}9\times10^{5}$ m`
     a4=`$7{,}8\times10^{5}$ km`
     bonne="2"
-    expl=`La lumière fait <b>l’aller-retour</b> : $d=c\Delta t/2=3{,}0\times10^{8}\times2{,}6/2\approx3{,}9\times10^{8}$ m.` >}}
+    expl=`La lumière fait <b>l’aller-retour</b> :<br>$d=c\Delta t/2=3{,}0\times10^{8}\times2{,}6/2\approx3{,}9\times10^{8}$ m.` >}}
 
 {{% /section %}}
 
@@ -275,7 +275,7 @@ Mais il faut deux jours de plus pour que la Lune montre sa même phase : périod
 <div class="fragment fade-up"><b>× 400</b><span>le Soleil est 400 fois plus gros, et 400 fois plus loin</span></div>
 <div class="fragment fade-up"><b>− 12,7</b><span>magnitude de la pleine Lune (Soleil : − 26,7, soit 400 000 fois plus de lumière)</span></div>
 </div>
-<p class="petit fragment fade-up">Cette coïncidence permet les <span class="imp">éclipses totales de Soleil</span> : un tel alignement ne durera pas, la Lune s’éloigne de 3,8 cm par an.</p>
+<p class="petit fragment fade-up">Cette coïncidence permet les <span class="imp">éclipses totales de Soleil</span> :<br>un tel alignement ne durera pas, la Lune s’éloigne de 3,8 cm par an.</p>
 
 ---
 
@@ -284,7 +284,7 @@ Mais il faut deux jours de plus pour que la Lune montre sa même phase : périod
 <div class="fragment fade-up"><b class="t"><span class="n">✓</span>Marées</b><b>Vrai</b> : effet réel de la gravité lunaire (grandes marées à la pleine <i>et</i> à la nouvelle Lune).</div>
 <div class="fragment fade-up"><b class="t"><span class="n">✗</span>Naissances, crimes, urgences</b><b>Faux</b> : les grandes études statistiques ne trouvent aucun effet.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">?</span>Sommeil</b><b>Débattu</b> : quelques études suggèrent un sommeil un peu plus court (≈ 20 min), résultats fragiles.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">✗</span>Loups-garous, « lunatiques »</b><b>Croyance</b> ancienne (<i>luna</i>) : la lumière de la pleine Lune ne vaut que ≈ 0,3 lux.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">✗</span>Loups-garous, «&nbsp;lunatiques »</b><b>Croyance</b> ancienne (<i>luna</i>) : la lumière de la pleine Lune ne vaut que ≈ 0,3 lux.</div>
 </div>
 
 ---
@@ -292,7 +292,7 @@ Mais il faut deux jours de plus pour que la Lune montre sa même phase : périod
 <h3>Une année de 13 lunes ?</h3>
 <div class="formule fragment fade-up">$12\times 29{,}53\approx 354{,}4\ \text{j}\ <\ 365{,}24\ \text{j}$</div>
 <div class="formule fragment fade-up">$\dfrac{365{,}24}{29{,}53}\approx 12{,}37\ \text{lunaisons par an}$</div>
-<p class="petit fragment fade-up">Face à l’année solaire (365,24 j), l’écart est de <span class="imp">≈ 11 jours par an</span> : un calendrier de 12 lunes dérive par rapport aux saisons. Il faut une 13<sup>e</sup> lune tous les 2 à 3 ans, ou accepter la dérive.</p>
+<p class="petit fragment fade-up">Face à l’année solaire (365,24 j), l’écart est de <span class="imp">≈ 11 jours par an</span> : un calendrier<br>de 12 lunes dérive par rapport aux saisons. Il faut une 13<sup>e</sup> lune tous les 2 à 3 ans,<br>ou accepter la dérive.</p>
 
 ---
 
@@ -319,7 +319,7 @@ Mais il faut deux jours de plus pour que la Lune montre sa même phase : périod
 <h3>Encore quelques faits</h3>
 <div class="cartes">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Origine</b>Impact géant d’un corps de la taille de Mars (Théia), il y a ≈ 4,5 milliards d’années.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>Face cachée</b>« Cachée » n’est pas « sombre » : elle est éclairée à tour de rôle. Avec la libration, on voit 59 % de la surface depuis la Terre.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Face cachée</b>« Cachée » n’est pas «&nbsp;sombre » : elle est éclairée à tour de rôle. Avec la libration, on voit 59 % de la surface depuis la Terre.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">3</span>Températures</b>De − 170 °C à + 120 °C : pas d’atmosphère pour les répartir.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">4</span>Stabilisatrice</b>Elle contribue à stabiliser l’inclinaison de l’axe de la Terre, donc les saisons.</div>
 </div>
