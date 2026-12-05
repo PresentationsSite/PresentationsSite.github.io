@@ -111,8 +111,8 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <div style="display:flex;justify-content:center;align-items:center;min-height:60%">
-<div style="background:#0076BA;padding:18px 26px 22px;border-radius:18px;color:white;font-size:.9em;box-shadow:0 0 40px -8px #0076BA">
-Un <b>grand cercle</b> est l’intersection entre une sphère<br>et un plan passant par le centre de cette sphère<br><span style="font-size:.75em;opacity:.9">(il a même centre et même rayon que la sphère).</span>
+<div class="encadre or">
+Un <b>grand cercle</b> est l’intersection entre une sphère<br>et un plan passant par le centre de cette sphère<br><span class="pt">(il a même centre et même rayon que la sphère).</span>
 </div></div>
 <p class="fragment fade-up petit">Exemples : <span class="imp">l’équateur, les méridiens</span> (avec leur méridien opposé).</p>
 <p class="fragment fade-up petit">Contre-exemples : <span class="imp">les tropiques, les cercles polaires, tous les parallèles sauf l’équateur</span>.</p>
@@ -120,7 +120,7 @@ Un <b>grand cercle</b> est l’intersection entre une sphère<br>et un plan pass
 ---
 
 <div style="display:flex;justify-content:center;align-items:center;min-height:55%">
-<div style="background:#FF644E;padding:18px 26px 22px;border-radius:18px;color:white;font-size:.9em;box-shadow:0 0 40px -8px #FF644E">
+<div class="encadre menthe">
 Le trajet le plus court entre deux points<br>sur une sphère suit l’<b>arc de grand cercle</b><br>passant par ces deux points.
 </div></div>
 
@@ -139,14 +139,16 @@ Le trajet le plus court entre deux points<br>sur une sphère suit l’<b>arc de 
 
 <h3>Distance Bordeaux → Portland</h3>
 <p class="petit">Dans un repère centré sur la Terre, avec latitude $\varphi$ et longitude $\lambda$ :</p>
-<div class="formule fragment fade-up" style="font-size:.85em">$\overrightarrow{OA}=R_T\begin{pmatrix}\cos\varphi_A\cos\lambda_A\\ \cos\varphi_A\sin\lambda_A\\ \sin\varphi_A\end{pmatrix}\qquad \overrightarrow{OB}=R_T\begin{pmatrix}\cos\varphi_B\cos\lambda_B\\ \cos\varphi_B\sin\lambda_B\\ \sin\varphi_B\end{pmatrix}$</div>
+<div class="formule fragment fade-up" style="font-size:.8em">$\overrightarrow{OA}=R_T\begin{pmatrix}\cos\varphi_A\cos\lambda_A\\ \cos\varphi_A\sin\lambda_A\\ \sin\varphi_A\end{pmatrix}$</div>
+<div class="formule fragment fade-up" style="font-size:.8em">$\overrightarrow{OB}=R_T\begin{pmatrix}\cos\varphi_B\cos\lambda_B\\ \cos\varphi_B\sin\lambda_B\\ \sin\varphi_B\end{pmatrix}$</div>
 
 ---
 
 <h3>Le produit scalaire donne l’angle</h3>
 <div class="formule fragment fade-up" style="font-size:.85em">$\overrightarrow{OA}\cdot\overrightarrow{OB}=R_T^2\cos\alpha$</div>
 <div class="formule fragment fade-up" style="font-size:.85em">$\cos\alpha=\cos\varphi_A\cos\varphi_B\cos(\lambda_B-\lambda_A)+\sin\varphi_A\sin\varphi_B$</div>
-<div class="formule fragment fade-up" style="font-size:.85em">$\varphi_A=\varphi_B=45^\circ,\ \Delta\lambda=120^\circ\ :\ \cos\alpha=\tfrac12\times\left(-\tfrac12\right)+\tfrac12=\tfrac14$</div>
+<p class="petit fragment fade-up" style="margin:.5em 0 0">Bordeaux et Portland : $\varphi_A=\varphi_B=45^\circ$ et $\Delta\lambda=120^\circ$</p>
+<div class="formule fragment fade-up" style="font-size:.85em">$\cos\alpha=\tfrac12\times\left(-\tfrac12\right)+\tfrac12=\tfrac14$</div>
 
 ---
 
@@ -157,8 +159,8 @@ Le trajet le plus court entre deux points<br>sur une sphère suit l’<b>arc de 
 
 ---
 
-<p class="petit">Pour aller plus loin : explorer le calcul avec l’applet GeoGebra.</p>
-<a class="lien" href="https://www.geogebra.org/m/r6j7kzpf" target="_blank" rel="noopener">Applet GeoGebra →</a>
+<h3>Explorer le calcul en 3D</h3>
+<div class="sw" data-w="distance-sphere" data-prevent-swipe></div>
 
 {{% /section %}}
 

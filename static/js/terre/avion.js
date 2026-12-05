@@ -239,4 +239,122 @@
       }
     };
   });
+
+  /* ======================================================= Distance sur la sphère : vecteurs OA, OB, angle et grand cercle (3D) */
+  S.register('distance-sphere', function (root) {
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, R = 168, CX = 268, CY = 222, G = S.makeGlobe(R, 1.15);
+    var A = [45, -0.6], B = [45, -120.6], names = ['Bordeaux', 'Portland'], view = { lat0: 40, lon0: -62 };
+    var PRE = {
+      bp: { l: 'Bordeaux–Portland', a: [45, -0.6], b: [45, -120.6], n: ['Bordeaux', 'Portland'] },
+      pt: { l: 'Paris–Tokyo', a: [48.86, 2.35], b: [35.68, 139.69], n: ['Paris', 'Tokyo'] },
+      pn: { l: 'Paris–New York', a: [48.86, 2.35], b: [40.71, -74.0], n: ['Paris', 'New York'] },
+      qs: { l: 'Quito–Singapour', a: [-0.18, -78.47], b: [1.35, 103.82], n: ['Quito', 'Singapour'] }
+    };
+    function dot3(a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; }
+    function slerp(a, b, f) {
+      var om = Math.acos(U.clamp(dot3(a, b), -1, 1)), so = Math.sin(om) || 1e-9, k1 = Math.sin((1 - f) * om) / so, k2 = Math.sin(f * om) / so;
+      return [k1 * a[0] + k2 * b[0], k1 * a[1] + k2 * b[1], k1 * a[2] + k2 * b[2]];
+    }
+    function proj(v, k) { var ll = SP.toLL(v), q = G.xyz(ll[0], ll[1], view.lat0, view.lon0); k = k == null ? 1 : k; return [CX + R * k * q[0], CY - R * k * q[1], q[2]]; }
+    function recenter() {
+      var m = SP.toV(A[0], A[1]), n = SP.toV(B[0], B[1]), c = [m[0] + n[0], m[1] + n[1], m[2] + n[2]], l = Math.hypot(c[0], c[1], c[2]);
+      if (l < .2) return; c = c.map(function (x) { return x / l; }); var ll = SP.toLL(c); view.lat0 = U.clamp(ll[0] * .8 + 8, -70, 70); view.lon0 = ll[1];
+    }
+    var ctrl = UI.row(root), sl = {};
+    UI.chips(ctrl, Object.keys(PRE).map(function (k) { return { id: k, label: PRE[k].l }; }), {
+      value: 'bp', color: GOLD, onchange: function (id) { var P = PRE[id]; A = P.a.slice(); B = P.b.slice(); names = P.n.slice(); sync(); recenter(); }
+    });
+    function latFmt(v) { return SP.fmtLat(v); }
+    function lonFmt(v) { return SP.fmtLon(v); }
+    function mk(row, label, col, idx, k, mn, mx) { return UI.slider(row, { label: label, min: mn, max: mx, step: 0.1, value: (idx ? B : A)[k], color: col, w: 6, fmt: k ? lonFmt : latFmt, oninput: function (v) { (idx ? B : A)[k] = v; names[idx] = idx ? 'B' : 'A'; } }); }
+    var rowA = UI.row(root), rowB = UI.row(root);
+    sl.a0 = mk(rowA, 'A : latitude φ', BLUE, 0, 0, -90, 90); sl.a1 = mk(rowA, 'longitude λ', BLUE, 0, 1, -180, 180);
+    sl.b0 = mk(rowB, 'B : latitude φ', MINT, 1, 0, -90, 90); sl.b1 = mk(rowB, 'longitude λ', MINT, 1, 1, -180, 180);
+    function sync() { sl.a0.set(A[0]); sl.a1.set(A[1]); sl.b0.set(B[0]); sl.b1.set(B[1]); }
+    var read = UI.readout(root);
+    read.innerHTML = '<b>OA · OB = R<sub>T</sub>² cos α</b> donne l’angle α entre les rayons ; la distance le long du grand cercle vaut <b>R<sub>T</sub> × α</b> (α en radians).';
+
+    var drag = -2, last = [0, 0];
+    S.pointer(st, {
+      down: function (x, y) {
+        last = [x, y]; drag = -1;
+        [A, B].forEach(function (P, i) { var q = proj(SP.toV(P[0], P[1])); if (q[2] > 0 && Math.hypot(q[0] - x, q[1] - y) < 20) drag = i; });
+      },
+      drag: function (x, y) {
+        if (drag >= 0) {
+          var ll = G.inv(x - CX, y - CY, view.lat0, view.lon0);
+          if (ll) { var P = drag ? B : A; P[0] = Math.round(U.clamp(ll[0], -90, 90) * 10) / 10; P[1] = Math.round((((ll[1] + 540) % 360) - 180) * 10) / 10; names[drag] = drag ? 'B' : 'A'; sync(); }
+        } else { view.lon0 -= (x - last[0]) * .4; view.lat0 = U.clamp(view.lat0 + (y - last[1]) * .4, -80, 80); }
+        last = [x, y];
+      },
+      up: function () { drag = -2; }
+    });
+
+    function pathLL(pts, col, lw, dash) { // tracé des parties visibles d'une ligne [[lat,lon],…]
+      var seg = [];
+      function flush() { if (seg.length > 1) { g.beginPath(); seg.forEach(function (q, i) { if (i) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.stroke(); } seg = []; }
+      g.save(); g.strokeStyle = col; g.lineWidth = lw; g.lineCap = 'round'; g.setLineDash(dash || []);
+      pts.forEach(function (p) { var q = G.xyz(p[0], p[1], view.lat0, view.lon0); if (q[2] > 0) seg.push([CX + R * q[0], CY - R * q[1]]); else flush(); });
+      flush(); g.restore();
+    }
+    function pt(v, col, label, al) {
+      var q = proj(v), vis = q[2] > 0;
+      g.save(); g.globalAlpha = vis ? 1 : .45; g.shadowColor = col; g.shadowBlur = 12; g.fillStyle = col; g.strokeStyle = '#fff'; g.lineWidth = 1.6;
+      g.beginPath(); g.arc(q[0], q[1], 6, 0, TAU); g.fill(); g.shadowBlur = 0; g.stroke(); g.restore();
+      txt(g, label, q[0] + (al === 'right' ? -11 : 11), q[1] - 10, '#fff', 15, al || 'left', 700, 'rgba(4,6,20,.92)');
+    }
+
+    return {
+      frame: function (t, dt) {
+        if (!st.fit()) return;
+        g.clearRect(0, 0, W, Hh);
+        g.fillStyle = 'rgba(6,10,36,.55)'; panel(g, 0, 0, 530, Hh, 18); g.fill();
+        var a = SP.toV(A[0], A[1]), b = SP.toV(B[0], B[1]), c = dot3(a, b), al = Math.acos(U.clamp(c, -1, 1));
+        var dist = RT * al, route = SP.pathLen(SP.straight(A[0], A[1], B[0], B[1], 120));
+        // globe translucide
+        g.save(); g.globalAlpha = .6; G.draw(g, CX, CY, view.lat0, view.lon0, { halo: false }); g.restore();
+        g.strokeStyle = 'rgba(140,215,255,.55)'; g.lineWidth = 1.6; g.beginPath(); g.arc(CX, CY, R, 0, TAU); g.stroke();
+        G.grat(g, CX, CY, view.lat0, view.lon0, 30, { eq: 'rgba(255,255,255,.55)', gw: 'rgba(255,255,255,.55)' });
+        // secteur O-A-B
+        var arc = [], i;
+        for (i = 0; i <= 40; i++) arc.push(proj(slerp(a, b, i / 40)));
+        g.fillStyle = 'rgba(255,209,102,.17)'; g.beginPath(); g.moveTo(CX, CY); arc.forEach(function (q) { g.lineTo(q[0], q[1]); }); g.closePath(); g.fill();
+        // route « droite » en latitude/longitude et grand cercle
+        pathLL(SP.straight(A[0], A[1], B[0], B[1], 80), VIOL, 2.6, [6, 6]);
+        G.line(g, CX, CY, SP.gc(A[0], A[1], B[0], B[1], 80), view.lat0, view.lon0, { color: GOLD, lw: 4, glow: 10 });
+        // vecteurs OA, OB
+        var qa = proj(a), qb = proj(b);
+        g.save(); g.globalAlpha = qa[2] > 0 ? 1 : .55; arrow(g, CX, CY, qa[0], qa[1], BLUE, 2.6); g.restore();
+        g.save(); g.globalAlpha = qb[2] > 0 ? 1 : .55; arrow(g, CX, CY, qb[0], qb[1], MINT, 2.6); g.restore();
+        // angle α
+        var ap = []; for (i = 0; i <= 24; i++) ap.push(proj(slerp(a, b, i / 24), .3));
+        g.strokeStyle = ROSE; g.lineWidth = 3; g.beginPath(); ap.forEach(function (q, k) { if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); }); g.stroke();
+        var qm = proj(slerp(a, b, .5), .46); txt(g, 'α', qm[0], qm[1] + 5, ROSE, 19, 'center', 800, 'rgba(4,6,20,.9)');
+        g.fillStyle = '#fff'; g.beginPath(); g.arc(CX, CY, 4.5, 0, TAU); g.fill(); txt(g, 'O', CX - 9, CY + 18, INK, 14, 'right', 700, 'rgba(4,6,20,.9)');
+        pt(a, BLUE, names[0], 'left'); pt(b, MINT, names[1], 'left');
+        // légende du globe
+        txt(g, 'glisser : tourner le globe · déplacer A ou B', 265, Hh - 12, 'rgba(255,255,255,.6)', 12, 'center', 400);
+        txt(g, 'grand cercle', 14, 28, GOLD, 14, 'left', 700); txt(g, 'route « droite » en lat./long.', 14, 48, VIOL, 14, 'left', 700);
+
+        // panneau de calcul
+        var X = 546, w = 340, y = 12;
+        g.fillStyle = 'rgba(8,12,40,.55)'; panel(g, 536, 0, 364, Hh, 18); g.fill();
+        function card(h, col) { g.fillStyle = 'rgba(255,255,255,.05)'; panel(g, X, y, w, h, 12); g.fill(); g.fillStyle = col; panel(g, X, y + 6, 4, h - 12, 2); g.fill(); }
+        card(86, BLUE);
+        txt(g, '$​' === 0 ? '' : 'Coordonnées sur la sphère unité (OA/R_T et OB/R_T)', X + 14, y + 20, MUT, 12, 'left', 500);
+        txt(g, 'A', X + 14, y + 46, BLUE, 15, 'left', 800); txt(g, '(' + a.map(function (x) { return U.fr(x, 3); }).join(' ; ') + ')', X + 34, y + 46, INK, 15, 'left', 600);
+        txt(g, 'B', X + 14, y + 71, MINT, 15, 'left', 800); txt(g, '(' + b.map(function (x) { return U.fr(x, 3); }).join(' ; ') + ')', X + 34, y + 71, INK, 15, 'left', 600);
+        y += 94; card(66, ROSE);
+        txt(g, 'cos α = OA · OB / R_T²', X + 14, y + 22, MUT, 13, 'left', 500); txt(g, U.fr(c, 3), X + w - 14, y + 24, INK, 20, 'right', 800);
+        txt(g, 'α = ' + U.fr(al / D2R, 1) + '°  =  ' + U.fr(al, 3) + ' rad', X + 14, y + 52, ROSE, 18, 'left', 800);
+        y += 74; card(70, GOLD);
+        txt(g, 'Distance le long du grand cercle', X + 14, y + 22, MUT, 13, 'left', 500);
+        txt(g, 'AB = R_T α = ' + U.fr(dist, 0) + ' km', X + 14, y + 54, GOLD, 24, 'left', 800);
+        y += 78; card(62, VIOL);
+        txt(g, 'Route « droite » en latitude/longitude', X + 14, y + 22, MUT, 13, 'left', 500);
+        txt(g, U.fr(route, 0) + ' km', X + 14, y + 49, VIOL, 20, 'left', 800); txt(g, (route - dist < 1 ? '=' : '+' + U.fr(route - dist, 0) + ' km'), X + w - 14, y + 49, route - dist < 1 ? MUT : ROSE, 16, 'right', 700);
+        txt(g, 'R_T = 6 371 km', X + w / 2, y + 86, MUT, 13, 'center', 500);
+      }
+    };
+  });
 })();

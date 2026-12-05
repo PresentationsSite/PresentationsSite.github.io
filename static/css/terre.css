@@ -48,3 +48,18 @@ html[data-part="proj"] .part-title .num { filter: url(#num-proj) drop-shadow(0 0
 .reveal .lien:hover { filter: brightness(1.12); }
 
 .cartes .n svg { display: block; width: 1.05em; height: 1.05em; }
+
+/* Encadrés de définition / de résultat : même verre dépoli et même liseré lumineux que les formules, avec leur propre couleur */
+.reveal .encadre {
+  position: relative; display: block; width: fit-content; max-width: 92%; margin: .3em auto; padding: .7em 1.4em .75em; text-align: center; line-height: 1.35;
+  font-size: .9em; border-radius: 20px; border: 2px solid transparent;
+  background-image: linear-gradient(rgba(12, 16, 44, .86), rgba(12, 16, 44, .86)),
+    conic-gradient(from var(--ang), var(--acc), var(--acc2), #fff3, var(--acc));
+  background-origin: border-box; background-clip: padding-box, border-box;
+  box-shadow: 0 0 44px -8px color-mix(in srgb, var(--acc) 60%, transparent);
+  animation: spinb 7s linear infinite;
+}
+.reveal .encadre b { color: var(--acc); font-weight: 700; }
+.reveal .encadre .pt { display: block; margin-top: .3em; font-size: .72em; color: var(--mut); }
+.reveal .encadre.or { --acc: #ffd166; --acc2: #ff9f5a; }
+.reveal .encadre.menthe { --acc: #38f0c4; --acc2: #5cc8ff; }
