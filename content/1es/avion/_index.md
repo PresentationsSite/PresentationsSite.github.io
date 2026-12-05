@@ -215,6 +215,7 @@ Le trajet le plus court entre deux points<br>sur une sphère suit l’<b>arc de 
 
 <script src="/js/soleil/core.js"></script>
 <script src="/js/soleil/geo.js"></script>
+<script src="/js/soleil/earth.js"></script>
 <script src="/js/terre/geom.js"></script>
 <script src="/js/terre/preuves.js"></script>
 <script src="/js/terre/carte.js"></script>

@@ -73,7 +73,13 @@ highlight_theme = "atom-one-dark-reasonable"
     a3=`Les étoiles qui changent selon la latitude`
     a4=`Aucune : les trois imposent une Terre sphérique`
     bonne="2"
-    expl=`Un disque <b>toujours de face</b> par rapport au Soleil donnerait aussi une ombre ronde. En revanche, la disparition progressive d’un bateau (quelle que soit la direction) et le changement de la hauteur des étoiles <b>imposent une surface courbe</b>.` >}}
+    expl=`Bonne réponse : 2.` >}}
+
+---
+
+<h3>Correction</h3>
+<p style="font-size:.8em"><span class="imp">Bonne réponse : 2.</span></p>
+<p style="font-size:.74em">Un disque <b>toujours de face</b> par rapport au Soleil donnerait aussi une ombre ronde. En revanche, la disparition progressive d’un bateau (quelle que soit la direction) et le changement de la hauteur des étoiles <b>imposent une surface courbe</b>.</p>
 
 
 {{% /section %}}
@@ -216,7 +222,13 @@ highlight_theme = "atom-one-dark-reasonable"
     a3=`Rien, tant qu’on n’a pas fait d’hypothèse sur la distance du Soleil`
     a4=`Le Soleil est au zénith partout`
     bonne="3"
-    expl=`Le résultat d’une théorie dépend du <b>modèle</b> dans lequel on l’interprète. Ératosthène <b>suppose</b> une Terre sphérique et un Soleil lointain ; Anaxagore, une Terre plate et un Soleil proche. Ce sont les <b>autres observations</b> (horizon, étoiles) qui imposent la sphère.` >}}
+    expl=`Bonne réponse : 3.` >}}
+
+---
+
+<h3>Correction</h3>
+<p style="font-size:.8em"><span class="imp">Bonne réponse : 3.</span></p>
+<p style="font-size:.74em">Le résultat d’une théorie dépend du <b>modèle</b> dans lequel on l’interprète. Ératosthène <b>suppose</b> une Terre sphérique et un Soleil lointain ; Anaxagore, une Terre plate et un Soleil proche. Ce sont les <b>autres observations</b> (horizon, étoiles) qui imposent la sphère.</p>
 
 ---
 
@@ -243,13 +255,21 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 {{< qcm
-    q=`Pourquoi mesure-t-on <b>la base</b> avec une précision extrême, alors que tout le reste est calculé à partir d’angles ?`
-    a1=`Parce que les angles sont impossibles à mesurer précisément`
-    a2=`Parce que toutes les longueurs du réseau sont proportionnelles à la base : son erreur relative se retrouve partout`
-    a3=`Parce qu’une grande distance est plus facile à mesurer qu’un angle`
-    a4=`Parce que la base est le seul côté qui compte dans le calcul du méridien`
-    bonne="2"
-    expl=`Si les angles sont exacts, un réseau de triangles est une figure de <b>forme</b> connue : seule son <b>échelle</b> reste à fixer, et c’est la base qui la donne. Une erreur de 1 / 10 000 sur la base donne une erreur de 1 / 10 000 sur tout le méridien (soit 100 m sur 1 000 km).` >}}
+    q=`Pourquoi mesure-t-on <b>la base</b> avec une précision extrême ?`
+    a1=`Les angles ne se mesurent pas précisément`
+    a2=`Toutes les longueurs du réseau sont proportionnelles à la base`
+    a3=`Une grande distance se mesure plus facilement qu’un angle`
+    a4=`La base est le seul côté utile au calcul du méridien`
+    bonne="2" >}}
+
+---
+
+<h3>Correction</h3>
+<p style="font-size:.8em"><span class="imp">Bonne réponse : 2.</span></p>
+<p style="font-size:.74em">Si les angles sont exacts, un réseau de triangles est une figure de <span class="imp">forme</span> connue : seule son <span class="imp">échelle</span> reste à fixer, et c’est la base qui la donne.</p>
+<p style="font-size:.74em" class="fragment fade-up">Une erreur de 1 / 10 000 sur la base se retrouve donc sur <span class="imp">toutes</span> les longueurs : 100 m d’erreur sur 1 000 km de méridien.</p>
+<p style="font-size:.74em" class="fragment fade-up">À l’inverse, des erreurs d’angle (quelques secondes d’arc) se compensent en partie d’un triangle à l’autre : la base est mesurée avec un soin extrême, puis on <span class="imp">ne mesure plus que des angles</span>.</p>
+
 
 
 {{% /section %}}
@@ -290,7 +310,13 @@ Un <span class="imp">grand cercle</span> est l’intersection de la sphère avec
     a3=`Un arc de grand cercle, qui passe <b>plus près de l’équateur</b>`
     a4=`Tous les trajets ont la même longueur`
     bonne="2"
-    expl=`Un parallèle (autre que l’équateur) n’est <b>pas</b> un grand cercle. Le grand cercle qui relie les deux villes bombe vers le pôle : Bordeaux–Portland, c’est environ <b>8 470 km</b> contre 9 600 km le long du parallèle, en montant jusqu’à 64° N.` >}}
+    expl=`Bonne réponse : 2.` >}}
+
+---
+
+<h3>Correction</h3>
+<p style="font-size:.8em"><span class="imp">Bonne réponse : 2.</span></p>
+<p style="font-size:.74em">Un parallèle (autre que l’équateur) n’est <b>pas</b> un grand cercle. Le grand cercle qui relie les deux villes bombe vers le pôle : Bordeaux–Portland, c’est environ <b>8 470 km</b> contre 9 600 km le long du parallèle, en montant jusqu’à 64° N.</p>
 
 ---
 
@@ -394,6 +420,7 @@ Un <span class="imp">grand cercle</span> est l’intersection de la sphère avec
 
 <script src="/js/soleil/core.js"></script>
 <script src="/js/soleil/geo.js"></script>
+<script src="/js/soleil/earth.js"></script>
 <script src="/js/terre/geom.js"></script>
 <script src="/js/terre/preuves.js"></script>
 <script src="/js/terre/carte.js"></script>
