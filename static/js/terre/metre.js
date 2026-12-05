@@ -27,7 +27,7 @@
     var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g;
     var step = 1, kc = 2, hold = 0, t0 = 0, tNow = 0;
     var ctrl = UI.row(root);
-    UI.chips(ctrl, [{ id: '1', label: '① La base' }, { id: '2', label: '② Les angles' }, { id: '3', label: '③ Loi des sinus' }, { id: '4', label: '④ De proche en proche' }, { id: '5', label: '⑤ Longueur du méridien' }], {
+    UI.chips(ctrl, [{ id: '1', label: '① La base' }, { id: '2', label: '② Les angles' }, { id: '3', label: '③ Loi des sinus' }, { id: '4', label: '④ Proche en proche' }, { id: '5', label: '⑤ Projection' }, { id: '6', label: '⑥ Le méridien' }], {
       value: '1', color: BLUE, onchange: function (id) { step = +id; kc = 2; hold = 0; t0 = tNow; }
     });
     var read = UI.readout(root);
@@ -36,7 +36,7 @@
     function my(p) { return Y0 - p[1] * KX; }
     var hills = []; (function () { var sd = 5; function r() { sd = (sd * 16807) % 2147483647; return sd / 2147483647; } for (var i = 0; i < 16; i++) hills.push([20 + r() * 220, 40 + r() * 340, 14 + r() * 26]); })();
 
-    function drawMap(nBuilt, cur, full) {
+    function drawMap(nBuilt, cur, full, hi) {
       g.fillStyle = 'rgba(8,16,44,.7)'; panel(g, 0, 0, 262, Hh, 18); g.fill();
       g.save(); panel(g, 0, 0, 262, Hh, 18); g.clip();
       var tg = g.createLinearGradient(0, 0, 0, Hh); tg.addColorStop(0, '#1a3d3a'); tg.addColorStop(1, '#2a4a2c'); g.fillStyle = tg; g.fillRect(0, 0, 262, Hh);
@@ -59,6 +59,15 @@
         var x = mx(P[i2]), y = my(P[i2]);
         g.fillStyle = '#fff'; g.strokeStyle = '#0a1230'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y - 7); g.lineTo(x + 6, y + 4); g.lineTo(x - 6, y + 4); g.closePath(); g.fill(); g.stroke();
         txt(g, NAMES[i2], x + (i2 % 2 ? 11 : -11), y + 5 - (i2 > 1 ? 4 : 0), '#fff', 14, i2 % 2 ? 'left' : 'right', 700, 'rgba(8,16,44,.9)');
+      }
+      if (hi > 0) { // chemin A-C-E-G dont on projette les côtés sur le méridien
+        var PATH = [0, 2, 4, 6];
+        g.save(); g.strokeStyle = MINT; g.lineWidth = 3.4; g.lineCap = 'round'; g.lineJoin = 'round'; g.shadowColor = MINT; g.shadowBlur = 8;
+        for (var q = 0; q < Math.min(hi, 3); q++) { var a1 = P[PATH[q]], b1 = P[PATH[q + 1]]; g.beginPath(); g.moveTo(mx(a1), my(a1)); g.lineTo(mx(b1), my(b1)); g.stroke(); }
+        g.restore();
+        g.strokeStyle = 'rgba(56,240,196,.55)'; g.lineWidth = 1.2; g.setLineDash([3, 4]);
+        for (var q2 = 1; q2 <= Math.min(hi, 3); q2++) { var v = P[PATH[q2]]; g.beginPath(); g.moveTo(mx(v), my(v)); g.lineTo(mx([4, 0]), my(v)); g.stroke(); }
+        g.setLineDash([]);
       }
       if (full) { // flèche « arc de méridien »
         var ya = my(P[0]), yg = my(P[6]), ax = 22;
@@ -130,10 +139,11 @@
           if (kc < lastK) { if (hold > 1.6) { hold = 0; kc++; } } else if (hold > 6) { hold = 0; kc = 2; }
         }
         if (step === 1) nBuilt = 0; else if (step <= 3) { nBuilt = 1; cur = 0; } else if (step === 4) { nBuilt = kc - 1; cur = kc - 2; } else { nBuilt = nTri; cur = -1; }
-        drawMap(nBuilt, cur, step === 5);
+        var el5 = tNow - t0, hiN = step === 5 ? (el5 > .2 ? 1 : 0) + (el5 > 1.8 ? 1 : 0) + (el5 > 3.4 ? 1 : 0) : 0;
+        drawMap(nBuilt, cur, step === 6, hiN);
         g.fillStyle = 'rgba(8,12,40,.55)'; panel(g, 274, 0, 626, Hh, 18); g.fill();
-        var tt = ['① Une seule vraie mesure : la base', '② On ne mesure plus que des angles', '③ La loi des sinus donne les longueurs', '④ Chaque côté calculé sert de base au triangle suivant', '⑤ Du réseau de triangles au méridien entier'][step - 1];
-        txt(g, tt, 587, 28, step === 5 ? MINT : GOLD, 17, 'center', 700);
+        var tt = ['① Une seule vraie mesure : la base', '② On ne mesure plus que des angles', '③ La loi des sinus donne les longueurs', '④ Chaque côté calculé sert de base au triangle suivant', '⑤ On projette les côtés sur le méridien', '⑥ Du réseau de triangles au méridien entier'][step - 1];
+        txt(g, tt, 587, 28, step >= 5 ? MINT : GOLD, 17, 'center', 700);
         if (step === 1) {
           var bx0 = 320, bx1 = 850, by = 150;
           g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(bx0, by + 30); g.lineTo(bx1, by + 30); g.stroke();
@@ -171,8 +181,35 @@
           read.innerHTML = step === 2 ? 'On mesure seulement <b>les angles aux deux extrémités de la base</b> (visées sur des signaux, des clochers, des sommets). Le troisième angle se déduit : la somme vaut 180°.'
             : step === 3 ? 'La <b>loi des sinus</b> : dans un triangle, <b>chaque côté est proportionnel au sinus de l’angle opposé</b>. Connaissant un côté et les angles, on calcule les deux autres côtés.'
             : 'Chaque côté calculé devient la base du triangle suivant : <b>aucune autre distance n’est mesurée</b> (une seconde base, à Perpignan, sert de vérification).';
+        } else if (step === 5) {
+          /* ---- ⑤ chaque côté calculé est projeté sur la direction nord-sud : on additionne des morceaux de méridien ---- */
+          var el = t - t0, PATH5 = [0, 2, 4, 6], sum = 0, rows = [];
+          for (var q5 = 0; q5 < 3; q5++) {
+            var va = P[PATH5[q5]], vb = P[PATH5[q5 + 1]], dv = sub(vb, va), Ls = len(dv), th = Math.acos(dv[1] / Ls); sum += dv[1];
+            rows.push({ nm: NAMES[PATH5[q5]] + NAMES[PATH5[q5 + 1]], L: Ls, th: th, dy: dv[1], tx: dv[0] });
+          }
+          rows.forEach(function (r, i5) {
+            var a = U.clamp((el - [0.2, 1.8, 3.4][i5]) / .5, 0, 1); if (a <= 0) return;
+            g.save(); g.globalAlpha = a; var yy = 52 + i5 * 92 + (1 - a) * 10, x0 = 300;
+            card(x0, yy, 574, 82, MINT);
+            // petit schéma : côté (blanc), son projeté sur le méridien (menthe), angle avec le nord
+            var bx = x0 + 52, by = yy + 74, hh = 62, ex = bx + Math.sign(r.tx || 1) * hh * Math.tan(r.th) * 2.2, ey = by - hh;
+            g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 1.2; g.setLineDash([3, 3]); g.beginPath(); g.moveTo(bx, by); g.lineTo(bx, by - hh - 6); g.stroke(); g.setLineDash([]);
+            g.strokeStyle = MINT; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx - 10, by); g.lineTo(bx - 10, ey); g.stroke();
+            g.strokeStyle = '#fff'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(bx, by); g.lineTo(ex, ey); g.stroke();
+            g.strokeStyle = ROSE; g.lineWidth = 2; g.beginPath(); g.arc(bx, by, 26, -Math.PI / 2, -Math.PI / 2 + Math.sign(r.tx || 1) * r.th * 2.2, r.tx < 0); g.stroke();
+            txt(g, r.nm + ' = ' + fk(r.L, 2) + ' km', x0 + 100, yy + 26, '#fff', 16, 'left', 800);
+            txt(g, 'angle avec le nord : θ = ' + fk(r.th / D2R, 1) + '°', x0 + 100, yy + 48, ROSE, 14, 'left', 600);
+            txt(g, 'morceau de méridien : ' + r.nm + ' × cos θ = ' + fk(r.dy, 2) + ' km', x0 + 100, yy + 70, MINT, 15, 'left', 800);
+            g.restore();
+          });
+          var aS = U.clamp((el - 5.0) / .6, 0, 1);
+          if (aS > 0) { g.save(); g.globalAlpha = aS; pill(g, fk(rows[0].dy, 2) + ' + ' + fk(rows[1].dy, 2) + ' + ' + fk(rows[2].dy, 2) + ' = ' + fk(sum, 1) + ' km  →  l’arc de méridien AG', 587, 342, MINT, 17, 'center', 800); g.restore(); }
+          var aN = U.clamp((el - 6.2) / .6, 0, 1);
+          if (aN > 0) { g.save(); g.globalAlpha = aN; txt(g, 'Un seul azimut est mesuré (visée astronomique) : les angles donnent', 587, 384, MUT, 14, 'center', 500); txt(g, 'ensuite l’orientation de tous les autres côtés par rapport au nord.', 587, 406, MUT, 14, 'center', 500); g.restore(); }
+          read.innerHTML = 'Les côtés calculés ne sont pas les morceaux du méridien : on <b>projette chaque côté sur la direction nord-sud</b> (longueur × cos de l’angle avec le nord) et on <b>additionne</b> ces morceaux pour obtenir la longueur de l’arc.';
         } else {
-          /* ---- ⑤ du réseau au méridien : quart de cercle + règle de trois ---- */
+          /* ---- ⑥ du réseau au méridien : quart de cercle + règle de trois ---- */
           var el = t - t0, O = [348, 318], R = 185;
           function PL(phi, r2) { return [O[0] + (r2 || R) * Math.cos(phi * D2R), O[1] - (r2 || R) * Math.sin(phi * D2R)]; }
           // axes
