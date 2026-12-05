@@ -240,11 +240,11 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <h3>Comment mesurer 1 000 km ?</h3>
-<p style="font-size:.78em">On ne peut pas dérouler une chaîne d’arpenteur de Dunkerque à Barcelone…</p>
+<p style="font-size:.78em">On ne peut pas dérouler une chaîne d’arpenteur<br>de Dunkerque à Barcelone…</p>
 <div class="cartes">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Une base</b>Une <span class="imp">seule</span> distance est mesurée directement, sur un terrain plat, avec une précision extrême.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">2</span>Des angles</b>Depuis chaque extrémité, on <span class="imp">vise</span> un point éloigné : un angle se mesure à distance, très précisément.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">3</span>La loi des sinus</b>$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$ : on <span class="imp">calcule</span> tous les autres côtés.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>La loi des sinus</b>$\dfrac{a}{\sin A}=\dfrac{b}{\sin B}=\dfrac{c}{\sin C}$<br> on <span class="imp">calcule</span> tous les autres côtés.</div>
 </div>
 
 ---
