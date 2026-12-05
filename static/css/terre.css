@@ -1,0 +1,48 @@
+/*
+ * Thème « Terre » : reprend le style de la présentation Soleil (static/css/soleil.css) avec d'autres ambiances.
+ *
+ *   [reveal_hugo]
+ *   theme = "black"
+ *   custom_css = "css/terre.css"
+ *
+ * L'attribut data-part posé sur <html> par static/js/soleil/core.js choisit la palette :
+ * intro | aristote | horizon | erato | reperage | proj.
+ */
+@import url('soleil.css');
+
+html[data-part="intro"] { --n1: rgba(30, 130, 255, .38); --n2: rgba(20, 220, 190, .22); --n3: rgba(120, 90, 255, .16); --acc: #5cc8ff; --acc2: #38f0c4; }
+html[data-part="aristote"] { --n1: rgba(255, 170, 60, .30); --n2: rgba(70, 110, 255, .28); --n3: rgba(255, 110, 160, .14); --acc: #ffc766; --acc2: #7fb2ff; }
+html[data-part="horizon"] { --n1: rgba(30, 170, 255, .38); --n2: rgba(40, 230, 200, .22); --n3: rgba(255, 200, 90, .12); --acc: #5cc8ff; --acc2: #38f0c4; }
+html[data-part="erato"] { --n1: rgba(255, 120, 40, .32); --n2: rgba(255, 200, 60, .18); --n3: rgba(190, 90, 255, .16); --acc: #ffb36b; --acc2: #ff6fb5; }
+html[data-part="reperage"] { --n1: rgba(60, 200, 120, .30); --n2: rgba(40, 130, 255, .28); --n3: rgba(255, 255, 120, .12); --acc: #6fe3a0; --acc2: #5cc8ff; }
+html[data-part="proj"] { --n1: rgba(150, 100, 255, .38); --n2: rgba(255, 90, 170, .24); --n3: rgba(60, 200, 255, .16); --acc: #b69cff; --acc2: #ff6fb5; }
+
+/* Contour des numéros de partie (un filtre SVG par ambiance : la couleur d'un filtre ne suit pas les transitions CSS) */
+html[data-part="aristote"] .part-title .num { filter: url(#num-aristote) drop-shadow(0 0 14px var(--acc)); }
+html[data-part="horizon"] .part-title .num { filter: url(#num-horizon) drop-shadow(0 0 14px var(--acc)); }
+html[data-part="erato"] .part-title .num { filter: url(#num-erato) drop-shadow(0 0 14px var(--acc)); }
+html[data-part="reperage"] .part-title .num { filter: url(#num-reperage) drop-shadow(0 0 14px var(--acc)); }
+html[data-part="proj"] .part-title .num { filter: url(#num-proj) drop-shadow(0 0 14px var(--acc)); }
+
+/* Globe de la page de titre */
+.reveal .sw.hero-globe {
+  position: absolute; left: 50%; top: 50%; width: 640px; max-width: none; padding: 0; margin: 0;
+  transform: translate(-50%, -50%); z-index: -1; background: none; border: 0; box-shadow: none; border-radius: 0; opacity: .8; animation: none;
+}
+.reveal .sw.hero-globe canvas { border-radius: 0; }
+.hero.hero-terre { padding: 90px 0 70px; }
+.hero.hero-terre h1 { white-space: nowrap; font-size: 2.6em; text-shadow: 0 4px 40px rgba(4, 8, 30, .95); }
+.hero.hero-terre .sub, .hero.hero-terre .hint { text-shadow: 0 2px 18px rgba(4, 8, 30, .95); }
+
+/* Cartes de rappel (plusieurs idées côte à côte) */
+.cartes { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin: .6em auto; max-width: 900px; }
+.cartes > div {
+  flex: 1 1 250px; max-width: 290px; padding: .55em .8em; border-radius: 18px; font-size: .62em; line-height: 1.25; text-align: left;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 0 34px -10px var(--acc);
+}
+.cartes b.t { display: block; font-size: 1.2em; margin-bottom: .2em; color: var(--acc); font-weight: 600; }
+.cartes .n { display: inline-block; width: 1.6em; height: 1.6em; line-height: 1.6em; text-align: center; border-radius: 50%; margin-right: .4em; color: #0a0c20; font-weight: 800; background: linear-gradient(135deg, var(--acc), var(--acc2)); }
+
+.reveal .petit { font-size: .62em; color: var(--mut); }
+.reveal .lien { display: inline-block; margin-top: .4em; padding: .3em 1em; border-radius: 99px; font-size: .62em; font-weight: 600; color: #0a0c20; background: linear-gradient(90deg, var(--acc), var(--acc2)); border: 0; box-shadow: 0 0 24px -4px var(--acc); }
+.reveal .lien:hover { filter: brightness(1.12); }
