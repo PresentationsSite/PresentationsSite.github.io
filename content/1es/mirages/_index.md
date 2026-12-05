@@ -10,7 +10,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <!--
   Présentation « Mirages » (1ère enseignement scientifique, thème Terre) : même habillage que « Un voyage en avion ».
   Style : static/css/terre.css (qui reprend static/css/soleil.css) · Socle : static/js/soleil/core.js (ambiance par partie, QCM).
-  Simulation : static/programmes/mirage.py (VPython).
+  Simulations : static/js/terre/mirage.js (widgets « mirage-rayons » et « mirage-guide », ancien programme VPython : static/programmes/mirage.py).
 -->
 
 <div class="hero">
@@ -97,8 +97,25 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-{{< runpython lang="vpython" mode="output" width="800" height="633" file="mirage.py" >}}
-{{< /runpython >}}
+<h3>Où passe la lumière ?</h3>
+<div class="sw" data-w="mirage-rayons" data-prevent-swipe></div>
+
+---
+
+<h3>Peut-on piéger la lumière autour de la Terre ?</h3>
+<div class="fragment fade-up">Un rayon est courbé <span class="imp">vers les forts indices</span> :
+$$\frac{1}{\rho}=-\frac{1}{n}\,\frac{\mathrm{d}n}{\mathrm{d}z}$$</div>
+<div class="fragment fade-up">Il suit la courbure de la Terre si $\rho\le R_T$ :
+$$-\frac{\mathrm{d}n}{\mathrm{d}z}\ \ge\ \frac{n}{R_T}\approx 1{,}6\times10^{-7}\ \mathrm{m^{-1}}$$</div>
+<div class="fragment fade-up">Pour l’air, $n-1\propto \dfrac{P}{T}$ : un air plus chaud est moins dense, donc
+$\dfrac{\mathrm{d}n}{\mathrm{d}T}\approx-\dfrac{n-1}{T}\approx-10^{-6}\ \mathrm{K^{-1}}$ et il faut
+<span class="imp">$\dfrac{\mathrm{d}T}{\mathrm{d}z}\gtrsim +0{,}13\ \mathrm{K/m}$</span>
+(l’atmosphère normale : $-0{,}0065\ \mathrm{K/m}$).</div>
+
+---
+
+<h3>Un guide d’onde autour de la Terre</h3>
+<div class="sw" data-w="mirage-guide" data-prevent-swipe></div>
 
 {{% /section %}}
 
@@ -107,3 +124,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <p><a class="lien" href="https://coursphychi.github.io/1es/terre/terre1/">↩ Retour au site</a></p>
 
 <script src="/js/soleil/core.js"></script>
+<script src="/js/soleil/geo.js"></script>
+<script src="/js/soleil/earth.js"></script>
+<script src="/js/terre/geom.js"></script>
+<script src="/js/terre/mirage.js"></script>
