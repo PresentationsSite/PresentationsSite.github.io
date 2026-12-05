@@ -200,6 +200,11 @@ Mais il faut deux jours de plus pour que la Lune montre sa même phase : périod
 
 ---
 
+<h3>La libration de la Lune</h3>
+<div class="sw" data-w="libration" data-prevent-swipe></div>
+
+---
+
 <h3>Un croissant à la tombée de la nuit</h3>
 <div class="photo"><img src="/croissantlune.png" alt="Croissant de Lune au-dessus d’un temple grec" style="max-height:440px"></div>
 <p class="petit">Pourquoi ne voit-on jamais un tel croissant <b>au milieu de la nuit</b> ?</p>
@@ -286,6 +291,17 @@ Mais il faut deux jours de plus pour que la Lune montre sa même phase : périod
 <div class="fragment fade-up"><b class="t"><span class="n">?</span>Sommeil</b><b>Débattu</b> : quelques études suggèrent un sommeil un peu plus court (≈ 20 min), résultats fragiles.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">✗</span>Loups-garous, « lunatiques »</b><b>Croyance</b> ancienne (<i>luna</i>) : la lumière de la pleine Lune ne vaut que ≈ 0,3 lux.</div>
 </div>
+
+---
+
+<h3>Cycle menstruel : une légende ?</h3>
+<div class="cartes">
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Coïncidence</b>Cycle moyen ≈ 28-29 j (21 à 35 j selon les cas), mois lunaire 29,5 j. « Menstruel » vient de <i>mensis</i> (mois).</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Les données</b>7,5 millions de cycles (appli Clue, non publié) : aucun lien avec la phase de la Lune.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Étude de 2021</b>22 femmes : synchronie <i>intermittente</i>, perdue avec l’âge et la lumière artificielle. Peu convaincant.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">4</span>Autres primates</b>Cycles différents (chimpanzé ≈ 35 j) : rien n’impose 29,5 j.</div>
+</div>
+<p class="petit fragment fade-up">Verdict : <span class="imp">essentiellement une légende</span>.</p>
 
 ---
 

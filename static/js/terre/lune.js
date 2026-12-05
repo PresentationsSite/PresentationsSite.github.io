@@ -254,6 +254,115 @@
     };
   });
 
+  /* ====================================================== Libration */
+  function MoonFree(R) { // disque vu de la Terre, orienté par la longitude/latitude du point sous-terrestre (nord en haut)
+    var N = Math.ceil(2 * R + 4), c = N / 2, X = [], Y = [], Z = [], al = [], idx = [];
+    for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) {
+      var x = (i + .5 - c) / R, y = -(j + .5 - c) / R, r = Math.sqrt(x * x + y * y); if (r > 1 + 1 / R) continue;
+      var a = U.clamp((1 - r) * R + .5, 0, 1); if (r > .999) { x *= .999 / r; y *= .999 / r; r = .999; }
+      X.push(x); Y.push(y); Z.push(Math.sqrt(1 - r * r)); al.push(a * 255); idx.push((j * N + i) * 4);
+    }
+    var n = idx.length; X = new Float32Array(X); Y = new Float32Array(Y); Z = new Float32Array(Z); al = new Uint8ClampedArray(al); idx = new Int32Array(idx);
+    var cv = document.createElement('canvas'); cv.width = cv.height = N; var cx = cv.getContext('2d'), img = cx.createImageData(N, N), d = img.data;
+    return {
+      draw: function (g, px, py, rLog, lon0, lat0) {
+        if (!MT.ready) return false;
+        var w = MT.w, h = MT.h, lum = MT.lum, cl = Math.cos(lat0), sl = Math.sin(lat0), co = Math.cos(lon0), so = Math.sin(lon0);
+        var ex = -so, ey = co, nx = -sl * co, ny = -sl * so, nz = cl, qx = cl * co, qy = cl * so, qz = sl;
+        for (var k = 0; k < n; k++) {
+          var x = X[k], y = Y[k], z = Z[k], bx = x * ex + y * nx + z * qx, by = x * ey + y * ny + z * qy, bz = y * nz + z * qz;
+          var u = Math.atan2(by, bx) / TAU + .5; u *= w; var u0 = u | 0, fu = u - u0, u1 = u0 + 1 >= w ? 0 : u0 + 1;
+          var v = (.5 - Math.asin(bz > 1 ? 1 : bz < -1 ? -1 : bz) / Math.PI) * (h - 1), v0 = v | 0, fv = v - v0, v1 = v0 + 1 >= h ? h - 1 : v0 + 1;
+          var t = (lum[v0 * w + u0] * (1 - fu) + lum[v0 * w + u1] * fu) * (1 - fv) + (lum[v1 * w + u0] * (1 - fu) + lum[v1 * w + u1] * fu) * fv;
+          var vv = t * 1.5 * (.8 + .2 * Math.sqrt(z)), o = idx[k]; d[o] = vv * 255; d[o + 1] = vv * 250; d[o + 2] = vv * 238; d[o + 3] = al[k];
+        }
+        cx.putImageData(img, 0, 0);
+        var s = rLog / R * N; g.drawImage(cv, px - s / 2, py - s / 2, s, s);
+        return true;
+      }
+    };
+  }
+  S.register('libration', function (root) {
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, MF = null, mode = 'both', t = 0, playing = true, acc = 1, E_ = 0.0549, TANO = 27.5546, TDRA = 27.2122, INC = 6.68 * D2R;
+    var GW = 72, GH = 36, seen = new Uint8Array(GW * GH), cellv = [], wtot = 0, cell, mini = null, lastDraw = -1;
+    for (var gj = 0; gj < GH; gj++) for (var gi = 0; gi < GW; gi++) { var la = ((gj + .5) / GH - .5) * -Math.PI, lo = ((gi + .5) / GW - .5) * TAU, cl = Math.cos(la); cellv.push([cl * Math.cos(lo), cl * Math.sin(lo), Math.sin(la), cl]); wtot += cl; }
+    var ctrl = UI.row(root);
+    UI.chips(ctrl, [{ id: 'none', label: 'Sans libration' }, { id: 'lon', label: 'Libration en longitude' }, { id: 'lat', label: 'Libration en latitude' }, { id: 'both', label: 'Les deux (réel)' }], { value: 'both', color: GOLD, onchange: function (id) { mode = id; seen.fill(0); } });
+    var bp = UI.btn(ctrl, '⏸ Pause', function () { playing = !playing; bp.textContent = playing ? '⏸ Pause' : '▶ Lecture'; });
+    var bg = UI.btn(ctrl, 'Quadrillage', function () { grid = !grid; }), grid = true;
+    var sl = UI.slider(ctrl, { label: 'date', min: 0, max: 60, step: 0.1, value: 0, color: BLUE, w: 4, fmt: function (v) { return 'jour ' + fr(v, 1); }, oninput: function (v) { t = v; playing = false; bp.textContent = '▶ Lecture'; } });
+    var read = UI.readout(root);
+    read.innerHTML = 'La Lune tourne à vitesse constante, mais son orbite est elliptique : sa vitesse orbitale varie (<b>libration en longitude</b>, ≈ ± 8° en réalité). Son axe est incliné de 6,7° sur l’orbite (<b>libration en latitude</b>). Il s’y ajoute la libration diurne (± 1°, parallaxe). Au total on voit <b>≈ 59 %</b> de la surface, pas 50 %.';
+    moonTex();
+    function angles(tt) {
+      var M = TAU * tt / TANO, E = M, i; for (i = 0; i < 8; i++) E = M + E_ * Math.sin(E);
+      var nu = 2 * Math.atan2(Math.sqrt(1 + E_) * Math.sin(E / 2), Math.sqrt(1 - E_) * Math.cos(E / 2)), l = nu - M; l = Math.atan2(Math.sin(l), Math.cos(l));
+      return [l, INC * Math.sin(TAU * tt / TDRA)];
+    }
+    function eff(tt) { var a = angles(tt); return [mode === 'lon' || mode === 'both' ? a[0] : 0, mode === 'lat' || mode === 'both' ? a[1] : 0]; }
+    function proj(lonD, latD, e, R) { // point du sol -> disque
+      var lo = lonD * D2R, la = latD * D2R, cl = Math.cos(e[1]), sl = Math.sin(e[1]), co = Math.cos(e[0]), so = Math.sin(e[0]);
+      var b = [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
+      var x = b[0] * -so + b[1] * co, y = b[0] * -sl * co + b[1] * -sl * so + b[2] * cl, z = b[0] * cl * co + b[1] * cl * so + b[2] * sl;
+      return { x: x * R, y: -y * R, vis: z > 0 };
+    }
+    return {
+      frame: function (t0, dt) {
+        if (!st.fit()) return;
+        if (playing) { t += dt * 3; if (t > 60) t = 0; sl.set(Math.round(t * 10) / 10); }
+        acc += dt; if (acc < .05 && !st.dirty) return; acc = 0; st.dirty = false;
+        var e = eff(t), cdir = [Math.cos(e[1]) * Math.cos(e[0]), Math.cos(e[1]) * Math.sin(e[0]), Math.sin(e[1])];
+        // surface déjà vue
+        for (var k = 0, sw = 0; k < cellv.length; k++) { var cv_ = cellv[k]; if (cv_[0] * cdir[0] + cv_[1] * cdir[1] + cv_[2] * cdir[2] > 0) seen[k] = 1; if (seen[k]) sw += cv_[3]; }
+        var pct = sw / wtot * 100;
+        g.clearRect(0, 0, W, Hh);
+        g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 560, Hh, 18); g.fill();
+        var cx = 280, cy = 232, R = 168;
+        if (!MF) MF = MoonFree(120);
+        g.save(); g.shadowColor = 'rgba(255,240,200,.3)'; g.shadowBlur = 30; g.fillStyle = 'rgba(0,0,0,.01)'; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); g.restore();
+        if (!MF.draw(g, cx, cy, R, e[0], e[1])) { txt(g, 'chargement de la carte…', cx, cy, MUT, 14, 'center', 500); }
+        // quadrillage 30°
+        if (grid && MT.ready) {
+          g.save(); g.strokeStyle = 'rgba(10,18,60,.7)'; g.lineWidth = 1.3;
+          for (var la = -60; la <= 60; la += 30) { g.beginPath(); var pen = false; for (var lo = -100; lo <= 100; lo += 4) { var q = proj(lo, la, e, R); if (q.vis) { if (pen) g.lineTo(cx + q.x, cy + q.y); else g.moveTo(cx + q.x, cy + q.y); pen = true; } else pen = false; } g.stroke(); }
+          for (var lo2 = -90; lo2 <= 90; lo2 += 30) { g.beginPath(); pen = false; for (var la2 = -90; la2 <= 90; la2 += 4) { var q2 = proj(lo2, la2, e, R); if (q2.vis) { if (pen) g.lineTo(cx + q2.x, cy + q2.y); else g.moveTo(cx + q2.x, cy + q2.y); pen = true; } else pen = false; } g.stroke(); }
+          g.restore();
+        }
+        // disque moyen (sans libration) en pointillés
+        g.save(); g.strokeStyle = 'rgba(255,255,255,.28)'; g.setLineDash([4, 6]); g.lineWidth = 1; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke(); g.restore();
+        // repères : Mer des Crises (limbe est), Tycho (sud)
+        [['Mer des Crises', 59.1, 17, ROSE], ['Tycho', -11.4, -43.3, MINT], ['Mer de la Tranquillité', 31.4, 8.5, GOLD]].forEach(function (m) {
+          var q = proj(m[1], m[2], e, R); if (!q.vis) return; dot(g, cx + q.x, cy + q.y, 4.5, m[3]);
+          txt(g, m[0], cx + q.x + (q.x > 40 ? -8 : 8), cy + q.y - 8, m[3], 12, q.x > 40 ? 'right' : 'left', 700, 'rgba(4,6,20,.9)');
+        });
+        txt(g, 'N', cx, cy - R - 10, MUT, 13, 'center', 700); txt(g, 'E', cx + R + 14, cy + 4, MUT, 13, 'center', 700); txt(g, 'O', cx - R - 14, cy + 4, MUT, 13, 'center', 700);
+        pill(g, 'longitude du centre : ' + (e[0] >= 0 ? '+' : '−') + fr(Math.abs(e[0]) / D2R, 1) + '°   ·   latitude : ' + (e[1] >= 0 ? '+' : '−') + fr(Math.abs(e[1]) / D2R, 1) + '°', 280, 18, GOLD, 12, 'center', 600);
+        txt(g, 'vue depuis la Terre, nord en haut · quadrillage tous les 30° · cercle pointillé : disque moyen', 280, 428, MUT, 11, 'center', 500);
+        // panneau droit : carte de ce qui a déjà été vu
+        var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
+        txt(g, 'carte de la Lune : déjà vu depuis la Terre', 734, 24, MUT, 12, 'center', 600);
+        var mx0 = 584, my0 = 36, mw = 300, mh = 150;
+        if (MT.ready) {
+          if (!mini) { mini = document.createElement('canvas'); mini.width = 256; mini.height = 128; var mx_ = mini.getContext('2d'), im = mx_.createImageData(256, 128); for (var yy = 0; yy < 128; yy++) for (var xx = 0; xx < 256; xx++) { var vv = MT.lum[Math.floor(yy / 128 * MT.h) * MT.w + Math.floor(xx / 256 * MT.w)] * 1.5, o = (yy * 256 + xx) * 4; im.data[o] = vv * 255; im.data[o + 1] = vv * 250; im.data[o + 2] = vv * 238; im.data[o + 3] = 255; } mx_.putImageData(im, 0, 0); }
+          g.save(); panel(g, mx0, my0, mw, mh, 8); g.clip(); g.drawImage(mini, mx0, my0, mw, mh);
+          for (var gj2 = 0; gj2 < GH; gj2++) for (var gi2 = 0; gi2 < GW; gi2++) { var kk = gj2 * GW + gi2, vis = cellv[kk][0] * cdir[0] + cellv[kk][1] * cdir[1] + cellv[kk][2] * cdir[2] > 0; g.fillStyle = vis ? 'rgba(255,209,102,.22)' : seen[kk] ? 'rgba(0,0,0,0)' : 'rgba(6,10,36,.72)'; if (vis || !seen[kk]) g.fillRect(mx0 + gi2 * mw / GW, my0 + gj2 * mh / GH, mw / GW + .6, mh / GH + .6); }
+          g.restore();
+        }
+        g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 1; panel(g, mx0, my0, mw, mh, 8); g.stroke();
+        card(g, X, 198, w, 66, GOLD); txt(g, 'Surface déjà vue : ' + fr(pct, 0) + ' %', X + 16, 226, GOLD, 22, 'left', 800); txt(g, mode === 'none' ? 'sans libration : exactement la moitié' : 'sur les 60 jours (≈ 59 % en réalité)', X + 16, 248, MUT, 12, 'left', 500);
+        card(g, X, 274, w, 62, ROSE); txt(g, 'longitude : ' + (e[0] >= 0 ? '+' : '−') + fr(Math.abs(e[0]) / D2R, 1) + '°', X + 16, 300, ROSE, 17, 'left', 800); txt(g, 'orbite elliptique (± 8°)', X + 16, 322, MUT, 12, 'left', 500);
+        card(g, X, 344, w, 62, BLUE); txt(g, 'latitude : ' + (e[1] >= 0 ? '+' : '−') + fr(Math.abs(e[1]) / D2R, 1) + '°', X + 16, 370, BLUE, 17, 'left', 800); txt(g, 'axe incliné de 6,7° (± 6,7°)', X + 16, 392, MUT, 12, 'left', 500);
+        // petit graphique l(t), b(t)
+        var gx0 = 590, gx1 = 880, gy = 424;
+        g.save(); g.lineWidth = 1.6;
+        [[0, ROSE], [1, BLUE]].forEach(function (c) {
+          g.strokeStyle = c[1]; g.beginPath(); for (var d = 0; d <= 60; d += 1) { var a = angles(d)[c[0]] / D2R, xx = gx0 + d / 60 * (gx1 - gx0), yy = gy - 6 - a * 1.2; if (d) g.lineTo(xx, yy); else g.moveTo(xx, yy); } g.stroke();
+        });
+        g.strokeStyle = 'rgba(255,255,255,.7)'; var xc = gx0 + t / 60 * (gx1 - gx0); g.beginPath(); g.moveTo(xc, gy - 20); g.lineTo(xc, gy + 8); g.stroke(); g.restore();
+      }
+    };
+  });
+
   /* ====================================================== Lune de la page de titre */
   S.register('hero-lune', function (root) {
     var st = S.stage(root, 700, 700), g = st.g, MV = null, psi = 0.5, acc = 1, Lh = norm3([-.8, -.42, .32]);
