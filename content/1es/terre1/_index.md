@@ -38,7 +38,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <h3>Trois indices que la Terre est courbe</h3>
 <div class="cartes">
-<div><b class="t"><span class="n">1</span>Le bateau</b>La coque d’un navire disparaît derrière l’horizon avant son mât.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Le bateau</b>La coque d’un navire disparaît derrière l’horizon avant son mât.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">2</span>L’ombre</b>Lors d’une éclipse de Lune, l’ombre de la Terre est toujours un arc de cercle.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">3</span>Les étoiles</b>Le ciel change quand on va vers le nord ou le sud.</div>
 </div>
@@ -121,7 +121,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <text x="110" y="294" font-style="normal" font-size="17" text-anchor="middle">centre O</text>
 </g>
 </svg>
-<div style="text-align:left;font-size:.82em">L’horizon est l’endroit où le rayon visuel est <span class="imp">tangent</span> à la surface.<br>Le rayon de la Terre est perpendiculaire à cette tangente : <span class="imp">triangle rectangle</span> !</div>
+<div style="text-align:left;font-size:.82em">L’horizon est l’endroit où le rayon visuel est <span class="imp">tangent</span> à la surface.<br>Le rayon de la Terre est perpendiculaire à cette tangente&nbsp;: <span class="imp">triangle rectangle</span> !</div>
 </div>
 <div class="formule fragment fade-up">$(R_T+h)^2=R_T^2+d^2$</div>
 <div class="formule fragment fade-up">$d=\sqrt{2R_Th+h^2}\;\approx\;\sqrt{2R_T\,h}$</div>
@@ -129,7 +129,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<p style="font-size:.85em">Si l’on regarde un objet de hauteur $h_2$ depuis des yeux à la hauteur $h_1$,<br>on le voit tant que les deux horizons <span class="imp">se rejoignent</span> :</p>
+<p style="font-size:.85em">Si l’on regarde un objet de hauteur $h_2$<br>depuis des yeux à la hauteur $h_1$,<br>on le voit tant que les deux horizons <span class="imp">se rejoignent</span> :</p>
 <div class="formule">$D=d_1+d_2\approx\sqrt{2R_T}\,\left(\sqrt{h_1}+\sqrt{h_2}\right)$</div>
 <p class="fragment fade-up" style="font-size:.7em">Exemple : yeux à $1{,}7$ m ($d_1\approx 4{,}7$ km) et éolienne de $150$ m ($d_2\approx 44$ km) : on la voit jusqu’à <span class="imp">≈ 49 km</span>.</p>
 
@@ -158,7 +158,7 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <h3>Et si on voit plus loin que prévu ?</h3>
-<p style="font-size:.8em">Quand l’air est plus froid près du sol qu’en altitude,<br>la lumière <span class="imp">se courbe</span> vers le sol : c’est un <span class="imp">mirage supérieur</span>.<br>On aperçoit alors des objets normalement cachés par la courbure.</p>
+<p style="font-size:.8em">Quand l’air est plus froid près du sol qu’en altitude,<br>la lumière <span class="imp">se courbe</span> vers le sol : c’est un <span class="imp">mirage supérieur</span>.<br>On aperçoit alors des objets normalement cachés<br>par la courbure.</p>
 <a class="lien" href="/1es/mirages/">Voir la présentation sur les mirages ↗</a>
 
 
@@ -176,8 +176,8 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<p style="font-size:.85em">Vers <span class="imp">−240</span>, à Alexandrie, <span class="imp">Ératosthène</span> apprend qu’à Syène (aujourd’hui Assouan),<br>le jour du solstice d’été à midi, le Soleil éclaire le <span class="imp">fond des puits</span> :<br>il est exactement au zénith.</p>
-<p class="fragment fade-up" style="font-size:.85em">Le même jour, à Alexandrie, un bâton plongé verticalement<br>projette <span class="imp">une ombre</span>.</p>
+<p style="font-size:.85em">Vers <span class="imp">−240</span>, à Alexandrie, <span class="imp">Ératosthène</span> apprend qu’à Syène (aujourd’hui Assouan), le jour du solstice d’été à midi,<br>le Soleil éclaire le <span class="imp">fond des puits</span> :<br>il est exactement au zénith.</p>
+<p class="fragment fade-up" style="font-size:.85em">Le même jour, à Alexandrie, un bâton posé<br>verticalement projette <span class="imp">une ombre</span>.</p>
 <p class="fragment fade-up" style="font-size:.85em">Comment en déduire la taille de la Terre ?</p>
 
 ---
@@ -189,7 +189,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <div class="formule">$C=\dfrac{360^\circ}{\alpha}\times d$</div>
 <p class="fragment fade-up" style="font-size:.8em">$\alpha\approx 7{,}2^\circ$ (soit $\tfrac{1}{50}$ de tour) et $d\approx 5\,000$ stades (≈ 800 km)<br>donnent <span class="imp">$C\approx 250\,000$ stades</span>, soit environ <span class="imp">40 000 km</span>.</p>
-<p class="fragment fade-up petit">Le stade antique est mal connu (de 157 à 185 m selon les sources) : l’écart avec la valeur actuelle<br>(40 075 km à l’équateur) est compris entre 2 % et 15 %. Et le rayon : $R_T=C/2\pi\approx 6\,400$ km.</p>
+<p class="fragment fade-up petit">Le stade antique est mal connu (de 157 à 185 m selon les sources) : l’écart avec la valeur actuelle (40 075 km à l’équateur) est compris entre 2 % et 15 %.<br>Et le rayon : $R_T=C/2\pi\approx 6\,400$ km.</p>
 
 ---
 
@@ -223,7 +223,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>Et le mètre dans tout ça ?</h3>
 <p style="font-size:.8em">En 1791, on définit le <span class="imp">mètre</span> comme la <span class="imp">dix-millionième partie</span><br>du quart d’un méridien terrestre (du pôle Nord à l’équateur).</p>
 <div class="formule fragment fade-up">$\text{méridien}=4\times 10\,000\ \text{km}$</div>
-<p class="fragment fade-up" style="font-size:.7em">Delambre et Méchain mesurent l’arc Dunkerque–Barcelone par triangulation (1792–1799).<br>C’est pour cela que la circonférence de la Terre vaut <span class="imp">presque exactement 40 000 km</span>.</p>
+<p class="fragment fade-up" style="font-size:.7em">Delambre et Méchain mesurent l’arc Dunkerque–Barcelone par triangulation (1792–1799). C’est pour cela que la circonférence de la Terre vaut <span class="imp">presque exactement 40 000 km</span>.</p>
 
 
 {{% /section %}}
@@ -252,7 +252,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <div style="display:flex;justify-content:center"><div class="formule" style="max-width:760px;font-size:.78em;text-align:left;line-height:1.25">
 Un <span class="imp">grand cercle</span> est l’intersection de la sphère avec<br>un plan passant par son <span class="imp">centre</span> (même centre, même rayon que la sphère).</div></div>
-<p class="fragment fade-up" style="font-size:.75em">Exemples : l’équateur, les méridiens.<span class="fragment"><br>Contre-exemples : les autres parallèles, les tropiques, les cercles polaires.</span></p>
+<p class="fragment fade-up" style="font-size:.75em">Exemples : l’équateur, les méridiens.<span class="fragment"><br>Contre-exemples : les autres parallèles,<br>les tropiques, les cercles polaires.</span></p>
 <p class="fragment fade-up" style="font-size:.78em">Le trajet le plus court entre deux points d’une sphère<br>suit un <span class="imp">arc de grand cercle</span>.</p>
 
 ---
@@ -294,7 +294,7 @@ Un <span class="imp">grand cercle</span> est l’intersection de la sphère avec
 
 <p style="font-size:.85em">Une carte plate ne peut pas conserver à la fois…</p>
 <div class="cartes">
-<div><b class="t"><span class="n">∠</span>les angles</b>projection <span class="imp">conforme</span> : les formes locales sont respectées.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">∠</span>les angles</b>projection <span class="imp">conforme</span> : les formes locales sont respectées.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">▣</span>les aires</b>projection <span class="imp">équivalente</span> : les surfaces sont proportionnelles.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">↔</span>les distances</b>projection <span class="imp">équidistante</span> (au mieux depuis un point ou le long de certaines lignes).</div>
 </div>
@@ -324,12 +324,12 @@ Un <span class="imp">grand cercle</span> est l’intersection de la sphère avec
 <div><b>2,2 M km²</b><span>Groenland</span></div>
 <div><b>× 14</b><span>rapport réel des aires</span></div>
 </div>
-<p class="fragment fade-up" style="font-size:.75em">Sur une carte de Mercator, le Groenland paraît <span class="imp">presque aussi grand que l’Afrique</span>.<br>L’Union africaine soutient une campagne pour utiliser une carte qui respecte les <span class="imp">aires</span>.</p>
+<p class="fragment fade-up" style="font-size:.75em">Sur une carte de Mercator, le Groenland<br>paraît <span class="imp">presque aussi grand que l’Afrique</span>.<br>L’Union africaine soutient une campagne pour<br>utiliser une carte qui respecte les <span class="imp">aires</span>.</p>
 
 ---
 
 <h3>La France adopte la projection Eckert IV</h3>
-<p style="font-size:.8em">En <span class="imp">septembre 2026</span>, le ministère des Affaires étrangères annonce abandonner Mercator<br>pour ses cartes du monde au profit de la projection <span class="imp">Eckert IV</span> (Max Eckert, 1906).</p>
+<p style="font-size:.8em">En <span class="imp">septembre 2026</span>, le ministère des Affaires étrangères annonce abandonner Mercator pour ses cartes du monde au profit de la projection <span class="imp">Eckert IV</span> (Max Eckert, 1906).</p>
 <div class="cartes">
 <div><b class="t">Pseudo-cylindrique</b>les parallèles sont des segments horizontaux ; les pôles sont des segments.</div>
 <div class="fragment fade-up"><b class="t">Équivalente</b>les surfaces sont conservées : l’Afrique retrouve sa taille relative.</div>

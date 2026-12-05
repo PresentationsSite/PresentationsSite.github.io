@@ -496,7 +496,7 @@ L'algorithme des k-moyennes est lui aussi<br>très utilisé dans l'industrie :
 
 ---
 
-{{< slide  background-image="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Reinforcement_learning_diagram_fr.svg/2119px-Reinforcement_learning_diagram_fr.svg.png" background-size="contain" background-transition="concave">}}
+{{< slide  background-image="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Reinforcement_learning_diagram_fr.svg/3840px-Reinforcement_learning_diagram_fr.svg.png?utm_source=fr.wikipedia.org&utm_campaign=index&utm_content=thumbnail" background-size="contain" background-transition="concave">}}
 
 ---
 
@@ -555,6 +555,7 @@ Le principal problème du deep learning :
 
 <p class="fragment fade-up">On parle de boîte noire.</p>
 
+
 {{%/section%}}
 
 ---
@@ -583,7 +584,7 @@ Puis on ajoute une couche d'apprentissage par renforcement (supervisé par des h
 
 --- 
 
-Essayer de comprendre comment les LLM "pensent" (interprétabilité) et à quoi ils pensent vraiment (sécurité) devient de plus en plus crucial au fur et à mesure que notre dépendance grandit.
+Essayer de comprendre comment les LLM "pensent" (**interprétabilité**) et à quoi ils pensent vraiment (**sécurité**) devient de plus en plus crucial au fur et à mesure que notre dépendance grandit.
 
 
 ---
