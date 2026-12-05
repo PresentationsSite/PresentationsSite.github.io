@@ -43,7 +43,7 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <div class="photo"><img src="/mirage1.png" alt="Schéma : air froid au-dessus, air chaud près du sol, indice de réfraction plus faible dans l’air chaud" style="max-height:520px"></div>
-<p class="petit">Au-dessus d’une route chauffée par le Soleil, l’air chaud (près du sol) a un indice plus faible que l’air froid.</p>
+<p class="petit">Au-dessus d’une route chauffée par le Soleil, l’air chaud (près du sol)<br>a un indice plus faible que l’air froid.</p>
 
 ---
 

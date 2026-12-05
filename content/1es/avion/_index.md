@@ -34,7 +34,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<p style="max-width:850px;margin:0 auto">Comment faire pour <span class="imp">décoller à midi</span> (heure locale) d’un endroit et <span class="imp">atterrir à midi</span> (heure locale) à une autre longitude, mais sur la <span class="imp">même latitude</span> ?</p>
+<p style="max-width:850px;margin:0 auto">Comment faire pour <span class="imp">décoller à midi</span> (heure locale) d’un endroit et <span class="imp">atterrir à midi</span> (heure locale) à une autre longitude,<br>mais sur la <span class="imp">même latitude</span> ?</p>
 
 ---
 
@@ -42,7 +42,8 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="stats">
 <div>Bordeaux<br><b>45° N · 0,6° O</b></div>
 <div>Portland<br><b>45,5° N · 122,7° O</b></div>
-<div class="fragment fade-up">Écart de longitude<br><b>≈ 120°</b></div>
+<div class="fragment fade-up">Écart de longitude<br><b>≈ 120°</b>
+Écart de latitude<br><b>≈ 0°</b></div>
 </div>
 
 ---
@@ -50,14 +51,14 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>Le Soleil « avance » de 15° par heure</h3>
 <div class="formule fragment fade-up">$\dfrac{360^\circ}{24\ \text{h}} = 15^\circ/\text{h}$</div>
 <div class="formule fragment fade-up">$\Delta t=\dfrac{120^\circ}{15^\circ/\text{h}} = 8\ \text{h}$</div>
-<p class="petit fragment fade-up">Il faut donc parcourir <b>120° de longitude en 8 h</b> pour que Portland soit à midi à l’arrivée.</p>
+<p class="petit fragment fade-up">Il faut donc parcourir <b>120° de longitude en 8 h</b><br>pour que Portland soit à midi à l’arrivée.</p>
 
 ---
 
 <h3>La longueur du parallèle</h3>
 <div class="formule fragment fade-up">$L=\dfrac{1}{3}\times 2\pi R_T\cos 45^\circ\approx 9\,435\ \text{km}$</div>
 <div class="formule fragment fade-up">$v=\dfrac{L}{8\ \text{h}}\approx 1\,179\ \text{km/h}$</div>
-<p class="petit fragment fade-up">Un tiers de tour, car $120^\circ=\frac13\times 360^\circ$ ; le rayon du parallèle est $R_T\cos 45^\circ$ (et non $R_T$).</p>
+<p class="petit fragment fade-up">Un tiers de tour, car $120^\circ=\frac13\times 360^\circ$ ;<br>le rayon du parallèle est $R_T\cos 45^\circ$ (et non $R_T$).</p>
 
 ---
 
@@ -77,13 +78,16 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<p>Atterrissage à <b>14 h 40</b> (2 h 40 PM) heure solaire…<br>ou plutôt <b>13 h 40</b> en heure légale, puisqu’on « triche » d’une heure<br>sur notre fuseau horaire en France (d’où 9 h de décalage).</p>
-<div class="photo white"><img src="/fuseaux.png" alt="Carte des fuseaux horaires" style="max-height:330px"></div>
+<p>Atterrissage à <b>14 h 40</b> (2 h 40 PM) heure solaire…<br>ou plutôt <b>13 h 40</b> en heure légale, puisqu’on « triche » d’une heure sur notre fuseau horaire en France<br>(d’où 9 h de décalage).</p>
+
+---
+
+{{< slide  background-image="/fuseaux.png" background-size="contain" background-transition="concave">}}
 
 ---
 
 <p>On a trouvé un vol d’un peu plus de <b>10 h</b>.</p>
-<p class="fragment fade-up">Et pourtant, un calculateur donne seulement<br><span class="imp">≈ 9 h 35</span> pour un vol Bordeaux → Portland à 885 km/h… sur <span class="imp">≈ 8 500 km</span> seulement !</p>
+<p class="fragment fade-up">Et pourtant, un calculateur donne<br>seulement <span class="imp">≈ 9 h 35</span> pour un vol<br>Bordeaux → Portland à 885 km/h…</p>
 <p class="fragment fade-up" style="font-size:1.2em">Comment l’expliquer ?</p>
 
 {{% /section %}}
@@ -115,7 +119,7 @@ highlight_theme = "atom-one-dark-reasonable"
 Un <b>grand cercle</b> est l’intersection entre une sphère<br>et un plan passant par le centre de cette sphère<br><span class="pt">(il a même centre et même rayon que la sphère).</span>
 </div></div>
 <p class="fragment fade-up petit">Exemples : <span class="imp">l’équateur, les méridiens</span> (avec leur méridien opposé).</p>
-<p class="fragment fade-up petit">Contre-exemples : <span class="imp">les tropiques, les cercles polaires, tous les parallèles sauf l’équateur</span>.</p>
+<p class="fragment fade-up petit">Contre-exemples : <span class="imp">les tropiques, les cercles polaires,<br>tous les parallèles sauf l’équateur</span>.</p>
 
 ---
 
@@ -155,7 +159,7 @@ Le trajet le plus court entre deux points<br>sur une sphère suit l’<b>arc de 
 <h3>La distance le long du grand cercle</h3>
 <div class="formule fragment fade-up">$\alpha=\arccos\left(\tfrac14\right)\approx 75{,}5^\circ$</div>
 <div class="formule fragment fade-up">$AB=R_T\,\alpha\approx 6\,371\times 1{,}318\approx 8\,400\ \text{km}$</div>
-<p class="petit fragment fade-up">($\alpha$ en radians) contre <b>9 435 km</b> le long du parallèle : <span class="imp">1 000 km de moins</span>, soit plus d’une heure de vol.</p>
+<p class="petit fragment fade-up">($\alpha$ en radians) contre <b>9 435 km</b> le long du parallèle : <span class="imp">1 000 km de moins</span>,<br>soit plus d’une heure de vol.</p>
 
 ---
 
