@@ -30,6 +30,7 @@ html[data-part="proj"] .part-title .num { filter: url(#num-proj) drop-shadow(0 0
   transform: translate(-50%, -50%); z-index: -1; background: none; border: 0; box-shadow: none; border-radius: 0; opacity: .8; animation: none;
 }
 .reveal .sw.hero-globe canvas { border-radius: 0; }
+.reveal .sw.hero-globe.hero-moon { opacity: .5; }
 .hero.hero-terre { padding: 90px 0 70px; }
 .hero.hero-terre h1 { white-space: nowrap; font-size: 2.6em; text-shadow: 0 4px 40px rgba(4, 8, 30, .95); }
 .hero.hero-terre .sub, .hero.hero-terre .hint { text-shadow: 0 2px 18px rgba(4, 8, 30, .95); }

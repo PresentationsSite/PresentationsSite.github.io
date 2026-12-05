@@ -12,10 +12,12 @@ highlight_theme = "atom-one-dark-reasonable"
   Style : static/css/terre.css (qui reprend static/css/soleil.css) · Animations : static/js/terre/lune.js
   (la distance Terre-Lune par parallaxe est dans la présentation « La Terre dans l'Univers » : static/js/terre/univers.js)
   Socle commun (animations .sw, QCM) : static/js/soleil/core.js
+  Lune 3D : static/lune-texture.jpg (carte équirectangulaire de la Lune, imagerie NASA/LRO, domaine public) rendue pixel par pixel dans static/js/terre/lune.js
   Chaque animation se place avec :  <div class="sw" data-w="nom" data-prevent-swipe></div>
 -->
 
-<div class="hero">
+<div class="hero hero-terre">
+<div class="sw hero-globe hero-moon" data-w="hero-lune"></div>
 <h1>La Lune</h1>
 <p class="sub">Notre satellite, sa distance,<br>ses phases et sa face cachée</p>
 <p class="hint">→ avancer &nbsp;·&nbsp; ↓ sous-parties</p>
@@ -49,8 +51,7 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <h3>Au moins notre Lune est ronde</h3>
-<p class="petit">Il suffit d’être assez gros : la gravité écrase les bosses.</p>
-<div class="photo"><img src="https://images.prismic.io/sketchplanations/67ee6d8c-6aab-4331-85df-e95b3a9eff69_148941285091.jpg?auto=format&ixlib=react-9.0.3&h=1887.1794871794873&w=1600&q=75&dpr=1" alt="Les astres assez massifs sont sphériques" style="max-height:480px" onerror="this.parentNode.style.display='none'"></div>
+<div class="sw" data-w="potato-radius" data-prevent-swipe></div>
 
 ---
 
@@ -104,7 +105,7 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <h3>Le marteau et la plume (Apollo 15, 1971)</h3>
-<div class="photo"><video src="/featherhammer.mp4" controls muted loop playsinline preload="metadata" data-autoplay style="width:min(760px,80vw);max-height:480px;background:#000"></video></div>
+<div class="photo"><video src="/featherhammer.mp4" width="640" height="480" controls muted loop playsinline preload="metadata" style="display:block;width:620px;max-width:100%;height:auto;aspect-ratio:4/3;background:#000"></video></div>
 <p class="petit fragment fade-up">Sans atmosphère, pas de frottement : <span class="imp">tous les objets tombent de la même façon</span>.</p>
 
 {{% /section %}}
@@ -174,7 +175,8 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Révolution sidérale</b>Retour devant la <span class="imp">même étoile</span> : <b>27,3 j</b>.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">2</span>Mois synodique</b>Retour à la <span class="imp">même phase</span> : <b>29,5 j</b>. La Terre a avancé sur son orbite, il faut ≈ 2 jours de plus.</div>
 </div>
-<div class="formule fragment fade-up" style="font-size:.85em">$\dfrac{1}{T_\text{syn}}=\dfrac{1}{T_\text{sid}}-\dfrac{1}{T_\text{Terre}}\ \Rightarrow\ T_\text{syn}=\dfrac{1}{\frac{1}{27{,}3}-\frac{1}{365{,}25}}\approx 29{,}5\ \text{j}$</div>
+<div class="formule fragment fade-up">$\dfrac{1}{T_\text{syn}}=\dfrac{1}{T_\text{sid}}-\dfrac{1}{T_\text{Terre}}$</div>
+<div class="formule fragment fade-up">$T_\text{syn}=\dfrac{1}{\dfrac{1}{27{,}3}-\dfrac{1}{365{,}25}}\approx 29{,}5\ \text{j}$</div>
 
 {{%note%}}
 période de révolution : 27,3 jours.
@@ -225,6 +227,96 @@ Mais il faut deux jours de plus pour que la Lune montre sa même phase : périod
     a4=`nouvelle, elle est entre la Terre et le Soleil`
     bonne="2"
     expl=`Éclairé à droite : <b>premier croissant</b>. La Lune est proche du Soleil, elle se couche peu après lui : on la voit le soir, vers l’ouest.` >}}
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<span class="num">05</span><h2>La Lune au quotidien</h2>
+<p>Noms, calendriers, croyances et cycles</p>
+</div>
+<i data-part="proj" hidden></i>
+
+---
+
+<h3>Quel nom pour quelle Lune ?</h3>
+<div class="cartes">
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Lune de sang</b>Éclipse totale : la lumière rouge du Soleil, déviée par l’atmosphère terrestre, éclaire la Lune (totalité jusqu’à 1 h 47).</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Lune bleue</b>2<sup>e</sup> pleine Lune d’un même mois civil (tous les ≈ 2,7 ans). Elle n’est pas bleue. (2<sup>e</sup> nouvelle Lune : « Lune noire ».)</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Super Lune</b>Pleine Lune proche du périgée. Terme inventé par un astrologue (R. Nolle, 1979).</div>
+<div class="fragment fade-up"><b class="t"><span class="n">4</span>Lune des moissons</b>Pleine Lune la plus proche de l’équinoxe d’automne : elle se lève à peu près à la même heure plusieurs soirs de suite.</div>
+</div>
+
+---
+
+<h3>Super Lune : de combien ?</h3>
+<div class="stats">
+<div class="fragment fade-up"><b>356 400 km</b><span>périgée (distance minimale)</span></div>
+<div class="fragment fade-up"><b>406 700 km</b><span>apogée (distance maximale)</span></div>
+<div class="fragment fade-up"><b>+ 14 %</b><span>diamètre apparent (de 29′ à 33′)</span></div>
+<div class="fragment fade-up"><b>+ 30 %</b><span>surface, donc éclat (1,14²)</span></div>
+</div>
+<p class="petit fragment fade-up">Difficile à voir à l’œil nu : sans repère, on ne perçoit pas 14 %. Et la Lune paraît plus grosse près de l’horizon sans l’être : c’est une <span class="imp">illusion</span> (une photo le montre).</p>
+
+---
+
+<h3>Une Lune et un Soleil de même taille</h3>
+<div class="stats">
+<div class="fragment fade-up"><b>≈ 0,52°</b><span>diamètre apparent de la Lune… et du Soleil</span></div>
+<div class="fragment fade-up"><b>× 400</b><span>le Soleil est 400 fois plus gros, et 400 fois plus loin</span></div>
+<div class="fragment fade-up"><b>− 12,7</b><span>magnitude de la pleine Lune (Soleil : − 26,7, soit 400 000 fois plus de lumière)</span></div>
+</div>
+<p class="petit fragment fade-up">Cette coïncidence permet les <span class="imp">éclipses totales de Soleil</span> : un tel alignement ne durera pas, la Lune s’éloigne de 3,8 cm par an.</p>
+
+---
+
+<h3>La pleine Lune : vrai ou faux ?</h3>
+<div class="cartes">
+<div class="fragment fade-up"><b class="t"><span class="n">✓</span>Marées</b><b>Vrai</b> : effet réel de la gravité lunaire (grandes marées à la pleine <i>et</i> à la nouvelle Lune).</div>
+<div class="fragment fade-up"><b class="t"><span class="n">✗</span>Naissances, crimes, urgences</b><b>Faux</b> : les grandes études statistiques ne trouvent aucun effet.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">?</span>Sommeil</b><b>Débattu</b> : quelques études suggèrent un sommeil un peu plus court (≈ 20 min), résultats fragiles.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">✗</span>Loups-garous, « lunatiques »</b><b>Croyance</b> ancienne (<i>luna</i>) : la lumière de la pleine Lune ne vaut que ≈ 0,3 lux.</div>
+</div>
+
+---
+
+<h3>Une année de 13 lunes ?</h3>
+<div class="formule fragment fade-up">$12\times 29{,}53\approx 354{,}4\ \text{j}\ <\ 365{,}24\ \text{j}$</div>
+<div class="formule fragment fade-up">$\dfrac{365{,}24}{29{,}53}\approx 12{,}37\ \text{lunaisons par an}$</div>
+<p class="petit fragment fade-up">Face à l’année solaire (365,24 j), l’écart est de <span class="imp">≈ 11 jours par an</span> : un calendrier de 12 lunes dérive par rapport aux saisons. Il faut une 13<sup>e</sup> lune tous les 2 à 3 ans, ou accepter la dérive.</p>
+
+---
+
+<h3>Calendriers lunaires et luni-solaires</h3>
+<div class="cartes">
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Hégirien</b>12 mois lunaires purs (354 ou 355 j), début de mois à l’observation du croissant : le Ramadan fait le tour des saisons en ≈ 33 ans.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Hébraïque</b>Luni-solaire : 7 années de 13 mois sur 19 ans (cycle de Méton : 235 lunaisons ≈ 19 ans).</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Chinois</b>Luni-solaire aussi : le Nouvel An tombe entre le 21 janvier et le 20 février.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">4</span>Grégorien</b>Le « mois » descend de la Lune (<i>month</i>/<i>moon</i>), mais n’en suit plus les phases. Reste <span class="imp">Pâques</span> : 1<sup>er</sup> dimanche après la 1<sup>re</sup> pleine Lune de printemps.</div>
+</div>
+
+---
+
+<h3>Des cycles liés à la Lune</h3>
+<div class="stats">
+<div class="fragment fade-up"><b>24 h 50 min</b><span>jour lunaire : deux marées toutes les 12 h 25 min</span></div>
+<div class="fragment fade-up"><b>19 ans</b><span>cycle de Méton : mêmes phases aux mêmes dates</span></div>
+<div class="fragment fade-up"><b>18 ans 11 j</b><span>saros : les éclipses se répètent</span></div>
+<div class="fragment fade-up"><b>18,6 ans</b><span>précession des nœuds de l’orbite lunaire</span></div>
+</div>
+
+---
+
+<h3>Encore quelques faits</h3>
+<div class="cartes">
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Origine</b>Impact géant d’un corps de la taille de Mars (Théia), il y a ≈ 4,5 milliards d’années.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Face cachée</b>« Cachée » n’est pas « sombre » : elle est éclairée à tour de rôle. Avec la libration, on voit 59 % de la surface depuis la Terre.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Températures</b>De − 170 °C à + 120 °C : pas d’atmosphère pour les répartir.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">4</span>Stabilisatrice</b>Elle contribue à stabiliser l’inclinaison de l’axe de la Terre, donc les saisons.</div>
+</div>
 
 {{% /section %}}
 

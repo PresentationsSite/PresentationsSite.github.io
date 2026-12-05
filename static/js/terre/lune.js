@@ -61,6 +61,57 @@
   }
   function hhmm(h) { h = ((h % 24) + 24) % 24; var hh = Math.floor(h), mm = Math.round((h - hh) * 60); if (mm === 60) { hh = (hh + 1) % 24; mm = 0; } return hh + ' h' + (mm < 10 ? '0' : '') + mm; }
 
+
+  /* ---- Lune en 3D : carte équirectangulaire (NASA / LRO, domaine public, static/lune-texture.jpg) échantillonnée pixel par pixel ---- */
+  var MT = { ready: false, w: 0, h: 0, lum: null, cbs: [], loading: false };
+  function moonTex() {
+    if (MT.ready || MT.loading) return; MT.loading = true;
+    var im = new Image();
+    im.onload = function () {
+      var c = document.createElement('canvas'); c.width = im.width; c.height = im.height; var x = c.getContext('2d'); x.drawImage(im, 0, 0);
+      var d = x.getImageData(0, 0, c.width, c.height).data, n = c.width * c.height, L = new Float32Array(n);
+      for (var i = 0; i < n; i++) L[i] = d[i * 4] / 255;
+      MT.w = c.width; MT.h = c.height; MT.lum = L; MT.ready = true;
+    };
+    im.src = '/lune-texture.jpg';
+  }
+  function norm3(v) { var l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; }
+  /* Monde : X droite, Y vers le fond, Z haut ; la caméra est en (0, -cos e, sin e) (e = site). Corps : longitude 0 sur l'axe +X du corps,
+     lui-même tourné de psi autour de Z. L = direction du Soleil (monde). */
+  function MoonView(R, elev) {
+    var N = Math.ceil(2 * R + 4), c = N / 2, se = Math.sin(elev), ce = Math.cos(elev);
+    var nx = [], ny = [], nz = [], lon = [], row = [], al = [], idx = [];
+    for (var j = 0; j < N; j++) for (var i = 0; i < N; i++) {
+      var x = (i + .5 - c) / R, y = -(j + .5 - c) / R, r = Math.sqrt(x * x + y * y); if (r > 1 + 1 / R) continue;
+      var a = U.clamp((1 - r) * R + .5, 0, 1); if (r > .999) { x *= .999 / r; y *= .999 / r; r = .999; }
+      var z = Math.sqrt(1 - r * r), X = x, Y = y * se - z * ce, Z = y * ce + z * se;
+      nx.push(X); ny.push(Y); nz.push(Z); lon.push(Math.atan2(Y, X)); row.push(.5 - Math.asin(Math.max(-1, Math.min(1, Z))) / Math.PI); al.push(a * 255); idx.push((j * N + i) * 4);
+    }
+    var n = idx.length; nx = new Float32Array(nx); ny = new Float32Array(ny); nz = new Float32Array(nz); lon = new Float32Array(lon); row = new Float32Array(row); al = new Uint8ClampedArray(al); idx = new Int32Array(idx);
+    var cv = document.createElement('canvas'); cv.width = cv.height = N; var cx = cv.getContext('2d'), img = cx.createImageData(N, N), d = img.data;
+    return {
+      draw: function (g, x, y, rLog, psi, L, amb) {
+        if (!MT.ready) return false;
+        var w = MT.w, h = MT.h, lum = MT.lum, Lx = L[0], Ly = L[1], Lz = L[2], am = amb == null ? .04 : amb;
+        for (var k = 0; k < n; k++) {
+          var lam = nx[k] * Lx + ny[k] * Ly + nz[k] * Lz;
+          var u = (lon[k] - psi) / TAU + .5; u -= Math.floor(u); u *= w; var u0 = u | 0, fu = u - u0, u1 = u0 + 1 >= w ? 0 : u0 + 1;
+          var v = row[k] * (h - 1), v0 = v | 0, fv = v - v0, v1 = v0 + 1 >= h ? h - 1 : v0 + 1;
+          var t = (lum[v0 * w + u0] * (1 - fu) + lum[v0 * w + u1] * fu) * (1 - fv) + (lum[v1 * w + u0] * (1 - fu) + lum[v1 * w + u1] * fu) * fv;
+          var b = lam > -.06 ? Math.pow((lam + .06) / 1.06, .6) : 0, vv = t * (1.55 * b + am), o = idx[k];
+          d[o] = vv * 255 + (1 - b) * am * t * 30; d[o + 1] = vv * 250 + (1 - b) * am * t * 55; d[o + 2] = vv * 238 + (1 - b) * am * t * 110; d[o + 3] = al[k];
+        }
+        cx.putImageData(img, 0, 0);
+        var s = rLog / R * N; g.drawImage(cv, x - s / 2, y - s / 2, s, s);
+        return true;
+      },
+      pt: function (dirW, rLog) { // point d'un vecteur du monde (unitaire) sur le disque, et visibilité
+        var X = dirW[0], Y = dirW[1], Z = dirW[2];
+        return { x: X * rLog, y: -(Y * se + Z * ce) * rLog, vis: (-Y * ce + Z * se) > 0.02 };
+      }
+    };
+  }
+
   /* ====================================================== Phases de la Lune */
   S.register('phases-lune', function (root) {
     var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g;
@@ -70,7 +121,7 @@
     var bp = UI.btn(ctrl, '⏸ Pause', function () { playing = !playing; bp.textContent = playing ? '⏸ Pause' : '▶ Lecture'; });
     var sl = UI.slider(ctrl, { label: 'date', min: 0, max: 59, step: 0.5, value: day, color: BLUE, w: 4.4, fmt: function (v) { return 'jour ' + fr(v, 1); }, oninput: function (v) { day = v; playing = false; bp.textContent = '▶ Lecture'; } });
     var read = UI.readout(root);
-    var CX = 280, CY = 224, R = 138;
+    var CX = 280, CY = 224, R = 138, MV = null;
     return {
       frame: function (t, dt) {
         if (!st.fit()) return;
@@ -117,7 +168,9 @@
         var X = 576, w = 316;
         g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
         txt(g, 'vue depuis la Terre (hémisphère nord)', 734, 24, MUT, 12, 'center', 600);
-        phaseDisc(g, 734, 108, 66, theta);
+        moonTex(); if (!MV) MV = MoonView(104, 0);
+        g.save(); g.shadowColor = 'rgba(255,240,200,.35)'; g.shadowBlur = 24; g.fillStyle = 'rgba(0,0,0,.01)'; g.beginPath(); g.arc(734, 108, 66, 0, TAU); g.fill(); g.restore();
+        if (!MV.draw(g, 734, 108, 68, -Math.PI / 2, [Math.sin(theta), Math.cos(theta), 0], .05)) phaseDisc(g, 734, 108, 66, theta);
         card(g, X, 192, w, 64, GOLD);
         txt(g, phaseName(f), X + 16, 220, GOLD, 20, 'left', 800);
         txt(g, 'éclairée à ' + fr((1 - Math.cos(theta)) / 2 * 100, 0) + ' %  ·  ' + (theta < Math.PI ? 'croissante' : 'décroissante'), X + 16, 243, MUT, 12, 'left', 500);
@@ -136,71 +189,131 @@
     };
   });
 
-  /* ====================================================== Face cachée */
+  /* ====================================================== Face cachée : Lune en 3D */
   S.register('face-lune', function (root) {
-    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g;
-    var ratio = 1, a = 0.3, psiA = 0.3 + Math.PI, psiB = 0.3, playing = true;
-    function realign() { psiA = a + Math.PI; psiB = a; }
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, MVs = null, MVb = null;
+    var ratio = 1, a = 0.35, rot = a + Math.PI, playing = true;
     var ctrl = UI.row(root);
-    UI.chips(ctrl, [{ id: 0, label: 'La Lune ne tourne pas sur elle-même' }, { id: 1, label: 'Rotation = révolution (réel)' }, { id: 2, label: 'Deux fois plus vite' }], { value: '1', color: GOLD, onchange: function (id) { ratio = +id; sl.set(ratio); realign(); } });
+    UI.chips(ctrl, [{ id: 0, label: 'La Lune ne tourne pas sur elle-même' }, { id: 1, label: 'Rotation = révolution (réel)' }, { id: 2, label: 'Deux fois plus vite' }], { value: '1', color: GOLD, onchange: function (id) { ratio = +id; sl.set(ratio); rot = a + Math.PI; } });
     var bp = UI.btn(ctrl, '⏸ Pause', function () { playing = !playing; bp.textContent = playing ? '⏸ Pause' : '▶ Lecture'; });
     var sl = UI.slider(ctrl, { label: 'tours sur elle-même par révolution', min: 0, max: 2.5, step: 0.05, value: ratio, color: BLUE, w: 4.4, fmt: function (v) { return fr(v, 2); }, oninput: function (v) { ratio = v; } });
     var read = UI.readout(root);
-    var CX = 280, CY = 214, R = 128;
+    moonTex();
+    var CX = 290, CY = 238, S0 = 182, E = .62, se = Math.sin(E), ce = Math.cos(E), LS = [-1, 0, 0], rM = 44;
     return {
       frame: function (t, dt) {
         if (!st.fit()) return;
-        if (playing) { var da = dt * TAU / 8; a += da; psiA += ratio * da; psiB += ratio * da; }
+        if (playing) { var da = dt * TAU / 9; a += da; rot += ratio * da; }
         g.clearRect(0, 0, W, Hh);
         g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 560, Hh, 18); g.fill();
-        g.save(); g.strokeStyle = 'rgba(255,255,255,.3)'; g.setLineDash([6, 6]); g.lineWidth = 1.4; g.beginPath(); g.arc(CX, CY, R, 0, TAU); g.stroke(); g.restore();
-        earth(g, CX, CY, 28); txt(g, 'Terre', CX, CY + 48, BLUE, 12, 'center', 700);
-        var mx = CX + R * Math.cos(a), my = CY - R * Math.sin(a), mr = 30, dirE = a + Math.PI;
-        g.save(); g.fillStyle = '#d9d6c4'; g.shadowColor = 'rgba(255,243,192,.5)'; g.shadowBlur = 12; g.beginPath(); g.arc(mx, my, mr, 0, TAU); g.fill(); g.restore();
-        g.save(); g.translate(mx, my); g.beginPath(); g.arc(0, 0, mr, 0, TAU); g.clip(); maria(g, mr, .5); g.restore();
-        // repères : A (face près de la Terre au départ, rouge) et B (face opposée, bleu)
-        function mark(psi, col, lab) {
-          var vis = Math.cos(psi - dirE) >= -0.02; // vers la Terre
-          var px = mx + mr * Math.cos(psi), py = my - mr * Math.sin(psi);
-          g.save(); g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.moveTo(mx, my); g.lineTo(mx + (mr + 22) * Math.cos(psi), my - (mr + 22) * Math.sin(psi)); g.stroke(); g.restore();
-          dot(g, mx + (mr + 22) * Math.cos(psi), my - (mr + 22) * Math.sin(psi), 5, col);
-          txt(g, lab, mx + (mr + 36) * Math.cos(psi), my - (mr + 36) * Math.sin(psi) + 4, col, 13, 'center', 800, 'rgba(4,6,20,.9)');
+        if (!MVs) { MVs = MoonView(64, E); MVb = MoonView(104, 0); }
+        // Soleil (rayons venant de la gauche)
+        for (var k = -1; k <= 1; k++) arrow(g, 18, CY + k * 96, 66, CY + k * 96, 'rgba(255,209,102,.8)', 4, 12);
+        txt(g, 'lumière du Soleil', 18, CY - 134, GOLD, 12, 'left', 600);
+        // orbite et direction Terre-Lune
+        g.save(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.setLineDash([6, 6]); g.lineWidth = 1.4; g.beginPath(); g.ellipse(CX, CY, S0, S0 * se, 0, 0, TAU); g.stroke(); g.restore();
+        var mx = CX + S0 * Math.cos(a), my = CY - S0 * Math.sin(a) * se, behind = Math.sin(a) > 0;
+        g.save(); g.strokeStyle = 'rgba(92,200,255,.4)'; g.setLineDash([3, 5]); g.lineWidth = 1.2; g.beginPath(); g.moveTo(CX, CY); g.lineTo(mx, my); g.stroke(); g.restore();
+        function drawEarth() { earth(g, CX, CY, 30); g.save(); g.fillStyle = 'rgba(2,4,18,.58)'; g.beginPath(); g.arc(CX, CY, 30, -Math.PI / 2, Math.PI / 2); g.fill(); g.restore(); txt(g, 'Terre', CX, CY + 50, BLUE, 12, 'center', 700, 'rgba(4,6,20,.9)'); }
+        function drawMoon() {
+          if (!MVs.draw(g, mx, my, rM, rot, LS, .07)) { dot(g, mx, my, rM, '#cfcab8'); }
+          g.save(); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(mx, my - ce * rM - 1); g.lineTo(mx, my - ce * (rM + 18)); g.moveTo(mx, my + ce * rM + 1); g.lineTo(mx, my + ce * (rM + 14)); g.stroke(); g.restore();
+          txt(g, 'N', mx + 7, my - ce * (rM + 16), 'rgba(255,255,255,.7)', 11, 'left', 700, 'rgba(4,6,20,.9)');
+          [[1, ROSE, 'A'], [-1, BLUE, 'B']].forEach(function (m) {
+            var q = MVs.pt([m[0] * Math.cos(rot), m[0] * Math.sin(rot), 0], rM);
+            if (q.vis) { dot(g, mx + q.x, my + q.y, 5.5, m[1]); txt(g, m[2], mx + q.x * 1.45 + (q.x >= 0 ? 4 : -4), my + q.y * 1.45 + 4, m[1], 14, q.x >= 0 ? 'left' : 'right', 800, 'rgba(4,6,20,.9)'); }
+          });
+          txt(g, 'Lune', mx, my + rM + 20 + ce * 4, INK, 12, 'center', 700, 'rgba(4,6,20,.9)');
         }
-        mark(psiA, ROSE, 'A'); mark(psiB, BLUE, 'B');
-        // direction vers la Terre
-        arrow(g, mx + (mr + 6) * Math.cos(dirE), my - (mr + 6) * Math.sin(dirE), mx + (mr + 40) * Math.cos(dirE), my - (mr + 40) * Math.sin(dirE), 'rgba(255,255,255,.45)', 1.6, 8);
-        txt(g, 'vue de dessus · tailles et distances non respectées', 280, 424, MUT, 11, 'center', 500);
-        txt(g, 'A = face tournée vers la Terre au départ  ·  B = face opposée', 280, 24, MUT, 12, 'center', 600);
-        // panneau droit : disque vu de la Terre
-        var X = 576, w = 316;
+        if (behind) { drawMoon(); drawEarth(); } else { drawEarth(); drawMoon(); }
+        pill(g, ratio < .03 ? 'la Lune ne tourne pas sur elle-même' : fr(ratio, 2) + ' tour sur elle-même par révolution', 300, 24, GOLD, 13, 'center', 600);
+        txt(g, 'A et B : deux points opposés de l’équateur lunaire (A au centre de la face visible au départ) · tailles non respectées', 280, 424, MUT, 11, 'center', 500);
+        // panneau droit : disque vu de la Terre (pleinement éclairé pour la lisibilité)
+        var X = 576, w = 316, cxm = 734, cym = 124, rD = 84, psiV = rot - a - 3 * Math.PI / 2;
         g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
-        txt(g, 'la Lune vue depuis la Terre', 734, 24, MUT, 12, 'center', 600);
-        var dr = 66, cx = 734, cy = 108;
-        g.save(); g.fillStyle = '#d9d6c4'; g.beginPath(); g.arc(cx, cy, dr, 0, TAU); g.fill(); g.translate(cx, cy); g.clip(); maria(g, dr, .55); g.restore();
-        function seen(psi, col, lab) {
-          var d = psi - dirE, c = Math.cos(d), s = Math.sin(d); // c>0 : face visible
-          if (c <= 0) return false;
-          var px = cx - dr * s, py = cy; // s>0 : à gauche
-          var ang = Math.sin(d);
-          dot(g, cx + dr * (-Math.sin(d)) * 1, cy, 9 - 3 * (1 - c), col); txt(g, lab, cx + dr * (-Math.sin(d)), cy - 15, col, 13, 'center', 800, 'rgba(4,6,20,.9)');
-          return true;
-        }
-        var sa = seen(psiA, ROSE, 'A'), sb = seen(psiB, BLUE, 'B');
-        card(g, X, 192, w, 64, ROSE); txt(g, 'A : ' + (sa ? 'visible' : 'cachée'), X + 16, 218, ROSE, 18, 'left', 800);
-        txt(g, 'face tournée vers la Terre au départ', X + 16, 241, MUT, 12, 'left', 500);
-        card(g, X, 266, w, 64, BLUE); txt(g, 'B : ' + (sb ? 'visible' : 'cachée'), X + 16, 292, BLUE, 18, 'left', 800);
-        txt(g, 'face opposée', X + 16, 315, MUT, 12, 'left', 500);
-        card(g, X, 340, w, 84, GOLD);
+        txt(g, 'la Lune vue depuis la Terre', cxm, 24, MUT, 12, 'center', 600);
+        if (!MVb.draw(g, cxm, cym, rD, psiV, norm3([.25, -1, .15]), .1)) dot(g, cxm, cym, rD, '#cfcab8');
+        var seen = [false, false];
+        [[1, ROSE, 'A', 0], [-1, BLUE, 'B', 1]].forEach(function (m) {
+          var q = MVb.pt([m[0] * Math.cos(psiV), m[0] * Math.sin(psiV), 0], rD);
+          if (q.vis) { seen[m[3]] = true; dot(g, cxm + q.x, cym + q.y, 8, m[1]); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.beginPath(); g.arc(cxm + q.x, cym + q.y, 8, 0, TAU); g.stroke(); txt(g, m[2], cxm + q.x, cym + q.y - 14, m[1], 15, 'center', 800, 'rgba(4,6,20,.95)'); }
+        });
+        card(g, X, 226, w, 56, ROSE); txt(g, 'A : ' + (seen[0] ? 'visible' : 'cachée'), X + 16, 252, ROSE, 18, 'left', 800); txt(g, 'face tournée vers la Terre au départ', X + 16, 272, MUT, 12, 'left', 500);
+        card(g, X, 290, w, 56, BLUE); txt(g, 'B : ' + (seen[1] ? 'visible' : 'cachée'), X + 16, 316, BLUE, 18, 'left', 800); txt(g, 'face opposée', X + 16, 336, MUT, 12, 'left', 500);
         var sync = Math.abs(ratio - 1) < .03;
-        txt(g, sync ? 'Rotation synchrone' : ratio < .03 ? 'Pas de rotation propre' : 'Rotation non synchrone', X + 16, 366, GOLD, 15, 'left', 800);
-        txt(g, sync ? 'même face toujours visible : A reste au centre' : 'on voit successivement toutes les faces', X + 16, 390, MUT, 12, 'left', 500);
-        txt(g, sync ? 'et B n’est jamais vue depuis la Terre' : 'A et B apparaissent tour à tour', X + 16, 410, MUT, 12, 'left', 500);
+        card(g, X, 354, w, 74, GOLD);
+        txt(g, sync ? 'Rotation synchrone' : ratio < .03 ? 'Pas de rotation propre' : 'Rotation non synchrone', X + 16, 380, GOLD, 15, 'left', 800);
+        txt(g, sync ? 'même face toujours visible : A reste au centre' : 'on voit successivement toutes les faces', X + 16, 402, MUT, 12, 'left', 500);
+        txt(g, sync ? 'B n’est jamais vue depuis la Terre' : 'A et B apparaissent tour à tour', X + 16, 420, MUT, 12, 'left', 500);
         read.innerHTML = sync
-          ? 'La Lune tourne sur elle-même <b>en exactement une révolution</b> (27,3 j) : elle présente toujours la même face à la Terre. Ce n’est pas un hasard : les <b>marées</b> terrestres ont freiné sa rotation (verrouillage gravitationnel).'
+          ? 'La Lune fait <b>un tour sur elle-même en une révolution</b> (27,3 j) : regardez les mers sombres sur la sphère, elles tournent avec l’orbite et restent tournées vers la Terre. Les <b>marées</b> terrestres ont freiné sa rotation (verrouillage gravitationnel).'
           : ratio < .03
-            ? 'Si la Lune ne tournait pas sur elle-même, la direction « A » resterait fixe par rapport aux étoiles : au cours d’une révolution, la Terre verrait <b>toutes les faces</b>.'
+            ? 'Sans rotation propre, la Lune garderait la <b>même orientation par rapport aux étoiles</b> en tournant autour de la Terre (simple translation circulaire) : la Terre verrait <b>toutes les faces</b>.'
             : 'Avec une autre vitesse de rotation, on verrait toutes les faces défiler. Revenez à la rotation <b>synchrone</b> (1 tour par révolution) pour reproduire la Lune réelle.';
       }
     };
   });
+
+  /* ====================================================== Lune de la page de titre */
+  S.register('hero-lune', function (root) {
+    var st = S.stage(root, 700, 700), g = st.g, MV = null, psi = 0.5, acc = 1, Lh = norm3([-.8, -.42, .32]);
+    moonTex();
+    return {
+      frame: function (t, dt) {
+        if (!st.fit() || !MT.ready) return;
+        if (!MV) MV = MoonView(190, .3);
+        psi += dt * .1; acc += dt; if (acc < .06) return; acc = 0;
+        g.clearRect(0, 0, 700, 700);
+        var gr = g.createRadialGradient(350, 350, 270, 350, 350, 340); gr.addColorStop(0, 'rgba(210,225,255,.16)'); gr.addColorStop(1, 'rgba(210,225,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 700, 700);
+        MV.draw(g, 350, 350, 285, psi, Lh, .05);
+      }
+    };
+  });
+
+  /* ====================================================== Le rayon « patate » */
+  S.register('potato-radius', function (root) {
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, lr = Math.log10(11.3), RHO = 3000, GG = 6.674e-11, SIG = 1e8;
+    var BODIES = [['Phobos', 11.3, 0], ['Mimas', 198, 1], ['Vesta', 263, 0], ['Cérès', 470, 1], ['Lune', 1737, 0], ['Terre', 6371, 1]];
+    var ctrl = UI.row(root), sl;
+    UI.chips(ctrl, BODIES.slice(0, 5).map(function (b, i) { return { id: i, label: b[0] }; }), { value: '0', color: GOLD, onchange: function (id) { lr = Math.log10(BODIES[+id][1]); sl.set(lr); } });
+    sl = UI.slider(ctrl, { label: 'rayon du corps', min: 0.4, max: 3.8, step: 0.01, value: lr, color: BLUE, w: 6.4, fmt: function (v) { return fr(Math.pow(10, v), v < 1 ? 1 : 0) + ' km'; }, oninput: function (v) { lr = v; } });
+    var read = UI.readout(root);
+    read.innerHTML = 'Au centre d’un corps de rayon R et de masse volumique ρ, la pression vaut environ <b>P ≈ (2π/3) G ρ² R²</b>. Quand elle dépasse la <b>résistance de la roche</b> (≈ 10<sup>8</sup> Pa), la roche flue sous son propre poids : le corps devient sphérique. Pour des corps rocheux, cela se produit vers <b>200 à 300 km de rayon</b>.';
+    function sci(v, d) { var e = Math.floor(Math.log10(Math.abs(v))), m = v / Math.pow(10, e); return fr(m, d) + '×10^{' + e + '}'; }
+    function hh(th) { return .5 * Math.sin(2 * th + .7) + .32 * Math.sin(3 * th + 1.9) + .22 * Math.sin(5 * th + .2) + .15 * Math.sin(7 * th + 2.6) + .1 * Math.sin(11 * th + 1); }
+    var CR = [[-.35, -.3, .22], [.25, .1, .3], [-.1, .38, .16], [.42, -.4, .14], [-.5, .15, .12], [.05, -.5, .1], [.55, .35, .1]];
+    return {
+      frame: function (t, dt) {
+        if (!st.fit()) return; g.clearRect(0, 0, W, Hh);
+        var Rk = Math.pow(10, lr), Rm = Rk * 1000, gs = 4 / 3 * Math.PI * GG * RHO * Rm, Pc = 2 * Math.PI / 3 * GG * RHO * RHO * Rm * Rm, q = Pc / SIG, A = .36 / (1 + Math.pow(q, 1.2));
+        g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 560, Hh, 18); g.fill();
+        // le corps (taille à l'écran constante) et la sphère de même rayon moyen
+        var BX = 280, BY = 150, Rb = 96, i, N = 160;
+        g.save(); g.strokeStyle = 'rgba(255,255,255,.35)'; g.setLineDash([5, 6]); g.lineWidth = 1.2; g.beginPath(); g.arc(BX, BY, Rb, 0, TAU); g.stroke(); g.restore();
+        g.beginPath();
+        for (i = 0; i <= N; i++) { var th = i / N * TAU, r = Rb * (1 + A * hh(th)), x = BX + r * Math.cos(th) * (1 + .55 * A), y = BY + r * Math.sin(th) * (1 - .25 * A); if (i) g.lineTo(x, y); else g.moveTo(x, y); }
+        g.closePath();
+        var gr = g.createRadialGradient(BX - Rb * .4, BY - Rb * .4, Rb * .1, BX, BY, Rb * 1.3); gr.addColorStop(0, '#d8d2c4'); gr.addColorStop(.55, '#8c867b'); gr.addColorStop(1, '#3a3834');
+        g.save(); g.shadowColor = 'rgba(255,235,190,.3)'; g.shadowBlur = 24; g.fillStyle = gr; g.fill(); g.restore();
+        g.save(); g.clip(); CR.forEach(function (c) { g.fillStyle = 'rgba(40,38,34,.35)'; g.beginPath(); g.arc(BX + c[0] * Rb, BY + c[1] * Rb, c[2] * Rb, 0, TAU); g.fill(); g.strokeStyle = 'rgba(255,245,220,.25)'; g.lineWidth = 1.5; g.beginPath(); g.arc(BX + c[0] * Rb - 1, BY + c[1] * Rb - 1, c[2] * Rb, .9, 3.6); g.stroke(); }); g.restore();
+        txt(g, 'taille à l’écran non respectée · pointillés : sphère de même rayon moyen', 280, 38, MUT, 11, 'center', 500);
+        // axe logarithmique des rayons
+        var x0 = 50, x1 = 510, ay = 346, AX = function (km) { return x0 + Math.log10(km) / 4 * (x1 - x0); };
+        g.fillStyle = 'rgba(182,156,255,.2)'; panel(g, AX(200), ay - 30, AX(300) - AX(200), 60, 4); g.fill();
+        txt(g, 'rayon « patate »', (AX(200) + AX(300)) / 2, ay - 54, VIOL, 12, 'center', 700, 'rgba(4,6,20,.9)');
+        g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, ay); g.lineTo(x1, ay); g.stroke();
+        [1, 10, 100, 1000, 10000].forEach(function (km) { g.beginPath(); g.moveTo(AX(km), ay - 5); g.lineTo(AX(km), ay + 5); g.stroke(); txt(g, km >= 1000 ? fr(km / 1000, 0) + ' 000 km' : fr(km, 0) + ' km', AX(km), ay + 22, MUT, 11, 'center', 500); });
+        BODIES.forEach(function (b) { var bx = AX(b[1]); dot(g, bx, ay, 4.5, GOLD); txt(g, b[0], bx, ay + (b[2] ? 20 : -14) + (b[2] ? 18 : 0), GOLD, 11, 'center', 600, 'rgba(4,6,20,.9)'); });
+        var cx = AX(Rk); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(cx, ay - 30); g.lineTo(cx, ay - 4); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(cx, ay - 29); g.lineTo(cx - 7, ay - 42); g.lineTo(cx + 7, ay - 42); g.closePath(); g.fill();
+        // cartes
+        var X = 576, w = 316;
+        card(g, X, 14, w, 92, BLUE); txt(g, 'Rayon', X + 16, 36, MUT, 13, 'left', 500); txt(g, 'R = ' + (Rk < 10 ? fr(Rk, 1) : fr(Rk, 0)) + ' km', X + 16, 70, BLUE, 26, 'left', 800); txt(g, 'gravité en surface g ≈ ' + (gs < .1 ? fr(gs, 3) : fr(gs, 2)) + ' m/s²', X + 16, 94, INK, 13, 'left', 600);
+        card(g, X, 118, w, 108, VIOL); txt(g, 'Pression au centre (roche, ρ = 3 000 kg/m³)', X + 16, 140, MUT, 12, 'left', 500); txt(g, 'P_c ≈ ' + sci(Pc, 1) + ' Pa', X + 16, 172, VIOL, 22, 'left', 800);
+        txt(g, 'résistance de la roche ≈ 10^{8} Pa', X + 16, 196, INK, 13, 'left', 600); txt(g, 'P_c / résistance = ' + (q < .01 ? sci(q, 1) : fr(q, 2)), X + 16, 216, MUT, 12, 'left', 500);
+        var vd = q < .3 ? ['Patate : la roche résiste', 'forme irrégulière, comme Phobos', ROSE] : q < 1.3 ? ['Zone de transition', 'presque rond, quelques écarts (Mimas, Vesta)', GOLD] : ['Sphère : la roche flue', 'l’équilibre hydrostatique impose la sphère', MINT];
+        card(g, X, 238, w, 84, vd[2]); txt(g, vd[0], X + 16, 266, vd[2], 18, 'left', 800); txt(g, vd[1], X + 16, 290, MUT, 12, 'left', 500); txt(g, 'écart à la sphère : ± ' + fr(A * 100, 0) + ' %', X + 16, 310, INK, 12, 'left', 600);
+      }
+    };
+  });
+
 })();
