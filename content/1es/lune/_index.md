@@ -31,7 +31,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <div class="part-title">
 <span class="num">01</span><h2>Un satellite parmi d’autres</h2>
-<p>La Terre est-elle la seule planète à avoir un satellite naturel ?</p>
+<p>La Terre est-elle la seule planète à avoir un satellite naturel&nbsp;?</p>
 </div>
 <i data-part="aristote" hidden></i>
 
@@ -46,7 +46,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="fragment fade-up"><b>2</b><span>Mars</span></div>
 <div class="fragment fade-up"><b>1</b><span>Terre</span></div>
 </div>
-<p class="petit fragment fade-up">Mars en a deux, mais elles sont très moches : voir <a class="lien" href="https://solarsystem.nasa.gov/resources/2358/phobos-3d-model/">Phobos</a> et <a class="lien" href="https://solarsystem.nasa.gov/resources/2434/deimos-3d-model/">Deimos</a>. Nombres arrondis, en constante augmentation (2025).</p>
+<p class="petit fragment fade-up">Mars en a deux, mais elles sont très moches : voir <a class="lien" href="https://solarsystem.nasa.gov/resources/2358/phobos-3d-model/">Phobos</a> et <a class="lien" href="https://solarsystem.nasa.gov/resources/2434/deimos-3d-model/">Deimos</a>.<br>Nombres arrondis, en constante augmentation (2025).</p>
 
 ---
 
@@ -59,7 +59,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="photo" style="flex:0 0 33%"><img src="/lunebasket.png" alt="Lune dans un panier de basket" style="max-height:520px"></div>
 <div class="photo" style="flex:0 0 33%"><img src="/lunerouge.png" alt="Lune rouge pendant une éclipse totale" style="max-height:520px"></div>
 </div>
-<p class="petit fragment fade-up">La Lune orangée à l’horizon, la Lune rouge d’une éclipse totale : toujours la même Lune.</p>
+<p class="petit fragment fade-up">La Lune orangée à l’horizon, la Lune rouge d’une éclipse totale :<br>toujours la même Lune.</p>
 
 {{% /section %}}
 
@@ -123,22 +123,26 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <div class="photo"><img src="/reflectlune1.png" alt="Station laser et réflecteurs sur la Lune" style="max-height:540px"></div>
-<p class="petit">Des stations laser visent les <b>réflecteurs</b> déposés par les missions Apollo (11, 14, 15) et soviétiques.</p>
+<p class="petit">Des stations laser visent les <b>réflecteurs</b> déposés<br>par les missions Apollo (11, 14, 15) et soviétiques.</p>
 
 ---
 
 <div style="display:flex;gap:28px;align-items:center;justify-content:center">
-<div class="photo" style="flex:0 0 46%"><img src="/retroreflechissant.png" alt="Un réflecteur de la mission Apollo" style="max-height:480px"></div>
-<div class="photo" style="flex:0 0 36%"><img src="/positionreflecteurs.png" alt="Position des réflecteurs sur la Lune" style="max-height:480px"></div>
+<div class="photo" style="flex:0 0 96%"><img src="/retroreflechissant.png" alt="Un réflecteur de la mission Apollo" style="max-height:480px"></div>
 </div>
-<p class="petit">Un réflecteur : des centaines de coins de cube qui renvoient la lumière <b>exactement vers sa source</b>.</p>
+<p class="petit">Un réflecteur : des centaines de coins de cube qui renvoient<br>la lumière <b>exactement vers sa source</b>.</p>
+
+---
+
+{{< slide  background-image="/positionreflecteurs.png" background-size="contain" background-transition="concave">}}
 
 ---
 
 <h3>Du temps de trajet à la distance</h3>
 <p class="petit">L’impulsion laser revient après $\Delta t \approx 2{,}56$ s ; la lumière va à $c=3{,}00\times10^{8}$ m/s.</p>
 <div class="formule fragment fade-up">$d=\dfrac{c\,\Delta t}{2}=\dfrac{3{,}00\times10^{8}\times 2{,}56}{2}\approx 3{,}84\times10^{8}\ \text{m}$</div>
-<p class="petit fragment fade-up">Soit <b>384 000 km</b>. Précision actuelle : <span class="imp">environ 1 mm</span>. La Lune s’éloigne d’environ <b>3,8 cm par an</b>.</p>
+<p class="petit fragment fade-up">Soit <b>384 000 km</b>. Précision actuelle : <span class="imp">environ 1 mm</span>.<br>
+La Lune s’éloigne d’environ <b>3,8 cm par an</b>.</p>
 
 ---
 
@@ -165,7 +169,12 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>Les phases de la Lune</h3>
+<h3>Les phases, du croissant à la pleine Lune</h3>
+<div class="photo"><img src="/exercicelune.png" alt="Phases de la Lune et schéma Soleil-Terre-Lune" style="max-height:540px"></div>
+
+---
+
+<h3>Les phases de la Lune : animation</h3>
 <div class="sw" data-w="phases-lune" data-prevent-swipe></div>
 
 ---
@@ -173,7 +182,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>Deux périodes, 27,3 jours et 29,5 jours</h3>
 <div class="cartes">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Révolution sidérale</b>Retour devant la <span class="imp">même étoile</span> : <b>27,3 j</b>.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>Mois synodique</b>Retour à la <span class="imp">même phase</span> : <b>29,5 j</b>. La Terre a avancé sur son orbite, il faut ≈ 2 jours de plus.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Mois synodique</b>Retour à la <span class="imp">même phase</span>&nbsp;: <b>29,5 j</b>. La Terre a avancé sur son orbite, il faut ≈ 2 jours de plus.</div>
 </div>
 <div class="formule fragment fade-up">$\dfrac{1}{T_\text{syn}}=\dfrac{1}{T_\text{sid}}-\dfrac{1}{T_\text{Terre}}$</div>
 <div class="formule fragment fade-up">$T_\text{syn}=\dfrac{1}{\dfrac{1}{27{,}3}-\dfrac{1}{365{,}25}}\approx 29{,}5\ \text{j}$</div>
@@ -183,10 +192,6 @@ période de révolution : 27,3 jours.
 Mais il faut deux jours de plus pour que la Lune montre sa même phase : période synodique 29,5 jours.
 {{%/note%}}
 
----
-
-<h3>Les phases, du croissant à la pleine Lune</h3>
-<div class="photo"><img src="/exercicelune.png" alt="Phases de la Lune et schéma Soleil-Terre-Lune" style="max-height:540px"></div>
 
 ---
 
@@ -198,14 +203,15 @@ Mais il faut deux jours de plus pour que la Lune montre sa même phase : périod
 <h3>Un croissant à la tombée de la nuit</h3>
 <div class="photo"><img src="/croissantlune.png" alt="Croissant de Lune au-dessus d’un temple grec" style="max-height:440px"></div>
 <p class="petit">Pourquoi ne voit-on jamais un tel croissant <b>au milieu de la nuit</b> ?</p>
-<p class="petit fragment fade-up">Un croissant est <span class="imp">proche du Soleil dans le ciel</span> : il se couche (ou se lève) peu après (ou avant) lui.</p>
+<p class="petit fragment fade-up">Un croissant est <span class="imp">proche du Soleil dans le ciel</span> :<br>il se couche (ou se lève) peu après (ou avant) lui.</p>
 
----
+<!-----
 
 <h3>La boulangerie</h3>
 <div class="photo"><img src="/boulangerie.png" alt="Pancarte Boulanger authentique" style="height:430px;width:290px;object-fit:cover;object-position:100% 50%"></div>
 <p class="petit">Pourquoi cette pancarte pose-t-elle problème <b>dans l’hémisphère nord</b> ?</p>
 <p class="petit fragment fade-up">Ce croissant, éclairé à droite, est un <span class="imp">premier croissant</span> : visible le soir juste après le coucher du Soleil, pas la nuit ni au petit matin où travaille le boulanger.</p>
+-->
 
 ---
 
