@@ -486,7 +486,7 @@ function sceneEquationsHoraires() {
     return { vx: vx, vz0: vz0, h: h, tvol: tvol, portee: vx * tvol, zmax: zmax, ta: vz0 > 0 ? vz0 / G : 0 };
   }
   return {
-    alt: 'Graphe des équations horaires d\'un lancer : l\'abscisse x(t) est une droite, la hauteur z(t) est une parabole tournée vers le bas. Un curseur de temps déplace un point sur chaque courbe, avec la tangente qui donne la composante de la vitesse.',
+    alt: 'Graphes des équations horaires d\'un lancer, l\'un au-dessus de l\'autre : l\'abscisse x(t) est une droite, la hauteur z(t) est une parabole tournée vers le bas. Un curseur de temps déplace un point sur chaque courbe, avec la tangente qui donne la composante de la vitesse.',
     get duree() { return this._S ? lancer(this._S).tvol : 1; },
     haut: 14,
     monde: { w: 10, h: 6 },
@@ -506,79 +506,77 @@ function sceneEquationsHoraires() {
     },
     dessiner: function (S, t) {
       const ctx = S.ctx, k = S.k, P = lancer(S), tt = Math.min(t, P.tvol), z = S.zone;
-      /* --- cadre du graphe : t en abscisse (jusqu'à un peu après la chute), x et z (m) en ordonnée --- */
-      const ml = 58 * k, mr = 34 * k, mt = 52 * k, mb = 46 * k;
-      const gx0 = ml, gy0 = z.y + mt, gw = z.w - ml - mr, gh = z.h - mt - mb;
-      const TM = P.tvol * 1.08, YM = Math.max(P.portee, P.zmax, 1) * 1.1;
-      const GX = (u) => gx0 + gw * u / TM, GY = (v) => gy0 + gh * (1 - v / YM);
+      /* --- deux graphes l'un sur l'autre, qui partagent l'axe des dates : x(t) en haut, z(t) en bas --- */
+      const ml = 66 * k, mr = 34 * k, mt = 40 * k, mb = 46 * k, ecart = 36 * k;
+      const gx0 = ml, gw = z.w - ml - mr, hGraph = (z.h - mt - mb - ecart) / 2;
+      const TM = P.tvol * 1.08;
+      const GX = (u) => gx0 + gw * u / TM;
       const xt = (u) => P.vx * u, zt = (u) => -0.5 * G * u * u + P.vz0 * u + P.h;
+      const X1 = xt(tt), Z1 = zt(tt), vz = P.vz0 - G * tt;
+      const pt = pasRond(TM, 6);
+      const gH = { y0: z.y + mt, h: hGraph, YM: Math.max(P.portee, 0.5) * 1.12, f: xt, c: COUL_X, nom: 'x', v: X1, pente: P.vx, bas: false };
+      const gB = { y0: z.y + mt + hGraph + ecart, h: hGraph, YM: Math.max(P.zmax, 0.5) * 1.12, f: zt, c: COUL_Z, nom: 'z', v: Z1, pente: vz, bas: true };
 
-      /* --- quadrillage, axes gradués --- */
-      const pt = pasRond(TM, 6), py = pasRond(YM, 5);
-      for (let u = 0; u <= TM + 1e-9; u += pt) {
-        S.ligne(GX(u), GY(0), GX(u), GY(YM), '#fff', 1, 0.12);
-        if (u > 1e-9) S.texte(nb(u, pt < 1 ? (pt < 0.1 ? 2 : 1) : 0), GX(u), GY(0) + 18 * k, 17, 'rgba(255,255,255,0.8)', 'center', false);
-      }
-      for (let v = 0; v <= YM + 1e-9; v += py) {
-        S.ligne(GX(0), GY(v), GX(TM), GY(v), '#fff', 1, 0.12);
-        if (v > 1e-9 && !(P.h > 0.05 && Math.abs(v - P.h) < 0.35 * py)) S.texte(nb(v, py < 1 ? 1 : 0), GX(0) - 10 * k, GY(v), 17, 'rgba(255,255,255,0.8)', 'right', false);
-      }
-      S.fleche(GX(0), GY(0), GX(TM) + 18 * k, GY(0), 'rgba(255,255,255,0.85)', 2.4);
-      S.fleche(GX(0), GY(0), GX(0), GY(YM) - 18 * k, 'rgba(255,255,255,0.85)', 2.4);
-      S.texte('t (s)', GX(TM) + 18 * k, GY(0) + 30 * k, 20, 'rgba(255,255,255,0.9)', 'right');
-      S.texte('x', GX(0) + 12 * k, gy0 - 28 * k, 24, COUL_X, 'right');
-      S.texte(' , ', GX(0) + 20 * k, gy0 - 28 * k, 24, 'rgba(255,255,255,0.85)', 'center');
-      S.texte('z', GX(0) + 30 * k, gy0 - 28 * k, 24, COUL_Z, 'left');
-      S.texte('(m)', GX(0) + 52 * k, gy0 - 28 * k, 18, 'rgba(255,255,255,0.8)', 'left', false);
-      S.texte('O', GX(0) - 12 * k, GY(0) + 18 * k, 20, 'rgba(255,255,255,0.8)', 'center', false);
-
-      /* --- h : ordonnée à l'origine de z(t) --- */
-      if (P.h > 0.05) {
-        S.ligne(GX(0), GY(P.h), GX(P.tvol * 0.12), GY(P.h), COUL_Z, 1.6, 0.5, 6);
-        S.place(L.h, GX(0) - 28 * k, GY(P.h), 'c');
-      }
-
-      /* --- courbes : tracé complet estompé, partie déjà parcourue vive --- */
-      const NB = 140;
-      function courbe(f, c) {
+      function graphe(g) {
+        const GY = (v) => g.y0 + g.h * (1 - v / g.YM), py = pasRond(g.YM, 3);
+        /* quadrillage et graduations */
+        for (let u = 0; u <= TM + 1e-9; u += pt) {
+          S.ligne(GX(u), GY(0), GX(u), GY(g.YM), '#fff', 1, 0.12);
+          if (g.bas && u > 1e-9) S.texte(nb(u, pt < 1 ? (pt < 0.1 ? 2 : 1) : 0), GX(u), GY(0) + 18 * k, 17, 'rgba(255,255,255,0.8)', 'center', false);
+        }
+        for (let v = 0; v <= g.YM + 1e-9; v += py) {
+          S.ligne(GX(0), GY(v), GX(TM), GY(v), '#fff', 1, 0.12);
+          if (v > 1e-9 && !(g.bas && P.h > 0.05 && Math.abs(v - P.h) < 0.4 * py)) S.texte(nb(v, py < 1 ? 1 : 0), GX(0) - 10 * k, GY(v), 17, 'rgba(255,255,255,0.8)', 'right', false);
+        }
+        S.fleche(GX(0), GY(0), GX(TM) + 18 * k, GY(0), 'rgba(255,255,255,0.85)', 2.4);
+        S.fleche(GX(0), GY(0), GX(0), GY(g.YM) - 14 * k, 'rgba(255,255,255,0.85)', 2.4);
+        S.texte(g.nom, GX(0) + 14 * k, GY(g.YM) - 10 * k, 24, g.c, 'left');
+        S.texte('(m)', GX(0) + 34 * k, GY(g.YM) - 10 * k, 18, 'rgba(255,255,255,0.8)', 'left', false);
+        if (g.bas) {
+          S.texte('t (s)', GX(TM) + 18 * k, GY(0) + 30 * k, 20, 'rgba(255,255,255,0.9)', 'right');
+          S.texte('O', GX(0) - 12 * k, GY(0) + 18 * k, 20, 'rgba(255,255,255,0.8)', 'center', false);
+        }
+        /* courbe : tracé complet estompé, partie déjà parcourue vive */
+        const NB = 140;
         ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.rect(GX(0) - 2 * k, gy0 - 6 * k, gw + 4 * k, gh + 12 * k); ctx.clip();
-        ctx.strokeStyle = c; ctx.lineWidth = 4.5 * k; ctx.globalAlpha = 0.28;
+        ctx.beginPath(); ctx.rect(GX(0) - 2 * k, g.y0 - 6 * k, gw + 4 * k, g.h + 12 * k); ctx.clip();
+        ctx.strokeStyle = g.c; ctx.lineWidth = 4.5 * k; ctx.globalAlpha = 0.28;
         ctx.beginPath();
-        for (let i = 0; i <= NB; i++) { const u = P.tvol * i / NB; i ? ctx.lineTo(GX(u), GY(f(u))) : ctx.moveTo(GX(u), GY(f(u))); }
+        for (let i = 0; i <= NB; i++) { const u = P.tvol * i / NB; i ? ctx.lineTo(GX(u), GY(g.f(u))) : ctx.moveTo(GX(u), GY(g.f(u))); }
         ctx.stroke();
-        ctx.globalAlpha = 1; ctx.shadowColor = c; ctx.shadowBlur = 8 * k;
+        ctx.globalAlpha = 1; ctx.shadowColor = g.c; ctx.shadowBlur = 8 * k;
         const n = Math.max(2, Math.ceil(NB * tt / P.tvol));
         ctx.beginPath();
-        for (let i = 0; i <= n; i++) { const u = tt * i / n; i ? ctx.lineTo(GX(u), GY(f(u))) : ctx.moveTo(GX(u), GY(f(u))); }
+        for (let i = 0; i <= n; i++) { const u = tt * i / n; i ? ctx.lineTo(GX(u), GY(g.f(u))) : ctx.moveTo(GX(u), GY(g.f(u))); }
         ctx.stroke();
         ctx.restore();
-      }
-      courbe(xt, COUL_X); courbe(zt, COUL_Z);
-      S.place(L.x, GX(P.tvol) + 10 * k, GY(xt(P.tvol)) - 4 * k, 'l');
-      S.place(L.z, GX(P.ta) + 4 * k, GY(P.zmax) - 24 * k, 'c');
-
-      /* --- curseur de temps : verticale pointillée, points sur les courbes, projections sur l'axe des ordonnées --- */
-      const X1 = xt(tt), Z1 = zt(tt), vz = P.vz0 - G * tt;
-      S.ligne(GX(tt), GY(0), GX(tt), GY(Math.max(X1, Z1)), '#fff', 1.6, 0.7, 6);
-      S.disque(GX(tt), GY(0), 4.5 * k, '#fff', null);
-      S.ligne(GX(0), GY(X1), GX(tt), GY(X1), COUL_X, 1.6, 0.55, 6);
-      S.ligne(GX(0), GY(Z1), GX(tt), GY(Z1), COUL_Z, 1.6, 0.55, 6);
-      S.disque(GX(0), GY(X1), 4 * k, COUL_X, '#fff', 1, 1.2);
-      S.disque(GX(0), GY(Z1), 4 * k, COUL_Z, '#fff', 1, 1.2);
-
-      /* --- tangentes : leur pente est la composante de la vitesse (constante pour x, qui diminue puis change de signe pour z) --- */
-      if (S.v.tan) {
-        const dt = TM * 0.14;
-        [[COUL_X, X1, P.vx], [COUL_Z, Z1, vz]].forEach(function (c) {
-          ctx.save();
-          ctx.beginPath(); ctx.rect(GX(0), gy0 - 6 * k, gw, gh + 12 * k); ctx.clip();
-          S.ligne(GX(tt - dt), GY(c[1] - c[2] * dt), GX(tt + dt), GY(c[1] + c[2] * dt), c[0], 2.6, 0.95);
+        /* projection du point sur l'axe des ordonnées */
+        S.ligne(GX(0), GY(g.v), GX(tt), GY(g.v), g.c, 1.6, 0.55, 6);
+        S.disque(GX(0), GY(g.v), 4 * k, g.c, '#fff', 1, 1.2);
+        /* tangente : sa pente est la composante de la vitesse */
+        if (S.v.tan) {
+          const dt = TM * 0.14;
+          ctx.save(); ctx.beginPath(); ctx.rect(GX(0), g.y0 - 6 * k, gw, g.h + 12 * k); ctx.clip();
+          S.ligne(GX(tt - dt), GY(g.v - g.pente * dt), GX(tt + dt), GY(g.v + g.pente * dt), g.c, 2.6, 0.95);
           ctx.restore();
-        });
+        }
+        return GY;
       }
-      S.disque(GX(tt), GY(X1), 7.5 * k, COUL_X, '#fff', 1, 2.2);
-      S.disque(GX(tt), GY(Z1), 7.5 * k, COUL_Z, '#fff', 1, 2.2);
+      const GYh = graphe(gH), GYb = graphe(gB);
+
+      /* h : ordonnée à l'origine de z(t) */
+      if (P.h > 0.05) {
+        S.ligne(GX(0), GYb(P.h), GX(P.tvol * 0.12), GYb(P.h), COUL_Z, 1.6, 0.5, 6);
+        S.place(L.h, GX(0) - 30 * k, GYb(P.h), 'c');
+      }
+      S.place(L.x, GX(P.tvol * 0.8), GYh(xt(P.tvol * 0.8)) - 26 * k, 'c');
+      S.place(L.z, GX(P.tvol * 0.8) + 14 * k, GYb(zt(P.tvol * 0.8)) - 22 * k, 'c');
+
+      /* curseur de temps : une seule verticale pointillée, d'un graphe à l'autre */
+      S.ligne(GX(tt), GYh(xt(tt)), GX(tt), GYb(0), '#fff', 1.6, 0.7, 6);
+      S.disque(GX(tt), GYb(0), 4.5 * k, '#fff', null);
+      S.disque(GX(tt), GYh(X1), 7.5 * k, COUL_X, '#fff', 1, 2.2);
+      S.disque(GX(tt), GYb(Z1), 7.5 * k, COUL_Z, '#fff', 1, 2.2);
 
       sortie.textContent = 'x = ' + fmt(X1, 1) + ' m · z = ' + fmt(Z1, 1) + ' m · vx = ' + fmt(P.vx, 1) + ' m·s⁻¹ · vz = ' + fmt(vz, 1) + ' m·s⁻¹';
     }
