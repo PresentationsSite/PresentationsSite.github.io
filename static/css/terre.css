@@ -68,3 +68,17 @@ html[data-part="proj"] .part-title .num { filter: url(#num-proj) drop-shadow(0 0
 
 /* trois cartes côte à côte (diaporama « Son et musique ») */
 .cartes.trois { max-width: 980px; }
+
+/* trois cartes : deux en haut, une pleine largeur dessous (diaporama « Son et musique ») */
+.cartes.deux-un { max-width: 780px; }
+.cartes.deux-un > div { flex: 1 1 300px; max-width: 382px; }
+.cartes.deux-un > div:last-child { flex: 1 1 100%; max-width: 100%; }
+.cartes.trois > div { flex: 1 1 280px; max-width: 310px; }
+.cartes .t { white-space: nowrap; }
+/* cases cliquables qui jouent un exemple sonore */
+.stats > div[data-beat] { cursor: pointer; transition: box-shadow .25s, transform .2s; }
+.stats > div[data-beat]:hover { transform: translateY(-3px); box-shadow: 0 0 26px -4px var(--acc); }
+.stats > div[data-beat].playing { box-shadow: 0 0 34px 0 var(--acc); }
+/* grille de vidéos 4 × 2 */
+.grille-videos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; max-width: 1100px; margin: .3em auto; }
+.grille-videos iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }

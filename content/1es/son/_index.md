@@ -60,11 +60,11 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>Fourier : tout signal périodique est une somme de sinusoïdes</h3>
-<div class="cartes trois">
+<h3>Fourier : une somme de sinusoïdes</h3>
+<div class="cartes deux-un">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Son pur</b>Signal <span class="imp">sinusoïdal</span> : une seule fréquence.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">2</span>Son composé</b>Somme de sons purs de fréquences <span class="imp">f₀, 2f₀, 3f₀…</span> : la fondamentale et ses <span class="imp">harmoniques</span>.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">3</span>Périodique ⇒ harmonique</b>Si le spectre n’est pas fait de multiples entiers, le signal n’est plus périodique (cloche, gong).</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Périodique ⇒ harmonique</b>Si le spectre n’est pas fait de multiples entiers de f₀, le signal n’est plus périodique (cloche, gong) et le son n’a plus de hauteur nette.</div>
 </div>
 
 ---
@@ -80,19 +80,22 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>Le timbre : même note, spectres différents</h3>
-<div style="display:flex;gap:26px;align-items:center;justify-content:center">
-<div class="photo white" style="flex:0 0 56%"><img src="/differentspectres.png" alt="Spectres et signaux d’un son pur, d’une trompette, d’un violon, d’une flûte et d’un piano jouant la même note" style="max-height:520px"></div>
-<div style="flex:1;text-align:left;font-size:.72em">
-<p>Même note (un sol<sub>4</sub>), mêmes fréquences… mais pas les mêmes <span class="imp">amplitudes</span> des harmoniques.</p>
-<p class="petit">Écoutez :</p>
-<p style="font-size:2.2em;line-height:1.2;margin:0">
-<audio id="s1" src="/trumpet-G5.wav" preload="auto"></audio><a onclick="document.getElementById('s1').play();" style="cursor:pointer">🎺</a>
-<audio id="s2" src="/piano-G5.wav" preload="auto"></audio><a onclick="document.getElementById('s2').play();" style="cursor:pointer">🎹</a>
-<audio id="s3" src="/violin-G5.wav" preload="auto"></audio><a onclick="document.getElementById('s3').play();" style="cursor:pointer">🎻</a>
-<audio id="s4" src="/flute-G5.wav" preload="auto"></audio><a onclick="document.getElementById('s4').play();" style="cursor:pointer">🥂</a></p>
-<p class="petit fragment fade-up">L’<span class="imp">enveloppe</span> du son (en particulier l’attaque) joue aussi sur le timbre.</p>
-</div></div>
+<h3>Spectre et signal de vrais instruments</h3>
+<div class="sw" data-w="instruments" data-prevent-swipe></div>
+
+---
+
+<h3>À vous : analysez votre voix</h3>
+<div class="sw" data-w="micro" data-prevent-swipe></div>
+
+---
+
+<h3>Ce qu’il faut retenir sur le spectre</h3>
+<div class="cartes trois">
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Périodique</b>Un son périodique a un spectre en <span class="imp">pics</span> régulièrement espacés de f₀.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Même hauteur</b>Le <span class="imp">premier pic</span> (fondamental) est à la même fréquence.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Timbre</b>Les <span class="imp">autres pics</span> diffèrent d’un instrument à l’autre : nombre et amplitudes relatives.</div>
+</div>
 
 {{% /section %}}
 
@@ -110,15 +113,20 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <h3>Pourquoi des multiples entiers ?</h3>
 <div class="cartes trois">
-<div class="fragment fade-up"><b class="t"><span class="n">1</span>Un objet qui vibre</b>Corde, colonne d’air, plaque : il ne peut osciller que de <span class="imp">certaines façons</span>, les <span class="imp">modes propres</span>.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>Ondes stationnaires</b>Les ondes qui vont et viennent entre les extrémités se superposent en une forme qui reste <span class="imp">en place</span>, avec des <span class="imp">nœuds</span> immobiles.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">3</span>Chaque mode, une fréquence</b>Plus il y a de nœuds, plus la fréquence est élevée.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Modes propres</b>Corde, colonne d’air, plaque : il ne peut osciller que de <span class="imp">certaines façons</span>, les <span class="imp">modes propres</span>.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Ondes fixes</b>Les ondes qui vont et viennent entre les extrémités se superposent en une forme qui reste <span class="imp">en place</span>, avec des <span class="imp">nœuds</span> immobiles.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Une fréquence</b>Plus il y a de nœuds, plus la fréquence est élevée.</div>
 </div>
 
 ---
 
 <h3>Les modes d’une corde</h3>
 <div class="sw" data-w="corde-modes" data-prevent-swipe></div>
+
+---
+
+<h3>Une corde de violon au ralenti</h3>
+{{< youtube-slide id="6JeyiM0YNo4" ratio="4x3" >}}
 
 ---
 
@@ -133,8 +141,54 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
+<h3>La corde de Melde : résonance</h3>
+<div class="sw" data-w="melde" data-prevent-swipe></div>
+
+---
+
+<h3>Un pont qui entre en résonance</h3>
+{{< youtube-slide id="uWoiMMLIvco" ratio="4x3" >}}
+
+{{%note%}}
+Si c’est bien le pont de Tacoma Narrows (1940) : la cause est un flottement aéro-élastique (auto-oscillation entretenue par le vent), souvent présenté à tort comme une simple résonance. L’idée à retenir : un système a des fréquences propres, et une excitation extérieure peut y transférer beaucoup d’énergie.
+{{%/note%}}
+
+---
+
+<h3>Le Millennium Bridge de Londres</h3>
+{{< youtube-slide id="eAXVa__XWZ8" ratio="4x3" >}}
+
+{{%note%}}
+Histoire à raconter sur la vidéo :
+- Passerelle piétonne suspendue au-dessus de la Tamise, inaugurée le 10 juin 2000 : une foule (jusqu’à ≈ 2 000 personnes sur le pont en même temps) l’emprunte le premier jour.
+- Le pont se met à osciller latéralement (de l’ordre de 1 Hz), de plus en plus fort. Les piétons s’écartent les jambes, se tiennent à la rambarde… et marchent « en cadence » avec le pont, sans s’en rendre compte.
+- Le pont est fermé deux jours plus tard (12 juin 2000), surnommé « Wobbly Bridge ».
+- Explication : une fréquence propre latérale du pont est voisine de la fréquence latérale d’une marche normale. Quand le pont bouge, chaque piéton ajuste son pas pour garder l’équilibre, donc se synchronise : la force exercée devient périodique et en phase avec le mouvement, ce qui amplifie les oscillations (rétroaction : « synchronous lateral excitation »).
+- Solution : ne pas raidir le pont (cela changerait son aspect) mais l’amortir et le réaccorder : environ 90 amortisseurs (37 amortisseurs visqueux, 52 masses accordées sur les fréquences propres du pont), travaux de 2001 à début 2002, coût ≈ 5 millions de livres. Réouverture le 22 février 2002, après essais avec des centaines de volontaires.
+{{%/note%}}
+
+---
+
+<h3>Millennium Bridge : une résonance</h3>
+<ul class="liste" style="font-size:.7em">
+<li class="fragment fade-up"><b>10 juin 2000</b> : inauguration. La foule fait osciller le pont latéralement.</li>
+<li class="fragment fade-up"><b>12 juin 2000</b> : fermeture, deux jours seulement après l’ouverture.</li>
+<li class="fragment fade-up"><span class="imp">Cause</span> : une fréquence propre du pont est proche de celle de la marche ; les piétons se <span class="imp">synchronisent</span> avec le pont, qui oscille de plus en plus.</li>
+<li class="fragment fade-up"><span class="imp">Réaccordage</span> : amortisseurs et masses accordées sur les fréquences propres du pont (≈ 90 dispositifs), puis réouverture en <b>février 2002</b>.</li>
+</ul>
+
+---
+
 <h3>Sur une surface : figures de Chladni</h3>
 <div class="sw" data-w="chladni" data-prevent-swipe></div>
+
+---
+
+{{< youtube-slide id="1yaqUI4b974" ratio="16x9" >}}
+
+---
+
+{{< youtube-slide id="CdUoFIZSuX0" ratio="4x3" >}}
 
 {{% /section %}}
 
@@ -147,6 +201,10 @@ highlight_theme = "atom-one-dark-reasonable"
 <p>Quels paramètres fixent la hauteur ?</p>
 </div>
 <i data-part="erato" hidden></i>
+
+---
+
+<iframe width="550" height="440" data-src="https://www.edumedia.com/media/frame/fr/369/?auth=38d173deaf17cc0296268cc434cb75d4/27824" frameborder="0"></iframe>
 
 ---
 
@@ -171,12 +229,26 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>Taille et hauteur</h3>
+<h3>Taille et registre</h3>
+<div class="grille-videos">
+<iframe data-src="https://www.youtube.com/embed/wh-pBxeHE3U" allowfullscreen></iframe>
+<iframe data-src="https://www.youtube.com/embed/QXi1kyUclhg" allowfullscreen></iframe>
+<iframe data-src="https://www.youtube.com/embed/5q7YJhVmE08" allowfullscreen></iframe>
+<iframe data-src="https://www.youtube.com/embed/RYDQmqsW9tA" allowfullscreen></iframe>
+<iframe data-src="https://www.youtube.com/embed/3EFLa5dK-nU" allowfullscreen></iframe>
+<iframe data-src="https://www.youtube.com/embed/NEzSJW8s-V8" allowfullscreen></iframe>
+<iframe data-src="https://www.youtube.com/embed/_t2q0lsUl4k" allowfullscreen></iframe>
+<iframe data-src="https://www.youtube.com/embed/QgNoTOgVxSg" allowfullscreen></iframe>
+</div>
+
+---
+
+<h3>Taille et hauteur d’une note</h3>
 <div class="sw" data-w="flute-pan" data-prevent-swipe></div>
 
 ---
 
-<h3>Un piano à queue est une courbe exponentielle</h3>
+<h3>La forme du piano</h3>
 <div class="photo"><img src="/pianoexp.png" alt="Forme d’un piano à queue" style="max-height:440px"></div>
 <p class="petit fragment fade-up">Les cordes sont de plus en plus courtes (et fines) vers l’aigu : <span class="imp">à chaque octave, la longueur est divisée par 2</span> (en réalité un peu moins, la masse linéique variant aussi).</p>
 
@@ -218,10 +290,10 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <h3>Le recouvrement des harmoniques</h3>
-<div class="cartes trois">
+<div class="cartes deux-un">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Octave · 2 : 1</b>$f_B=2f_A$ : <span class="imp">un harmonique sur deux</span> de A est un harmonique de B. La note B est si semblable à A qu’on la nomme aussi La.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">2</span>Quinte · 3 : 2</b>$f_B=\tfrac32 f_A$ : un harmonique sur <span class="imp">trois</span> en commun. Notes distinctes mais très consonantes.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">3</span>Rapport simple</b>Plus le rapport $p/q$ est simple, plus il y a d’harmoniques communs : <span class="imp">plus le recouvrement est grand, plus l’accord est consonant</span>.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Rapport simple</b>Plus le rapport $p/q$ est simple, plus il y a d’harmoniques communs : <span class="imp">plus le recouvrement est grand, plus l’accord est consonant</span>. Un rapport compliqué donne peu d’harmoniques communs et beaucoup d’harmoniques proches qui battent.</div>
 </div>
 
 ---
@@ -244,10 +316,11 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <h3>Battements et dissonance</h3>
 <div class="stats">
-<div class="fragment fade-up"><b>Δf petit</b><span>battements lents : le son pulse</span></div>
-<div class="fragment fade-up"><b>Δf ≈ 20-40 Hz</b><span>rugosité : le plus inconfortable (ordre de grandeur)</span></div>
-<div class="fragment fade-up"><b>Δf grand</b><span>deux sons distincts</span></div>
+<div class="fragment fade-up" data-beat="4"><b>🔊 Δf petit</b><span>battements lents : le son pulse (ex. 4 Hz)</span></div>
+<div class="fragment fade-up" data-beat="30"><b>🔊 Δf ≈ 20-40 Hz</b><span>rugosité : le plus inconfortable (ex. 30 Hz)</span></div>
+<div class="fragment fade-up" data-beat="100"><b>🔊 Δf grand</b><span>deux sons distincts (ex. 100 Hz)</span></div>
 </div>
+<p class="petit">Cliquez sur chaque case pour entendre un exemple (La à 220 Hz + un second son).</p>
 <p class="petit fragment fade-up">Deux notes dissonantes ont des <span class="imp">harmoniques voisins sans être confondus</span> : ils battent rapidement, d’où la sensation de rugosité.<br>Les notes consonantes ont des harmoniques soit <span class="imp">confondus</span>, soit <span class="imp">éloignés</span>.</p>
 
 {{% /section %}}
@@ -272,7 +345,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>L’écoute est aussi une affaire de culture</h3>
 <div class="cartes trois">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Triton</b>Le même couple de sons est entendu <span class="imp">montant ou descendant</span> selon les personnes ; chez Deutsch, selon leur langue ou dialecte d’origine.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>Gamme pentatonique</b>Très répandue (Chine, Écosse, Afrique, Andes…) mais <span class="imp">pas universelle</span> : le public de McFerrin la complète parce qu’il la connaît.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Pentatonique</b>Très répandue (Chine, Écosse, Afrique, Andes…) mais <span class="imp">pas universelle</span> : le public de McFerrin la complète parce qu’il la connaît.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">3</span>Consonance</b>L’octave et la quinte se retrouvent dans beaucoup de musiques, mais d’autres gammes existent : <span class="imp">slendro</span> et <span class="imp">pelog</span> (Java), <span class="imp">maqams</span>…</div>
 </div>
 

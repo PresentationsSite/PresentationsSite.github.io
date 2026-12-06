@@ -641,4 +641,174 @@
       }
     };
   });
+
+  /* ====================================================== Corde de Melde : résonance */
+  S.register('melde', function (root) {
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, mass = 120, fx = 30, tt = 0, target = 0, LL = 1.2, MU = .5e-3;
+    var ctrl = UI.row(root);
+    var sm = UI.slider(ctrl, { label: 'masse suspendue', min: 20, max: 300, step: 1, value: mass, color: ROSE, w: 3.6, fmt: function (v) { return fr(v, 0) + ' g'; }, oninput: function (v) { mass = v; } });
+    var sf = UI.slider(ctrl, { label: 'fréquence du vibreur', min: 8, max: 160, step: .1, value: fx, color: BLUE, w: 4.4, fmt: function (v) { return fr(v, 1) + ' Hz'; }, oninput: function (v) { fx = v; } });
+    var ctrl2 = UI.row(root);
+    UI.chips(ctrl2, [1, 2, 3, 4, 5].map(function (n) { return { id: n, label: 'caler sur le mode ' + n }; }), { color: GOLD, onchange: function (id) { fx = +id * f1(); sf.set(fx); } });
+    UI.btn(ctrl2, '🎯 Défi', function () { target = 1 + Math.floor(Math.random() * 4); target += target === lastN() ? 1 : 0; });
+    var read = UI.readout(root);
+    read.innerHTML = 'Un vibreur excite une corde tendue par une masse. Seules certaines fréquences, les <b>fréquences de résonance</b>, donnent de grandes oscillations : <b>f = n·f₁</b>. Faites varier la fréquence ou la masse : combien de ventres obtenez-vous ?';
+    function T() { return mass / 1000 * 9.81; }
+    function v() { return Math.sqrt(T() / MU); }
+    function f1() { return v() / (2 * LL); }
+    function lastN() { return Math.round(fx / f1()); }
+    // réponse en régime forcé : y(x) = Re[ sin(k(L-x)) / sin(kL) ], k = ω/v (1 - iε)
+    function resp(x, f) {
+      var k = TAU * f / v(), e = .012, kr = k, ki = -k * e;
+      function csin(a, b) { return [Math.sin(a) * Math.cosh(b), Math.cos(a) * Math.sinh(b)]; }
+      var num = csin(kr * (LL - x), ki * (LL - x)), den = csin(kr * LL, ki * LL), dd = den[0] * den[0] + den[1] * den[1];
+      return [(num[0] * den[0] + num[1] * den[1]) / dd, (num[1] * den[0] - num[0] * den[1]) / dd];
+    }
+    var X0 = 80, LP = 400, CY = 130;
+    return {
+      frame: function (t, dt) {
+        if (!st.fit()) return; tt += dt; g.clearRect(0, 0, W, Hh);
+        g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 560, Hh, 18); g.fill();
+        var F1 = f1(), ph = TAU * .9 * tt, vib = Math.cos(ph) * 3;
+        // vibreur
+        g.fillStyle = '#6a739c'; panel(g, 20, CY - 26 + vib * .4, 40, 52, 6); g.fill(); txt(g, 'vibreur', 40, CY + 50, MUT, 11, 'center', 600);
+        // corde
+        var maxA = 0, pts = [], x;
+        for (x = 0; x <= LP; x += 4) { var r = resp(x / LP * LL, fx), amp = r[0] * Math.cos(ph) - r[1] * Math.sin(ph); pts.push(amp); }
+        var sc = 3; g.beginPath(); g.lineWidth = 3.2; g.strokeStyle = '#fff'; g.lineJoin = 'round';
+        pts.forEach(function (a, i) { var y = CY - Math.max(-78, Math.min(78, a * sc * 1)) + vib * (1 - i / pts.length) * 0; if (i) g.lineTo(X0 + i * 4, y); else g.moveTo(X0 + i * 4, y); }); g.stroke();
+        line(g, 60, CY, X0, CY, 'rgba(255,255,255,.7)', 3);
+        // poulie et masse
+        g.strokeStyle = 'rgba(255,255,255,.6)'; g.lineWidth = 3; g.beginPath(); g.arc(X0 + LP + 12, CY + 10, 12, 0, TAU); g.stroke(); line(g, X0 + LP, CY, X0 + LP + 12, CY - 2, '#fff', 3); line(g, X0 + LP + 24, CY + 10, X0 + LP + 24, CY + 40 + mass / 12, '#fff', 2);
+        g.fillStyle = ROSE; panel(g, X0 + LP + 8, CY + 40 + mass / 12, 32, 12 + mass / 14, 4); g.fill(); txt(g, fr(mass, 0) + ' g', X0 + LP + 24, CY + 78 + mass / 12 + mass / 14, ROSE, 12, 'center', 700);
+        // courbe de résonance
+        var RX0 = 40, RX1 = 530, RY = 392, RH = 96, FM = 160, rx = function (f) { return RX0 + f / FM * (RX1 - RX0); };
+        txt(g, 'Amplitude au milieu de la corde en fonction de la fréquence du vibreur', 285, 262, MUT, 12, 'center', 600);
+        line(g, RX0, RY, RX1, RY, 'rgba(255,255,255,.4)', 1.4);
+        g.beginPath(); g.lineWidth = 1.8; g.strokeStyle = GOLD;
+        for (var f = 8; f <= FM; f += .4) { var rr = resp(LL / 2, f), a2 = Math.min(1, Math.hypot(rr[0], rr[1]) / 22); var yy = RY - a2 * RH; if (f > 8) g.lineTo(rx(f), yy); else g.moveTo(rx(f), yy); } g.stroke();
+        for (var n = 1; n * F1 <= FM; n++) { line(g, rx(n * F1), RY, rx(n * F1), RY + 6, MINT, 2); txt(g, n + 'f₁', rx(n * F1), RY + 18, MINT, 11, 'center', 700); }
+        line(g, rx(fx), RY - RH - 4, rx(fx), RY, ROSE, 1.6, [4, 4]); dot(g, rx(fx), RY, 5, ROSE);
+        var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
+        var nres = fx / F1, on = Math.abs(nres - Math.round(nres)) < .02 && Math.round(nres) >= 1, nn = Math.round(nres);
+        card(g, X, 14, w, 100, on ? MINT : BLUE); txt(g, 'Fréquence du vibreur', X + 16, 38, MUT, 13, 'left', 500); txt(g, fr(fx, 1) + ' Hz', X + 16, 72, on ? MINT : BLUE, 26, 'left', 800); txt(g, on ? 'RÉSONANCE : mode ' + nn + ' (' + nn + ' ventre' + (nn > 1 ? 's' : '') + ')' : 'f / f₁ = ' + fr(nres, 2) + ' : pas de résonance', X + 16, 98, on ? MINT : MUT, 13, 'left', 800);
+        card(g, X, 126, w, 100, GOLD); txt(g, 'Fréquence propre de la corde', X + 16, 150, MUT, 12, 'left', 500); txt(g, 'f₁ = ' + fr(F1, 1) + ' Hz', X + 16, 180, GOLD, 22, 'left', 800); txt(g, 'v = √(T/μ) = ' + fr(v(), 1) + ' m/s · L = 1,2 m', X + 16, 206, INK, 12, 'left', 500);
+        card(g, X, 238, w, 90, ROSE); txt(g, 'Plus la masse est grande…', X + 16, 262, ROSE, 14, 'left', 800); txt(g, 'plus T = mg est grande, plus v et les', X + 16, 284, INK, 13, 'left', 500); txt(g, 'fréquences de résonance augmentent.', X + 16, 304, INK, 13, 'left', 500);
+        if (target) { var ok = on && nn === target; card(g, X, 340, w, 86, ok ? MINT : VIOL); txt(g, ok ? 'Bravo !' : 'Défi', X + 16, 366, ok ? MINT : VIOL, 16, 'left', 800); txt(g, ok ? target + ' ventres obtenus.' : 'Obtenez ' + target + ' ventre' + (target > 1 ? 's' : '') + ' sur la corde.', X + 16, 390, INK, 13, 'left', 600); if (!ok) txt(g, 'Réglez la fréquence ou la masse.', X + 16, 410, MUT, 12, 'left', 500); }
+        else { card(g, X, 340, w, 86, VIOL); txt(g, 'Comme une balançoire : on excite', X + 16, 364, VIOL, 13, 'left', 800); txt(g, 'à la bonne fréquence pour que l’amplitude', X + 16, 386, INK, 12, 'left', 500); txt(g, 'croisse (voir les ponts, les verres…).', X + 16, 404, INK, 12, 'left', 500); }
+      }
+    };
+  });
+
+  /* ====================================================== Analyse du son : spectre et signal temporel (instruments, micro) */
+  var SAMPLES = { flute: ['Flûte', '/flute-G5.wav'], trompette: ['Trompette', '/trumpet-G5.wav'], violon: ['Violon', '/violin-G5.wav'], piano: ['Piano', '/piano-G5.wav'] };
+  var bufCache = {};
+  function loadSample(key, cb) {
+    var ctx = Au.init(); if (!ctx) return; if (bufCache[key]) { cb(bufCache[key]); return; }
+    fetch(SAMPLES[key][1]).then(function (r) { return r.arrayBuffer(); }).then(function (ab) { return new Promise(function (res, rej) { ctx.decodeAudioData(ab, res, rej); }); }).then(function (b) { bufCache[key] = b; cb(b); });
+  }
+  function yin(x, sr) { // estimation de la fréquence fondamentale (méthode de type YIN)
+    var N = 2048, tmin = Math.floor(sr / 1500), tmax = Math.min(1200, Math.floor(sr / 70)), d = new Float32Array(tmax + 1), tau, i, sum = 0, e = 0;
+    for (i = 0; i < N; i++) e += x[i] * x[i]; if (e / N < 1e-6) return 0;
+    d[0] = 1; var cm = 0;
+    for (tau = 1; tau <= tmax; tau++) { var s = 0; for (i = 0; i < N; i++) { var df = x[i] - x[i + tau]; s += df * df; } cm += s; d[tau] = s * tau / cm; }
+    for (tau = tmin; tau < tmax; tau++) { if (d[tau] < .12) { while (tau + 1 < tmax && d[tau + 1] < d[tau]) tau++; var a = d[tau - 1], b = d[tau], c = d[tau + 1], sh = (a - c) / (2 * (a - 2 * b + c) || 1); return sr / (tau + sh); } }
+    return 0;
+  }
+  function analyseur(kind) {
+    return function (root) {
+      var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, an = null, src = null, mic = null, key = 'flute', playing = false, freeze = false, ghost = null, showGhost = false, f0 = 0, f0s = 0, dbMax = -30, tick = 0, status = '', last = null;
+      var ctrl = UI.row(root), bplay;
+      if (kind === 'instr') {
+        UI.chips(ctrl, [{ id: 'pur', label: 'Son pur' }, { id: 'flute', label: 'Flûte' }, { id: 'trompette', label: 'Trompette' }, { id: 'violon', label: 'Violon' }, { id: 'piano', label: 'Piano' }], { value: 'flute', color: GOLD, onchange: function (id) { if (last) ghost = last.slice(); key = id; if (playing) { stop(); start(); } } });
+        bplay = UI.btn(ctrl, '▶ Jouer (même note : sol)', function () { if (playing) stop(); else start(); });
+        UI.btn(ctrl, '⇄ Comparer au précédent', function (e, b) { showGhost = !showGhost; b.classList.toggle('on', showGhost); });
+      } else {
+        bplay = UI.btn(ctrl, '🎙 Activer le micro', function () { if (playing) stop(); else start(); });
+        UI.btn(ctrl, '⏸ Figer', function (e, b) { freeze = !freeze; b.classList.toggle('on', freeze); b.textContent = freeze ? '▶ Reprendre' : '⏸ Figer'; });
+      }
+      var read = UI.readout(root);
+      read.innerHTML = kind === 'instr' ? '<b>Même note, mêmes pics fondamentaux</b> : le premier pic (<b>fondamental</b>) est à la même fréquence, donc même <b>hauteur</b>. Les autres pics (<b>harmoniques</b>) sont <b>différents</b> en nombre et en amplitude : c’est le <b>timbre</b>.' : 'Chantez, sifflez, jouez d’un instrument… Un son <b>périodique</b> donne un spectre en <b>pics</b> régulièrement espacés de f₀. Le micro n’est pas enregistré : l’analyse reste dans votre navigateur.';
+      function ensure() { var ctx = Au.init(); if (!an) { an = ctx.createAnalyser(); an.fftSize = 8192; an.smoothingTimeConstant = .5; an.minDecibels = -110; if (kind === 'instr') an.connect(Au.out); } return ctx; }
+      function stop() {
+        playing = false; if (src) { try { src.stop(); } catch (e) { } try { src.disconnect(); } catch (e) { } src = null; }
+        if (mic) { mic.getTracks().forEach(function (t) { t.stop(); }); mic = null; }
+        bplay.classList.remove('on'); bplay.textContent = kind === 'instr' ? '▶ Jouer (même note : sol)' : '🎙 Activer le micro'; f0 = 0;
+      }
+      function start() {
+        var ctx = ensure(); if (!ctx) { status = 'audio indisponible'; return; }
+        if (kind === 'instr') {
+          playing = true;
+          if (key === 'pur') { var o = ctx.createOscillator(), gg = ctx.createGain(); o.frequency.value = 784; gg.gain.value = .5; o.connect(gg); gg.connect(an); o.start(); src = o; }
+          else loadSample(key, function (b) { if (playing === false) return; var s = ctx.createBufferSource(); s.buffer = b; s.loop = true; s.connect(an); s.start(); src = s; });
+          bplay.classList.add('on'); bplay.textContent = '■ Arrêter';
+        } else {
+          if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { status = 'micro indisponible (connexion sécurisée https requise)'; return; }
+          navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (stm) {
+            mic = stm; var s = ctx.createMediaStreamSource(stm); s.connect(an); src = s; playing = true; status = ''; bplay.classList.add('on'); bplay.textContent = '■ Arrêter le micro';
+          }).catch(function () { status = 'accès au micro refusé'; });
+        }
+      }
+      var td = new Float32Array(8192), fd = new Float32Array(4096);
+      var SP0 = 24, SPW = 512, FMAX = 5500;
+      return {
+        hide: function () { stop(); },
+        frame: function (t, dt) {
+          if (!st.fit()) return; g.clearRect(0, 0, W, Hh);
+          g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 560, Hh, 18); g.fill();
+          var sr = Au.ctx ? Au.ctx.sampleRate : 44100, active = an && playing && !freeze, i;
+          if (active) { an.getFloatTimeDomainData(td); an.getFloatFrequencyData(fd); tick++; if (tick % 3 === 0) { var e = 0; for (i = 0; i < 2048; i++) e += td[i] * td[i]; if (e / 2048 > 1e-7) { var ff = yin(td, sr); f0 = ff ? (f0 ? f0 * .6 + ff * .4 : ff) : 0; } else f0 = 0; } }
+          // --- signal temporel
+          txt(g, 'Signal (pression en fonction du temps)', 280, 20, MUT, 13, 'center', 600);
+          var YM = 98, AM = 62, win = .025, ns = Math.floor(win * sr), s0 = 0;
+          for (i = 1; i < 3500; i++) if (td[i - 1] < 0 && td[i] >= 0) { s0 = i; break; }
+          var pk = 1e-4; for (i = 0; i < ns; i++) pk = Math.max(pk, Math.abs(td[s0 + i]));
+          line(g, SP0, YM, SP0 + SPW, YM, 'rgba(255,255,255,.2)', 1);
+          if (active || (!playing && last)) { if (active) { g.beginPath(); g.lineWidth = 2.2; g.strokeStyle = '#fff'; for (var x = 0; x < SPW; x += 2) { var yv = td[s0 + Math.floor(x / SPW * ns)] / pk; if (x) g.lineTo(SP0 + x, YM - yv * AM); else g.moveTo(SP0 + x, YM - yv * AM); } g.stroke(); } }
+          else if (freeze && an) { g.beginPath(); g.lineWidth = 2.2; g.strokeStyle = '#fff'; for (var x2 = 0; x2 < SPW; x2 += 2) { var yv2 = td[s0 + Math.floor(x2 / SPW * ns)] / pk; if (x2) g.lineTo(SP0 + x2, YM - yv2 * AM); else g.moveTo(SP0 + x2, YM - yv2 * AM); } g.stroke(); }
+          if (f0) { var T = 1 / f0; for (var k = 0; k * T < win; k++) line(g, SP0 + k * T / win * SPW, YM - 76, SP0 + k * T / win * SPW, YM + 76, 'rgba(255,209,102,.5)', 1, [4, 5]); line(g, SP0, YM + 82, SP0 + T / win * SPW, YM + 82, GOLD, 2); txt(g, 'T = ' + fr(T * 1000, 2) + ' ms', SP0 + T / win * SPW / 2, YM + 100, GOLD, 13, 'center', 700, 'rgba(4,6,20,.9)'); }
+          txt(g, '25 ms', SP0 + SPW, YM + 100, MUT, 11, 'right', 500);
+          // --- spectre
+          var BY = 392, BH = 150, bw = sr / 8192, nb = Math.floor(FMAX / bw);
+          txt(g, 'Spectre : amplitude (dB) en fonction de la fréquence', 280, 214, MUT, 13, 'center', 600); line(g, SP0, BY, SP0 + SPW, BY, 'rgba(255,255,255,.4)', 1.4);
+          if (active) { var mx = -200; for (i = 3; i < nb; i++) mx = Math.max(mx, fd[i]); dbMax = dbMax * .9 + mx * .1; last = Array.prototype.slice.call(fd, 0, nb).map(function (v) { return isFinite(v) ? v : -200; }); }
+          var src2 = (active || (freeze && last)) ? last : null;
+          function drawSp(arr, col, fill) { g.beginPath(); for (var j = 0; j < arr.length; j++) { var xx = SP0 + (j * bw) / FMAX * SPW, yy = BY - U.clamp((arr[j] - (dbMax - 60)) / 60, 0, 1) * BH; if (j) g.lineTo(xx, yy); else g.moveTo(xx, yy); } if (fill) { g.lineTo(SP0 + SPW, BY); g.lineTo(SP0, BY); g.closePath(); g.fillStyle = fill; g.fill(); } g.lineWidth = 1.6; g.strokeStyle = col; g.stroke(); }
+          if (showGhost && ghost) drawSp(ghost, 'rgba(255,111,181,.8)', 'rgba(255,111,181,.12)');
+          if (src2) drawSp(src2, BLUE, 'rgba(92,200,255,.22)');
+          [0, 1000, 2000, 3000, 4000, 5000].forEach(function (f) { var xx = SP0 + f / FMAX * SPW; line(g, xx, BY, xx, BY + 5, MUT, 1); txt(g, fr(f / 1000, 0) + (f === 5000 ? ' kHz' : ''), xx, BY + 18, MUT, 10, 'center', 500); });
+          var amps = [];
+          if (f0 && src2) for (var n = 1; n * f0 < FMAX; n++) {
+            var fn = n * f0, xx2 = SP0 + fn / FMAX * SPW, bi = Math.round(fn / bw), pm = -200; for (i = Math.max(3, bi - 2); i <= bi + 2 && i < src2.length; i++) pm = Math.max(pm, src2[i]);
+            amps.push(pm); line(g, xx2, BY, xx2, BY - BH - 4, n === 1 ? GOLD : 'rgba(255,209,102,.3)', n === 1 ? 2 : 1, [3, 4]);
+            if (n <= 8) txt(g, n === 1 ? 'f₀' : n + 'f₀', xx2, BY - BH - 8, n === 1 ? GOLD : MUT, 11, 'center', 700);
+          }
+          if (!playing && !freeze) txt(g, status || (kind === 'instr' ? 'cliquez sur « Jouer »' : 'cliquez sur « Activer le micro »'), 280, 300, GOLD, 15, 'center', 700);
+          // --- cartes
+          var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
+          var nm = f0 ? noteName(f0) : null;
+          card(g, X, 14, w, 96, BLUE); txt(g, kind === 'instr' ? (key === 'pur' ? 'Son pur' : SAMPLES[key][0]) : 'Votre voix / instrument', X + 16, 36, MUT, 13, 'left', 500);
+          txt(g, f0 ? 'f₀ ≈ ' + fr(f0, 0) + ' Hz' : '—', X + 16, 72, BLUE, 26, 'left', 800); txt(g, f0 ? '≈ ' + nm.name + (Math.abs(nm.cents) > 8 ? ' (' + (nm.cents > 0 ? '+' : '') + nm.cents + ' cents)' : '') + '  ·  T = ' + fr(1000 / f0, 2) + ' ms' : (playing ? 'pas de son périodique détecté' : ''), X + 16, 98, INK, 13, 'left', 600);
+          card(g, X, 122, w, 78, GOLD); txt(g, 'Son périodique = pics', X + 16, 146, GOLD, 15, 'left', 800); txt(g, 'espacés de f₀, la fréquence du fondamental.', X + 16, 168, INK, 12, 'left', 500); txt(g, 'Même hauteur = premier pic au même endroit.', X + 16, 186, INK, 12, 'left', 500);
+          // diagramme des harmoniques
+          card(g, X, 212, w, 214, VIOL); txt(g, 'Amplitude des harmoniques (rel. à f₀)', X + 16, 236, VIOL, 13, 'left', 800);
+          if (amps.length) { var a1 = amps[0], nbar = Math.min(8, amps.length); for (i = 0; i < nbar; i++) { var rel = U.clamp((amps[i] - a1 + 60) / 60, 0, 1.15), bx = X + 18 + i * 36, bh = Math.min(1, rel) * 110; g.fillStyle = 'hsl(' + (200 + i * 28) + ',90%,66%)'; g.fillRect(bx, 392 - bh, 26, bh); txt(g, String(i + 1), bx + 13, 408, MUT, 11, 'center', 700); } txt(g, 'rang n de l’harmonique', X + 158, 422, MUT, 10, 'center', 500); }
+          else txt(g, playing ? 'en attente d’un son périodique…' : 'lancez le son', X + 16, 300, MUT, 12, 'left', 500);
+          txt(g, kind === 'instr' ? 'nombre et hauteurs relatives des pics ⇒ timbre' : 'les harmoniques dépendent de votre voix', X + 16, 258, INK, 11, 'left', 500);
+        }
+      };
+    };
+  }
+  S.register('instruments', analyseur('instr'));
+  S.register('micro', analyseur('micro'));
+
+  /* ====================================================== Exemples sonores à la demande (cases cliquables du diaporama) */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-beat]'); if (!el) return;
+    var d = parseFloat(el.getAttribute('data-beat')), ctx = Au.init(); if (!ctx) return;
+    var t = ctx.currentTime, g2 = ctx.createGain(); g2.connect(Au.out); g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.8, t + .05); g2.gain.setValueAtTime(.8, t + 3.2); g2.gain.linearRampToValueAtTime(0, t + 3.6);
+    [220, 220 + d].forEach(function (f) { [1, .5, .25].forEach(function (a, i) { var o = ctx.createOscillator(), ga = ctx.createGain(); o.frequency.value = f * (i + 1); ga.gain.value = a / 3; o.connect(ga); ga.connect(g2); o.start(t); o.stop(t + 3.7); }); });
+    el.classList.add('playing'); setTimeout(function () { el.classList.remove('playing'); }, 3600);
+    e.stopPropagation();
+  }, true);
 })();
