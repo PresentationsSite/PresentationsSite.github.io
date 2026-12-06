@@ -284,24 +284,23 @@ Mais il faut deux jours de plus pour que la Lune montre sa même phase : périod
 
 ---
 
-<h3>La pleine Lune : vrai ou faux ?</h3>
+<h3>La pleine Lune a-t-elle un effet sur… ?</h3>
 <div class="cartes">
-<div class="fragment fade-up"><b class="t"><span class="n">✓</span>Marées</b><b>Vrai</b> : effet réel de la gravité lunaire (grandes marées à la pleine <i>et</i> à la nouvelle Lune).</div>
-<div class="fragment fade-up"><b class="t"><span class="n">✗</span>Naissances, crimes, urgences</b><b>Faux</b> : les grandes études statistiques ne trouvent aucun effet.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">?</span>Sommeil</b><b>Débattu</b> : quelques études suggèrent un sommeil un peu plus court (≈ 20 min), résultats fragiles.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">✗</span>Loups-garous, «&nbsp;lunatiques »</b><b>Croyance</b> ancienne (<i>luna</i>) : la lumière de la pleine Lune ne vaut que ≈ 0,3 lux.</div>
+<div><b class="t"><span class="n">1</span>les marées</b><span class="fragment fade-up"><b>Vrai</b> : effet réel de la gravité lunaire (grandes marées à la pleine <i>et</i> à la nouvelle Lune).</span></div>
+<div><b class="t"><span class="n">2</span>naissances, crimes, urgences</b><span class="fragment fade-up"><b>Faux</b> : les grandes études statistiques ne trouvent aucun effet.</span></div>
+<div><b class="t"><span class="n">3</span>le sommeil</b><span class="fragment fade-up"><b>Débattu</b> : sommeil un peu plus court (≈ 20 min) dans quelques études fragiles.</span></div>
+<div><b class="t"><span class="n">4</span>le comportement (« lunatiques », loups-garous)</b><span class="fragment fade-up"><b>Croyance</b> ancienne (<i>luna</i>) : la pleine Lune n’éclaire que ≈ 0,3 lux.</span></div>
 </div>
 
----
+{{%note%}}
+Faire voter les élèves avant de révéler chaque verdict.
 
-<h3>Cycle menstruel : une légende ?</h3>
-<div class="cartes">
-<div class="fragment fade-up"><b class="t"><span class="n">1</span>Coïncidence</b>Cycle moyen ≈ 28-29 j (21 à 35 j selon les cas), mois lunaire 29,5 j. « Menstruel » vient de <i>mensis</i> (mois).</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>Les données</b>7,5 millions de cycles (appli Clue, non publié) : aucun lien avec la phase de la Lune.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">3</span>Étude de 2021</b>22 femmes : synchronie <i>intermittente</i>, perdue avec l’âge et la lumière artificielle. Peu convaincant.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">4</span>Autres primates</b>Cycles différents (chimpanzé ≈ 35 j) : rien n’impose 29,5 j.</div>
-</div>
-<p class="petit fragment fade-up">Verdict : <span class="imp">essentiellement une légende</span>.</p>
+Question qui revient souvent : la Lune et le cycle menstruel ? Essentiellement une légende.
+- Coïncidence de nombres : cycle moyen ≈ 28-29 j (21 à 35 j selon les cas), mois lunaire 29,5 j. « Menstruel » vient de mensis (mois).
+- Analyse de 7,5 millions de cycles (application Clue, non publiée avec relecture) : aucun lien entre début des règles et phase de la Lune.
+- Étude de 2021 sur 22 femmes (Helfrich-Förster et al., Science Advances) : synchronie intermittente, perdue avec l'âge et la lumière artificielle ; commentateurs peu convaincus.
+- Autres primates : cycles différents (chimpanzé ≈ 35 j), donc rien n'impose 29,5 j.
+{{%/note%}}
 
 ---
 
