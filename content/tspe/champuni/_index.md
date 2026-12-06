@@ -345,6 +345,10 @@ $$
 
 ---
 
+<div class="anim-pe" data-anim="equations-horaires"></div>
+
+---
+
 <span class="imp">Équation de la trajectoire</span>
 
 Comment obtenir <span class="imp">$z(x)$</span> à partir de <span style="color:#56C1FF"> $\overrightarrow{OM}(t)$</span> ?
