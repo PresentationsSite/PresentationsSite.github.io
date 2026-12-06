@@ -61,7 +61,7 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <h3>Fourier : une somme de sinusoïdes</h3>
-<div class="cartes deux-un">
+<div class="cartes trois">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Son pur</b>Signal <span class="imp">sinusoïdal</span> : une seule fréquence.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">2</span>Son composé</b>Somme de sons purs de fréquences <span class="imp">f₀, 2f₀, 3f₀…</span> : la fondamentale et ses <span class="imp">harmoniques</span>.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">3</span>Périodique ⇒ harmonique</b>Si le spectre n’est pas fait de multiples entiers de f₀, le signal n’est plus périodique (cloche, gong) et le son n’a plus de hauteur nette.</div>
@@ -290,10 +290,10 @@ Histoire à raconter sur la vidéo :
 ---
 
 <h3>Le recouvrement des harmoniques</h3>
-<div class="cartes deux-un">
+<div class="cartes trois">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Octave · 2 : 1</b>$f_B=2f_A$ : <span class="imp">un harmonique sur deux</span> de A est un harmonique de B. La note B est si semblable à A qu’on la nomme aussi La.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">2</span>Quinte · 3 : 2</b>$f_B=\tfrac32 f_A$ : un harmonique sur <span class="imp">trois</span> en commun. Notes distinctes mais très consonantes.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">3</span>Rapport simple</b>Plus le rapport $p/q$ est simple, plus il y a d’harmoniques communs : <span class="imp">plus le recouvrement est grand, plus l’accord est consonant</span>. Un rapport compliqué donne peu d’harmoniques communs et beaucoup d’harmoniques proches qui battent.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Rapport simple</b>Plus le rapport $p/q$ est simple, plus il y a d’harmoniques communs : <span class="imp">plus le recouvrement est grand, plus l’accord est consonant</span>.</div>
 </div>
 
 ---
@@ -367,4 +367,4 @@ Histoire à raconter sur la vidéo :
 <p><a class="lien" href="https://coursphychi.github.io/1es/son/">↩ Retour au site</a></p>
 
 <script src="/js/soleil/core.js"></script>
-<script src="/js/son/son.js"></script>
+<script src="/js/son/son.js?v=20261206b"></script>

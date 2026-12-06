@@ -42,8 +42,8 @@ html[data-part="proj"] .part-title .num { filter: url(#num-proj) drop-shadow(0 0
   flex: 1 1 250px; max-width: 290px; padding: .55em .8em; border-radius: 18px; font-size: .62em; line-height: 1.25; text-align: left;
   background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 0 34px -10px var(--acc);
 }
-.cartes b.t { display: block; font-size: 1.2em; margin-bottom: .2em; color: var(--acc); font-weight: 600; }
-.cartes .n { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; width: 1.6em; height: 1.6em; line-height: 1; text-align: center; border-radius: 50%; margin-right: .4em; color: #0a0c20; font-weight: 800; background: linear-gradient(135deg, var(--acc), var(--acc2)); }
+.cartes b.t { display: flex; align-items: flex-start; gap: .45em; font-size: 1.2em; line-height: 1.25; margin-bottom: .25em; color: var(--acc); font-weight: 600; } /* le rond reste à gauche : un titre sur deux lignes se replie à côté de lui, pas dessous */
+.cartes .n { display: inline-flex; align-items: center; justify-content: center; flex: none; margin-top: -.05em; vertical-align: middle; width: 1.6em; height: 1.6em; line-height: 1; text-align: center; border-radius: 50%; margin-right: 0; color: #0a0c20; font-weight: 800; background: linear-gradient(135deg, var(--acc), var(--acc2)); }
 
 .reveal .petit { font-size: .62em; color: var(--mut); }
 .reveal .lien { display: inline-block; margin-top: .4em; padding: .3em 1em; border-radius: 99px; font-size: .62em; font-weight: 600; color: #0a0c20; background: linear-gradient(90deg, var(--acc), var(--acc2)); border: 0; box-shadow: 0 0 24px -4px var(--acc); }
@@ -67,14 +67,11 @@ html[data-part="proj"] .part-title .num { filter: url(#num-proj) drop-shadow(0 0
 .reveal .encadre.menthe { --acc: #38f0c4; --acc2: #5cc8ff; }
 
 /* trois cartes côte à côte (diaporama « Son et musique ») */
-.cartes.trois { max-width: 980px; }
+.cartes.trois { max-width: 1000px; }
 
-/* trois cartes : deux en haut, une pleine largeur dessous (diaporama « Son et musique ») */
-.cartes.deux-un { max-width: 780px; }
-.cartes.deux-un > div { flex: 1 1 300px; max-width: 382px; }
-.cartes.deux-un > div:last-child { flex: 1 1 100%; max-width: 100%; }
-.cartes.trois > div { flex: 1 1 280px; max-width: 310px; }
-.cartes .t { white-space: nowrap; }
+/* trois cartes sur une même ligne */
+.cartes.trois { gap: 14px; }
+.cartes.trois > div { flex: 1 1 260px; max-width: 316px; }
 /* cases cliquables qui jouent un exemple sonore */
 .stats > div[data-beat] { cursor: pointer; transition: box-shadow .25s, transform .2s; }
 .stats > div[data-beat]:hover { transform: translateY(-3px); box-shadow: 0 0 26px -4px var(--acc); }
