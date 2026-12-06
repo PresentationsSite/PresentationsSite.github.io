@@ -31,6 +31,7 @@ html[data-part="proj"] .part-title .num { filter: url(#num-proj) drop-shadow(0 0
 }
 .reveal .sw.hero-globe canvas { border-radius: 0; }
 .reveal .sw.hero-globe.hero-moon { opacity: .5; }
+.reveal .sw.hero-globe.hero-son { width: 1100px; opacity: .85; }
 .hero.hero-terre { padding: 90px 0 70px; }
 .hero.hero-terre h1 { white-space: nowrap; font-size: 2.6em; text-shadow: 0 4px 40px rgba(4, 8, 30, .95); }
 .hero.hero-terre .sub, .hero.hero-terre .hint { text-shadow: 0 2px 18px rgba(4, 8, 30, .95); }
@@ -64,3 +65,6 @@ html[data-part="proj"] .part-title .num { filter: url(#num-proj) drop-shadow(0 0
 .reveal .encadre .pt { display: block; margin-top: .3em; font-size: .72em; color: var(--mut); }
 .reveal .encadre.or { --acc: #ffd166; --acc2: #ff9f5a; }
 .reveal .encadre.menthe { --acc: #38f0c4; --acc2: #5cc8ff; }
+
+/* trois cartes côte à côte (diaporama « Son et musique ») */
+.cartes.trois { max-width: 980px; }
