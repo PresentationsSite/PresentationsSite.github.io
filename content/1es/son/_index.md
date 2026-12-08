@@ -278,21 +278,26 @@ Histoire à raconter sur la vidéo :
 ---
 
 <h3>Un défi</h3>
-<p class="petit" style="max-width:820px;margin:.6em auto">On va jouer un <span class="imp">La</span> (la note A).<br>Et on va faire sonner une deuxième note B.</p>
+<p class="petit" style="max-width:820px;margin:.6em auto">On joue un <span class="imp">La</span> : la note $f_1=220$ Hz.<br>Et on fait sonner une deuxième note de fréquence $f_2$.</p>
 <div class="encadre or fragment fade-up" style="font-size:.78em;max-width:820px;margin:.6em auto">Trouvons les notes qui « sonnent bien » avec le La, au point d’avoir envie de les appeler La elles aussi…<br>ou de les écouter ensemble.</div>
-<p class="petit fragment fade-up">Notez les réglages : <b>quel critère « physique »</b><br>pourrait expliquer ce qu'on entend ?</p>
+<p class="petit fragment fade-up">À l’aveugle, à l’oreille seulement : <b>quel critère « physique »</b><br>pourrait expliquer ce qu’on entend ?</p>
 
 ---
 
-<h3>À la recherche de la consonance</h3>
+<h3>Cherchons à l’aveugle</h3>
+<div class="sw" data-w="consonance-aveugle" data-prevent-swipe></div>
+
+---
+
+<h3>Vos notes et la consonance</h3>
 <div class="sw" data-w="consonance" data-prevent-swipe></div>
 
 ---
 
 <h3>Le recouvrement des harmoniques</h3>
 <div class="cartes trois">
-<div class="fragment fade-up"><b class="t"><span class="n">1</span>Octave · 2 : 1</b>$f_B=2f_A$ : <span class="imp">un harmonique sur deux</span> de A est un harmonique de B. La note B est si semblable à A qu’on la nomme aussi La.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>Quinte · 3 : 2</b>$f_B=\tfrac32 f_A$ : un harmonique sur <span class="imp">trois</span> en commun. Notes distinctes mais très consonantes.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Octave · 2 : 1</b>$f_2=2f_1$ : <span class="imp">un harmonique sur deux</span> de $f_1$ est un harmonique de $f_2$. La note 2 est si semblable à la note 1 qu’on la nomme aussi La.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Quinte · 3 : 2</b>$f_2=\tfrac32 f_1$ : un harmonique sur <span class="imp">trois</span> en commun. Notes distinctes mais très consonantes.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">3</span>Rapport simple</b>Plus le rapport $p/q$ est simple, plus il y a d’harmoniques communs : <span class="imp">plus le recouvrement est grand, plus l’accord est consonant</span>.</div>
 </div>
 
@@ -367,4 +372,4 @@ Histoire à raconter sur la vidéo :
 <p><a class="lien" href="https://coursphychi.github.io/1es/son/">↩ Retour au site</a></p>
 
 <script src="/js/soleil/core.js"></script>
-<script src="/js/son/son.js?v=20261206b"></script>
+<script src="/js/son/son.js?v=20261208a"></script>
