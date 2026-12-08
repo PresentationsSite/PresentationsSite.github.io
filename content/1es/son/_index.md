@@ -278,9 +278,9 @@ Histoire à raconter sur la vidéo :
 ---
 
 <h3>Un défi</h3>
-<p class="petit" style="max-width:820px;margin:.6em auto">Je joue un <span class="imp">La</span> (la note A). Vous pouvez faire sonner une deuxième note B.</p>
-<div class="encadre or fragment fade-up" style="font-size:.78em;max-width:820px;margin:.6em auto">Trouvez les notes qui « sonnent bien » avec le La, au point d’avoir envie de les appeler La elles aussi… ou de les écouter ensemble.</div>
-<p class="petit fragment fade-up">Notez vos réglages : <b>quel critère « physique »</b> pourrait expliquer ce que vous entendez ?</p>
+<p class="petit" style="max-width:820px;margin:.6em auto">On va jouer un <span class="imp">La</span> (la note A).<br>Et on va faire sonner une deuxième note B.</p>
+<div class="encadre or fragment fade-up" style="font-size:.78em;max-width:820px;margin:.6em auto">Trouvons les notes qui « sonnent bien » avec le La, au point d’avoir envie de les appeler La elles aussi…<br>ou de les écouter ensemble.</div>
+<p class="petit fragment fade-up">Notez les réglages : <b>quel critère « physique »</b><br>pourrait expliquer ce qu'on entend ?</p>
 
 ---
 
