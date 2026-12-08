@@ -716,88 +716,101 @@
 
   /* ====================================================== Corde de Melde : résonance (simulation de l'équation des ondes) */
   S.register('melde', function (root) {
-    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, mass = 120, fx = 30, LL = 1.2, MU = .5e-3, A = .004, B0 = 4, ETA = .12;
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, mass = 120, fx = 30, LL = 1.2, MU = .5e-3, A = .003, QF = 40;
     var N = 100, DX = LL / N, DT = 1e-4, y = new Float64Array(N + 1), v = new Float64Array(N + 1), lo = new Float64Array(N + 1), hi = new Float64Array(N + 1);
-    var slow = 30, paused = false, phase = 0, tsim = 0, acc = 0, target = 0, scale = 1500, ampSm = .01;
+    var slow = 30, paused = false, phase = 0, acc = 0, target = 0, dirty = true, SC = 1200, pulse = 0, curve = null, curveMass = -1;
     var ctrl = UI.row(root);
-    var sm = UI.slider(ctrl, { label: 'masse suspendue', min: 20, max: 300, step: 1, value: mass, color: ROSE, w: 3.6, fmt: function (q) { return fr(q, 0) + ' g'; }, oninput: function (q) { mass = q; } });
-    var sf = UI.slider(ctrl, { label: 'fréquence du vibreur', min: 8, max: 160, step: .1, value: fx, color: BLUE, w: 4.4, fmt: function (q) { return fr(q, 1) + ' Hz'; }, oninput: function (q) { fx = q; } });
+    var sm = UI.slider(ctrl, { label: 'masse suspendue', min: 20, max: 300, step: 1, value: mass, color: ROSE, w: 3.6, fmt: function (q) { return fr(q, 0) + ' g'; }, oninput: function (q) { mass = q; dirty = true; } });
+    var sf = UI.slider(ctrl, { label: 'fréquence du vibreur', min: 8, max: 160, step: .1, value: fx, color: BLUE, w: 4.4, fmt: function (q) { return fr(q, 1) + ' Hz'; }, oninput: function (q) { fx = q; dirty = true; } });
     var ctrl2 = UI.row(root);
-    UI.chips(ctrl2, [1, 2, 3, 4, 5].map(function (n) { return { id: n, label: 'mode ' + n }; }), { color: GOLD, onchange: function (id) { fx = +id * f1(); sf.set(fx); } });
+    UI.chips(ctrl2, [1, 2, 3, 4, 5].map(function (n) { return { id: n, label: 'mode ' + n }; }), { color: GOLD, onchange: function (id) { fx = +id * f1(); sf.set(fx); dirty = true; } });
     UI.chips(ctrl2, [{ id: 'real', label: 'Temps réel (flou)' }, { id: 10, label: 'Ralenti ×1/10' }, { id: 30, label: 'Ralenti ×1/30' }, { id: 100, label: 'Ralenti ×1/100' }], { value: '30', color: MINT, onchange: function (id) { slow = id === 'real' ? 1 : +id; } });
     var ctrl3 = UI.row(root);
-    var bpa = UI.btn(ctrl3, '⏸ Pause', function () { paused = !paused; bpa.textContent = paused ? '▶ Reprendre' : '⏸ Pause'; });
-    UI.btn(ctrl3, '↺ Corde au repos', function () { y.fill(0); v.fill(0); ampSm = .01; });
+    var bpa = UI.btn(ctrl3, '⏸ Pause', function () { paused = !paused; bpa.textContent = paused ? '⏯ Reprendre' : '⏸ Pause'; });
+    UI.btn(ctrl3, '↺ Repartir de zéro (voir la mise en résonance)', function () { y.fill(0); v.fill(0); dirty = false; });
     UI.btn(ctrl3, '🎯 Défi', function () { var t0 = 1 + Math.floor(Math.random() * 4); target = t0 === lastN() ? t0 + 1 : t0; });
     var read = UI.readout(root);
-    read.innerHTML = 'Le vibreur secoue l’extrémité gauche de la corde à la fréquence choisie ; l’autre bout est fixé sur la poulie. <b>Simulation de l’équation des ondes</b> : seules certaines fréquences, les <b>fréquences de résonance f = n·f₁</b>, donnent de grandes oscillations. Ralentissez le film pour voir osciller la corde.';
+    read.innerHTML = 'Le vibreur secoue le bout gauche de la corde ; l’autre bout est fixé. <b>Simulation de l’équation des ondes</b> : hors résonance la corde reste presque immobile ; aux <b>fréquences de résonance f = n·f<sub>1</sub></b> elle se met à osciller largement, avec n ventres.';
     function T() { return mass / 1000 * 9.81; }
     function cw() { return Math.sqrt(T() / MU); }
     function f1() { return cw() / (2 * LL); }
+    function b0() { return TAU * f1() / QF; } // amortissement : même facteur de qualité Q₁ = 40 quelle que soit la masse
     function lastN() { return Math.round(fx / f1()); }
-    // régime forcé (amortissement de Kelvin-Voigt) : Y(x) = a sin(k(L−x)) / sin(kL), k² = (ω² − i b ω)/(c² + i η ω)
-    function cmul(a, b) { return [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]; }
-    function cdiv(a, b) { var d = b[0] * b[0] + b[1] * b[1]; return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]; }
-    function csqrt(a) { var m = Math.hypot(a[0], a[1]), r = Math.sqrt((m + a[0]) / 2), q = Math.sqrt(Math.max(0, (m - a[0]) / 2)); return [r, a[1] < 0 ? -q : q]; }
-    function csin(a) { return [Math.sin(a[0]) * Math.cosh(a[1]), Math.cos(a[0]) * Math.sinh(a[1])]; }
-    function midRatio(f) { var w = TAU * f, c = cw(), k = csqrt(cdiv([w * w, -B0 * w], [c * c, ETA * w])); return Math.hypot.apply(null, cdiv(csin(cmul(k, [LL / 2, 0])), csin(cmul(k, [LL, 0])))); }
-    function steps(n) {
-      var c2 = cw() * cw() / (DX * DX), e2 = ETA / (DX * DX), dw = TAU * fx * DT, i, k;
+    // régime forcé : Y(x) = a sin(k(L−x)) / sin(kL), k = (ω² − i b ω)^{1/2} / c ; amplitude maximale sur la corde
+    function csin(a, b) { return [Math.sin(a) * Math.cosh(b), Math.cos(a) * Math.sinh(b)]; }
+    function maxRatio(f) {
+      var w = TAU * f, c = cw(), re = w * w, im = -b0() * w, m = Math.hypot(re, im), kr = Math.sqrt((m + re) / 2) / c, ki = -Math.sqrt((m - re) / 2) / c;
+      var d = csin(kr * LL, ki * LL), dd = Math.hypot(d[0], d[1]), best = 0, i;
+      for (i = 0; i <= 60; i++) { var x = LL * i / 60, n = csin(kr * (LL - x), ki * (LL - x)); best = Math.max(best, Math.hypot(n[0], n[1])); }
+      return best / dd;
+    }
+    function buildCurve() { curve = []; for (var f = 8; f <= 160; f += .5) curve.push(maxRatio(f)); curveMass = mass; }
+    function steps(n, track) {
+      var c2 = cw() * cw() / (DX * DX), bb = b0(), dw = TAU * fx * DT, i, k;
       for (k = 0; k < n; k++) {
         phase += dw; y[0] = A * Math.cos(phase); v[0] = -A * TAU * fx * Math.sin(phase);
-        for (i = 1; i < N; i++) v[i] += DT * (c2 * (y[i + 1] - 2 * y[i] + y[i - 1]) + e2 * (v[i + 1] - 2 * v[i] + v[i - 1]) - B0 * v[i]);
+        for (i = 1; i < N; i++) v[i] += DT * (c2 * (y[i + 1] - 2 * y[i] + y[i - 1]) - bb * v[i]);
         for (i = 1; i < N; i++) y[i] += DT * v[i];
         y[N] = 0; v[N] = 0;
-        if (k % 20 === 19) for (i = 0; i <= N; i++) { if (y[i] < lo[i]) lo[i] = y[i]; if (y[i] > hi[i]) hi[i] = y[i]; }
+        if (track && k % 20 === 19) for (i = 0; i <= N; i++) { if (y[i] < lo[i]) lo[i] = y[i]; if (y[i] > hi[i]) hi[i] = y[i]; }
       }
     }
-    var X0 = 96, LP = 380, CY = 128;
+    var X0 = 96, LP = 380, CY = 128, ampSm = A, onSm = 0;
     return {
       frame: function (t, dt) {
         if (!st.fit()) return;
-        var i, simdt = paused ? 0 : (slow === 1 ? dt : dt / slow);
+        var i;
+        if (curveMass !== mass) buildCurve();
+        if (dirty) { steps(Math.min(90000, Math.round(11 / b0() / DT)), false); dirty = false; } // régime établi immédiat après un réglage
+        var simdt = paused ? 0 : (slow === 1 ? dt : dt / slow);
         for (i = 0; i <= N; i++) { lo[i] = y[i]; hi[i] = y[i]; }
-        acc += simdt; var ns = Math.min(4000, Math.floor(acc / DT)); acc -= ns * DT; if (ns > 0) { steps(ns); tsim += ns * DT; }
+        acc += simdt; var ns = Math.min(4000, Math.floor(acc / DT)); acc -= ns * DT; if (ns > 0) steps(ns, true);
         var mx = 0; for (i = 1; i < N; i++) mx = Math.max(mx, slow === 1 ? Math.max(Math.abs(lo[i]), Math.abs(hi[i])) : Math.abs(y[i]));
-        ampSm += (Math.max(mx, A) - ampSm) * Math.min(1, dt * 1.5); scale = U.clamp(58 / ampSm, 800, 5000);
+        ampSm += (Math.max(mx, 1e-5) - ampSm) * Math.min(1, dt * 4);
+        var strength = maxRatio(fx), on = strength > 12 && lastN() >= 1 && Math.abs(fx / f1() - lastN()) < .06, nn = lastN();
+        onSm += ((on ? 1 : 0) - onSm) * Math.min(1, dt * 6); pulse += dt;
         g.clearRect(0, 0, W, Hh);
         g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 560, Hh, 18); g.fill();
-        var F1 = f1(), sy = function (q) { var d = q * scale; return CY - 80 * Math.tanh(d / 80); }, y0 = sy(y[0]) - CY;
-        // vibreur : le bloc, la tige et la corde se déplacent ensemble
+        if (onSm > .02) { var hg = g.createRadialGradient(X0 + LP / 2, CY, 20, X0 + LP / 2, CY, 260); hg.addColorStop(0, 'rgba(56,240,196,' + (.22 * onSm) + ')'); hg.addColorStop(1, 'rgba(56,240,196,0)'); g.fillStyle = hg; g.fillRect(0, 0, 560, 262); }
+        var F1 = f1(), sy = function (q) { return CY - 88 * Math.tanh(q * SC / 88); }, y0 = sy(y[0]) - CY;
+        // vibreur : le bloc, la tige et le premier point de la corde bougent ensemble
         g.fillStyle = '#5b6490'; panel(g, X0 - 78, CY + y0 - 30, 54, 60, 8); g.fill(); g.fillStyle = '#7e89bd'; panel(g, X0 - 70, CY + y0 - 22, 38, 44, 5); g.fill();
         line(g, X0 - 24, CY + y0, X0, CY + y0, '#c9d1f5', 4); dot(g, X0, CY + y0, 4.5, '#fff');
-        txt(g, 'vibreur', X0 - 51, CY + 54, MUT, 11, 'center', 600);
-        // corde : trait net (ralenti) ou enveloppe floue (temps réel)
+        txt(g, 'vibreur', X0 - 51, CY + 66, MUT, 11, 'center', 600);
+        // corde : trait net (ralenti) ou enveloppe floue (temps réel) ; lumineuse et épaisse à la résonance
+        var col = onSm > .5 ? '#c8fff0' : '#fff', lw = 2.2 + 2.6 * onSm;
+        g.save(); if (onSm > .02) { g.shadowColor = MINT; g.shadowBlur = 22 * onSm; }
         if (slow === 1) {
-          g.beginPath(); for (i = 0; i <= N; i++) { var xx = X0 + i * LP / N; if (i) g.lineTo(xx, sy(hi[i])); else g.moveTo(xx, sy(hi[i])); } for (i = N; i >= 0; i--) g.lineTo(X0 + i * LP / N, sy(lo[i])); g.closePath(); g.fillStyle = 'rgba(255,255,255,.3)'; g.fill();
-          g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,.85)'; [hi, lo].forEach(function (arr) { g.beginPath(); for (var q = 0; q <= N; q++) { var x2 = X0 + q * LP / N; if (q) g.lineTo(x2, sy(arr[q])); else g.moveTo(x2, sy(arr[q])); } g.stroke(); });
+          g.beginPath(); for (i = 0; i <= N; i++) { var xx = X0 + i * LP / N; if (i) g.lineTo(xx, sy(hi[i])); else g.moveTo(xx, sy(hi[i])); } for (i = N; i >= 0; i--) g.lineTo(X0 + i * LP / N, sy(lo[i])); g.closePath(); g.fillStyle = onSm > .3 ? 'rgba(120,255,225,' + (.18 + .22 * onSm) + ')' : 'rgba(255,255,255,.22)'; g.fill();
+          g.lineWidth = lw; g.strokeStyle = col; [hi, lo].forEach(function (arr) { g.beginPath(); for (var q = 0; q <= N; q++) { var x2 = X0 + q * LP / N; if (q) g.lineTo(x2, sy(arr[q])); else g.moveTo(x2, sy(arr[q])); } g.stroke(); });
         } else {
-          g.beginPath(); g.lineWidth = 3.4; g.strokeStyle = '#fff'; g.lineJoin = 'round'; g.lineCap = 'round';
+          g.beginPath(); g.lineWidth = lw; g.strokeStyle = col; g.lineJoin = 'round'; g.lineCap = 'round';
           for (i = 0; i <= N; i++) { var x3 = X0 + i * LP / N; if (i) g.lineTo(x3, sy(y[i])); else g.moveTo(x3, sy(y[i])); } g.stroke();
         }
+        g.restore();
         line(g, X0, CY, X0 + LP, CY, 'rgba(255,255,255,.12)', 1, [3, 5]);
+        // nœuds (à la résonance)
+        if (onSm > .3) for (var k2 = 1; k2 < nn; k2++) { var xn = X0 + LP * k2 / nn, rp = 6 + 3 * Math.sin(pulse * 5); g.strokeStyle = 'rgba(255,111,181,' + onSm + ')'; g.lineWidth = 2; g.beginPath(); g.arc(xn, CY, rp, 0, TAU); g.stroke(); }
+        if (onSm > .3) pill(g, 'RÉSONANCE · mode ' + nn + ' · ' + nn + ' ventre' + (nn > 1 ? 's' : ''), X0 + LP / 2, 26, MINT, 15, 'center', 800); else txt(g, 'hors résonance : la corde reste (presque) immobile', X0 + LP / 2, 26, 'rgba(169,178,214,.8)', 13, 'center', 600);
         // poulie et masse
         var yp = CY; g.strokeStyle = 'rgba(255,255,255,.65)'; g.lineWidth = 3; g.beginPath(); g.arc(X0 + LP + 14, yp + 12, 13, 0, TAU); g.stroke(); line(g, X0 + LP, yp, X0 + LP + 14, yp - 1, '#fff', 3);
         line(g, X0 + LP + 27, yp + 12, X0 + LP + 27, yp + 40 + mass / 12, '#fff', 2); g.fillStyle = ROSE; panel(g, X0 + LP + 11, yp + 40 + mass / 12, 32, 12 + mass / 14, 4); g.fill(); txt(g, fr(mass, 0) + ' g', X0 + LP + 27, yp + 80 + mass / 12 + mass / 14, ROSE, 12, 'center', 700);
         // courbe de résonance (théorique, même amortissement que la simulation)
         var RX0 = 40, RX1 = 530, RY = 396, RH = 100, FM = 160, rx = function (f) { return RX0 + f / FM * (RX1 - RX0); };
-        txt(g, 'Amplitude au milieu de la corde / amplitude du vibreur, selon la fréquence', 285, 270, MUT, 12, 'center', 600);
+        txt(g, 'Amplitude maximale de la corde / amplitude du vibreur, selon la fréquence', 285, 270, MUT, 12, 'center', 600);
         line(g, RX0, RY, RX1, RY, 'rgba(255,255,255,.4)', 1.4);
-        g.beginPath(); g.lineWidth = 1.8; g.strokeStyle = GOLD;
-        for (var f = 8; f <= FM; f += .5) { var yy = RY - Math.min(1, midRatio(f) / 14) * RH; if (f > 8) g.lineTo(rx(f), yy); else g.moveTo(rx(f), yy); } g.stroke();
+        g.beginPath(); g.lineWidth = 1.8; g.strokeStyle = GOLD; curve.forEach(function (q, k) { var xx = rx(8 + k * .5), yy = RY - Math.min(1, q / 30) * RH; if (k) g.lineTo(xx, yy); else g.moveTo(xx, yy); }); g.stroke();
         for (var n = 1; n * F1 <= FM; n++) { line(g, rx(n * F1), RY, rx(n * F1), RY + 6, MINT, 2); txt(g, n + 'f_1', rx(n * F1), RY + 18, MINT, 11, 'center', 700); }
         line(g, rx(fx), RY - RH - 4, rx(fx), RY, ROSE, 1.6, [4, 4]); dot(g, rx(fx), RY, 5, ROSE);
-        txt(g, 'échelle verticale du dessin : ×' + fr(scale / 1000, 1) + ' (1 m → ' + fr(scale, 0) + ' px)', 285, 252, 'rgba(169,178,214,.7)', 11, 'center', 500);
         // cartes
         var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
-        var nres = fx / F1, nn = Math.round(nres), on = nn >= 1 && Math.abs(nres - nn) < .03 && ampSm > .5 * A * midRatio(fx) * .4;
         card(g, X, 14, w, 100, on ? MINT : BLUE); txt(g, 'Fréquence du vibreur', X + 16, 38, MUT, 13, 'left', 500); txt(g, fr(fx, 1) + ' Hz', X + 16, 72, on ? MINT : BLUE, 26, 'left', 800);
-        txt(g, on ? 'RÉSONANCE : mode ' + nn + ' (' + nn + ' ventre' + (nn > 1 ? 's' : '') + ')' : 'f / f_1 = ' + fr(nres, 2) + ' : pas de résonance', X + 16, 98, on ? MINT : MUT, 13, 'left', 800);
-        card(g, X, 126, w, 92, GOLD); txt(g, 'Fréquence propre de la corde', X + 16, 150, MUT, 12, 'left', 500); txt(g, 'f_1 = ' + fr(F1, 1) + ' Hz', X + 16, 180, GOLD, 22, 'left', 800); txt(g, 'c = √(T/μ) = ' + fr(cw(), 1) + ' m/s · L = 1,2 m', X + 16, 206, INK, 12, 'left', 500);
-        card(g, X, 230, w, 96, MINT); txt(g, slow === 1 ? 'Temps réel' : 'Ralenti ×1/' + slow, X + 16, 254, MINT, 15, 'left', 800);
-        txt(g, slow === 1 ? 'la corde oscille ' + fr(fx, 0) + ' fois par seconde :' : 'vous voyez ' + fr(fx / slow, 2) + ' oscillation' + (fx / slow >= 2 ? 's' : '') + ' par seconde', X + 16, 276, INK, 12, 'left', 500);
-        txt(g, slow === 1 ? 'trop vite pour l’œil, d’où l’enveloppe floue.' : '(réellement : ' + fr(fx, 1) + ' Hz, soit T = ' + fr(1000 / fx, 1) + ' ms).', X + 16, 296, INK, 12, 'left', 500);
-        txt(g, 'amplitude max : ' + fr(ampSm * 100, 1) + ' cm', X + 16, 316, MUT, 12, 'left', 500);
+        txt(g, on ? 'RÉSONANCE : mode ' + nn + ' (' + nn + ' ventre' + (nn > 1 ? 's' : '') + ')' : 'f / f_1 = ' + fr(fx / F1, 2) + ' : pas de résonance', X + 16, 98, on ? MINT : MUT, 13, 'left', 800);
+        card(g, X, 126, w, 88, GOLD); txt(g, 'Fréquence propre de la corde', X + 16, 150, MUT, 12, 'left', 500); txt(g, 'f_1 = ' + fr(F1, 1) + ' Hz', X + 16, 178, GOLD, 22, 'left', 800); txt(g, 'c = √(T/μ) = ' + fr(cw(), 1) + ' m/s · L = 1,2 m', X + 16, 202, INK, 12, 'left', 500);
+        card(g, X, 226, w, 100, on ? MINT : MUT);
+        txt(g, 'Amplitude max : ' + fr(ampSm * 100, 1) + ' cm', X + 16, 250, on ? MINT : INK, 15, 'left', 800); g.fillStyle = 'rgba(255,255,255,.1)'; panel(g, X + 16, 260, w - 36, 12, 6); g.fill(); g.fillStyle = on ? MINT : '#8890b8'; panel(g, X + 16, 260, Math.max(6, (w - 36) * Math.min(1, ampSm / .08)), 12, 6); g.fill();
+        txt(g, 'vibreur : ' + fr(A * 1000, 0) + ' mm (jauge : 8 cm)', X + 16, 292, MUT, 11, 'left', 500);
+        txt(g, slow === 1 ? 'Temps réel : ' + fr(fx, 0) + ' oscillations/s, trop rapide pour l’œil' : 'Ralenti ×1/' + slow + ' : ' + fr(fx / slow, 2) + ' oscillation' + (fx / slow >= 2 ? 's' : '') + '/s vue' + (fx / slow >= 2 ? 's' : ''), X + 16, 314, INK, 11, 'left', 600);
         if (target) { var ok = on && nn === target; card(g, X, 338, w, 88, ok ? MINT : VIOL); txt(g, ok ? 'Bravo !' : 'Défi', X + 16, 364, ok ? MINT : VIOL, 16, 'left', 800); txt(g, ok ? target + ' ventres obtenus.' : 'Obtenez ' + target + ' ventre' + (target > 1 ? 's' : '') + ' sur la corde.', X + 16, 388, INK, 13, 'left', 600); if (!ok) txt(g, 'Réglez la fréquence ou la masse.', X + 16, 408, MUT, 12, 'left', 500); }
         else { card(g, X, 338, w, 88, VIOL); txt(g, 'Comme une balançoire : on excite', X + 16, 362, VIOL, 13, 'left', 800); txt(g, 'à la bonne fréquence pour que l’amplitude', X + 16, 384, INK, 12, 'left', 500); txt(g, 'croisse (voir les ponts, les verres…).', X + 16, 402, INK, 12, 'left', 500); }
       }
