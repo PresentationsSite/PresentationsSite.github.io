@@ -473,26 +473,29 @@
     }
     return s;
   }
-  var CURVE = (function () { var a = [], m = 0, i; for (i = 0; i <= 220; i++) { var r = 1 + i * .005, d = roughness(r); a.push([r, d]); m = Math.max(m, d); } return { pts: a, max: m }; })();
+  var CONS = { marks: [] }; // notes retenues à l'aveugle, partagées avec l'animation « consonance »
+  var RMAX = 2.2;
+  var CURVE = (function () { var a = [], m = 0, i; for (i = 0; i <= 240; i++) { var r = 1 + i * .005, d = roughness(r); a.push([r, d]); m = Math.max(m, d); } return { pts: a, max: m }; })();
   var NAMES = [[1, 1, 'unisson'], [6, 5, 'tierce mineure'], [5, 4, 'tierce majeure'], [4, 3, 'quarte'], [3, 2, 'quinte'], [5, 3, 'sixte majeure'], [2, 1, 'octave']];
   function nearFrac(r) { var best = null; for (var q = 1; q <= 6; q++) for (var p = q; p <= 2 * q; p++) { if (Math.abs(p / q - r) < .0035 && (!best || q < best[1])) best = [p, q]; } return best; }
 
   S.register('consonance', function (root) {
-    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, r = 1.12, marks = [], reveal = false, snd = {};
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, r = 1.12, marks = CONS.marks, reveal = false, snd = {};
     var ctrl = UI.row(root);
-    var sl = UI.slider(ctrl, { label: 'rapport des fréquences  f_B / f_A', min: 1, max: 2.1, step: .005, value: r, color: ROSE, w: 3.6, fmt: function (v) { return fr(v, 3); }, oninput: function (v) { r = v; sync(); } });
+    var sl = UI.slider(ctrl, { label: 'rapport f₂ / f₁', min: 1, max: RMAX, step: .005, value: r, color: ROSE, w: 3.6, fmt: function (v) { return fr(v, 3); }, oninput: function (v) { r = v; sync(); } });
+    sl.el.querySelector('.sw-sl-t').innerHTML = 'rapport f<sub>2</sub> / f<sub>1</sub>';
     var ctrl2 = UI.row(root);
     soundBtn(ctrl2, 'Écouter les deux notes', null, snd);
     UI.btn(ctrl2, '★ Retenir ce rapport', function () { if (marks.length < 8) marks.push(r); });
-    UI.btn(ctrl2, '✕ Effacer', function () { marks = []; });
+    UI.btn(ctrl2, '✕ Effacer', function () { marks.length = 0; });
     UI.btn(ctrl2, '👁 Révéler les rapports simples', function (e, b) { reveal = !reveal; b.classList.toggle('on', reveal); });
     var read = UI.readout(root);
-    read.innerHTML = 'Faites glisser la note <b style="color:#ff6fb5">B</b> : quels réglages « sonnent bien » avec le La <b style="color:#5cc8ff">A</b> (220 Hz) ? Notez-les (★) puis comparez : <b>plus les harmoniques se recouvrent, plus c’est consonant</b>.';
+    read.innerHTML = 'Vos notes choisies à l’aveugle (●) sont placées sur la courbe. Déplacez <b style="color:#ff6fb5">f<sub>2</sub></b> pour les retrouver et comparer avec le La <b style="color:#5cc8ff">f<sub>1</sub></b> (220 Hz) : <b>plus les harmoniques se recouvrent, plus c’est consonant</b>.';
     function parts() { var a = [], i; for (i = 1; i <= 8; i++) { a.push([FA * i, .16 * harmA(i)]); a.push([FA * r * i, .16 * harmA(i)]); } return a; }
     function sync() { if (snd.v) snd.v.set(parts()); }
     snd.update = sync;
     var AX0 = 28, AX1 = 540, FMAX = 2000, fx = function (f) { return AX0 + f / FMAX * (AX1 - AX0); };
-    var CX0 = 44, CX1 = 540, CY0 = 252, CY1 = 396, rx = function (v) { return CX0 + (v - 1) / 1.1 * (CX1 - CX0); };
+    var CX0 = 44, CX1 = 540, CY0 = 252, CY1 = 396, rx = function (v) { return CX0 + (v - 1) / (RMAX - 1) * (CX1 - CX0); };
     return {
       hide: function () { stopVoice(snd); },
       frame: function (t, dt) {
@@ -509,14 +512,14 @@
           if (d < .6) { common++; cp.push(fm); line(g, fx(fm), YM - HB * harmA(i) - 2, fx(fm), YM + HB * harmA(j) + 2, GOLD, 2); dot(g, fx(fm), YM, 5, GOLD); }
           else if (d < 40 && i <= 8 && j <= 8) { var w2 = harmA(i) * harmA(j); if (!best || w2 > best[2]) best = [FA * i, fB * j, w2, d]; }
         }
-        txt(g, 'A : ' + FA + ' Hz', AX0 + 4, YM - HB - 6, BLUE, 12, 'left', 700); txt(g, 'B : ' + fr(fB, 0) + ' Hz', AX0 + 4, YM + HB + 16, ROSE, 12, 'left', 700);
+        txt(g, 'f_1 = ' + FA + ' Hz', AX0 + 4, YM - HB - 6, BLUE, 12, 'left', 700); txt(g, 'f_2 = ' + fr(fB, 0) + ' Hz', AX0 + 4, YM + HB + 16, ROSE, 12, 'left', 700);
         txt(g, '0', AX0, YM + HB + 30, MUT, 10, 'center', 400); txt(g, '2000 Hz', AX1, YM + HB + 30, MUT, 10, 'right', 400);
         // courbe de consonance
         txt(g, 'Consonance en fonction du rapport (modèle de recouvrement / battements)', 280, 224, MUT, 13, 'center', 600);
         line(g, CX0, CY1, CX1, CY1, 'rgba(255,255,255,.4)', 1.4);
         g.beginPath(); g.lineWidth = 2.6; g.strokeStyle = GOLD; g.lineJoin = 'round';
         CURVE.pts.forEach(function (p, k) { var x = rx(p[0]), y = CY1 - (1 - p[1] / CURVE.max) * (CY1 - CY0 - 6); if (k) g.lineTo(x, y); else g.moveTo(x, y); }); g.stroke();
-        var cv = function (v) { var k = Math.round((v - 1) / .005), p = CURVE.pts[U.clamp(k, 0, 220)]; return CY1 - (1 - p[1] / CURVE.max) * (CY1 - CY0 - 6); };
+        var cv = function (v) { var k = Math.round((v - 1) / .005), p = CURVE.pts[U.clamp(k, 0, 240)]; return CY1 - (1 - p[1] / CURVE.max) * (CY1 - CY0 - 6); };
         marks.forEach(function (m, k) { var x = rx(m); dot(g, x, cv(m), 5, MINT); txt(g, String(k + 1), x, cv(m) - 11, MINT, 12, 'center', 800, 'rgba(4,6,20,.9)'); });
         if (reveal) NAMES.forEach(function (n) { var v = n[0] / n[1], x = rx(v); line(g, x, CY0 + 2, x, CY1, 'rgba(255,209,102,.55)', 1, [3, 4]); txt(g, n[0] + '/' + n[1], x, CY1 + 14, GOLD, 12, 'center', 800); });
         var xr = rx(r); line(g, xr, CY0 - 4, xr, CY1, ROSE, 1.6, [5, 4]); dot(g, xr, cv(r), 7, ROSE);
@@ -525,15 +528,84 @@
         // cartes
         var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
         var fz = nearFrac(r), nm = null; if (fz) NAMES.forEach(function (n) { if (n[0] === fz[0] && n[1] === fz[1]) nm = n[2]; });
-        card(g, X, 14, w, 92, ROSE); txt(g, 'Rapport f_B / f_A', X + 16, 36, MUT, 13, 'left', 500); txt(g, fr(r, 3), X + 16, 70, ROSE, 26, 'left', 800);
+        card(g, X, 14, w, 92, ROSE); txt(g, 'Rapport f_2 / f_1', X + 16, 36, MUT, 13, 'left', 500); txt(g, fr(r, 3), X + 16, 70, ROSE, 26, 'left', 800);
         txt(g, fz ? '≈ ' + fz[0] + '/' + fz[1] + (nm ? ' (' + nm + ')' : '') : 'pas de rapport simple', X + 16, 94, fz ? GOLD : MUT, 14, 'left', 800);
         card(g, X, 118, w, 84, GOLD); txt(g, 'Harmoniques en commun (jusqu’à 2 kHz)', X + 16, 140, MUT, 12, 'left', 500); txt(g, String(common), X + 16, 178, GOLD, 30, 'left', 800);
         txt(g, common ? cp.slice(0, 4).map(function (f) { return fr(f, 0); }).join(', ') + (cp.length > 4 ? '…' : '') + ' Hz' : 'aucun recouvrement', X + 56, 176, INK, 12, 'left', 600);
         card(g, X, 214, w, 90, best ? VIOL : MINT);
         if (best) { txt(g, 'Harmoniques presque confondus :', X + 16, 238, MUT, 12, 'left', 500); txt(g, fr(best[0], 0) + ' Hz et ' + fr(best[1], 0) + ' Hz', X + 16, 262, VIOL, 15, 'left', 800); txt(g, '⇒ battements de ' + fr(best[3], 1) + ' Hz : inconfort', X + 16, 286, INK, 13, 'left', 600); }
         else { txt(g, 'Aucun harmonique voisin sans être confondu :', X + 16, 238, MUT, 12, 'left', 500); txt(g, 'pas de battement gênant', X + 16, 266, MINT, 16, 'left', 800); }
-        card(g, X, 316, w, 110, BLUE); txt(g, 'Notes retenues (★) : ' + (marks.length ? marks.map(function (m) { return fr(m, 2); }).join(' · ') : 'aucune'), X + 16, 340, BLUE, 13, 'left', 700);
-        txt(g, 'octave : A et B partagent un harmonique sur deux ;', X + 16, 364, INK, 12, 'left', 500); txt(g, 'quinte : un sur trois… Pour un rapport p/q,', X + 16, 382, INK, 12, 'left', 500); txt(g, 'on partage un harmonique sur p·q environ.', X + 16, 400, INK, 12, 'left', 500);
+        card(g, X, 316, w, 110, BLUE); txt(g, 'Vos notes : ' + (marks.length ? marks.map(function (m) { return fr(m, 2); }).join(' · ') : 'aucune'), X + 16, 340, BLUE, 13, 'left', 700);
+        txt(g, 'octave : f_1 et f_2 partagent un harmonique sur deux ;', X + 16, 364, INK, 12, 'left', 500); txt(g, 'quinte : un sur trois… Pour un rapport p/q,', X + 16, 382, INK, 12, 'left', 500); txt(g, 'on partage un harmonique sur p·q environ.', X + 16, 400, INK, 12, 'left', 500);
+      }
+    };
+  });
+
+
+  /* ====================================================== Consonance à l'aveugle : bouton circulaire */
+  S.register('consonance-aveugle', function (root) {
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, r = 1.0, snd = {}, drag = false, grabbed = false, nbtn = null;
+    var CXk = 280, CYk = 232, RK = 128, A0 = 135, SW = 270;
+    var ctrl = UI.row(root);
+    soundBtn(ctrl, 'Écouter f₁ + f₂', null, snd);
+    UI.btn(ctrl, '◀ affiner', function () { nudge(-.004); }); UI.btn(ctrl, 'affiner ▶', function () { nudge(.004); });
+    UI.btn(ctrl, '★ Sélectionner cette note', function () { if (CONS.marks.length < 8) CONS.marks.push(r); });
+    UI.btn(ctrl, '↶ Annuler', function () { CONS.marks.pop(); });
+    UI.btn(ctrl, '✕ Tout effacer', function () { CONS.marks.length = 0; });
+    var read = UI.readout(root);
+    read.innerHTML = 'Un <b style="color:#5cc8ff">La (f<sub>1</sub> = 220 Hz)</b> sonne en permanence. Tournez le bouton pour déplacer la <b style="color:#ff6fb5">note f<sub>2</sub></b> (de f<sub>1</sub> à 2,2 f<sub>1</sub>) et <b>sélectionnez à l’oreille</b> toutes celles qui « sonnent bien » avec le La. Aucune valeur n’est affichée !';
+    function parts() { var a = [], i; for (i = 1; i <= 8; i++) { a.push([FA * i, .16 * harmA(i)]); a.push([FA * r * i, .16 * harmA(i)]); } return a; }
+    function sync() { if (snd.v) snd.v.set(parts()); }
+    snd.update = sync;
+    function ensureOn() { if (!snd.v) snd.v = Au.voice(); if (!snd.v) return; sync(); if (!snd.v.isOn()) { snd.v.on(); snd.btn.classList.add('on'); snd.btn.textContent = '■ Arrêter le son'; } }
+    function tOf(v) { return (v - 1) / (RMAX - 1); }
+    function ang(v) { return (A0 + SW * tOf(v)) * D2R; }
+    function nudge(d) { r = U.clamp(r + d, 1, RMAX); ensureOn(); sync(); }
+    function setFrom(x, y) {
+      var u = ((Math.atan2(y - CYk, x - CXk) / D2R - A0) % 360 + 360) % 360, t;
+      if (u <= SW) t = u / SW; else t = tOf(r) > .5 ? 1 : 0;
+      r = 1 + t * (RMAX - 1); sync();
+    }
+    S.pointer(st, {
+      down: function (x, y) { if (Math.hypot(x - CXk, y - CYk) < RK + 46) { drag = true; setFrom(x, y); ensureOn(); } },
+      drag: function (x, y) { if (drag) setFrom(x, y); },
+      up: function () { drag = false; }
+    });
+    return {
+      hide: function () { stopVoice(snd); },
+      frame: function (t, dt) {
+        if (!st.fit()) return; g.clearRect(0, 0, W, Hh);
+        g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 560, Hh, 18); g.fill();
+        txt(g, 'Bouton de réglage de la note f_2 (glisser en tournant)', 280, 24, MUT, 13, 'center', 600);
+        var a0 = A0 * D2R, a1 = (A0 + SW) * D2R, ac = ang(r), i, k;
+        // piste, graduations, arc actif
+        g.lineCap = 'round'; g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 12; g.beginPath(); g.arc(CXk, CYk, RK, a0, a1); g.stroke();
+        g.strokeStyle = ROSE; g.lineWidth = 6; g.beginPath(); g.arc(CXk, CYk, RK, a0, ac); g.stroke();
+        for (i = 0; i <= 48; i++) { var ai = a0 + (a1 - a0) * i / 48, l0 = RK + 14, l1 = RK + (i % 4 === 0 ? 26 : 20); line(g, CXk + l0 * Math.cos(ai), CYk + l0 * Math.sin(ai), CXk + l1 * Math.cos(ai), CYk + l1 * Math.sin(ai), 'rgba(255,255,255,' + (i % 4 === 0 ? .5 : .25) + ')', 1.4); }
+        // corps du bouton
+        var gr = g.createRadialGradient(CXk - 30, CYk - 36, 10, CXk, CYk, RK - 18); gr.addColorStop(0, '#4a4f86'); gr.addColorStop(.7, '#252a58'); gr.addColorStop(1, '#161a3c');
+        g.save(); g.shadowColor = 'rgba(255,111,181,.35)'; g.shadowBlur = 28; g.fillStyle = gr; g.beginPath(); g.arc(CXk, CYk, RK - 18, 0, TAU); g.fill(); g.restore();
+        g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 2; g.beginPath(); g.arc(CXk, CYk, RK - 18, 0, TAU); g.stroke();
+        // repère
+        line(g, CXk + 40 * Math.cos(ac), CYk + 40 * Math.sin(ac), CXk + (RK - 24) * Math.cos(ac), CYk + (RK - 24) * Math.sin(ac), '#fff', 5);
+        dot(g, CXk + RK * Math.cos(ac), CYk + RK * Math.sin(ac), 9, ROSE);
+        txt(g, 'f_2', CXk, CYk - 4, ROSE, 30, 'center', 800); txt(g, '?', CXk, CYk + 28, MUT, 24, 'center', 700);
+        // extrémités
+        txt(g, 'f_2 = f_1', CXk + (RK + 6) * Math.cos(a0) - 8, CYk + (RK + 6) * Math.sin(a0) + 34, MUT, 13, 'center', 700);
+        txt(g, '2,2 f_1', CXk + (RK + 6) * Math.cos(a1) + 8, CYk + (RK + 6) * Math.sin(a1) + 34, MUT, 13, 'center', 700);
+        // notes sélectionnées : repères numérotés autour du bouton (sans valeur)
+        CONS.marks.forEach(function (m, n) { var am = ang(m), rr = RK + 44; dot(g, CXk + rr * Math.cos(am), CYk + rr * Math.sin(am), 11, MINT); txt(g, String(n + 1), CXk + rr * Math.cos(am), CYk + rr * Math.sin(am) + 5, '#06102a', 13, 'center', 800); });
+        if (!grabbed && !drag && !snd.v) txt(g, 'tournez le bouton…', CXk, CYk + RK + 66, GOLD, 14, 'center', 700);
+        // cartes
+        var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
+        card(g, X, 14, w, 126, BLUE); txt(g, 'La note de référence', X + 16, 38, MUT, 13, 'left', 500); txt(g, 'f_1 = 220 Hz (La)', X + 16, 70, BLUE, 22, 'left', 800);
+        txt(g, 'Cherchez les réglages de f_2 qui', X + 16, 98, INK, 13, 'left', 500); txt(g, '« sonnent bien » avec f_1, ou dont on a', X + 16, 116, INK, 13, 'left', 500); txt(g, 'envie de dire que c’est aussi un La.', X + 16, 134, INK, 13, 'left', 500);
+        var nm = CONS.marks.length;
+        card(g, X, 152, w, 130, MINT); txt(g, 'Notes sélectionnées : ' + nm + ' / 8', X + 16, 176, MINT, 16, 'left', 800);
+        for (k = 0; k < 8; k++) { var cx2 = X + 28 + k * 36; g.fillStyle = k < nm ? MINT : 'rgba(255,255,255,.08)'; g.beginPath(); g.arc(cx2, 214, 14, 0, TAU); g.fill(); txt(g, k < nm ? String(k + 1) : '', cx2, 219, '#06102a', 13, 'center', 800); }
+        txt(g, 'Les valeurs resteront cachées jusqu’à', X + 16, 248, MUT, 12, 'left', 500); txt(g, 'la diapo suivante.', X + 16, 266, MUT, 12, 'left', 500);
+        card(g, X, 294, w, 132, VIOL); txt(g, 'Mode d’emploi', X + 16, 318, VIOL, 14, 'left', 800);
+        txt(g, '1. Tournez le bouton en écoutant.', X + 16, 342, INK, 12, 'left', 500); txt(g, '2. « Sélectionner » à chaque note qui', X + 16, 362, INK, 12, 'left', 500); txt(g, '   convient (jusqu’à 8). Comparez en classe !', X + 16, 380, INK, 12, 'left', 500); txt(g, '3. « Affiner » pour régler au plus juste.', X + 16, 400, INK, 12, 'left', 500);
       }
     };
   });
