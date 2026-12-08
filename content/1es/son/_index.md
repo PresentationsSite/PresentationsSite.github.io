@@ -204,7 +204,7 @@ Histoire à raconter sur la vidéo :
 
 ---
 
-<iframe width="550" height="440" data-src="https://www.edumedia.com/media/frame/fr/369/?auth=38d173deaf17cc0296268cc434cb75d4/27824" frameborder="0"></iframe>
+<iframe width="800" height="640" data-src="https://www.edumedia.com/media/frame/fr/369/?auth=38d173deaf17cc0296268cc434cb75d4/27824" frameborder="0" style="border-radius:10px;"></iframe>
 
 ---
 
