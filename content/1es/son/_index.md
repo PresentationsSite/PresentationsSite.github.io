@@ -372,4 +372,4 @@ Histoire à raconter sur la vidéo :
 <p><a class="lien" href="https://coursphychi.github.io/1es/son/">↩ Retour au site</a></p>
 
 <script src="/js/soleil/core.js"></script>
-<script src="/js/son/son.js?v=20261208a"></script>
+<script src="/js/son/son.js?v=20261208b"></script>
