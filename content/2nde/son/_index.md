@@ -435,7 +435,7 @@ Le signal de deux notes identiques jouées par des instruments différents poss�
 
 ---
 
-<iframe width=550 height=440 src="https://www.edumedia-sciences.com/fr/media/frame/320/?auth=8c1ba56b82bdf81fef2eb4ff1c4b50c7/27824" frameborder=0></iframe>
+<iframe width=800 height=640 src="https://www.edumedia-sciences.com/fr/media/frame/320/?auth=8c1ba56b82bdf81fef2eb4ff1c4b50c7/27824" frameborder=0 style="border-radius:10px;"></iframe>
 
 {{%note%}}
 https://www.edumedia-sciences.com/fr/media/frame/320/?auth=8c1ba56b82bdf81fef2eb4ff1c4b50c7/27824
