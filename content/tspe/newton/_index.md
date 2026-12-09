@@ -67,7 +67,7 @@ On modélise un système mécanique<br>par un <span class="imp">point matériel<
 
 ---
 
-On situera le point matériel au <span class="imp">centre de masse</span><br>du système, position moyenne de répartition<br>des masses du système.
+On situera le point matériel au <span class="imp">centre de masse</span><br>du système, position moyenne de la répartition<br>des masses du système.
 
 <p class="fragment fade-up"><u>Rq</u> : on parle aussi de centre d'inertie, ou de centre de gravité dans le cas d'un champ de pesanteur uniforme.</p>
 
@@ -100,16 +100,16 @@ La <span class="imp">première loi de Newton</span> permet<br>de définir les <b
 ---
 
 <div style="position:relative;margin:auto;width:fit-content;border:solid 5px #FF968D;padding:20px 50px 20px 50px;border-radius:10px">
-Il existe une famille de référentiels,<br>appelés <b style="color:#56C1FF">référentiels galiléens</b>, tels que tout point matériel <span class="imp">pseudo-isolé</span> (qui est soumis à<br>des forces externes dont la somme est nulle)<br>est soit <b style="color:#FFF056">au repos</b>, soit animé d'un<br><b style="color:#FFF056">mouvement rectiligne uniforme</b><br>par rapport à l'un de ces référentiels.
+Il existe une famille de référentiels,<br>appelés <b style="color:#56C1FF">référentiels galiléens</b>, tels que tout point matériel <span class="imp">pseudo-isolé</span> (qui est soumis à<br>des forces extérieures dont la somme est nulle)<br>est soit <b style="color:#FFF056">au repos</b>, soit animé d'un<br><b style="color:#FFF056">mouvement rectiligne uniforme</b><br>par rapport à chacun de ces référentiels.
 </div>
 
 <p class="fragment fade-up"><u>Rq</u> : on parle aussi de référentiels inertiels.</p>
 
 ---
 
-<u>Rq :</u>
+<u>Rq</u> :
 
-Sur des <span class="imp">durées suffisamment courtes</span> pour pouvoir négliger les effets de la rotation de la surface terrestre, le <b style="color:#56C1FF">référentiel terrestre</b> peut être<br>considéré comme <b style="color:#56C1FF">galiléen</b>.
+Sur des <span class="imp">durées suffisamment courtes</span> pour pouvoir négliger les effets de la rotation de la Terre, le <b style="color:#56C1FF">référentiel terrestre</b> peut être<br>considéré comme <b style="color:#56C1FF">galiléen</b>.
 
 ---
 
@@ -143,21 +143,20 @@ En toute rigueur, la première loi ne donne pas<br>une équivalence mais seuleme
 $$
 \begin{aligned}
 &\exists\,\mathcal{R}_g,\ \forall\,\mathrm{M}\ : \\
- &\big(\textstyle\sum\vec{F}_\mathrm{ext}(\mathrm{M})=\vec{0}\big)\ \Longrightarrow\ \big(\vec{v}_{\mathrm{M}/\mathcal{R}_g}=\overrightarrow{\text{cte}}\big)
- \end{aligned}
- $$
- </div>
- 
- <p class="fragment fade-up">La réciproque est apportée par la 2<sup>e</sup> loi de Newton.</p>
- 
- {{%note%}}
- La première loi définit les référentiels galiléens et stipule l'existence d'au moins un.
+&\big(\textstyle\sum\vec{F}_\mathrm{ext}(\mathrm{M})=\vec{0}\big)\ \Longrightarrow\ \big(\vec{v}_{\mathrm{M}/\mathcal{R}_g}=\overrightarrow{\text{cte}}\big)
+\end{aligned}
+$$
+</div>
 
-  {{%/note%}}
- 
- ---
- 
- 💡Conseil pour le bac💡
+<p class="fragment fade-up">La réciproque est apportée par la 2<sup>e</sup> loi de Newton.</p>
+
+{{%note%}}
+La première loi définit les référentiels galiléens et postule qu'il en existe au moins un.
+{{%/note%}}
+
+---
+
+💡Conseil pour le bac💡
 
 <p class="fragment fade-up">Faites comme si c'était bien une équivalence.</p>
 
@@ -243,7 +242,7 @@ On pourrait croire alors que la 2<sup>e</sup> loi rend la 1<sup>re</sup> inutile
 
 <u>Rq</u> :
 
-On appelle aussi la 2<sup>e</sup> loi de Newton,<br>le <span class="imp">principe fondamental de la dynamique (PFD)</span>.
+On appelle aussi la 2<sup>e</sup> loi de Newton<br>le <span class="imp">principe fondamental de la dynamique (PFD)</span>.
 
 {{%/section%}}
 
@@ -267,8 +266,8 @@ $$\vec{F}_{B/A} = -\vec{F}_{A/B}$$
 </div>
 
 {{%note%}}
-Pour déduire la 3ᵉ loi à partir de la 2ᵉ, il faut ajouter au moins une hypothèse globale : la conservation de la quantité de mouvement pour un système isolé entier, ou l’homogénéité de l’espace (principe de Noether).
-Les trois lois forment ainsi un triptyque minimal : cadre, outil, symétrie.  Supprimer l’une ou prétendre la déduire des deux autres ferait perdre soit la définition du référentiel, soit la conservation de \vec p, deux piliers de la mécanique classique.
+Pour déduire la 3ᵉ loi à partir de la 2ᵉ, il faut ajouter au moins une hypothèse globale : la conservation de la quantité de mouvement pour un système isolé entier, ou l’homogénéité de l’espace (théorème de Noether).
+Les trois lois forment ainsi un triptyque minimal : cadre, outil, symétrie. Supprimer l’une ou prétendre la déduire des deux autres ferait perdre soit la définition du référentiel, soit la conservation de la quantité de mouvement, deux piliers de la mécanique classique.
 {{%/note%}}
 
 ---
