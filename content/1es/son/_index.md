@@ -49,9 +49,20 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>Un son musical…</h3>
 <div class="cartes trois">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>est périodique</b>Un motif se répète toutes les <span class="imp">T</span> secondes. La <span class="imp">fréquence</span> f = 1/T s’exprime en hertz.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>a une hauteur</b>C’est la fréquence de son <span class="imp">fondamental</span> : f aiguë = note aiguë.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>a une hauteur</b>Fixée par la fréquence de son <span class="imp">fondamental</span> : fréquence élevée = note aiguë.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">3</span>a un timbre</b>Ce qui distingue un piano d’un violon jouant la même note : la <span class="imp">composition</span> du son.</div>
 </div>
+
+---
+
+<h3>Quelques repères</h3>
+<div class="stats">
+<div class="fragment fade-up"><b>20 Hz – 20 kHz</b><span>domaine audible (l’aigu diminue avec l’âge)</span></div>
+<div class="fragment fade-up"><b>440 Hz</b><span>le La₃ du diapason, note de référence</span></div>
+<div class="fragment fade-up"><b>≈ 100 – 1 000 Hz</b><span>fondamental de la voix parlée et chantée</span></div>
+<div class="fragment fade-up"><b>27,5 – 4 186 Hz</b><span>du La le plus grave au Do le plus aigu du piano</span></div>
+</div>
+<p class="petit fragment fade-up">En dessous de 20 Hz : <span class="imp">infrasons</span> ; au-dessus de 20 kHz : <span class="imp">ultrasons</span>.</p>
 
 ---
 
@@ -63,8 +74,8 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>Fourier : une somme de sinusoïdes</h3>
 <div class="cartes trois">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Son pur</b>Signal <span class="imp">sinusoïdal</span> : une seule fréquence.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>Son composé</b>Somme de sons purs de fréquences <span class="imp">f₀, 2f₀, 3f₀…</span> : la fondamentale et ses <span class="imp">harmoniques</span>.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">3</span>Périodique ⇒ harmonique</b>Si le spectre n’est pas fait de multiples entiers de f₀, le signal n’est plus périodique (cloche, gong) et le son n’a plus de hauteur nette.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Son composé</b>Somme de sons purs de fréquences <span class="imp">f₁, 2f₁, 3f₁…</span> : le fondamental et ses <span class="imp">harmoniques</span> (rang n : fₙ = n·f₁).</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Périodique ⇒ harmonique</b>Si le spectre n’est pas fait de multiples entiers de f₁, le signal n’est plus périodique (cloche, gong) : la hauteur devient moins nette.</div>
 </div>
 
 ---
@@ -76,7 +87,7 @@ highlight_theme = "atom-one-dark-reasonable"
     a3=`$2$ ms`
     a4=`$0{,}2$ s`
     bonne="2"
-    expl=`Les fréquences sont multiples de $f_0=200$ Hz : le signal est périodique, de période $T=1/f_0=1/200=5$ ms. La hauteur perçue est celle de 200 Hz.` >}}
+    expl=`Les fréquences sont multiples de $f_1=200$ Hz : le signal est périodique, de période $T=1/f_1=1/200=5$ ms. La hauteur perçue est celle de 200 Hz.` >}}
 
 ---
 
@@ -90,9 +101,20 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
+{{< qcm
+    q=`Une flûte et un violon jouent <b>la même note</b>. Sur leurs spectres…`
+    a1=`tous les pics sont identiques`
+    a2=`le premier pic est à la même fréquence, les autres pics diffèrent`
+    a3=`le premier pic est à des fréquences différentes`
+    a4=`il n’y a qu’un seul pic pour chaque instrument`
+    bonne="2"
+    expl=`Même note = même <b>hauteur</b> = même fondamental (premier pic). Le <b>timbre</b> vient des harmoniques : leur nombre et leurs amplitudes relatives diffèrent.` >}}
+
+---
+
 <h3>Ce qu’il faut retenir sur le spectre</h3>
 <div class="cartes trois">
-<div class="fragment fade-up"><b class="t"><span class="n">1</span>Périodique</b>Un son périodique a un spectre en <span class="imp">pics</span> régulièrement espacés de f₀.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Périodique</b>Un son périodique a un spectre en <span class="imp">pics</span> régulièrement espacés de f₁.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">2</span>Même hauteur</b>Le <span class="imp">premier pic</span> (fondamental) est à la même fréquence.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">3</span>Timbre</b>Les <span class="imp">autres pics</span> diffèrent d’un instrument à l’autre : nombre et amplitudes relatives.</div>
 </div>
@@ -113,9 +135,9 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <h3>Pourquoi des multiples entiers ?</h3>
 <div class="cartes trois">
-<div class="fragment fade-up"><b class="t"><span class="n">1</span>Modes propres</b>Corde, colonne d’air, plaque : il ne peut osciller que de <span class="imp">certaines façons</span>, les <span class="imp">modes propres</span>.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>Ondes fixes</b>Les ondes qui vont et viennent entre les extrémités se superposent en une forme qui reste <span class="imp">en place</span>, avec des <span class="imp">nœuds</span> immobiles.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">3</span>Une fréquence</b>Plus il y a de nœuds, plus la fréquence est élevée.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Modes propres</b>Une corde, une colonne d’air, une plaque ne peuvent osciller que de <span class="imp">certaines façons</span> : leurs <span class="imp">modes propres</span>.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Ondes stationnaires</b>Les ondes qui vont et viennent entre les extrémités se superposent en une forme qui reste <span class="imp">en place</span>, avec des <span class="imp">nœuds</span> immobiles.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Une fréquence par mode</b>Chaque mode vibre à sa propre fréquence : plus il y a de nœuds, plus elle est élevée.</div>
 </div>
 
 ---
@@ -150,7 +172,7 @@ highlight_theme = "atom-one-dark-reasonable"
 {{< youtube-slide id="uWoiMMLIvco" ratio="4x3" >}}
 
 {{%note%}}
-Si c’est bien le pont de Tacoma Narrows (1940) : la cause est un flottement aéro-élastique (auto-oscillation entretenue par le vent), souvent présenté à tort comme une simple résonance. L’idée à retenir : un système a des fréquences propres, et une excitation extérieure peut y transférer beaucoup d’énergie.
+Pont de Tacoma Narrows (1940) : la cause est un flottement aéro-élastique (auto-oscillation entretenue par le vent), souvent présenté à tort comme une simple résonance. L’idée à retenir : un système a des fréquences propres, et une excitation extérieure peut y transférer beaucoup d’énergie.
 {{%/note%}}
 
 ---
@@ -204,7 +226,8 @@ Histoire à raconter sur la vidéo :
 
 ---
 
-<iframe width="800" height="640" data-src="https://www.edumedia.com/media/frame/fr/369/?auth=38d173deaf17cc0296268cc434cb75d4/27824" frameborder="0" style="border-radius:10px;"></iframe>
+<h3>Des ondes stationnaires dans l’instrument</h3>
+<iframe width="800" height="600" data-src="https://www.edumedia.com/media/frame/fr/369/?auth=38d173deaf17cc0296268cc434cb75d4/27824" frameborder="0" style="border-radius:10px;"></iframe>
 
 ---
 
@@ -250,12 +273,12 @@ Histoire à raconter sur la vidéo :
 
 <h3>La forme du piano</h3>
 <div class="photo"><img src="/pianoexp.png" alt="Forme d’un piano à queue" style="max-height:440px"></div>
-<p class="petit fragment fade-up">Les cordes sont de plus en plus courtes (et fines) vers l’aigu : <span class="imp">à chaque octave, la longueur est divisée par 2</span> (en réalité un peu moins, la masse linéique variant aussi).</p>
+<p class="petit fragment fade-up">Idéalement, <span class="imp">la longueur des cordes serait divisée par 2 à chaque octave</span> vers l’aigu : d’où la courbe exponentielle.<br>Les cordes graves seraient alors bien trop longues : on les <span class="imp">alourdit</span> (cordes filées de cuivre, μ plus grand) et on règle leur tension.</p>
 
 ---
 
 {{< qcm
-    q=`Un tuyau <b>ouvert</b> de longueur $L$ et un tuyau <b>fermé</b> à un bout donnent la même fondamentale. Le tuyau fermé a pour longueur…`
+    q=`Un tuyau <b>ouvert</b> de longueur $L$ et un tuyau <b>fermé</b> à un bout ont la même fréquence fondamentale. Le tuyau fermé a pour longueur…`
     a1=`$L$`
     a2=`$2L$`
     a3=`$L/2$`
@@ -296,8 +319,8 @@ Histoire à raconter sur la vidéo :
 
 <h3>Le recouvrement des harmoniques</h3>
 <div class="cartes trois">
-<div class="fragment fade-up"><b class="t"><span class="n">1</span>Octave · 2 : 1</b>$f_2=2f_1$ : <span class="imp">un harmonique sur deux</span> de $f_1$ est un harmonique de $f_2$. La note 2 est si semblable à la note 1 qu’on la nomme aussi La.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>Quinte · 3 : 2</b>$f_2=\tfrac32 f_1$ : un harmonique sur <span class="imp">trois</span> en commun. Notes distinctes mais très consonantes.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Octave · 2 : 1</b>$f_2=2f_1$ : <span class="imp">un harmonique sur deux</span> de la note 1 est aussi un harmonique de la note 2. Les deux notes se ressemblent tant qu’elles portent le même nom.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Quinte · 3 : 2</b>$f_2=\tfrac32 f_1$ : un harmonique sur <span class="imp">trois</span> de la note 1 est commun. Notes distinctes mais très consonantes.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">3</span>Rapport simple</b>Plus le rapport $p/q$ est simple, plus il y a d’harmoniques communs : <span class="imp">plus le recouvrement est grand, plus l’accord est consonant</span>.</div>
 </div>
 
@@ -316,6 +339,17 @@ Histoire à raconter sur la vidéo :
 
 <h3>Les battements</h3>
 <div class="sw" data-w="battements" data-prevent-swipe></div>
+
+---
+
+{{< qcm
+    q=`Deux diapasons de fréquences $440$ Hz et $444$ Hz vibrent ensemble. On entend…`
+    a1=`deux notes bien distinctes`
+    a2=`un son à 884 Hz`
+    a3=`un son qui pulse 4 fois par seconde`
+    a4=`un son qui pulse 444 fois par seconde`
+    bonne="3"
+    expl=`Les fréquences sont très proches : on entend des <b>battements</b> de fréquence $|f_2-f_1|=444-440=4$ Hz, autour d’une hauteur moyenne de 442 Hz. C’est ainsi qu’on accorde un instrument : on supprime les battements.` >}}
 
 ---
 
@@ -349,9 +383,9 @@ Histoire à raconter sur la vidéo :
 
 <h3>L’écoute est aussi une affaire de culture</h3>
 <div class="cartes trois">
-<div class="fragment fade-up"><b class="t"><span class="n">1</span>Triton</b>Le même couple de sons est entendu <span class="imp">montant ou descendant</span> selon les personnes ; chez Deutsch, selon leur langue ou dialecte d’origine.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">1</span>Triton</b>Le même couple de sons est entendu <span class="imp">montant ou descendant</span> selon les personnes ; d’après Diana Deutsch, cela dépend en partie de leur langue ou dialecte d’origine.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">2</span>Pentatonique</b>Très répandue (Chine, Écosse, Afrique, Andes…) mais <span class="imp">pas universelle</span> : le public de McFerrin la complète parce qu’il la connaît.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">3</span>Consonance</b>L’octave et la quinte se retrouvent dans beaucoup de musiques, mais d’autres gammes existent : <span class="imp">slendro</span> et <span class="imp">pelog</span> (Java), <span class="imp">maqams</span>…</div>
+<div class="fragment fade-up"><b class="t"><span class="n">3</span>Autres gammes</b>L’octave et la quinte se retrouvent dans beaucoup de musiques, mais d’autres systèmes existent : <span class="imp">slendro</span> et <span class="imp">pelog</span> (gamelan de Java et Bali), <span class="imp">maqâms</span> arabes et turcs…</div>
 </div>
 
 {{% /section %}}
@@ -359,11 +393,11 @@ Histoire à raconter sur la vidéo :
 ---
 
 <h3>À retenir</h3>
-<ul class="liste" style="font-size:.78em">
-<li>Un son musical est <span class="imp">périodique</span> : somme de sinusoïdes de fréquences <b>f₀, 2f₀, 3f₀…</b> (Fourier). La <b>hauteur</b> est f₀, le <b>timbre</b> dépend des amplitudes.</li>
-<li>Les harmoniques viennent des <span class="imp">modes propres</span> de l’instrument (ondes stationnaires) : corde f = n·v/2L, tuyau ouvert f = n·v/2L, fermé (impairs) f = (2k−1)·v/4L.</li>
+<ul class="liste" style="font-size:.68em">
+<li>Un son musical est <span class="imp">périodique</span> : somme de sinusoïdes de fréquences <b>f₁, 2f₁, 3f₁…</b> (Fourier), d’où un spectre en pics. La <b>hauteur</b> est fixée par le fondamental f₁, le <b>timbre</b> par les harmoniques.</li>
+<li>Les harmoniques viennent des <span class="imp">modes propres</span> de l’instrument (ondes stationnaires) : corde et tuyau ouvert fₙ = n·v/2L ; tuyau fermé : harmoniques impairs seulement, f₁ = v/4L.</li>
 <li>La hauteur dépend de la <span class="imp">taille</span> : corde f ∝ (1/L)√(T/μ). Octave plus haut : fréquence × 2, longueur ÷ 2.</li>
-<li>Deux sons sont <span class="imp">consonants</span> si leurs spectres se recouvrent ; sinon, des harmoniques proches <span class="imp">battent</span> (dissonance).</li>
+<li>Deux sons sont <span class="imp">consonants</span> si leurs spectres se recouvrent (rapport de fréquences simple : 2/1, 3/2…) ; sinon, des harmoniques proches <span class="imp">battent</span> (dissonance).</li>
 <li>La perception musicale mêle physique et <span class="imp">culture</span>.</li>
 </ul>
 
@@ -372,4 +406,4 @@ Histoire à raconter sur la vidéo :
 <p><a class="lien" href="https://coursphychi.github.io/1es/son/">↩ Retour au site</a></p>
 
 <script src="/js/soleil/core.js"></script>
-<script src="/js/son/son.js?v=20261208c"></script>
+<script src="/js/son/son.js?v=20261209a"></script>

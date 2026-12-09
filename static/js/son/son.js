@@ -110,7 +110,7 @@
     soundBtn(ctrl, 'Écouter', null, snd);
     UI.btn(ctrl, '〰 Sinusoïdes', function (e, b) { showC = !showC; b.classList.toggle('on', showC); });
     var ctrl2 = UI.row(root);
-    var sl = UI.slider(ctrl2, { label: 'fréquence f₀', min: 110, max: 440, step: 1, value: f0, color: BLUE, w: 4.4, fmt: function (v) { return fr(v, 0) + ' Hz'; }, oninput: function (v) { f0 = v; sync(); } });
+    var sl = UI.slider(ctrl2, { label: 'fréquence f₁', min: 110, max: 440, step: 1, value: f0, color: BLUE, w: 4.4, fmt: function (v) { return fr(v, 0) + ' Hz'; }, oninput: function (v) { f0 = v; sync(); } });
     UI.chips(ctrl2, [{ id: 'harm', label: 'Harmoniques exacts' }, { id: 'cloche', label: 'Partiels non multiples' }], { value: 'harm', color: ROSE, onchange: function (id) { mode = id; sync(); } });
     var read = UI.readout(root);
     function ratio(n) { return mode === 'harm' ? n + 1 : (n + 1) + .37 * n; } // rang 0 = fondamental
@@ -152,22 +152,22 @@
           var bx = barX(i), h = amps[i] * BH, hue = 200 + i * 38;
           g.fillStyle = 'rgba(255,255,255,.05)'; g.fillRect(bx - 12, BASE - BH, 24, BH);
           if (h > 0) { g.save(); g.shadowColor = 'hsl(' + hue + ',90%,65%)'; g.shadowBlur = 10; g.fillStyle = 'hsl(' + hue + ',90%,66%)'; g.fillRect(bx - 12, BASE - h, 24, h); g.restore(); }
-          txt(g, mode === 'harm' ? (i === 0 ? 'f₀' : (i + 1) + 'f₀') : fr(ratio(i), 2) + 'f₀', bx, BASE + 16, amps[i] ? INK : MUT, 11, 'center', 600);
+          txt(g, mode === 'harm' ? (i === 0 ? 'f₁' : (i + 1) + 'f₁') : fr(ratio(i), 2) + 'f₁', bx, BASE + 16, amps[i] ? INK : MUT, 11, 'center', 600);
           txt(g, fr(f0 * ratio(i), 0), bx, BASE + 30, MUT, 10, 'center', 400);
         }
         // cartes
         var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
-        card(g, X, 14, w, 92, BLUE); txt(g, 'Fréquence fondamentale', X + 16, 36, MUT, 13, 'left', 500); txt(g, 'f₀ = ' + fr(f0, 0) + ' Hz', X + 16, 70, BLUE, 26, 'left', 800); txt(g, 'T = 1 / f₀ = ' + fr(T * 1000, 2) + ' ms', X + 16, 94, INK, 14, 'left', 600);
+        card(g, X, 14, w, 92, BLUE); txt(g, 'Fréquence fondamentale', X + 16, 36, MUT, 13, 'left', 500); txt(g, 'f₁ = ' + fr(f0, 0) + ' Hz', X + 16, 70, BLUE, 26, 'left', 800); txt(g, 'T = 1 / f₁ = ' + fr(T * 1000, 2) + ' ms', X + 16, 94, INK, 14, 'left', 600);
         var per = mode === 'harm', act = []; for (i = 0; i < N; i++) if (amps[i]) act.push(i + 1);
         card(g, X, 118, w, 104, per ? MINT : ROSE);
         txt(g, per ? 'Signal périodique' : 'Pas de motif qui se répète', X + 16, 142, per ? MINT : ROSE, 18, 'left', 800);
-        txt(g, per ? 'même forme toutes les ' + fr(T * 1000, 2) + ' ms : c’est un son musical,' : 'les partiels ne sont pas multiples de f₀ :', X + 16, 166, INK, 13, 'left', 500);
-        txt(g, per ? 'on lui attribue la hauteur de f₀.' : 'le son est « sourd » ou métallique, sans hauteur nette.', X + 16, 186, INK, 13, 'left', 500);
+        txt(g, per ? 'même forme toutes les ' + fr(T * 1000, 2) + ' ms : c’est un son musical,' : 'les partiels ne sont pas multiples de f₁ :', X + 16, 166, INK, 13, 'left', 500);
+        txt(g, per ? 'on lui attribue la hauteur de f₁.' : 'le son est « sourd » ou métallique, sans hauteur nette.', X + 16, 186, INK, 13, 'left', 500);
         txt(g, act.length === 1 && per ? 'Son pur : une seule sinusoïde.' : act.length + ' sinusoïde' + (act.length > 1 ? 's' : '') + ' dans le signal.', X + 16, 208, MUT, 12, 'left', 500);
         card(g, X, 234, w, 100, GOLD); txt(g, 'Fourier (1822)', X + 16, 256, GOLD, 15, 'left', 800);
-        txt(g, 'tout signal périodique est une somme', X + 16, 278, INK, 13, 'left', 500); txt(g, 'de sinusoïdes de fréquences f₀, 2f₀, 3f₀…', X + 16, 296, INK, 13, 'left', 500); txt(g, '(multiples entiers de la fondamentale).', X + 16, 314, INK, 13, 'left', 500);
-        card(g, X, 346, w, 80, VIOL); txt(g, 'Hauteur ↔ f₀  ·  Timbre ↔ amplitudes', X + 16, 372, VIOL, 14, 'left', 700); txt(g, 'même f₀, harmoniques différents : autre timbre', X + 16, 396, MUT, 12, 'left', 500);
-        read.innerHTML = 'Glissez sur les barres du spectre et écoutez : la <b>hauteur</b> reste celle de f<sub>0</sub>, le <b>timbre</b> change. Avec des partiels non multiples, plus de motif qui se répète.';
+        txt(g, 'tout signal périodique est une somme', X + 16, 278, INK, 13, 'left', 500); txt(g, 'de sinusoïdes de fréquences f₁, 2f₁, 3f₁…', X + 16, 296, INK, 13, 'left', 500); txt(g, '(multiples entiers de la fréquence fondamentale).', X + 16, 314, INK, 13, 'left', 500);
+        card(g, X, 346, w, 80, VIOL); txt(g, 'Hauteur ↔ f₁  ·  Timbre ↔ amplitudes', X + 16, 372, VIOL, 14, 'left', 700); txt(g, 'même f₁, harmoniques différents : autre timbre', X + 16, 396, MUT, 12, 'left', 500);
+        read.innerHTML = 'Glissez sur les barres du spectre et écoutez : la <b>hauteur</b> reste celle de f<sub>1</sub>, le <b>timbre</b> change. Avec des partiels non multiples, plus de motif qui se répète.';
       }
     };
   });
@@ -234,7 +234,7 @@
           card(g, X, 14, w, 92, BLUE); txt(g, 'Mode n = ' + nm, X + 16, 38, MUT, 13, 'left', 500); txt(g, fr(nm * F1, 0) + ' Hz = ' + nm + ' × f₁', X + 16, 72, BLUE, 24, 'left', 800); txt(g, 'proche de ' + nn.name + (Math.abs(nn.cents) > 8 ? ' (' + (nn.cents > 0 ? '+' : '') + nn.cents + ' cents)' : ''), X + 16, 96, INK, 13, 'left', 600);
           card(g, X, 118, w, 106, GOLD); txt(g, 'Pourquoi des multiples entiers ?', X + 16, 140, GOLD, 14, 'left', 800);
           txt(g, 'Extrémités fixes : il faut un nombre entier', X + 16, 162, INK, 13, 'left', 500); txt(g, 'de demi-longueurs d’onde sur la corde :', X + 16, 180, INK, 13, 'left', 500); txt(g, 'L = n·λ/2  ⇒  f = v/λ = n·v/(2L)', X + 16, 206, GOLD, 15, 'left', 800);
-          card(g, X, 236, w, 92, MINT); txt(g, 'n = ' + nm + ' : λ = 2L/' + nm, X + 16, 260, MINT, 16, 'left', 800); txt(g, nm + ' fois plus de nœuds, ' + nm + ' fois plus aigu :', X + 16, 284, INK, 13, 'left', 500); txt(g, 'le mode 2 est à l’octave du mode 1.', X + 16, 304, INK, 13, 'left', 500);
+          card(g, X, 236, w, 92, MINT); txt(g, 'n = ' + nm + ' : λ = 2L/' + nm, X + 16, 260, MINT, 16, 'left', 800); txt(g, nm + ' ventres : fréquence ' + nm + ' fois plus grande ;', X + 16, 284, INK, 13, 'left', 500); txt(g, 'le mode 2 est à l’octave du mode 1.', X + 16, 304, INK, 13, 'left', 500);
           card(g, X, 340, w, 86, VIOL); txt(g, 'Une corde réelle vibre sur plusieurs', X + 16, 364, INK, 13, 'left', 600); txt(g, 'modes à la fois : c’est son spectre ', X + 16, 384, INK, 13, 'left', 500); txt(g, '(voir « Corde pincée »).', X + 16, 404, MUT, 12, 'left', 500);
         } else {
           var gone = []; for (k = 1; k <= 8; k++) if (Math.abs(Math.sin(k * Math.PI * p)) < .06) gone.push(k);
@@ -536,7 +536,7 @@
         if (best) { txt(g, 'Harmoniques presque confondus :', X + 16, 238, MUT, 12, 'left', 500); txt(g, fr(best[0], 0) + ' Hz et ' + fr(best[1], 0) + ' Hz', X + 16, 262, VIOL, 15, 'left', 800); txt(g, '⇒ battements de ' + fr(best[3], 1) + ' Hz : inconfort', X + 16, 286, INK, 13, 'left', 600); }
         else { txt(g, 'Aucun harmonique voisin sans être confondu :', X + 16, 238, MUT, 12, 'left', 500); txt(g, 'pas de battement gênant', X + 16, 266, MINT, 16, 'left', 800); }
         card(g, X, 316, w, 110, BLUE); txt(g, 'Vos notes : ' + (marks.length ? marks.map(function (m) { return fr(m, 2); }).join(' · ') : 'aucune'), X + 16, 340, BLUE, 13, 'left', 700);
-        txt(g, 'octave : f_1 et f_2 partagent un harmonique sur deux ;', X + 16, 364, INK, 12, 'left', 500); txt(g, 'quinte : un sur trois… Pour un rapport p/q,', X + 16, 382, INK, 12, 'left', 500); txt(g, 'on partage un harmonique sur p·q environ.', X + 16, 400, INK, 12, 'left', 500);
+        txt(g, 'octave : f_1 et f_2 partagent un harmonique sur deux ;', X + 16, 364, INK, 12, 'left', 500); txt(g, 'quinte : un sur trois… Pour f_2/f_1 = p/q,', X + 16, 382, INK, 12, 'left', 500); txt(g, 'un harmonique sur p de la note 1 est commun.', X + 16, 400, INK, 12, 'left', 500);
       }
     };
   });
@@ -806,7 +806,7 @@
         var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
         card(g, X, 14, w, 100, on ? MINT : BLUE); txt(g, 'Fréquence du vibreur', X + 16, 38, MUT, 13, 'left', 500); txt(g, fr(fx, 1) + ' Hz', X + 16, 72, on ? MINT : BLUE, 26, 'left', 800);
         txt(g, on ? 'RÉSONANCE : mode ' + nn + ' (' + nn + ' ventre' + (nn > 1 ? 's' : '') + ')' : 'f / f_1 = ' + fr(fx / F1, 2) + ' : pas de résonance', X + 16, 98, on ? MINT : MUT, 13, 'left', 800);
-        card(g, X, 126, w, 88, GOLD); txt(g, 'Fréquence propre de la corde', X + 16, 150, MUT, 12, 'left', 500); txt(g, 'f_1 = ' + fr(F1, 1) + ' Hz', X + 16, 178, GOLD, 22, 'left', 800); txt(g, 'c = √(T/μ) = ' + fr(cw(), 1) + ' m/s · L = 1,2 m', X + 16, 202, INK, 12, 'left', 500);
+        card(g, X, 126, w, 88, GOLD); txt(g, 'Fréquence propre de la corde', X + 16, 150, MUT, 12, 'left', 500); txt(g, 'f_1 = ' + fr(F1, 1) + ' Hz', X + 16, 178, GOLD, 22, 'left', 800); txt(g, 'v = √(T/μ) = ' + fr(cw(), 1) + ' m/s · L = 1,2 m', X + 16, 202, INK, 12, 'left', 500);
         card(g, X, 226, w, 100, on ? MINT : MUT);
         txt(g, 'Amplitude max : ' + fr(ampSm * 100, 1) + ' cm', X + 16, 250, on ? MINT : INK, 15, 'left', 800); g.fillStyle = 'rgba(255,255,255,.1)'; panel(g, X + 16, 260, w - 36, 12, 6); g.fill(); g.fillStyle = on ? MINT : '#8890b8'; panel(g, X + 16, 260, Math.max(6, (w - 36) * Math.min(1, ampSm / .08)), 12, 6); g.fill();
         txt(g, 'vibreur : ' + fr(A * 1000, 0) + ' mm (jauge : 8 cm)', X + 16, 292, MUT, 11, 'left', 500);
@@ -845,7 +845,7 @@
         UI.btn(ctrl, '⏸ Figer', function (e, b) { freeze = !freeze; b.classList.toggle('on', freeze); b.textContent = freeze ? '▶ Reprendre' : '⏸ Figer'; });
       }
       var read = UI.readout(root);
-      read.innerHTML = kind === 'instr' ? '<b>Même note, mêmes pics fondamentaux</b> : le premier pic (<b>fondamental</b>) est à la même fréquence, donc même <b>hauteur</b>. Les autres pics (<b>harmoniques</b>) sont <b>différents</b> en nombre et en amplitude : c’est le <b>timbre</b>.' : 'Chantez, sifflez, jouez d’un instrument… Un son <b>périodique</b> donne un spectre en <b>pics</b> régulièrement espacés de f₀. Le micro n’est pas enregistré : l’analyse reste dans votre navigateur.';
+      read.innerHTML = kind === 'instr' ? '<b>Même note</b> : le premier pic (<b>fondamental</b>) est à la même fréquence, donc même <b>hauteur</b>. Les autres pics (<b>harmoniques</b>) diffèrent en nombre et en amplitude : c’est le <b>timbre</b>.' : 'Chantez, sifflez, jouez d’un instrument… Un son <b>périodique</b> donne un spectre en <b>pics</b> régulièrement espacés de f₁. Le micro n’est pas enregistré : l’analyse reste dans votre navigateur.';
       function ensure() { var ctx = Au.init(); if (!an) { an = ctx.createAnalyser(); an.fftSize = 8192; an.smoothingTimeConstant = .5; an.minDecibels = -110; if (kind === 'instr') an.connect(Au.out); } return ctx; }
       function stop() {
         playing = false; if (src) { try { src.stop(); } catch (e) { } try { src.disconnect(); } catch (e) { } src = null; }
@@ -898,17 +898,17 @@
           if (f0 && src2) for (var n = 1; n * f0 < FMAX; n++) {
             var fn = n * f0, xx2 = SP0 + fn / FMAX * SPW, bi = Math.round(fn / bw), pm = -200; for (i = Math.max(3, bi - 2); i <= bi + 2 && i < src2.length; i++) pm = Math.max(pm, src2[i]);
             amps.push(pm); line(g, xx2, BY, xx2, BY - BH - 4, n === 1 ? GOLD : 'rgba(255,209,102,.3)', n === 1 ? 2 : 1, [3, 4]);
-            if (n <= 8) txt(g, n === 1 ? 'f₀' : n + 'f₀', xx2, BY - BH - 8, n === 1 ? GOLD : MUT, 11, 'center', 700);
+            if (n <= 8) txt(g, n === 1 ? 'f₁' : n + 'f₁', xx2, BY - BH - 8, n === 1 ? GOLD : MUT, 11, 'center', 700);
           }
           if (!playing && !freeze) txt(g, status || (kind === 'instr' ? 'cliquez sur « Jouer »' : 'cliquez sur « Activer le micro »'), 280, 300, GOLD, 15, 'center', 700);
           // --- cartes
           var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
           var nm = f0 ? noteName(f0) : null;
           card(g, X, 14, w, 96, BLUE); txt(g, kind === 'instr' ? (key === 'pur' ? 'Son pur' : SAMPLES[key][0]) : 'Votre voix / instrument', X + 16, 36, MUT, 13, 'left', 500);
-          txt(g, f0 ? 'f₀ ≈ ' + fr(f0, 0) + ' Hz' : '—', X + 16, 72, BLUE, 26, 'left', 800); txt(g, f0 ? '≈ ' + nm.name + (Math.abs(nm.cents) > 8 ? ' (' + (nm.cents > 0 ? '+' : '') + nm.cents + ' cents)' : '') + '  ·  T = ' + fr(1000 / f0, 2) + ' ms' : (playing ? 'pas de son périodique détecté' : ''), X + 16, 98, INK, 13, 'left', 600);
-          card(g, X, 122, w, 78, GOLD); txt(g, 'Son périodique = pics', X + 16, 146, GOLD, 15, 'left', 800); txt(g, 'espacés de f₀, la fréquence du fondamental.', X + 16, 168, INK, 12, 'left', 500); txt(g, 'Même hauteur = premier pic au même endroit.', X + 16, 186, INK, 12, 'left', 500);
+          txt(g, f0 ? 'f₁ ≈ ' + fr(f0, 0) + ' Hz' : '—', X + 16, 72, BLUE, 26, 'left', 800); txt(g, f0 ? '≈ ' + nm.name + (Math.abs(nm.cents) > 8 ? ' (' + (nm.cents > 0 ? '+' : '') + nm.cents + ' cents)' : '') + '  ·  T = ' + fr(1000 / f0, 2) + ' ms' : (playing ? 'pas de son périodique détecté' : ''), X + 16, 98, INK, 13, 'left', 600);
+          card(g, X, 122, w, 78, GOLD); txt(g, 'Son périodique = pics', X + 16, 146, GOLD, 15, 'left', 800); txt(g, 'espacés de f₁, la fréquence du fondamental.', X + 16, 168, INK, 12, 'left', 500); txt(g, 'Même hauteur = premier pic au même endroit.', X + 16, 186, INK, 12, 'left', 500);
           // diagramme des harmoniques
-          card(g, X, 212, w, 214, VIOL); txt(g, 'Amplitude des harmoniques (rel. à f₀)', X + 16, 236, VIOL, 13, 'left', 800);
+          card(g, X, 212, w, 214, VIOL); txt(g, 'Amplitude des harmoniques (rel. à f₁)', X + 16, 236, VIOL, 13, 'left', 800);
           if (amps.length) { var a1 = amps[0], nbar = Math.min(8, amps.length); for (i = 0; i < nbar; i++) { var rel = U.clamp((amps[i] - a1 + 60) / 60, 0, 1.15), bx = X + 18 + i * 36, bh = Math.min(1, rel) * 110; g.fillStyle = 'hsl(' + (200 + i * 28) + ',90%,66%)'; g.fillRect(bx, 392 - bh, 26, bh); txt(g, String(i + 1), bx + 13, 408, MUT, 11, 'center', 700); } txt(g, 'rang n de l’harmonique', X + 158, 422, MUT, 10, 'center', 500); }
           else txt(g, playing ? 'en attente d’un son périodique…' : 'lancez le son', X + 16, 300, MUT, 12, 'left', 500);
           txt(g, kind === 'instr' ? 'nombre et hauteurs relatives des pics ⇒ timbre' : 'les harmoniques dépendent de votre voix', X + 16, 258, INK, 11, 'left', 500);
