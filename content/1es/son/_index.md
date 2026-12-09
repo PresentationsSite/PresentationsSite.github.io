@@ -376,6 +376,26 @@ Histoire à raconter sur la vidéo :
 
 ---
 
+<h3>Le fondamental absent</h3>
+<div class="sw" data-w="fondamental-absent" data-prevent-swipe></div>
+
+{{%note%}}
+Déroulé possible : 1) « Son pur f₁ puis sans fondamental » : les élèves comparent les deux hauteurs (même note, timbre différent). 2) « Retirer les harmoniques un à un » : la hauteur ne bouge pas alors que le spectre se vide par le bas ; seul le timbre devient plus aigu, plus « nasillard ». 3) Faire voter avant de révéler. Avec les haut-parleurs d’un vidéoprojecteur, les basses fréquences sont de toute façon mal reproduites : c’est déjà l’effet en action !
+{{%/note%}}
+
+---
+
+{{< qcm
+    q=`On joue ensemble trois sons purs de fréquences <b>600 Hz, 800 Hz et 1 000 Hz</b>. Quelle hauteur entend-on ?`
+    a1=`$600$ Hz`
+    a2=`$800$ Hz`
+    a3=`$200$ Hz`
+    a4=`$2\,400$ Hz`
+    bonne="3"
+    expl=`Ce sont les harmoniques 3, 4 et 5 de $f_1=200$ Hz : le signal est périodique de période $1/200$ s $=5$ ms. On entend la hauteur de <b>200 Hz</b>, le fondamental absent (l’espacement entre les pics).` >}}
+
+---
+
 <h3>L’illusion du triton</h3>
 <div class="sw" data-w="shepard" data-prevent-swipe></div>
 
@@ -411,4 +431,4 @@ Histoire à raconter sur la vidéo :
 <p><a class="lien" href="https://coursphychi.github.io/1es/son/">↩ Retour au site</a></p>
 
 <script src="/js/soleil/core.js"></script>
-<script src="/js/son/son.js?v=20261209b"></script>
+<script src="/js/son/son.js?v=20261209c"></script>

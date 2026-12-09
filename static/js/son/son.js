@@ -817,6 +817,85 @@
     };
   });
 
+  /* ====================================================== Le fondamental absent */
+  S.register('fondamental-absent', function (root) {
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, F = 200, NH = 10, on = [1, 1, 1, 1, 1, 1, 1, 1, 0, 0], v = null, timers = [], label = '', playing = false, pureOn = false;
+    var ctrl = UI.row(root);
+    var chips = UI.chips(ctrl, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return { id: n, label: n === 1 ? 'f₁' : n + 'f₁' }; }), { multi: true, value: ['1', '2', '3', '4', '5', '6', '7', '8'], color: GOLD, onchange: function (id, sel) { setFrom(sel); } });
+    var sf = UI.slider(ctrl, { label: 'f₁', min: 100, max: 400, step: 1, value: F, color: BLUE, w: 3.4, fmt: function (q) { return fr(q, 0) + ' Hz'; }, oninput: function (q) { F = q; sync(); } });
+    var ctrl2 = UI.row(root);
+    var bsnd = UI.btn(ctrl2, '♪ Écouter', function () { if (playing && !pureOn) stopAll(); else { stopAll(); start(); } });
+    UI.btn(ctrl2, '⇄ Pur f₁ / sans f₁', function () { compare(); });
+    UI.btn(ctrl2, '✂ Retirer un à un', function () { strip(); });
+    UI.btn(ctrl2, 'Complet', function () { setList([1, 2, 3, 4, 5, 6, 7, 8]); });
+    UI.btn(ctrl2, 'Sans f₁', function () { setList([2, 3, 4, 5, 6, 7, 8]); });
+    UI.btn(ctrl2, '4, 5, 6', function () { setList([4, 5, 6]); });
+    UI.btn(ctrl2, '3, 5, 7', function () { setList([3, 5, 7]); });
+var read = UI.readout(root);
+    read.innerHTML = 'Sans le <b>fondamental</b>, on entend… <b>la même hauteur</b> : le signal reste <b>périodique de période T = 1/f<sub>1</sub></b>.';
+    function list() { var a = []; for (var n = 1; n <= NH; n++) if (on[n - 1]) a.push(n); return a; }
+    function parts(arr) { return arr.map(function (n) { return [F * n, .2 * Math.pow(.92, n - 1)]; }); }
+    function sync() { if (v && playing && !pureOn) v.set(parts(list())); }
+    function setFrom(sel) { for (var n = 1; n <= NH; n++) on[n - 1] = sel.indexOf(String(n)) >= 0 ? 1 : 0; sync(); }
+    function setList(arr) { for (var n = 1; n <= NH; n++) { on[n - 1] = arr.indexOf(n) >= 0 ? 1 : 0; chips.set(String(n), !!on[n - 1]); } sync(); }
+    function ensure() { if (!v) v = Au.voice(); return v; }
+    function start() { if (!ensure()) return; pureOn = false; v.set(parts(list())); v.on(); playing = true; label = ''; bsnd.textContent = '■ Arrêter'; bsnd.classList.add('on'); }
+    function stopAll() { timers.forEach(clearTimeout); timers = []; if (v) v.off(); playing = false; pureOn = false; label = ''; bsnd.textContent = '♪ Écouter'; bsnd.classList.remove('on'); }
+    function later(ms, fn) { timers.push(setTimeout(fn, ms)); }
+    function compare() {
+      stopAll(); if (!ensure()) return; var miss = list().filter(function (n) { return n > 1; }); if (!miss.length) miss = [2, 3, 4, 5, 6, 7, 8];
+      [0, 2600].forEach(function (t0) {
+        later(t0, function () { pureOn = true; playing = true; label = 'son pur à f₁'; v.set([[F, .32]]); v.on(); });
+        later(t0 + 1100, function () { v.off(); });
+        later(t0 + 1300, function () { pureOn = false; label = 'sans le fondamental'; v.set(parts(miss)); v.on(); });
+        later(t0 + 2400, function () { v.off(); });
+      });
+      later(5100, function () { playing = false; label = ''; });
+    }
+    function strip() {
+      stopAll(); setList([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]); start(); label = 'tous les harmoniques';
+      for (var k = 1; k <= 6; k++) (function (k) { later(1400 * k, function () { var arr = []; for (var n = k + 1; n <= NH; n++) arr.push(n); setList(arr); label = 'on retire ' + (k === 1 ? 'le fondamental' : 'l’harmonique ' + k); }); })(k);
+      later(1400 * 7 + 600, function () { stopAll(); });
+    }
+    var X0 = 30, X1 = 540, FMAX = 11, BY = 392, BH = 120, bx = function (r) { return X0 + 18 + r / FMAX * (X1 - X0 - 30); };
+    return {
+      hide: function () { stopAll(); },
+      frame: function (t, dt) {
+        if (!st.fit()) return; g.clearRect(0, 0, W, Hh); var n, x, arr = pureOn ? [1] : list();
+        g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 560, Hh, 18); g.fill();
+        // signal temporel : il reste périodique de période T = 1/f₁
+        var YM = 104, AM = 62, win = 3.2 / F, tot = 0; arr.forEach(function (m) { tot += Math.pow(.92, m - 1); });
+        txt(g, 'Signal (3 périodes de f_1)', 280, 22, MUT, 13, 'center', 600);
+        for (var k = 0; k <= 3; k++) line(g, X0 + k / F / win * (X1 - X0), YM - 76, X0 + k / F / win * (X1 - X0), YM + 76, 'rgba(255,209,102,.45)', 1, [4, 5]);
+        g.beginPath(); g.lineWidth = 2.4; g.strokeStyle = '#fff';
+        for (x = 0; x <= X1 - X0; x += 2) { var tt = x / (X1 - X0) * win, yv = 0; arr.forEach(function (m) { yv += Math.pow(.92, m - 1) * Math.sin(TAU * F * m * tt + m * .7); }); yv /= Math.max(1, tot * .62); if (x) g.lineTo(X0 + x, YM - yv * AM); else g.moveTo(X0 + x, YM - yv * AM); } g.stroke();
+        line(g, X0, YM + 84, X0 + 1 / F / win * (X1 - X0), YM + 84, GOLD, 2); txt(g, 'T = 1/f_1 = ' + fr(1000 / F, 2) + ' ms', X0 + .5 / F / win * (X1 - X0), YM + 102, GOLD, 13, 'center', 700, 'rgba(4,6,20,.9)');
+        // spectre
+        txt(g, 'Spectre (cliquez les harmoniques au-dessous pour les ajouter ou les retirer)', 280, 236, MUT, 12, 'center', 600);
+        line(g, X0, BY, X1, BY, 'rgba(255,255,255,.4)', 1.4);
+        for (n = 1; n <= NH; n++) {
+          var xx = bx(n), pres = arr.indexOf(n) >= 0, h = BH * Math.pow(.92, n - 1), c = 'hsl(' + (200 + n * 26) + ',90%,66%)';
+          if (pres) { g.save(); g.shadowColor = c; g.shadowBlur = 10; g.fillStyle = c; g.fillRect(xx - 9, BY - h, 18, h); g.restore(); }
+          else { g.save(); g.strokeStyle = 'rgba(255,255,255,.25)'; g.setLineDash([3, 4]); g.strokeRect(xx - 9, BY - h, 18, h); g.restore(); }
+          txt(g, n === 1 ? 'f_1' : n + 'f_1', xx, BY + 16, pres ? INK : 'rgba(169,178,214,.5)', 11, 'center', 700); txt(g, fr(F * n, 0), xx, BY + 30, MUT, 9, 'center', 500);
+        }
+        if (arr.indexOf(1) < 0 && arr.length) { var x1 = bx(1); pill(g, 'hauteur perçue ici… sans rien dans le spectre !', x1 - 12, BY - BH - 16, ROSE, 12, 'left', 700); dot(g, x1, BY - 4, 5, ROSE); }
+        // espacement entre pics
+        if (arr.length >= 2 && !pureOn) { var a0 = bx(arr[arr.length - 2]), a1 = bx(arr[arr.length - 1]), yy = BY - BH * Math.pow(.92, arr[arr.length - 1] - 1) - 14; line(g, a0, yy, a1, yy, MINT, 2); txt(g, 'espacement f_1', (a0 + a1) / 2, yy - 6, MINT, 11, 'center', 700, 'rgba(4,6,20,.9)'); }
+        if (label) pill(g, '♪ ' + label, 280, 54, GOLD, 13, 'center', 700);
+        // cartes
+        var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
+        var miss = arr.indexOf(1) < 0;
+        card(g, X, 14, w, 100, miss ? ROSE : BLUE); txt(g, 'Hauteur perçue', X + 16, 38, MUT, 13, 'left', 500); txt(g, '≈ ' + fr(F, 0) + ' Hz (' + noteName(F).name + ')', X + 16, 72, miss ? ROSE : BLUE, 24, 'left', 800);
+        txt(g, miss ? 'alors qu’aucune sinusoïde n’est à ' + fr(F, 0) + ' Hz !' : 'le fondamental est présent', X + 16, 98, INK, 12, 'left', 600);
+        card(g, X, 126, w, 104, GOLD); txt(g, 'Pourquoi ?', X + 16, 150, GOLD, 15, 'left', 800);
+        txt(g, 'Les harmoniques restants sont tous', X + 16, 174, INK, 12, 'left', 500); txt(g, 'multiples de f_1 : le signal se répète', X + 16, 192, INK, 12, 'left', 500); txt(g, 'toujours toutes les T = 1/f_1.', X + 16, 210, INK, 12, 'left', 500);
+        card(g, X, 242, w, 88, MINT); txt(g, 'L’oreille mesure la période,', X + 16, 266, MINT, 14, 'left', 800); txt(g, 'pas seulement le premier pic : le cerveau', X + 16, 288, INK, 12, 'left', 500); txt(g, '« reconstruit » le fondamental manquant.', X + 16, 306, INK, 12, 'left', 500);
+        card(g, X, 342, w, 84, VIOL); txt(g, 'Au quotidien', X + 16, 366, VIOL, 14, 'left', 800); txt(g, 'téléphone (rien sous ≈ 300 Hz), petits', X + 16, 388, INK, 12, 'left', 500); txt(g, 'haut-parleurs : on reconnaît la voix grave.', X + 16, 406, INK, 12, 'left', 500);
+      }
+    };
+  });
+
   /* ====================================================== Gammes du monde : écouter, comparer, deviner */
   var SCALES = [
     { id: 'majeure', n: 'Majeure (tempérée)', o: 'Europe, depuis le XVIIIᵉ s.', c: [0, 200, 400, 500, 700, 900, 1100], d: '7 notes : 5 tons et 2 demi-tons, tous égaux (piano).' },
