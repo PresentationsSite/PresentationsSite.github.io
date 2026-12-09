@@ -59,7 +59,12 @@ function sceneChuteLibre() {
     const tvol = (vy + Math.sqrt(vy * vy + 2 * G * h)) / G;                 // date où la balle touche le sol
     const portee = vx * tvol;
     const hmax = Math.max(0.5, h + (vy > 0 ? vy * vy / (2 * G) : 0));
-    return { v0: v0, vx: vx, vy: vy, h: h, tvol: Math.max(tvol, 0.05), portee: portee, hmax: hmax };
+    /* Plus grandes portée et hauteur possibles pour CE v₀ et CE h, quel que soit l'angle :
+       la fenêtre est calculée avec elles, donc l'échelle ne bouge pas quand on fait varier α
+       (on voit directement l'effet de l'angle sur la flèche et sur la portée). */
+    const porteeMax = v0 / G * Math.sqrt(v0 * v0 + 2 * G * h);           // portée maximale depuis la hauteur h
+    const hauteurMax = Math.max(0.5, h + v0 * v0 / (2 * G));              // flèche d'un lancer vertical
+    return { v0: v0, vx: vx, vy: vy, h: h, tvol: Math.max(tvol, 0.05), portee: portee, hmax: hmax, porteeMax: porteeMax, hauteurMax: hauteurMax };
   }
 
   return {
@@ -92,9 +97,9 @@ function sceneChuteLibre() {
     },
     dessiner: function (S, t) {
       const ctx = S.ctx, k = S.k, P = lancer(S), tt = Math.min(t, P.tvol);
-      /* --- fenêtre (comme GeoGebra : l'étendue dépend de la portée et de la hauteur maximale) --- */
-      const xMin = P.portee < 5 ? -0.5 : -0.1 * P.portee, xMax = P.portee < 5 ? 5 : 1.1 * P.portee;
-      const yMin = -0.3 * P.hmax, yMax = 1.2 * P.hmax, z = S.zone;
+      /* --- fenêtre : elle ne dépend que de v₀ et de h (pas de l'angle α), pour comparer les lancers --- */
+      const xMin = P.porteeMax < 5 ? -0.5 : -0.1 * P.porteeMax, xMax = P.porteeMax < 5 ? 5 : 1.1 * P.porteeMax;
+      const yMin = -0.3 * P.hauteurMax, yMax = 1.2 * P.hauteurMax, z = S.zone;
       const ml = 44 * k, mb = 30 * k, zw = z.w - ml - 14 * k, zh = z.h - mb;
       const s = Math.min(zw / (xMax - xMin), zh / (yMax - yMin));       // même échelle en x et en y
       const ox = ml + (zw - (xMax - xMin) * s) / 2 - xMin * s, oy = z.y + (zh - (yMax - yMin) * s) / 2 + yMax * s;
