@@ -168,11 +168,11 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>Un pont qui entre en résonance</h3>
+<h3>Un pont de singe et ses modes propres</h3>
 {{< youtube-slide id="uWoiMMLIvco" ratio="4x3" >}}
 
 {{%note%}}
-Pont de Tacoma Narrows (1940) : la cause est un flottement aéro-élastique (auto-oscillation entretenue par le vent), souvent présenté à tort comme une simple résonance. L’idée à retenir : un système a des fréquences propres, et une excitation extérieure peut y transférer beaucoup d’énergie.
+Un pont de singe (pont de cordes) : en sautant ou en se balançant en cadence, à différentes fréquences, les personnes excitent différents modes propres du pont (un ventre au milieu, puis deux ventres avec un nœud au centre…). C’est exactement la corde de Melde à grande échelle : le pont répond fortement seulement quand on l’excite à l’une de ses fréquences propres.
 {{%/note%}}
 
 ---
@@ -381,6 +381,11 @@ Histoire à raconter sur la vidéo :
 
 ---
 
+<h3>Les gammes du monde</h3>
+<div class="sw" data-w="gammes" data-prevent-swipe></div>
+
+---
+
 <h3>L’écoute est aussi une affaire de culture</h3>
 <div class="cartes trois">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Triton</b>Le même couple de sons est entendu <span class="imp">montant ou descendant</span> selon les personnes ; d’après Diana Deutsch, cela dépend en partie de leur langue ou dialecte d’origine.</div>
@@ -406,4 +411,4 @@ Histoire à raconter sur la vidéo :
 <p><a class="lien" href="https://coursphychi.github.io/1es/son/">↩ Retour au site</a></p>
 
 <script src="/js/soleil/core.js"></script>
-<script src="/js/son/son.js?v=20261209a"></script>
+<script src="/js/son/son.js?v=20261209b"></script>

@@ -817,6 +817,87 @@
     };
   });
 
+  /* ====================================================== Gammes du monde : écouter, comparer, deviner */
+  var SCALES = [
+    { id: 'majeure', n: 'Majeure (tempérée)', o: 'Europe, depuis le XVIIIᵉ s.', c: [0, 200, 400, 500, 700, 900, 1100], d: '7 notes : 5 tons et 2 demi-tons, tous égaux (piano).' },
+    { id: 'pytha', n: 'Majeure de Pythagore', o: 'Grèce antique, Moyen Âge', c: [0, 204, 408, 498, 702, 906, 1110], d: 'Construite par quintes pures (3/2) : tierces un peu « hautes ».' },
+    { id: 'penta', n: 'Pentatonique', o: 'Chine, Écosse, Afrique de l’Ouest, Andes…', c: [0, 200, 400, 700, 900], d: '5 notes, sans demi-ton : les touches noires du piano.' },
+    { id: 'slendro', n: 'Slendro', o: 'Gamelan de Java et Bali', c: [0, 240, 480, 720, 960], d: '5 notes presque équidistantes (≈ 240 cents) : aucune ne tombe sur le piano. Chaque gamelan a son propre accord.' },
+    { id: 'pelog', n: 'Pelog', o: 'Gamelan de Java et Bali', c: [0, 120, 270, 540, 670, 785, 950], d: '7 notes d’intervalles très inégaux (valeurs typiques, variables d’un gamelan à l’autre).' },
+    { id: 'rast', n: 'Maqâm Rast', o: 'Musiques arabe et turque', c: [0, 200, 350, 500, 700, 900, 1050], d: 'Tierce et septième « neutres » : des quarts de ton, entre les touches du piano.' },
+    { id: 'hijaz', n: 'Maqâm Hijaz', o: 'Musiques arabe, turque, klezmer, flamenco', c: [0, 100, 400, 500, 700, 800, 1000], d: 'Seconde augmentée (300 cents) entre la 2ᵉ et la 3ᵉ note : couleur « orientale ».' },
+    { id: 'tons', n: 'Gamme par tons', o: 'Debussy, début du XXᵉ s.', c: [0, 200, 400, 600, 800, 1000], d: '6 notes séparées par des tons égaux : pas de quinte, sonorité flottante.' },
+    { id: 'blues', n: 'Gamme blues', o: 'États-Unis, XXᵉ s.', c: [0, 300, 500, 600, 700, 1000], d: 'Pentatonique mineure plus la « blue note » (quarte augmentée).' }
+  ];
+  S.register('gammes', function (root) {
+    var W = 900, Hh = 440, st = S.stage(root, W, Hh), g = st.g, cur = SCALES[0], quiz = null, hidden = false, timers = [], flash = {}, BASE = 261.63, tt = 0, vote = {};
+    var ctrl = UI.row(root);
+    var chips = UI.chips(ctrl, SCALES.map(function (q) { return { id: q.id, label: q.n.replace(' (tempérée)', '') }; }), { value: 'majeure', color: GOLD, onchange: function (id) { stopAll(); quiz = null; hidden = false; cur = SCALES.filter(function (q) { return q.id === id; })[0]; } });
+    var ctrl2 = UI.row(root);
+    UI.btn(ctrl2, '▶ Monter et descendre', function () { playScale(); });
+    UI.btn(ctrl2, '♫ Improviser', function () { improvise(); });
+    UI.btn(ctrl2, '■ Stop', function () { stopAll(); });
+    UI.btn(ctrl2, '🎲 Gamme mystère', function () { stopAll(); var pool = SCALES.filter(function (q) { return q !== cur; }); cur = pool[Math.floor(Math.random() * pool.length)]; quiz = cur; hidden = true; vote = {}; setTimeout(playScale, 200); });
+    UI.btn(ctrl2, '👁 Révéler', function () { hidden = false; if (quiz) chips.set(quiz.id); });
+    var read = UI.readout(root);
+    read.innerHTML = 'Chaque culture découpe l’octave à sa façon : <b>cliquez sur les notes</b>, comparez au piano, devinez la <b>gamme mystère</b> !';
+    function fq(c) { return BASE * Math.pow(2, c / 1200); }
+    function play(c, at, k) { timers.push(setTimeout(function () { Au.note(fq(c), [1, .45, .25, .12, .06, .03], 1.1, 'pluck'); flash[k] = 1; }, at * 1000)); }
+    function stopAll() { timers.forEach(clearTimeout); timers = []; }
+    function playScale() { stopAll(); var cs = cur.c.concat([1200]), i, t = 0; for (i = 0; i < cs.length; i++) play(cs[i], t += .34, i % cur.c.length); for (i = cs.length - 2; i >= 0; i--) play(cs[i], t += .34, i); }
+    function improvise() {
+      stopAll(); var n = cur.c.length, idx = 0, t = 0, oct = 0, i, rh = [.3, .3, .6, .3, .3, .3, .3, .9];
+      for (i = 0; i < 24; i++) { var stp = [-2, -1, -1, 1, 1, 2, 0][Math.floor(Math.random() * 7)]; idx += stp; if (idx < 0) { idx += n; oct--; } if (idx >= n) { idx -= n; oct++; } if (oct < -1) oct = -1; if (oct > 1) oct = 1; if (i === 23) { idx = 0; oct = 0; } play(cur.c[idx] + 1200 * oct, t, idx); t += rh[i % rh.length]; }
+    }
+    var CX = 280, CY = 178, R = 124;
+    function ang(c) { return -Math.PI / 2 + TAU * c / 1200; }
+    S.pointer(st, { down: function (x, y) { if (hidden) return; cur.c.forEach(function (c, k) { var a = ang(c); if (Math.hypot(x - (CX + R * Math.cos(a)), y - (CY + R * Math.sin(a))) < 18) { stopAll(); play(c, 0, k); } }); } });
+    var TET = ['Do', 'Do♯', 'Ré', 'Ré♯', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'La♯', 'Si'];
+    return {
+      hide: function () { stopAll(); },
+      frame: function (t, dt) {
+        if (!st.fit()) return; tt += dt; g.clearRect(0, 0, W, Hh); var k;
+        for (k in flash) flash[k] = Math.max(0, flash[k] - dt * 2.2);
+        g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 0, 0, 560, Hh, 18); g.fill();
+        // cercle : 12 demi-tons du piano
+        g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 1.5; g.beginPath(); g.arc(CX, CY, R, 0, TAU); g.stroke();
+        for (k = 0; k < 12; k++) { var a = ang(k * 100); line(g, CX + (R - 8) * Math.cos(a), CY + (R - 8) * Math.sin(a), CX + (R + 8) * Math.cos(a), CY + (R + 8) * Math.sin(a), 'rgba(255,255,255,.35)', 1.4); txt(g, TET[k], CX + (R + 26) * Math.cos(a), CY + (R + 26) * Math.sin(a) + 4, MUT, 11, 'center', 600); }
+        txt(g, 'octave = un tour', CX, CY + 4, MUT, 12, 'center', 600);
+        if (hidden) { txt(g, '?', CX, CY - 22, GOLD, 52, 'center', 800); }
+        else {
+          g.beginPath(); cur.c.forEach(function (c, i) { var a2 = ang(c), x = CX + R * Math.cos(a2), y = CY + R * Math.sin(a2); if (i) g.lineTo(x, y); else g.moveTo(x, y); }); g.closePath(); g.fillStyle = 'rgba(255,209,102,.1)'; g.fill(); g.strokeStyle = 'rgba(255,209,102,.6)'; g.lineWidth = 1.6; g.stroke();
+          cur.c.forEach(function (c, i) { var a3 = ang(c), x = CX + R * Math.cos(a3), y = CY + R * Math.sin(a3), off = Math.abs(c - 100 * Math.round(c / 100)) > 15, fl = flash[i] || 0; dot(g, x, y, 11 + 7 * fl, off ? ROSE : GOLD); txt(g, String(i + 1), x, y + 4, '#06102a', 12, 'center', 800); });
+        }
+        // règle des cents
+        var X0 = 30, X1 = 540, RY = 396, cx = function (c) { return X0 + c / 1200 * (X1 - X0); };
+        txt(g, 'Position des notes dans l’octave (en cents ; 100 cents = 1 demi-ton du piano)', 285, 366, MUT, 11, 'center', 600);
+        line(g, X0, RY, X1, RY, 'rgba(255,255,255,.4)', 1.4);
+        for (k = 0; k <= 12; k++) { line(g, cx(k * 100), RY - 7, cx(k * 100), RY + 7, 'rgba(255,255,255,.45)', 1.2); if (k % 2 === 0) txt(g, String(k * 100), cx(k * 100), RY + 20, MUT, 9, 'center', 500); }
+        if (!hidden) cur.c.forEach(function (c, i) { var off = Math.abs(c - 100 * Math.round(c / 100)) > 15; dot(g, cx(c), RY, 6 + 4 * (flash[i] || 0), off ? ROSE : GOLD); });
+        // cartes
+        var X = 576, w = 316; g.fillStyle = 'rgba(6,10,36,.6)'; panel(g, 568, 0, 332, Hh, 18); g.fill();
+        if (hidden) {
+          card(g, X, 14, w, 112, GOLD); txt(g, 'Gamme mystère', X + 16, 40, GOLD, 20, 'left', 800); txt(g, 'Écoutez, puis votez : laquelle est-ce ?', X + 16, 68, INK, 13, 'left', 600); txt(g, cur.c.length + ' notes par octave', X + 16, 92, MUT, 13, 'left', 600); txt(g, '(indice gratuit)', X + 16, 112, MUT, 11, 'left', 500);
+          card(g, X, 138, w, 288, VIOL); txt(g, 'Pistes d’écoute', X + 16, 162, VIOL, 14, 'left', 800);
+          ['Combien de notes avant l’octave ?', 'Y a-t-il des demi-tons (notes très proches) ?', 'Des intervalles plus petits que le demi-ton ?', 'Des intervalles réguliers ou très inégaux ?', 'Une « couleur » connue (Asie, Orient, blues) ?'].forEach(function (l, i) { txt(g, '• ' + l, X + 16, 192 + i * 26, INK, 12, 'left', 500); });
+          txt(g, 'Puis « Révéler ».', X + 16, 330, MUT, 12, 'left', 600);
+        } else {
+          card(g, X, 14, w, 104, GOLD); txt(g, cur.n, X + 16, 40, GOLD, 19, 'left', 800); txt(g, cur.o, X + 16, 64, MUT, 12, 'left', 600);
+          txt(g, cur.c.length + ' notes par octave', X + 16, 92, INK, 14, 'left', 700); if (quiz) txt(g, '← c’était la gamme mystère', X + 16, 110, MINT, 11, 'left', 700);
+          card(g, X, 130, w, 104, BLUE); txt(g, 'Écarts entre notes successives (cents)', X + 16, 152, BLUE, 12, 'left', 700);
+          var cs = cur.c.concat([1200]), bx = X + 16, bw = w - 36;
+          for (k = 0; k < cur.c.length; k++) { var st0 = cs[k + 1] - cs[k], x0 = bx + cs[k] / 1200 * bw, ww = st0 / 1200 * bw; g.fillStyle = 'hsl(' + (40 + st0 * .5) + ',85%,62%)'; panel(g, x0 + 1, 164, ww - 2, 26, 5); g.fill(); if (ww > 26) txt(g, String(st0), x0 + ww / 2, 182, '#06102a', 11, 'center', 800); }
+          txt(g, '1 demi-ton = 100 · 1 ton = 200', X + 16, 214, MUT, 11, 'left', 500);
+          var off = cur.c.filter(function (c) { return Math.abs(c - 100 * Math.round(c / 100)) > 15; }).length;
+          txt(g, off ? off + ' note' + (off > 1 ? 's' : '') + ' hors du clavier du piano (●)' : 'toutes les notes sont (presque) sur le piano', X + 16, 228, off ? ROSE : MINT, 11, 'left', 700);
+          card(g, X, 246, w, 180, VIOL); txt(g, 'À écouter', X + 16, 270, VIOL, 14, 'left', 800);
+          var words = cur.d.split(' '), line_ = '', yy = 294; words.forEach(function (wd) { var test = line_ ? line_ + ' ' + wd : wd; if (tw(g, test, 13, 500) > w - 36) { txt(g, line_, X + 16, yy, INK, 13, 'left', 500); line_ = wd; yy += 20; } else line_ = test; }); txt(g, line_, X + 16, yy, INK, 13, 'left', 500);
+          txt(g, 'Point commun : presque toutes gardent l’octave.', X + 16, 410, MUT, 11, 'left', 600);
+        }
+      }
+    };
+  });
+
   /* ====================================================== Analyse du son : spectre et signal temporel (instruments, micro) */
   var SAMPLES = { flute: ['Flûte', '/flute-G5.wav'], trompette: ['Trompette', '/trumpet-G5.wav'], violon: ['Violon', '/violin-G5.wav'], piano: ['Piano', '/piano-G5.wav'] };
   var bufCache = {};
