@@ -513,7 +513,7 @@ Mais cette relation de proportionnalité rend mal compte de notre <span class="i
 
 Pour tenir compte de cette échelle non proportionnelle, on utilise une autre grandeur :<br>le <span class="imp" style="color:#FF42A1">niveau d'intensité sonore</span>,<bR>mesuré en décibels (dB).
 
-<p class="fragment fade-up">Lorsque l'<span class="imp" style="color:#61D836">intensité sonore</span> augmente, le <span class="imp" style="color:#FF42A1">niveau d'intensité sonore</span> augmente aussi,<br>mais beaucoup moins vite.</p>
+<p class="fragment fade-up">Lorsque l'<span class="imp" style="color:#61D836">intensité sonore</span> augmente,<br>le <span class="imp" style="color:#FF42A1">niveau d'intensité sonore</span> augmente aussi,<br>mais beaucoup moins vite.</p>
 
 ---
 
