@@ -518,7 +518,7 @@ Pour tenir compte de cette échelle non proportionnelle, on utilise une autre gr
 ---
 
 {{< qcm
-    q=`Une trompette seule produit un niveau sonore de 80&nbsp;dB. <span class="ask">Et quatre trompettes identiques ensemble&nbsp;?</span>`
+    q=`Une trompette seule produit un niveau sonore de 80&nbsp;dB. <span class="ask">Quel sera le niveau sonore de quatre trompettes identiques jouant ensemble&nbsp;?</span>`
     a1=`80 dB`
     a2=`86 dB`
     a3=`160 dB`
@@ -555,7 +555,7 @@ il faut 3 tel, 1 choisit le capteur "niveau de bruit" (qui moyenne le niveau son
 
 ---
 
-{{< slide  background-image="/loudness.png" background-size="30%" background-transition="concave">}}
+{{< slide  background-image="/loudness.png" background-size="40%" background-transition="concave">}}
 
 ---
 

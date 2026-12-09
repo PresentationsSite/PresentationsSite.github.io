@@ -168,7 +168,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>Un pont de singe et ses modes propres</h3>
+<h3>Les modes propres d'un pont</h3>
 {{< youtube-slide id="uWoiMMLIvco" ratio="4x3" >}}
 
 {{%note%}}
@@ -226,7 +226,7 @@ Histoire à raconter sur la vidéo :
 
 ---
 
-<h3>Des ondes stationnaires dans l’instrument</h3>
+<h3>Des ondes stationnaires<br>dans l’instrument</h3>
 <iframe width="800" height="600" data-src="https://www.edumedia.com/media/frame/fr/369/?auth=38d173deaf17cc0296268cc434cb75d4/27824" frameborder="0" style="border-radius:10px;"></iframe>
 
 ---
@@ -273,7 +273,7 @@ Histoire à raconter sur la vidéo :
 
 <h3>La forme du piano</h3>
 <div class="photo"><img src="/pianoexp.png" alt="Forme d’un piano à queue" style="max-height:440px"></div>
-<p class="petit fragment fade-up">Idéalement, <span class="imp">la longueur des cordes serait divisée par 2 à chaque octave</span> vers l’aigu : d’où la courbe exponentielle.<br>Les cordes graves seraient alors bien trop longues : on les <span class="imp">alourdit</span> (cordes filées de cuivre, μ plus grand) et on règle leur tension.</p>
+<p class="petit fragment fade-up">Idéalement, <span class="imp">la longueur des cordes serait divisée par 2<br>à chaque octave</span> vers l’aigu : d’où la courbe exponentielle.<br>Les cordes graves seraient alors bien trop longues : on les <span class="imp">alourdit</span><br>(cordes filées de cuivre, μ plus grand) et on règle leur tension.</p>
 
 ---
 
@@ -355,12 +355,12 @@ Histoire à raconter sur la vidéo :
 
 <h3>Battements et dissonance</h3>
 <div class="stats">
-<div class="fragment fade-up" data-beat="4"><b>🔊 Δf petit</b><span>battements lents : le son pulse (ex. 4 Hz)</span></div>
-<div class="fragment fade-up" data-beat="30"><b>🔊 Δf ≈ 20-40 Hz</b><span>rugosité : le plus inconfortable (ex. 30 Hz)</span></div>
-<div class="fragment fade-up" data-beat="100"><b>🔊 Δf grand</b><span>deux sons distincts (ex. 100 Hz)</span></div>
+<div data-beat="4"><b>🔊 Δf petit</b><span>battements lents : le son pulse (ex. 4 Hz)</span></div>
+<div data-beat="30"><b>🔊 Δf ≈ 20-40 Hz</b><span>rugosité : le plus inconfortable (ex. 30 Hz)</span></div>
+<div data-beat="100"><b>🔊 Δf grand</b><span>deux sons distincts (ex. 100 Hz)</span></div>
 </div>
 <p class="petit">Cliquez sur chaque case pour entendre un exemple (La à 220 Hz + un second son).</p>
-<p class="petit fragment fade-up">Deux notes dissonantes ont des <span class="imp">harmoniques voisins sans être confondus</span> : ils battent rapidement, d’où la sensation de rugosité.<br>Les notes consonantes ont des harmoniques soit <span class="imp">confondus</span>, soit <span class="imp">éloignés</span>.</p>
+<p class="petit fragment fade-up">Deux notes dissonantes ont des <span class="imp">harmoniques voisins sans être confondus</span> :<br>ils battent rapidement, d’où la sensation de rugosité.<br>Les notes consonantes ont des harmoniques soit <span class="imp">confondus</span>, soit <span class="imp">éloignés</span>.</p>
 
 {{% /section %}}
 
@@ -409,7 +409,7 @@ Déroulé possible : 1) « Son pur f₁ puis sans fondamental » : les élèves 
 <h3>L’écoute est aussi une affaire de culture</h3>
 <div class="cartes trois">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Triton</b>Le même couple de sons est entendu <span class="imp">montant ou descendant</span> selon les personnes ; d’après Diana Deutsch, cela dépend en partie de leur langue ou dialecte d’origine.</div>
-<div class="fragment fade-up"><b class="t"><span class="n">2</span>Pentatonique</b>Très répandue (Chine, Écosse, Afrique, Andes…) mais <span class="imp">pas universelle</span> : le public de McFerrin la complète parce qu’il la connaît.</div>
+<div class="fragment fade-up"><b class="t"><span class="n">2</span>Pentatonique</b>Très répandue (Chine, Écosse, Afrique, Andes…). Dans la vidéo, le public de McFerrin la reconnaît naturellement.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">3</span>Autres gammes</b>L’octave et la quinte se retrouvent dans beaucoup de musiques, mais d’autres systèmes existent : <span class="imp">slendro</span> et <span class="imp">pelog</span> (gamelan de Java et Bali), <span class="imp">maqâms</span> arabes et turcs…</div>
 </div>
 
