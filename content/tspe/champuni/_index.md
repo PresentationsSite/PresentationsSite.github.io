@@ -395,7 +395,7 @@ Le mouvement de chute libre est <span class="imp">parabolique</span><br>(la traj
 
 Pour déterminer l'angle optimal et la portée maximale :
 
-{{< youtube-slide id="5RniZ8HV1VA" ratio="16x9" >}}
+{{< youtube-slide id="I4QkH05pu4c" ratio="16x9" >}}
 
 ---
 
