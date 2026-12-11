@@ -391,6 +391,11 @@ Le mouvement de chute libre est <span class="imp">parabolique</span><br>(la traj
 
 <div class="anim-pe" data-anim="chute-libre"></div>
 
+---
+
+Pour déterminer l'angle optimal et la portée maximale :
+
+{{< youtube-slide id="5RniZ8HV1VA" ratio="16x9" >}}
 
 ---
 
