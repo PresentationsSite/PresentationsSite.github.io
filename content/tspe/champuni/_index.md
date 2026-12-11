@@ -410,6 +410,14 @@ Le mouvement de chute libre<br><span class="imp">ne dépend pas de la masse</spa
 
 {{< youtube-slide id="E43-CfukEgs" ratio="16x9" >}}
 
+---
+
+Par contre, le mouvement dépend de la pesanteur !
+
+---
+
+{{< slide  background-video="/saut_lunaire.mp4" background-size="contain" background-transition="concave">}}
+
 {{%/section%}}
 
 ---
