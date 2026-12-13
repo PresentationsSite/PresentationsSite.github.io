@@ -276,10 +276,9 @@ $$
 
 ---
 
-<b style="color:#56C1FF">Coordonnées du vecteur position</b> :<br>
-<span class="imp">équations horaires du mouvement</span>
+<b style="color:#56C1FF">Vecteur position</b><br>
 
-<p class="fragment fade-up">Les coordonnées du <b style="color:#56C1FF">vecteur position</b> sont des <span class="imp">primitives</span> des coordonnées du <b style="color:#FFF056">vecteur vitesse</b>.</p>
+<p class="fragment fade-up">Les coordonnées du <b style="color:#56C1FF">vecteur position</b> sont des <span class="imp"><a href="../primitives" target="_blank" rel="noopener noreferrer">primitives</a> des coordonnées du <b style="color:#FFF056">vecteur vitesse</b>.</p>
 
 
 ---
@@ -314,7 +313,7 @@ $
 
 ---
 
-On obtient $c'_1$, $c'_2$ et $c'_3$ grâce aux conditions initiales :
+On obtient $c'_1$, $c'_2$ et $c'_3$ grâce aux <span class="imp">conditions initiales</span> :
 
 <ul>
 <li class="fragment fade-up">$x(0)=c'_1=0$</li>
@@ -324,7 +323,7 @@ On obtient $c'_1$, $c'_2$ et $c'_3$ grâce aux conditions initiales :
 
 ---
 
-D'où les <b style="color:#56C1FF">équations horaires</b>
+D'où finalement :
 
 <div class="fragment fade-up" style="color:#56C1FF;">
 $$
@@ -339,9 +338,43 @@ $$
 
 ---
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/equhoraires.png" style="box-shadow:none;background:none;">
+Les <span class="imp">équations horaires</span> du mouvement sont donc :
+
+
+<div class="fragment fade-up" style="color:#61D836;">
+$$
+\vec{a}(t)=
+\begin{cases}
+a_x(t)=0\\
+a_y(t)=0\\
+a_z(t)=-g
+\end{cases}
+$$
 </div>
+
+<div class="fragment fade-up" style="color:#FFF056;">
+$$
+\vec{v}(t)=
+\begin{cases}
+v_x(t)=v_0\cos\alpha\\
+v_y(t)=0\\
+v_z(t)=-gt+v_0\sin\alpha
+\end{cases}
+$$
+</div>
+
+<div class="fragment fade-up" style="color:#56C1FF;">
+$$
+\overrightarrow{OM}(t)=
+\begin{cases}
+x(t)=(v_0\cos\alpha)t\\
+y(t)=0\\
+z(t)=-\frac12 gt^2 + (v_0\sin\alpha)t + h
+\end{cases}
+$$
+</div>
+
+
 
 ---
 
@@ -393,8 +426,6 @@ Le mouvement de chute libre est <span class="imp">parabolique</span><br>(la traj
 
 ---
 
-Pour déterminer l'angle optimal et la portée maximale :
-
 {{< youtube-slide id="I9HfX9-3oRk" ratio="16x9" >}}
 
 ---
@@ -414,6 +445,10 @@ Le mouvement de chute libre<br><span class="imp">ne dépend pas de la masse</spa
 ---
 
 {{< youtube-slide id="E43-CfukEgs" ratio="16x9" >}}
+
+---
+
+{{< slide  background-video="/featherhammer.mp4" background-size="contain" background-transition="concave">}}
 
 ---
 
