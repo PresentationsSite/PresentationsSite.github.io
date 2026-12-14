@@ -93,7 +93,7 @@
         txt(g, '* réserves totales estimées', X0, Hh - 14, '#a9b2d6', 14, 'left');
         txt(g, '1 ZJ (zettajoule) = 10²¹ J', X1, Hh - 14, '#a9b2d6', 14, 'right');
         var ratio = 3800 / 0.6;
-        read.innerHTML = 'En une année, la Terre reçoit du Soleil <b>≈ ' + U.fr(ratio, 0) + ' fois</b> l’énergie que l’humanité consomme. Réduis l’échelle pour voir apparaître les autres sources.';
+        read.innerHTML = 'En une année, la Terre reçoit du Soleil <b>≈ ' + U.fr(ratio, 0) + ' fois</b> l’énergie que l’humanité consomme.';
       }
     };
   });
@@ -284,7 +284,7 @@
         g.fillStyle = '#ffc43a'; g.shadowColor = '#ffc43a'; g.shadowBlur = 12; g.fillRect(bxx, byy + bh * (1 - I / K), 34, bh * I / K); g.shadowBlur = 0;
         txt(g, 'I = K·sin h', bxx + 17, byy - 14, '#c9d1f5', 15, 'center');
         txt(g, U.fr(I, 0) + ' W/m²', bxx + 17, byy + bh + 24, '#ffd166', 18, 'center', 600);
-        read.innerHTML = 'Le même faisceau (1 m² de section) s’étale sur <b>1 / sin h = ' + U.fr(1 / Math.sin(hr), 2) + ' m²</b> de sol : l’irradiance est divisée d’autant, <b>I = K · sin h = ' + U.fr(I, 0) + ' W/m²</b>.';
+        read.innerHTML = 'Le même faisceau (1 m² de section) s’étale sur <b>1 / sin h = ' + U.fr(1 / Math.sin(hr), 2) + ' m²</b> de sol :<br> l’irradiance est divisée d’autant, <b>I = K · sin h = ' + U.fr(I, 0) + ' W/m²</b>.';
       }
     };
   });
