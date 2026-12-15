@@ -377,10 +377,14 @@ Tous les éléments connus sont répertoriés<br>dans le <span class="imp">table
 
 <div class="azx-sc">
 <svg class="azx-fl" viewBox="0 0 820 420" aria-hidden="true">
-<defs><marker id="pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
-<path class="fragment" data-fragment-index="1" d="M262 88 C 310 88, 330 110, 352 132" style="color:#ffb84a"/>
-<path class="fragment" data-fragment-index="2" d="M262 316 C 310 316, 330 300, 352 282" style="color:#ff7b85"/>
-<path class="fragment" data-fragment-index="3" d="M590 262 C 545 262, 520 240, 492 220" style="color:#ffffff"/>
+<defs>
+<marker id="pointe-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ffb84a"/></marker>
+<marker id="pointe-z" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ff7b85"/></marker>
+<marker id="pointe-x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#ffffff"/></marker>
+</defs>
+<path class="fragment" data-fragment-index="1" d="M262 88 C 312 88, 336 112, 360 138" stroke="#ffb84a" marker-end="url(#pointe-a)"/>
+<path class="fragment" data-fragment-index="2" d="M262 316 C 312 316, 336 296, 360 276" stroke="#ff7b85" marker-end="url(#pointe-z)"/>
+<path class="fragment" data-fragment-index="3" d="M590 262 C 566 262, 550 246, 534 230" stroke="#ffffff" marker-end="url(#pointe-x)"/>
 </svg>
 <div class="azx-carte"><span class="a">A</span><span class="z">Z</span><span class="x">X</span></div>
 <div class="azx-lab l1 fragment" data-fragment-index="1"><b class="cnoy">nombre de masse</b><br>= nombre de <span class="cnoy">nucléons</span></div>
