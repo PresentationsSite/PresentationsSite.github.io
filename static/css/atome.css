@@ -497,3 +497,6 @@ body::after {
 .reveal .nb-sl .w-range { width: 240px; }
 .reveal .nb-sl .w-range { width: 200px; }
 .reveal .nb-sl input[type=range].w-range { width: 220px; }
+/* constructeur : un peu plus compact (titre sur deux lignes) */
+.reveal .nb-not { font-size: 2em; }
+.reveal .nb-cpt { margin: .35em 0; }
