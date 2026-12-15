@@ -1,468 +1,504 @@
 +++
 title = "Électricité"
 outputs = ["Reveal"]
+deck_css = "css/elec.css"
 [reveal_hugo]
 theme = "black"
-custom_css = "css/noir-moderne.css"
 highlight_theme = "atom-one-dark-reasonable"
-
 +++
 
+<!--
+  Présentation « Électricité » (2nde), modernisée sur le modèle de « Son », « Maths » et « Atome ».
+  Style    : static/css/elec.css (feuille propre : fond de circuit imprimé, ambiance par partie, cartes, votes, widgets)
+  Scripts  : static/js/son/core.js (votes aux doigts, boîte à outils, ambiance par partie)
+             static/js/elec/widgets.js (widgets) ; chargés par le shortcode elec-scripts
+  Widgets  : <div class="sw" data-w="heroelec|serie|derivation|calibre|ohm"></div>
+  Votes    : shortcode qcm (touches 1-4 ou clic = un vote ; → = correction)
+  Couleurs : <span class="ci">intensité</span> · <span class="cu">tension</span> · <span class="cr">résistance</span>
+-->
 
-<style>
-img {border: none !important}
-
-.imp {font-weight:bold;color:#00A2FF;}
-
-span {font-weight:normal;color:white;}
-
-ul {
-    color:#929292;
-    margin-left: auto;
-    margin-right: auto;
-    text-align: left;
-    width: fit-content;
-    list-style-position: inside;
-}
-
-ul li {
-    text-indent: -1em;
-    padding-left: 1em;
-}
-</style>
-
-
-
-
-
-# Électricité
-
+<div class="hero">
+<div class="sw" data-w="heroelec"></div>
+<h1>Électricité</h1>
+<p class="sub">Intensité, tension, résistance et caractéristiques</p>
+<p class="topics">intensité · tension · résistance · lois des nœuds et des mailles · loi d'Ohm · point de fonctionnement</p>
+<p class="hint">→ parties &nbsp;&nbsp;·&nbsp;&nbsp; ↓ sous-parties</p>
+</div>
 
 ---
 
 {{% section %}}
 
-## Rappels
+<div class="part-title">
+<i data-part="intensite" hidden></i>
+<span class="num">01</span>
+<h2>L'intensité <i>I</i></h2>
+<p>Le débit des charges électriques</p>
+</div>
 
 ---
 
+<p><span class="grand"><i>I</i> intensité</span></p>
 
-<h3 style="border:solid 5px;width:fit-content;margin:auto;padding:10px 50px;">intensité I</h3>
-
----
-
-<ul>
-
-<li>Définition : débit de charges électriques</li>
-
-<li> Unité : <span class="imp fragment">ampère (A)</span> </li>
-
-<li>Appareil de mesure : <span class="imp fragment">ampèremètre</span> </li>
-
-<li>Branchement : <span class="imp fragment">série</span> </li>
-
-</ul>
+<table class="fiche">
+<tr><td>Définition</td><td>débit de charges électriques</td></tr>
+<tr><td>Unité</td><td><span class="fragment val">ampère (A)</span></td></tr>
+<tr><td>Appareil de mesure</td><td><span class="fragment val">ampèremètre</span></td></tr>
+<tr><td>Branchement</td><td><span class="fragment val">en série</span></td></tr>
+</table>
 
 ---
 
-Dans un circuit en série, on mesure l'intensité<br>$I_1$ avant une lampe et $I_2$ après la lampe.<br>Que peut-on dire ?
-
-<ol class="vote">
-<li class="fragment">$I_1 > I_2$<br>la lampe consomme du courant</li>
-<li class="fragment juste">$I_1 = I_2$</li>
-<li class="fragment">$I_1 < I_2$</li>
-<li class="fragment">Ça dépend de la lampe</li>
-</ol>
-<div class="fragment revele"></div>
-
-<p class="fragment fade-up">Le courant n'est pas « consommé » :<br>en série, l'<span class="imp">intensité est la même partout</span>.</p>
+{{< qcm
+    q=`Circuit en série : on mesure l'intensité $I_1$ avant une lampe<br>et $I_2$ après la lampe. Que peut-on dire&nbsp;?`
+    a1=`$I_1 > I_2$`
+    a2=`$I_1 = I_2$`
+    a3=`$I_1 < I_2$`
+    a4=`ça dépend de la lampe`
+    bonne="2"
+    expl=`Le courant n'est pas « consommé » : en série, l'intensité est la même partout.` >}}
 
 ---
 
-{{< slide  background-image="/commentmesi.png" background-size="contain" background-transition="concave-in" transition="zoom">}}
+<h3>En série, le courant n'est pas consommé</h3>
+
+<div class="sw" data-w="serie"></div>
+
+{{%note%}}
+Les trois ampèremètres affichent toujours la même valeur, quelles que soient les résistances. Les points représentent les charges : leur vitesse est proportionnelle à l'intensité. On peut aussi y lire la loi des mailles (U₁ + U₂ = E), reprise dans la partie 02.
+{{%/note%}}
+
+---
+
+{{< slide background-image="/commentmesi.png" background-size="contain" background-transition="concave" >}}
 
 <br><br><br><br><br>
-Comment effectuer les branchements<br>pour mesurer $I$ ?
+<p class="sur-image">Comment effectuer les branchements<br>pour mesurer $I$ ?</p>
 
 ---
 
-
-{{< slide  background-image="/commentmesi.png" background-size="contain" transition="zoom-in">}}
+{{< slide background-image="/commentmesi.png" background-size="contain" >}}
 
 <br><br><br><br><br>
-Il faut "casser" le circuit ! Retirer un fil<br>et mettre l'ampèremètre à la place<br>
-(l'ampèremètre doit être traversé par le courant).
+<p class="sur-image">Il faut « casser » le circuit ! Retirer un fil<br>et mettre l'ampèremètre à la place<br>(l'ampèremètre doit être <b>traversé</b> par le courant).</p>
 
-----
+---
 
-{{< slide  background-image="/commentmesi2.png" background-size="contain" transition="fade-in fade-out">}}
+{{< slide background-image="/commentmesi2.png" background-size="contain" >}}
 
 <br><br><br><br><br>
-Il faut "casser" le circuit ! Retirer un fil<br>et mettre l'ampèremètre à la place<br>
-(l'ampèremètre doit être traversé par le courant).
-
+<p class="sur-image">Il faut « casser » le circuit ! Retirer un fil<br>et mettre l'ampèremètre à la place<br>(l'ampèremètre doit être <b>traversé</b> par le courant).</p>
 
 ---
 
-<a href="https://www.edumedia.com/fr/media/94-quiz-multimetre?auth=db28a827883c07c3dcb80248bcdad8dc/27824"><b style="font-size:2em;">Quiz multimètre</b></a>
+<a href="https://www.edumedia.com/fr/media/94-quiz-multimetre?auth=db28a827883c07c3dcb80248bcdad8dc/27824"><span class="grand">Quiz multimètre ↗</span></a>
 
 ---
 
-⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️
-
-Pour la borne A, il y a souvent deux choix possibles sur l'ampèremètre. Il faut toujours commencer par celle protégée par un gros fusible (10 ou 20 A)<br>et régler le calibre en conséquence.
-
-⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️
-
-<p class="fragment fade-up">Si la valeur lue est inférieure au calibre qui précède,<br>on peut changer le branchement pour la borne<br>moins protégée et descendre le calibre.</p>
+<div class="carte alerte">
+<span class="ct">Attention aux bornes de l'ampèremètre</span>
+<p>Pour la borne A, il y a souvent deux choix possibles. Il faut <b>toujours commencer par celle protégée par un gros fusible</b> (10 ou 20 A) et régler le calibre en conséquence.</p>
+<p class="fragment fade-up">Si la valeur lue est inférieure au calibre qui précède, on peut passer sur la borne moins protégée et descendre le calibre.</p>
+</div>
 
 ---
 
-Exemple :
-
-On lit 0,25 A sur le calibre 10 A.<br>
-Le calibre qui précède indique "200m".<br> 
-Peut-on changer de borne de branchement ?
-
-<p class="fragment fade-up"> 0,25 A = 250 mA<br> et 250 mA $>$ 200 mA<br> Donc non !</p>
-
+<div class="glass">
+<p>Exemple : on lit <b>0,25 A</b> sur le calibre 10 A.<br>Le calibre qui précède indique « 200m ».<br><span class="ask">Peut-on changer de borne de branchement ?</span></p>
+<p class="fragment fade-up">$\pu{0,25 A} = \pu{250 mA}$ et $\pu{250 mA} > \pu{200 mA}$ :<br><span class="corr">donc non !</span></p>
+</div>
 
 ---
 
-Quel que soit l'appareil de mesure, on commence toujours par le plus <span class="imp fragment">gros</span> calibre !
-
-<p class="fragment fade-up">Et on descend progressivement<br>(lorsque la valeur lue est<br>inférieure au calibre<br>qui précède).</p>
-
-<p class="fragment fade-up">Si un 1 s'affiche seul sur la gauche de l'écran, cela signale que vous êtes hors calibre. C'est mal 💀</p>
-
-----
-
-
-{{< slide  background-image="/intensriviere.png" background-size="contain" background-transition="concave">}}
-
-
-
-Analogie ? &nbsp;<span class="fragment">Débit d'une rivière !</span>
-
-<br><br><br><br><br><br><br><br><br><br><br>
+<div class="carte savoir">
+<span class="ct">Quel que soit l'appareil de mesure</span>
+<p>On commence toujours par le plus <span class="fragment imp">gros</span> calibre.</p>
+<p class="fragment fade-up">Puis on descend progressivement, tant que la valeur lue est inférieure au calibre qui précède.</p>
+<p class="fragment fade-up">Si un <b>1</b> s'affiche seul à gauche de l'écran, on est <b>hors calibre</b>. C'est mal 💀</p>
+</div>
 
 ---
 
+<h3>Choisir le bon calibre</h3>
 
-<span class="imp">Loi des nœuds :</span>
+<div class="sw" data-w="calibre"></div>
 
-(aussi appelée au collège<br>"loi d'additivité des intensités")
+{{%note%}}
+Choisir une intensité « réelle » (ou 🎲 pour une valeur cachée), puis cliquer sur les calibres en partant du plus grand. L'écran affiche la lecture, ou un « 1 » seul à gauche quand on est hors calibre ; le message dit si l'on peut descendre d'un calibre.
+{{%/note%}}
 
+---
 
-<img src="/loidesnoeuds1.png" style="box-shadow:none;background:none;width:40%;">
+{{< slide background-image="/intensriviere.png" background-size="contain" background-transition="concave" >}}
+
+<p class="sur-image">Analogie ? &nbsp;<span class="fragment ci">Le débit d'une rivière !</span></p>
+
+<br><br><br><br><br><br><br>
+
+---
+
+<p><span class="imp">Loi des nœuds</span></p>
+<p class="mut">(aussi appelée au collège « loi d'additivité des intensités »)</p>
+
+<img src="/loidesnoeuds1.png" style="box-shadow:none;background:none;width:38%;">
 <br>
-<img class="fragment fade-up" src="/loidesnoeuds2.png" style="box-shadow:none;background:none;width:25%;">
+<img class="fragment fade-up" src="/loidesnoeuds2.png" style="box-shadow:none;background:none;width:24%;">
 
 ---
 
-{{< geogebra-slide id="kp2qtnqx" width="919" height="680" maxheight="700" rounded="true" shadow="true" >}}
+<h3>Loi des nœuds : le courant se partage</h3>
+
+<div class="sw" data-w="derivation"></div>
+
+{{%note%}}
+Faire varier R₁ et R₂ : le courant se partage davantage dans la branche la moins résistante, mais la somme I₁ + I₂ est toujours égale au courant principal I. Les tensions aux bornes des deux branches restent égales à E (partie 02).
+{{%/note%}}
 
 ---
 
-[Applet geogebra loi des nœuds](https://www.geogebra.org/m/kp2qtnqx)
+{{< geogebra-slide id="kp2qtnqx" width="919" height="680" maxheight="640" rounded="true" shadow="true" >}}
 
 ---
 
-<h3 style="border:solid 5px;width:fit-content;margin:auto;padding:10px 50px;">tension U</h3>
+[Applet GeoGebra loi des nœuds](https://www.geogebra.org/m/kp2qtnqx)
+
+{{% /section %}}
 
 ---
 
-<ul>
+{{% section %}}
 
-<li>Définition : différence de potentiel électrique entre deux points du circuit</li>
-
-<li> Unité : <span class="imp fragment">volt (V)</span> </li>
-
-<li>Appareil de mesure : <span class="imp fragment">voltmètre</span> </li>
-
-<li>Branchement : <span class="imp fragment">dérivation</span> </li>
-
-</ul>
+<div class="part-title">
+<i data-part="tension" hidden></i>
+<span class="num">02</span>
+<h2>La tension <i>U</i></h2>
+<p>Une différence de potentiel</p>
+</div>
 
 ---
 
-⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️
+<p><span class="grand"><i>U</i> tension</span></p>
 
-Lorsqu'on mesure la tension aux bornes<br>d'un générateur, toujours s'assurer de bien<br>être branché sur la borne V du voltmètre.<br>
-Si branchement dans la borne A,<br>il y a court-circuit du générateur 💀.
-
-⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️
-
----
-
-
-{{< slide  background-image="/tensionriviere.png" background-size="contain" background-transition="concave">}}
-
-
-
-Analogie ? &nbsp;<span class="fragment">Dénivelé d'une rivière !</span>
-
-<br><br><br><br><br><br><br><br><br><br><br>
-
+<table class="fiche">
+<tr><td>Définition</td><td>différence de potentiel électrique<br>entre deux points du circuit</td></tr>
+<tr><td>Unité</td><td><span class="fragment val">volt (V)</span></td></tr>
+<tr><td>Appareil de mesure</td><td><span class="fragment val">voltmètre</span></td></tr>
+<tr><td>Branchement</td><td><span class="fragment val">en dérivation</span></td></tr>
+</table>
 
 ---
 
-{{< slide  background-image="/mesureu.png" background-size="contain" background-transition="concave">}}
-
-
-On peut représenter une tension par une flèche.
-
-<p class="fragment fade-up">Par convention, la flèche pointe<br>vers la borne V du voltmètre.</p>
-
-
-<br><br><br><br><br><br><br><br>
+<div class="carte alerte">
+<span class="ct">Mesurer la tension d'un générateur</span>
+<p>Toujours s'assurer d'être bien branché sur la <b>borne V</b> du voltmètre.</p>
+<p class="fragment fade-up">Si l'on se branche sur la borne A, on court-circuite le générateur 💀.</p>
+</div>
 
 ---
 
-<span class="imp">Loi des mailles :</span>
+{{< slide background-image="/tensionriviere.png" background-size="contain" background-transition="concave" >}}
 
-(aussi appelée au collège<br>"loi d'additivité des tensions")
+<p class="sur-image">Analogie ? &nbsp;<span class="fragment cu">Le dénivelé d'une rivière !</span></p>
+
+<br><br><br><br><br><br><br>
+
+---
+
+{{< slide background-image="/mesureu.png" background-size="contain" background-transition="concave" >}}
+
+<p class="sur-image">On peut représenter une tension par une flèche.</p>
+
+<p class="fragment fade-up sur-image">Par convention, la flèche pointe<br>vers la borne V du voltmètre.</p>
+
+<br><br><br><br><br>
+
+---
+
+<p><span class="imp">Loi des mailles</span></p>
+<p class="mut">(aussi appelée au collège « loi d'additivité des tensions »)</p>
 
 <div class="r-stack">
-<img src="/loidesmailles1.png" style="box-shadow:none;background:none;width:55%;max-height:none;">
-<img src="/loidesmailles2-formule.png" class="fragment fade-in" style="box-shadow:none;background:none;width:55%;transition-duration:0.8s;transition-timing-function:ease-in-out;max-height:none;">
+<img src="/loidesmailles1.png" style="box-shadow:none;background:none;width:52%;max-height:none;">
+<img src="/loidesmailles2-formule.png" class="fragment fade-in" style="box-shadow:none;background:none;width:52%;transition-duration:0.8s;transition-timing-function:ease-in-out;max-height:none;">
 </div>
 
 ---
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
+<div style="position:relative;margin-left:auto;margin-right:auto;width:230px;max-width:100%;margin-bottom:-.9em;margin-top:0;">
 <img src="/tensder.png" style="box-shadow:none;background:none;">
 </div>
-<ol class="vote">
-<li class="fragment">$U_2 = 3\times U_1$</li>
-<li class="fragment">$U_2 = U_1/3$</li>
-<li class="fragment">$U_1+U_2=0$</li>
-<li class="fragment juste">$U_2 = U_1$</li>
-</ol>
-<div class="fragment revele"></div>
 
-<p class="fragment fade-up">La tension est <span class="imp">identique aux bornes de<br>deux branches en dérivation</span> (même dénivelé).</p>
-
-
----
-
-
-{{< geogebra-slide id="w7snw4aw" width="1050" height="809" maxheight="700" rounded="true" shadow="true" >}}
+{{< qcm
+    q=`Que peut-on dire des tensions $U_1$ et $U_2$&nbsp;?`
+    a1=`$U_2 = 3\times U_1$`
+    a2=`$U_2 = U_1/3$`
+    a3=`$U_1+U_2=0$`
+    a4=`$U_2 = U_1$`
+    bonne="4"
+    expl=`La tension est identique aux bornes de deux branches en dérivation (même dénivelé).` >}}
 
 ---
 
-[Applet geogebra loi des mailles](https://www.geogebra.org/m/w7snw4aw)
+<h3>Loi des mailles : les tensions s'ajoutent</h3>
+
+<div class="sw" data-w="serie"></div>
+
+{{%note%}}
+En série, la tension du générateur se partage entre R₁ et R₂ (proportionnellement à leurs résistances) : U₁ + U₂ = E à tout moment.
+{{%/note%}}
 
 ---
 
-### résistance R
-
-Elle lie entre elles la tension et l'intensité
+{{< geogebra-slide id="w7snw4aw" width="1050" height="809" maxheight="640" rounded="true" shadow="true" >}}
 
 ---
 
-<ul>
+[Applet GeoGebra loi des mailles](https://www.geogebra.org/m/w7snw4aw)
 
-<li>Définition : <span class="fragment">c'est le rapport entre la tension et l'intensité</span><br>
-<span class="fragment imp">$\displaystyle R=\frac{U}{I}$</span></li>
-
-<li> Unité : <span class="imp fragment">ohm ($\Omega$)</span> </li>
-
-<li>Appareil de mesure : <span class="imp fragment">ohmmètre</span> </li>
-
-</ul>
+{{% /section %}}
 
 ---
 
-⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️
+{{% section %}}
 
-Branchement :
-
-Pour mesurer la résistance d'un dipôle, il faut <u>sortir le dipôle du circuit</u> et brancher l'ohmmètre à ses bornes. 
-
-⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️‼️⚠️
-
-
+<div class="part-title">
+<i data-part="resistance" hidden></i>
+<span class="num">03</span>
+<h2>La résistance <i>R</i></h2>
+<p>Elle relie la tension et l'intensité</p>
+</div>
 
 ---
 
-Peut-on avoir tension sans intensité ?
+<p><span class="grand"><i>R</i> résistance</span></p>
 
-<p class="fragment fade-up" style="color:#1DB100">OUI</p>
+<table class="fiche">
+<tr><td>Définition</td><td><span class="fragment">rapport de la tension et de l'intensité</span> <span class="fragment val">$\displaystyle R=\frac{U}{I}$</span></td></tr>
+<tr><td>Unité</td><td><span class="fragment val">ohm (Ω)</span></td></tr>
+<tr><td>Appareil de mesure</td><td><span class="fragment val">ohmmètre</span></td></tr>
+</table>
+
+---
+
+<div class="carte alerte">
+<span class="ct">Branchement de l'ohmmètre</span>
+<p>Pour mesurer la résistance d'un dipôle, il faut <b>sortir le dipôle du circuit</b> et brancher l'ohmmètre à ses bornes.</p>
+</div>
+
+---
+
+<span class="ask">Peut-on avoir une tension sans intensité ?</span>
+
+<p class="fragment fade-up corr">OUI</p>
 
 <p class="fragment fade-up">Où ?</p>
 
-<p class="fragment fade-up" style="color:#1DB100">Aux bornes d'une pile non branchée,<br>d'un interrupteur ouvert relié à un générateur, etc.</p>
-
+<p class="fragment fade-up corr">Aux bornes d'une pile non branchée,<br>d'un interrupteur ouvert relié à un générateur, etc.</p>
 
 ---
 
-Peut-on avoir intensité sans tension ?
+<span class="ask">Peut-on avoir une intensité sans tension ?</span>
 
-<p class="fragment fade-up" style="color:#1DB100">OUI</p>
+<p class="fragment fade-up corr">OUI</p>
 
 <p class="fragment fade-up">Où ?</p>
 
-<p class="fragment fade-up" style="color:#1DB100">Aux bornes d'un fil, d'un interrupteur fermé,<br>d'un très bon conducteur, etc.<br>Il faut juste que la résistance du dipôle<br>soit <span class="fragment" style="color:#1DB100">nulle ou quasi nulle.</span></p>
-
+<p class="fragment fade-up corr">Aux bornes d'un fil, d'un interrupteur fermé, d'un très bon conducteur, etc.<br>Il faut juste que la résistance du dipôle soit nulle ou quasi nulle.</p>
 
 {{%note%}}
 La résistance n'est strictement nulle qu'aux bornes d'un fil idéal = parfaitement conducteur, ce qui n'est jamais le cas sauf si supraconducteur.
 {{%/note%}}
 
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-
-## Exercices
+{{% /section %}}
 
 ---
 
-{{< slide  background-image="/exoelec1.png" background-size="contain" background-transition="concave">}}
+{{% section %}}
 
----
-
-{{< slide  background-image="/exoelec2.png" background-size="contain" background-transition="concave">}}
-
-
-{{%/section%}}
-
----
-
-
-{{%section%}}
-
-
-## Caractéristique d'un dipôle
-
----
-
-<div style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#0076BA;padding:15px 10px 20px 10px; width:content; color:white;border-radius:10px;">
-La <b>caractéristique</b> d’un dipôle électrique<br>est la relation existant entre l’intensité I<br>du courant traversant le dipôle<br>et la tension U aux bornes de celui-ci. 
-</div>
+<div class="part-title">
+<i data-part="exos" hidden></i>
+<span class="num">04</span>
+<h2>Exercices</h2>
+<p>Appliquer les lois</p>
 </div>
 
+---
+
+{{< slide background-image="/exoelec1.png" background-size="contain" background-transition="concave" >}}
 
 ---
 
-Elle est généralement fournie<br>sous la forme d’un graphique représentant :
+{{< slide background-image="/exoelec2.png" background-size="contain" background-transition="concave" >}}
 
-<br>
+{{% /section %}}
 
-<ul style="margin-top:-1em;">
-<li class="fragment fade-up">soit la tension aux bornes du dipôle<br>en fonction de l’intensité du courant<br>qui le traverse : $U = f(I)$ ;</li>
-<li class="fragment fade-up" style="margin-top:1em;">soit l’intensité du courant traversant<br>le dipôle en fonction de la tension<br>appliquée à ses bornes : $I = g(U)$.</li>
+---
+
+{{% section %}}
+
+<div class="part-title">
+<i data-part="carac" hidden></i>
+<span class="num">05</span>
+<h2>Caractéristique<br>d'un dipôle</h2>
+<p>La relation entre <i>U</i> et <i>I</i></p>
+</div>
+
+---
+
+<div class="rcard b">
+<p>La <b>caractéristique</b> d'un dipôle électrique est la relation existant entre l'<span class="ci">intensité <i>I</i></span> du courant traversant le dipôle et la <span class="cu">tension <i>U</i></span> à ses bornes.</p>
+</div>
+
+---
+
+Elle est généralement fournie sous la forme<br>d'un graphique représentant :
+
+<ul>
+<li class="fragment fade-up">soit la <span class="cu">tension</span> en fonction de l'<span class="ci">intensité</span> : $U = f(I)$ ;</li>
+<li class="fragment fade-up">soit l'<span class="ci">intensité</span> en fonction de la <span class="cu">tension</span> : $I = g(U)$.</li>
 </ul>
 
 ---
 
-Il y a deux montages possibles<br>pour tracer une caractéristique :
+Deux montages possibles<br>pour tracer une caractéristique :
 
-<br>
-
-<ul style="margin-top:-1em;">
-<li class="fragment fade-up">soit on utilise un générateur variable ;</li>
-<li class="fragment fade-up" style="margin-top:1em;">soit une résistance variable<br>en série avec le dipôle.</li>
+<ul>
+<li class="fragment fade-up">soit avec un <b>générateur variable</b> ;</li>
+<li class="fragment fade-up">soit avec une <b>résistance variable</b> (rhéostat) en série avec le dipôle.</li>
 </ul>
-
-
 
 ---
 
-{{< slide  background-image="/montagecaracteristique.png" background-size="contain" background-transition="concave">}}
-
+{{< slide background-image="/montagecaracteristique.png" background-size="contain" background-transition="concave" >}}
 
 ---
 
 Fonctionnement d'un rhéostat :
 
-<br>
-
 {{< youtube-slide id="MzIkKmHrtDc" ratio="16x9" >}}
 
 ---
 
-
-{{< slide  background-image="/exemplescarcteristiques.png" background-size="contain" background-transition="concave">}}
-
----
-
-La caractéristique d'un <span class="imp">dipôle ohmique</span><br>a la particularité de pouvoir être modélisée<br>par une <span class="imp">fonction linéaire</span>.
+{{< slide background-image="/exemplescarcteristiques.png" background-size="contain" background-transition="concave" >}}
 
 ---
 
-Cela signifie que la tension $U_R$ aux bornes<br>d'un dipôle ohmique est <span class="imp">proportionnelle</span><br>à l'intensité $I_R$ le traversant.
-
----
-
-C'est la <span class="imp" style="color:#FEAE00">loi d'Ohm</span> :
-
-<br>
-
-<div style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#F27200;padding:15px 50px 20px 50px; width:content; color:white;border-radius:10px;">
-$$U_R = R\times I_R$$
-</div>
+<div class="glass">
+<p>La caractéristique d'un <span class="imp">dipôle ohmique</span> a la particularité de pouvoir être modélisée par une <span class="imp">fonction linéaire</span>.</p>
+<p class="fragment fade-up">La tension $U_R$ aux bornes d'un dipôle ohmique est donc <span class="imp">proportionnelle</span> à l'intensité $I_R$ qui le traverse.</p>
 </div>
 
-<br>
+---
 
-<p class="fragment fade-up">$R$ est la <span class="imp" style="color:#FEAE00">résistance</span> (constante) du dipôle.</p>
+<h3>Tracez la caractéristique</h3>
 
-<p class="fragment fade-up">Unité : <span class="imp" style="color:#FEAE00">le ohm (Ω)</span></p>
+<div class="sw" data-w="ohm"></div>
+
+{{%note%}}
+Le dipôle a une résistance cachée (🎲 pour en changer). Régler le générateur, « Mesurer » plusieurs fois avec des tensions différentes, puis « Modéliser » : les points sont alignés avec l'origine et la pente de la droite donne R. Les mesures ont une petite incertitude, comme en vrai.
+{{%/note%}}
 
 ---
 
-Un dipôle ohmique de résistance $R = 100~\Omega$<br>est traversé par un courant $I = \pu{20 mA}$.<br>Que vaut la tension $U$ à ses bornes ?
+C'est la <span class="imp">loi d'Ohm</span> :
 
-<ol class="vote">
-<li class="fragment">$\pu{2000 V}$</li>
-<li class="fragment">$\pu{5 V}$</li>
-<li class="fragment juste">$\pu{2 V}$</li>
-<li class="fragment">$\pu{0,2 V}$</li>
-</ol>
-<div class="fragment revele"></div>
+<div class="rcard r" style="font-size:1.4em">$U_R = R\times I_R$</div>
 
-<p class="fragment fade-up">$U = R\times I = 100\times 0,020 = \pu{2,0 V}$<br>Attention à convertir les mA en A !</p>
+<p class="fragment fade-up">$R$ est la <span class="cr">résistance</span> (constante) du dipôle.</p>
+
+<p class="fragment fade-up">Unité : <span class="cr">l'ohm (Ω)</span></p>
 
 ---
 
-<u>Rq</u> :
-
-Un dipôle peut avoir le comportement électrique<br>d'un dipôle ohmique sur une plage restreinte d'intensité puis s'en éloigner lorsque l'intensité<br>sort de la plage (sa résistance varie alors). 
-
-<br>
-
-<p class="fragment fade-up" style='color:#929292'>cf. fin de l'activité 1</p>
-
-
----
-
-
-La <b>superposition</b>  sur un même graphique<br>
-de la caractéristique d'un générateur et de celle<br>
-d'un récepteur permet de prévoir la valeur de l’intensité du courant délivré par le générateur<br>
-et la valeur de la tension aux bornes du récepteur.
-
-<p class="fragment fade-up">
-    Ce sont les coordonnées du point<br>d'intersection des deux courbes, appelé<br><span class="imp">point de fonctionnement du circuit</span>.
-</p>
-
+{{< qcm
+    q=`Un dipôle ohmique de résistance $R = 100~\Omega$ est traversé<br>par un courant $I = \pu{20 mA}$. Que vaut la tension $U$ à ses bornes&nbsp;?`
+    a1=`$\pu{2000 V}$`
+    a2=`$\pu{5 V}$`
+    a3=`$\pu{2 V}$`
+    a4=`$\pu{0,2 V}$`
+    bonne="3"
+    expl=`$U = R\times I = 100\times 0{,}020 = \pu{2,0 V}$. Attention à convertir les mA en A !` >}}
 
 ---
 
-{{< slide  background-image="/ptfctnmt.png" background-size="contain" background-transition="concave">}}
-
-
-
-{{%/section%}}
-
+<div class="carte savoir">
+<span class="ct">Remarque</span>
+<p>Un dipôle peut se comporter comme un dipôle ohmique sur une plage restreinte d'intensité, puis s'en éloigner lorsque l'intensité sort de cette plage (sa résistance varie alors).</p>
+<p class="fragment fade-up mut">cf. fin de l'activité 1</p>
+</div>
 
 ---
 
-[Retour site](https://coursphychi.github.io/2nde/elec/)
+<div class="glass">
+<p>La <b>superposition</b> sur un même graphique de la caractéristique d'un générateur et de celle d'un récepteur permet de prévoir l'<span class="ci">intensité</span> du courant délivré par le générateur et la <span class="cu">tension</span> aux bornes du récepteur.</p>
+<p class="fragment fade-up">Ce sont les coordonnées du point d'intersection des deux courbes, appelé <span class="imp">point de fonctionnement du circuit</span>.</p>
+</div>
+
+---
+
+{{< slide background-image="/ptfctnmt.png" background-size="contain" background-transition="concave" >}}
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<i data-part="bilan" hidden></i>
+<span class="num">★</span>
+<h2>Bilan</h2>
+<p>4 questions pour vérifier ce que l'on a retenu</p>
+</div>
+
+---
+
+{{< qcm
+    q=`Pour mesurer une intensité, l'ampèremètre se branche&nbsp;:`
+    a1=`en série`
+    a2=`en dérivation`
+    a3=`hors du circuit`
+    a4=`aux bornes du générateur`
+    bonne="1"
+    expl=`L'ampèremètre doit être traversé par le courant : on « casse » le circuit pour l'insérer, en série.` >}}
+
+---
+
+{{< qcm
+    q=`Dans le circuit principal circule $I = \pu{0,30 A}$. Une branche dérivée<br>est parcourue par $I_1 = \pu{0,12 A}$. Que vaut $I_2$ dans l'autre branche&nbsp;?`
+    a1=`$\pu{0,42 A}$`
+    a2=`$\pu{0,12 A}$`
+    a3=`$\pu{0,18 A}$`
+    a4=`$\pu{0,30 A}$`
+    bonne="3"
+    expl=`Loi des nœuds : $I = I_1 + I_2$, donc $I_2 = 0{,}30 - 0{,}12 = \pu{0,18 A}$.` >}}
+
+---
+
+{{< qcm
+    q=`Un générateur de $\pu{6,0 V}$ alimente une lampe et un moteur en série.<br>La lampe a $\pu{2,5 V}$ à ses bornes. Et le moteur&nbsp;?`
+    a1=`$\pu{2,5 V}$`
+    a2=`$\pu{3,5 V}$`
+    a3=`$\pu{6,0 V}$`
+    a4=`$\pu{8,5 V}$`
+    bonne="2"
+    expl=`Loi des mailles : $6{,}0 = 2{,}5 + U_M$, donc $U_M = \pu{3,5 V}$.` >}}
+
+---
+
+{{< qcm
+    q=`On mesure $U = \pu{4,5 V}$ et $I = \pu{30 mA}$ pour un dipôle ohmique.<br>Sa résistance vaut&nbsp;:`
+    a1=`$\pu{0,15}\ \Omega$`
+    a2=`$\pu{135}\ \Omega$`
+    a3=`$\pu{150}\ \Omega$`
+    a4=`$\pu{6,7}\ \Omega$`
+    bonne="3"
+    expl=`$R = \dfrac{U}{I} = \dfrac{4{,}5}{0{,}030} = 150~\Omega$ (intensité convertie en ampères).` >}}
+
+{{% /section %}}
+
+---
+
+<a href="https://coursphychi.github.io/2nde/elec/">Retour au site</a>
+
+{{< elec-scripts >}}
