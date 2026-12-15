@@ -6,9 +6,8 @@
  *   echelle   un verre d'eau : échelle macroscopique (l'espèce chimique eau), puis la loupe et les molécules
  *             (l'entité chimique eau) ; étapes pilotées par les fragments .cpt de la diapo
  *   lait      le lait : une seule phase à l'œil, des gouttelettes de matière grasse au microscope (fragments .cpt)
- *   phases    on mélange de l'eau avec du sirop, de l'huile, du sel ou du sable : une ou plusieurs phases ?
  *   air       composition de l'air : 100 molécules qui s'agitent et un diagramme en anneau
- *   fusion    courbes d'échauffement d'un corps pur (palier) et d'un mélange, avec la fonte du solide
+ *   fusion    courbes d'échauffement d'un corps pur (palier) et d'un mélange (fusion étalée)
  *   kofler    banc Kofler : la poudre fond là où le banc est assez chaud ; on place l'index sur le front de fusion
  *   rho       masse volumique : balance, éprouvette, calcul de ρ = m / V et identification dans une table
  *   chromato  chromatographie sur couche mince : migration, témoins, et ce qui arrive si on attend trop
@@ -50,7 +49,12 @@
   function becher(ctx, x, y, w, h, yl, liq) {
     if (liq) { ctx.fillStyle = liq; ctx.beginPath(); ctx.moveTo(x, yl); ctx.lineTo(x + w, yl); ctx.lineTo(x + w, y + h - 14); ctx.quadraticCurveTo(x + w, y + h, x + w - 14, y + h); ctx.lineTo(x + 14, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - 14); ctx.closePath(); ctx.fill(); }
     ctx.strokeStyle = 'rgba(230,240,255,.85)'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(x - 10, y - 6); ctx.lineTo(x, y); ctx.lineTo(x, y + h - 14); ctx.quadraticCurveTo(x, y + h, x + 14, y + h); ctx.lineTo(x + w - 14, y + h); ctx.quadraticCurveTo(x + w, y + h, x + w, y + h - 14); ctx.lineTo(x + w, y); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x - 10, y - 6); ctx.lineTo(x, y); ctx.lineTo(x, y + h - 14); ctx.quadraticCurveTo(x, y + h, x + 14, y + h); ctx.lineTo(x + w - 14, y + h); ctx.quadraticCurveTo(x + w, y + h, x + w, y + h - 14); ctx.lineTo(x + w, y - 6); ctx.stroke();   // bord droit aussi haut que le bec
+  }
+  /* liquide dans un verre à parois inclinées (gx, gy, gw, gh), jusqu'au niveau yl : il épouse l'intérieur du verre */
+  function liquideVerre(ctx, gx, gy, gw, gh, yl, fond) {
+    var e = 2.2, xg = function (y) { return gx + 12 * (y - gy) / gh + e; }, xd = function (y) { return gx + gw - 12 * (y - gy) / gh - e; }, yb = gy + gh - e;
+    ctx.fillStyle = fond; ctx.beginPath(); ctx.moveTo(xg(yl), yl); ctx.lineTo(xd(yl), yl); ctx.lineTo(xd(yb), yb); ctx.lineTo(xg(yb), yb); ctx.closePath(); ctx.fill();
   }
   /* molécule d'eau (O rouge, deux H blancs), orientation a */
   function h2o(ctx, x, y, a, k) {
@@ -102,8 +106,7 @@
       ctx.clearRect(0, 0, s.cv.w, s.cv.h);
       // le verre d'eau
       var gx = 150, gy = 40, gw = 190, gh = 320;
-      ctx.fillStyle = 'rgba(95,168,255,.45)';
-      ctx.beginPath(); ctx.moveTo(gx + 8, gy + 110); ctx.lineTo(gx + gw - 8, gy + 110); ctx.lineTo(gx + gw - 18, gy + gh - 8); ctx.lineTo(gx + 18, gy + gh - 8); ctx.closePath(); ctx.fill();
+      liquideVerre(ctx, gx, gy, gw, gh, gy + 110, 'rgba(95,168,255,.45)');
       ctx.strokeStyle = 'rgba(230,240,255,.85)'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
       ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + 12, gy + gh); ctx.lineTo(gx + gw - 12, gy + gh); ctx.lineTo(gx + gw, gy); ctx.stroke();
       // macroscopique : l'espèce chimique eau
@@ -145,7 +148,7 @@
       // verre de lait
       var gx = 60, gy = 40, gw = 180, gh = 300;
       var g = ctx.createLinearGradient(gx, 0, gx + gw, 0); g.addColorStop(0, '#f3efe4'); g.addColorStop(.5, '#fffdf6'); g.addColorStop(1, '#e9e3d4');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(gx + 6, gy + 70); ctx.lineTo(gx + gw - 6, gy + 70); ctx.lineTo(gx + gw - 16, gy + gh - 6); ctx.lineTo(gx + 16, gy + gh - 6); ctx.closePath(); ctx.fill();
+      liquideVerre(ctx, gx, gy, gw, gh, gy + 70, g);
       ctx.strokeStyle = 'rgba(230,240,255,.85)'; ctx.lineWidth = 3; ctx.lineJoin = 'round';
       ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + 12, gy + gh); ctx.lineTo(gx + gw - 12, gy + gh); ctx.lineTo(gx + gw, gy); ctx.stroke();
       ctx.globalAlpha = 1 - k;
@@ -155,7 +158,14 @@
       if (k > .01) {
         var lx = 500, ly = 160, R = 125 * k, sx = gx + gw / 2, sy = gy + 190;
         ctx.strokeStyle = 'rgba(255,200,74,' + (.5 * k) + ')'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]);
-        ctx.beginPath(); ctx.moveTo(sx + 8, sy - 8); ctx.lineTo(lx - R * .7, ly - R * .7); ctx.moveTo(sx + 8, sy + 8); ctx.lineTo(lx - R * .7, ly + R * .7); ctx.stroke(); ctx.setLineDash([]);
+        // depuis les coins droits du carré, tangentes au cercle de zoom (celle du haut depuis le coin haut, celle du bas depuis le coin bas)
+        [[sx + 8, sy - 8, -1], [sx + 8, sy + 8, 1]].forEach(function (P) {
+          var dx = P[0] - lx, dy = P[1] - ly, d = Math.hypot(dx, dy); if (d <= R) return;
+          var th = Math.atan2(dy, dx), al = Math.acos(R / d), t1 = th + al, t2 = th - al;
+          var y1 = ly + R * Math.sin(t1), y2 = ly + R * Math.sin(t2), tt = (P[2] < 0) === (y1 < y2) ? t1 : t2;
+          ctx.beginPath(); ctx.moveTo(P[0], P[1]); ctx.lineTo(lx + R * Math.cos(tt), ly + R * Math.sin(tt)); ctx.stroke();
+        });
+        ctx.setLineDash([]);
         ctx.strokeStyle = '#ffc84a'; ctx.lineWidth = 2; ctx.strokeRect(sx - 8, sy - 8, 16, 16);
         ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, R, 0, 2 * Math.PI); ctx.clip();
         ctx.fillStyle = '#5b7fb5'; ctx.fillRect(lx - R, ly - R, 2 * R, 2 * R);
@@ -175,103 +185,6 @@
         texte(ctx, '→ hétérogène au microscope', lx, 350, '#fff', 19, 'center', 800);
         ctx.globalAlpha = 1;
       }
-    }
-  });
-
-  /* ================================================================= */
-  /* Une ou plusieurs phases ?                                             */
-  /* ================================================================= */
-  var CAS = {
-    sirop: { nom: 'eau + sirop', col: '#57e39a', verdict: 'Le sirop se répartit partout : <b>une seule phase</b>, c’est un <span class="ok">mélange homogène</span>.' },
-    huile: { nom: 'eau + huile', col: '#ffd23a', verdict: 'L’huile remonte et forme une couche : <b>deux phases</b> séparées par une frontière, c’est un <span class="ok">mélange hétérogène</span>.' },
-    sel: { nom: 'eau + sel', col: '#ffffff', verdict: 'Le sel se dissout : on ne le voit plus, <b>une seule phase</b>, c’est un <span class="ok">mélange homogène</span> (eau salée).' },
-    sable: { nom: 'eau + sable', col: '#d9b37a', verdict: 'Le sable tombe au fond : <b>deux phases</b>, c’est un <span class="ok">mélange hétérogène</span>.' }
-  };
-  SonW.def('phases', {
-    build: function (el, I) {
-      var s = I.s; s.cas = 'huile';
-      el.innerHTML = '<div class="mw"><div class="mw-cv"></div><div class="w-row">' + Object.keys(CAS).map(function (k) { return btn(CAS[k].nom, '', 'data-c="' + k + '"'); }).join('') + btn('🥄 Agiter', 'go', 'data-a="1"') + '</div><div class="mw-msg"></div></div>';
-      s.cv = canvas($('.mw-cv', el), 700, 330);
-      el.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (!b) return;
-        if (b.getAttribute('data-c')) { s.cas = b.getAttribute('data-c'); init(true); }
-        else agiter();
-      });
-      var X0 = 250, X1 = 450, Y0 = 70, Y1 = 300;
-      s.geo = { X0: X0, X1: X1, Y0: Y0, Y1: Y1 };
-      function init(neuf) {
-        $$('[data-c]', el).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-c') === s.cas); });
-        s.P = []; s.couche = 0; s.tas = []; s.age = 0; s.dissous = 0;
-        for (var i = 0; i < 40; i++) s.tas.push(0);
-        var n = s.cas === 'sirop' ? 420 : s.cas === 'huile' ? 70 : s.cas === 'sel' ? 60 : 260;
-        for (i = 0; i < n; i++) {
-          var p = { x: X0 + 10 + (X1 - X0 - 20) * Math.random(), y: Y0 + 8 + 50 * Math.random(), vx: 0, vy: 0, r: s.cas === 'huile' ? 4 + 6 * Math.random() : s.cas === 'sel' ? 3.5 : s.cas === 'sable' ? 2.6 + Math.random() * 1.5 : 1.6, vie: 1 };
-          s.P.push(p);
-        }
-        if (!neuf) agiter();
-      }
-      function agiter() {
-        s.age = 0;
-        if (s.cas === 'huile') {                              // la couche d'huile se brise en gouttelettes
-          var nb = Math.round(s.couche * (s.geo.X1 - s.geo.X0) / (Math.PI * 42));
-          for (var i = 0; i < nb; i++) s.P.push({ x: s.geo.X0 + 10 + (s.geo.X1 - s.geo.X0 - 20) * Math.random(), y: 0, vx: 0, vy: 0, r: 3 + 5 * Math.random(), vie: 1 });
-          s.couche = 0;
-        }
-        if (s.cas === 'sable') { for (var j = 0; j < s.tas.length; j++) s.tas[j] = 0; }
-        s.P.forEach(function (p) { if (p.vie > 0) { p.y = s.geo.Y0 + 10 + (s.geo.Y1 - s.geo.Y0 - 20) * Math.random(); p.x = s.geo.X0 + 10 + (s.geo.X1 - s.geo.X0 - 20) * Math.random(); p.vx = (Math.random() - .5) * 200; p.vy = (Math.random() - .5) * 200; p.pose = false; } });
-      }
-      s.init = init; init(true);
-    },
-    tick: function (el, I, t) {
-      var s = I.s, ctx = s.cv.ctx, g = s.geo, dt = horloge(s, t), C = CAS[s.cas];
-      s.age += dt;
-      ctx.clearRect(0, 0, s.cv.w, s.cv.h);
-      var yl = g.Y0;                                           // niveau du liquide
-      becher(ctx, g.X0, g.Y0 - 30, g.X1 - g.X0, g.Y1 - g.Y0 + 30, yl, 'rgba(95,168,255,.30)');
-      // couche d'huile
-      if (s.cas === 'huile' && s.couche > 0) {
-        var ep = s.couche;
-        ctx.fillStyle = 'rgba(255,210,58,.75)'; ctx.fillRect(g.X0 + 1.5, yl, g.X1 - g.X0 - 3, ep);
-        ctx.strokeStyle = 'rgba(255,240,180,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(g.X0, yl + ep); ctx.lineTo(g.X1, yl + ep); ctx.stroke();
-      }
-      // tas de sable
-      if (s.cas === 'sable') {
-        ctx.fillStyle = '#c9a36a'; ctx.beginPath(); ctx.moveTo(g.X0 + 2, g.Y1);
-        s.tas.forEach(function (hgt, i) { ctx.lineTo(g.X0 + 2 + (i + .5) * (g.X1 - g.X0 - 4) / s.tas.length, g.Y1 - hgt); });
-        ctx.lineTo(g.X1 - 2, g.Y1); ctx.closePath(); ctx.fill();
-      }
-      var dessus = yl + (s.cas === 'huile' ? s.couche : 0);
-      s.P.forEach(function (p) {
-        if (p.vie <= 0 || p.pose) return;
-        var bruit = s.cas === 'sirop' ? 900 : 260;
-        p.vx += (Math.random() - .5) * bruit * dt; p.vy += (Math.random() - .5) * bruit * dt;
-        if (s.cas === 'huile') p.vy -= (25 + p.r * 9) * dt * 6;          // les gouttes remontent (plus vite si elles sont grosses)
-        if (s.cas === 'sable') p.vy += 260 * dt;                          // les grains tombent
-        if (s.cas === 'sel') { p.vy += 40 * dt; p.vie -= dt * 0.22; }      // le sel tombe en se dissolvant
-        p.vx *= .9; p.vy *= .9; p.x += p.vx * dt; p.y += p.vy * dt;
-        p.x = clamp(p.x, g.X0 + 6, g.X1 - 6);
-        if (s.cas === 'huile' && p.y < dessus + p.r) { p.vie = 0; s.couche += Math.PI * p.r * p.r / (g.X1 - g.X0); return; }
-        if (s.cas === 'sable') {
-          var i = clamp(Math.floor((p.x - g.X0) / (g.X1 - g.X0) * s.tas.length), 0, s.tas.length - 1);
-          if (p.y > g.Y1 - s.tas[i] - 2) { p.pose = true; s.tas[i] += 1.15; return; }
-        }
-        p.y = clamp(p.y, yl + 4, g.Y1 - 4);
-        if (s.cas === 'sirop') disque(ctx, p.x, p.y, 2.2, C.col, .8);
-        else if (s.cas === 'huile') { disque(ctx, p.x, p.y, p.r, 'rgba(255,210,58,.85)'); disque(ctx, p.x - p.r * .3, p.y - p.r * .3, p.r * .3, '#fff', .6); }
-        else if (s.cas === 'sel') { ctx.globalAlpha = clamp(p.vie, 0, 1); ctx.fillStyle = '#fff'; ctx.fillRect(p.x - p.r, p.y - p.r, 2 * p.r * p.vie + 1, 2 * p.r * p.vie + 1); ctx.globalAlpha = 1; }
-        else disque(ctx, p.x, p.y, p.r, C.col);
-      });
-      // teinte d'ensemble pour le sirop (homogène à l'œil)
-      if (s.cas === 'sirop') { ctx.fillStyle = 'rgba(87,227,154,' + (0.22 * Math.min(1, s.age / 4)) + ')'; ctx.fillRect(g.X0 + 1.5, yl, g.X1 - g.X0 - 3, g.Y1 - yl); }
-      // légendes (sans cadre)
-      var fini = s.cas === 'sirop' ? s.age > 4 : s.cas === 'huile' ? s.P.every(function (p) { return p.vie <= 0; }) : s.cas === 'sel' ? s.P.every(function (p) { return p.vie <= 0; }) : s.P.every(function (p) { return p.pose; });
-      texte(ctx, C.nom, 350, 24, '#fff', 22, 'center', 800);
-      if (fini) {
-        if (s.cas === 'huile') { texte(ctx, 'huile', g.X1 + 60, yl + s.couche / 2, '#ffd23a', 18, 'left', 700); texte(ctx, 'eau', g.X1 + 60, (yl + g.Y1) / 2 + 20, '#8cc0ff', 18, 'left', 700); fleche(ctx, g.X1 + 55, yl + s.couche / 2, g.X1 + 8, yl + s.couche / 2, '#ffd23a'); fleche(ctx, g.X1 + 55, (yl + g.Y1) / 2 + 20, g.X1 + 8, (yl + g.Y1) / 2 + 20, '#8cc0ff'); }
-        if (s.cas === 'sable') { texte(ctx, 'sable', g.X1 + 60, g.Y1 - 14, '#d9b37a', 18, 'left', 700); texte(ctx, 'eau', g.X1 + 60, (yl + g.Y1) / 2 - 20, '#8cc0ff', 18, 'left', 700); }
-      }
-      var m = fini ? C.verdict : 'On observe…';
-      if (m !== s.last) { s.last = m; $('.mw-msg', el).innerHTML = m; }
     }
   });
 
@@ -324,7 +237,7 @@
     build: function (el, I) {
       var s = I.s; s.mode = 'deux'; s.u = 0; s.run = true;
       el.innerHTML = '<div class="mw"><div class="mw-cv"></div><div class="w-row">' + btn('corps pur', '', 'data-m="pur"') + btn('mélange', '', 'data-m="mel"') + btn('les deux', '', 'data-m="deux"') + btn('↺ Rejouer', 'go', 'data-r="1"') + '</div><div class="mw-msg"></div></div>';
-      s.cv = canvas($('.mw-cv', el), 800, 360);
+      s.cv = canvas($('.mw-cv', el), 800, 350);
       el.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         if (b.getAttribute('data-m')) { s.mode = b.getAttribute('data-m'); s.u = 0; maj(); }
@@ -337,38 +250,34 @@
       var s = I.s, ctx = s.cv.ctx, dt = horloge(s, t);
       s.u = Math.min(1, s.u + dt / 9);
       ctx.clearRect(0, 0, s.cv.w, s.cv.h);
-      var x0 = 50, y0 = 310, x1 = 560, y1 = 40, u1 = .3, u2 = .7;
+      var x0 = 60, y0 = 315, x1 = 740, y1 = 45, u1 = .3, u2 = .7, ma = .26, mb = .8;
       var X = function (u) { return x0 + (x1 - x0) * u; }, Y = function (v) { return y0 - (y0 - y1) * v; };
-      // T(u) en unités relatives (0 = départ, 1 = haut du graphe) ; fraction de solide f(u)
-      function pur(u) { return u < u1 ? { T: .12 + (.5 - .12) * u / u1, f: 1 } : u < u2 ? { T: .5, f: 1 - (u - u1) / (u2 - u1) } : { T: .5 + (u - u2) * 1.45, f: 0 }; }
-      function mel(u) {
-        var a = .26, b = .8;                                         // le mélange commence à fondre plus tôt, sur une plage de température
-        if (u < a) return { T: .08 + (.36 - .08) * u / a, f: 1 };
-        if (u < b) { var q = (u - a) / (b - a); return { T: .36 + .1 * q + .04 * Math.sin(q * Math.PI) * 0, f: 1 - q }; }
-        return { T: .46 + (u - b) * 1.6, f: 0 };
+      // T(u) en unités relatives (0 = départ, 1 = haut du graphe)
+      function pur(u) { return u < u1 ? .12 + (.5 - .12) * u / u1 : u < u2 ? .5 : .5 + (u - u2) * 1.45; }
+      // mélange : la pente change progressivement (solide → fusion étalée → liquide), on intègre une pente lissée
+      if (!s.melT) {
+        var sg = function (z) { return 1 / (1 + Math.exp(-z)); }, pente = function (u) { return 1.08 + (.18 - 1.08) * sg((u - ma) / .035) + (1.6 - .18) * sg((u - mb) / .035); };
+        s.melT = [.08]; for (var k = 1; k <= 400; k++) { var ua = (k - 1) / 400, ub = k / 400; s.melT.push(s.melT[k - 1] + (pente(ua) + pente(ub)) / 2 / 400); }
       }
+      function mel(u) { var q = clamp(u, 0, 1) * 400, k = Math.floor(q), r = q - k; return k >= 400 ? s.melT[400] : s.melT[k] * (1 - r) + s.melT[k + 1] * r; }
+      var avecPur = s.mode !== 'mel', za = avecPur ? u1 : ma, zb = avecPur ? u2 : mb;
       ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.setLineDash([5, 6]); ctx.lineWidth = 1.4;
-      [u1, u2].forEach(function (u) { ctx.beginPath(); ctx.moveTo(X(u), y0); ctx.lineTo(X(u), y1); ctx.stroke(); }); ctx.setLineDash([]);
+      [za, zb].forEach(function (u) { ctx.beginPath(); ctx.moveTo(X(u), y0); ctx.lineTo(X(u), y1); ctx.stroke(); }); ctx.setLineDash([]);
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x0, y1 - 8); ctx.lineTo(x0, y0); ctx.lineTo(x1 + 12, y0); ctx.stroke();
-      texte(ctx, 'température', x0 + 8, y1 - 16, '#fff', 18, 'left'); texte(ctx, 'temps', x1 + 6, y0 + 24, '#fff', 18, 'right');
-      texte(ctx, 'fusion', X((u1 + u2) / 2), Y(.5) - 30, '#ffd23a', 20, 'center', 700);
+      texte(ctx, 'température', x0 + 8, y1 - 18, '#fff', 18, 'left'); texte(ctx, 'temps', x1 + 6, y0 + 26, '#fff', 18, 'right');
+      texte(ctx, avecPur ? 'fusion du corps pur' : 'fusion du mélange', X((za + zb) / 2), avecPur ? Y(.5) - 30 : Y(mel((ma + mb) / 2)) - 34, '#ffd23a', 20, 'center', 700);
       var courbes = s.mode === 'deux' ? [['pur', pur, '#ff7b9a'], ['mel', mel, '#a98bff']] : s.mode === 'pur' ? [['pur', pur, '#ff7b9a']] : [['mel', mel, '#a98bff']];
       courbes.forEach(function (c) {
-        ctx.strokeStyle = c[2]; ctx.lineWidth = 3.5; ctx.beginPath();
-        for (var k = 0; k <= 200 * s.u; k++) { var u = k / 200, T = c[1](u).T; if (k) ctx.lineTo(X(u), Y(T)); else ctx.moveTo(X(u), Y(T)); }
+        ctx.strokeStyle = c[2]; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.beginPath();
+        for (var k = 0; k <= 400 * s.u; k++) { var u = k / 400, T = c[1](u); if (k) ctx.lineTo(X(u), Y(T)); else ctx.moveTo(X(u), Y(T)); }
         ctx.stroke();
-        var e = c[1](s.u); ctx.fillStyle = c[2]; ctx.beginPath(); ctx.arc(X(s.u), Y(e.T), 7, 0, 2 * Math.PI); ctx.fill();
-        if (s.u > .97) { if (c[0] === 'pur') texte(ctx, 'corps pur', X(.9) - 6, Y(c[1](.97).T), c[2], 18, 'right', 700); else texte(ctx, 'mélange', X(.9) + 10, Y(c[1](.83).T), c[2], 18, 'left', 700); }
+        ctx.fillStyle = c[2]; ctx.beginPath(); ctx.arc(X(s.u), Y(c[1](s.u)), 7, 0, 2 * Math.PI); ctx.fill();
+        if (s.u > .97) { if (c[0] === 'pur') texte(ctx, 'corps pur', X(.9) - 8, Y(c[1](.97)), c[2], 20, 'right', 700); else texte(ctx, 'mélange', X(.9) + 12, Y(c[1](.84)), c[2], 20, 'left', 700); }
       });
-      // béchers : le solide fond
-      courbes.forEach(function (c, i) {
-        var e = c[1](s.u), bx = 650, by = courbes.length === 2 ? 46 + i * 165 : 120, bw = 120, bh = 120;
-        becher(ctx, bx, by, bw, bh, by + bh * (1 - .55), 'rgba(95,168,255,.35)');
-        var n = Math.round(6 * e.f);
-        for (var j = 0; j < n; j++) { var cx = bx + 18 + (j % 3) * 30, cy = by + bh - 22 - Math.floor(j / 3) * 26; ctx.fillStyle = 'rgba(235,245,255,.9)'; rrect(ctx, cx, cy, 24, 20, 5); ctx.fill(); }
-        texte(ctx, c[0] === 'pur' ? 'corps pur' : 'mélange', bx + bw / 2, by - 16, c[2], 18, 'center', 700);
-      });
-      var m = s.u < u1 ? 'On chauffe le solide : sa température augmente.' : s.u < u2 ? (s.mode === 'mel' ? 'Le mélange fond alors que sa température continue d’augmenter.' : s.mode === 'pur' ? 'Pendant la fusion, la température du corps pur reste <b>constante</b> : c’est le palier.' : 'Corps pur : <b>palier</b> à température constante. Mélange : la température <b>monte</b> pendant la fusion, qui commence plus bas.') : 'Tout est liquide : la température augmente de nouveau.';
+      var m;
+      if (s.mode === 'pur') m = s.u < u1 ? 'On chauffe le solide : sa température augmente.' : s.u < u2 ? 'Pendant la fusion, la température du corps pur reste <b>constante</b> : c’est le palier.' : 'Tout est liquide : la température augmente de nouveau.';
+      else if (s.mode === 'mel') m = s.u < ma ? 'On chauffe le solide : sa température augmente.' : s.u < mb ? 'Le mélange fond alors que sa température <b>continue d’augmenter</b>, plus lentement.' : 'Tout est liquide : la température augmente plus vite.';
+      else m = s.u < ma ? 'On chauffe les deux solides : leurs températures augmentent.' : s.u < mb ? 'Corps pur : <b>palier</b> à température constante. Mélange : la température <b>monte</b> pendant la fusion, qui commence plus bas.' : 'Tout est liquide : le corps pur se réchauffe de nouveau, le mélange se réchauffe plus vite.';
       if (m !== s.last) { s.last = m; $('.mw-msg', el).innerHTML = m; }
     }
   });
@@ -381,7 +290,7 @@
     build: function (el, I) {
       var s = I.s; s.i = 1; s.idx = 90;
       el.innerHTML = '<div class="mw"><div class="mw-cv"></div><div class="w-row">' + SUBST.map(function (p, i) { return btn(p[0], '', 'data-i="' + i + '"'); }).join('') + '</div>' +
-        '<div class="w-row"><label class="mw-sl"><span class="w-lab">index</span><input class="w-range kf-r" type="range" min="50" max="260" step="0.5" value="90" aria-label="Position de l’index"><b class="v kf-v"></b></label></div><div class="mw-msg"></div></div>';
+        '<div class="w-row"><label class="mw-sl"><span class="w-lab">index</span><input class="w-range kf-r" dir="rtl" type="range" min="50" max="260" step="0.5" value="90" aria-label="Position de l’index"><b class="v kf-v"></b></label></div><div class="mw-msg"></div></div>';
       s.cv = canvas($('.mw-cv', el), 800, 240);
       var r = $('.kf-r', el);
       r.addEventListener('input', function () { s.idx = +r.value; });
@@ -391,22 +300,22 @@
     },
     tick: function (el, I, t) {
       var s = I.s, ctx = s.cv.ctx; horloge(s, t);
-      var x0 = 60, x1 = 740, X = function (T) { return x0 + (x1 - x0) * (T - 50) / 210; };
+      var x0 = 60, x1 = 740, X = function (T) { return x1 - (x1 - x0) * (T - 50) / 210; };   // le banc est chaud à gauche
       ctx.clearRect(0, 0, s.cv.w, s.cv.h);
       var yb = 140;                                               // dessus du banc
-      // banc : dégradé du froid (bleu) au chaud (rouge)
-      var g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#3a6fd8'); g.addColorStop(.5, '#c9a43a'); g.addColorStop(1, '#e0443a');
+      // banc : dégradé du chaud (rouge, à gauche) au froid (bleu, à droite)
+      var g = ctx.createLinearGradient(x0, 0, x1, 0); g.addColorStop(0, '#e0443a'); g.addColorStop(.5, '#c9a43a'); g.addColorStop(1, '#3a6fd8');
       ctx.fillStyle = g; rrect(ctx, x0 - 10, yb, x1 - x0 + 20, 50, 10); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(x0 - 10, yb, x1 - x0 + 20, 8);
       for (var T = 60; T <= 260; T += 20) { ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(X(T), yb + 50); ctx.lineTo(X(T), yb + 60); ctx.stroke(); texte(ctx, String(T), X(T), yb + 76, 'rgba(255,255,255,.85)', 16); }
-      texte(ctx, '°C', x1 + 30, yb + 76, 'rgba(255,255,255,.85)', 16);
+      texte(ctx, '°C', x1 + 34, yb + 76, 'rgba(255,255,255,.85)', 16);
       // traînée de poudre ; elle fond là où la température dépasse la température de fusion
       var P = SUBST[s.i], Tf = P[1], plage = P[2];
-      if (!s.gr) { s.gr = []; for (var n = 0; n < 900; n++) s.gr.push({ x: X(66) + Math.random() * (X(254) - X(66)), h: Math.random(), r: .9 + Math.random() * 1.6, l: .75 + Math.random() * .25 }); }
-      function fondu(x) { var Tx = 50 + (x - x0) / (x1 - x0) * 210; return plage ? clamp((Tx - (Tf - plage)) / plage, 0, 1) : (Tx >= Tf ? 1 : 0); }
+      if (!s.gr) { s.gr = []; for (var n = 0; n < 900; n++) s.gr.push({ x: X(254) + Math.random() * (X(66) - X(254)), h: Math.random(), r: .9 + Math.random() * 1.6, l: .75 + Math.random() * .25 }); }
+      function fondu(x) { var Tx = 50 + (x1 - x) / (x1 - x0) * 210; return plage ? clamp((Tx - (Tf - plage)) / plage, 0, 1) : (Tx >= Tf ? 1 : 0); }
       // film liquide
       ctx.fillStyle = 'rgba(200,232,255,.85)';
-      for (var x = X(66); x <= X(254); x += 2) { var f = fondu(x); if (f > 0) ctx.fillRect(x, yb - 4 * f, 2.2, 4 * f); }
+      for (var x = X(254); x <= X(66); x += 2) { var f = fondu(x); if (f > 0) ctx.fillRect(x, yb - 4 * f, 2.2, 4 * f); }
       // grains de poudre, de moins en moins nombreux là où ça fond
       s.gr.forEach(function (q) {
         var f = fondu(q.x); if (q.h < f) return;
@@ -415,13 +324,13 @@
       });
       // reflets sur le liquide
       ctx.fillStyle = 'rgba(255,255,255,.9)';
-      for (x = X(66); x <= X(254); x += 23) if (fondu(x) > .6) ctx.fillRect(x + 4 * Math.sin(t * 1.3 + x), yb - 3.5, 6, 1.2);
+      for (x = X(254); x <= X(66); x += 23) if (fondu(x) > .6) ctx.fillRect(x + 4 * Math.sin(t * 1.3 + x), yb - 3.5, 6, 1.2);
       // index
       var xi = X(s.idx);
       ctx.strokeStyle = '#ffd23a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(xi, 78); ctx.lineTo(xi, yb + 52); ctx.stroke();
       ctx.fillStyle = '#ffd23a'; ctx.beginPath(); ctx.moveTo(xi, 82); ctx.lineTo(xi - 10, 64); ctx.lineTo(xi + 10, 64); ctx.closePath(); ctx.fill();
       texte(ctx, fr(s.idx, 1) + ' °C', clamp(xi, 70, 730), 44, '#ffd23a', 22, 'center', 800);
-      texte(ctx, 'solide (poudre)', X(66), 112, '#fff', 17, 'left', 600); texte(ctx, 'liquide', X(254), 112, '#cfe6ff', 17, 'right', 600);
+      texte(ctx, 'liquide', X(254), 112, '#cfe6ff', 17, 'left', 600); texte(ctx, 'solide (poudre)', X(66), 112, '#fff', 17, 'right', 600);
       $('.kf-v', el).textContent = fr(s.idx, 1) + ' °C';
       var ecart = Math.abs(s.idx - Tf), msg;
       if (plage) msg = 'La poudre fond progressivement entre ' + (Tf - plage) + ' °C et ' + Tf + ' °C : un <b>intervalle de fusion étalé</b> et plus bas que celui de l’aspirine pure (135 °C) : le produit contient des <b>impuretés</b>.';
@@ -482,6 +391,7 @@
   /* ================================================================= */
   /* Chromatographie sur couche mince                                     */
   /* ================================================================= */
+  var MIX = '#a77ce0';                                          // couleur du mélange M (rouge + bleu)
   var DEP = [['M', [[.28, '#ff6f6f'], [.74, '#5fa8ff']]], ['A', [[.28, '#ff6f6f']]], ['B', [[.52, '#ffd23a']]], ['C', [[.74, '#5fa8ff']]]];
   SonW.def('chromato', {
     build: function (el, I) {
@@ -516,10 +426,12 @@
       DEP.forEach(function (d, i) {
         var x = px + 32 + i * (pw - 64) / 3;
         texte(ctx, d[0], x, base + 22, '#1a2240', 20, 'center', 800);
-        d[1].forEach(function (sp) {
-          var y = Math.max(haut + 8, base - sp[0] * s.f * (base - haut));
-          ctx.fillStyle = sp[1]; ctx.globalAlpha = .9; ctx.beginPath(); ctx.ellipse(x, y, 15, 10, 0, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
-        });
+        var ys = d[1].map(function (sp) { return Math.max(haut + 8, base - sp[0] * s.f * (base - haut)); });
+        d[1].forEach(function (sp, j) { ctx.fillStyle = sp[1]; ctx.beginPath(); ctx.ellipse(x, ys[j], 15, 10, 0, 0, 2 * Math.PI); ctx.fill(); });
+        if (d[1].length === 2 && Math.abs(ys[0] - ys[1]) < 20) {        // zone de superposition : couleur du mélange
+          ctx.save(); ctx.beginPath(); ctx.ellipse(x, ys[0], 15, 10, 0, 0, 2 * Math.PI); ctx.clip();
+          ctx.fillStyle = MIX; ctx.beginPath(); ctx.ellipse(x, ys[1], 15, 10, 0, 0, 2 * Math.PI); ctx.fill(); ctx.restore();
+        }
       });
       fleche(ctx, px + pw + 52, base, px + pw + 6, base, '#cfd6f5', 2); texte(ctx, 'ligne de dépôt', px + pw + 60, base, '#cfd6f5', 18, 'left');
       if (s.f > 0) { fleche(ctx, px + pw + 52, yF, px + pw + 6, yF, '#9cc4ff', 2); texte(ctx, 'front du solvant', px + pw + 60, yF, '#9cc4ff', 18, 'left'); }

@@ -192,7 +192,7 @@ body::before {
 .reveal .w-btn:hover { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 16%, transparent); }
 .reveal .w-btn:active { transform: scale(.94); }
 .reveal .w-btn.on { background: color-mix(in srgb, var(--acc) 30%, transparent); border-color: var(--acc); color: #fff; }
-.reveal .w-btn.go { background: linear-gradient(135deg, var(--acc2), var(--acc)); border-color: transparent; color: #08101f; font-weight: 800; }
+.reveal .w-btn.go { background: linear-gradient(135deg, var(--acc2), var(--acc)) border-box; border-color: transparent; color: #08101f; font-weight: 800; }
 .reveal .w-btn.big { font-size: 1.5em; padding: .35em 1.4em; }
 .reveal .w-note { font-size: .6em; color: var(--mut); min-height: 1.4em; }
 .reveal .w-res { font-size: .68em; line-height: 1.4; min-height: 1.4em; }
@@ -472,3 +472,9 @@ body::after {
 .reveal .rho .mw-msg { font-size: .6em; }
 .reveal .qcm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .reveal .qcm-t { min-width: 0; overflow-wrap: break-word; }
+
+/* QCM : jamais de mot coupé ; la coche se place dans le coin, sans réduire la place du texte */
+.reveal .qcm-t, .reveal .qcm[data-count="3"] .qcm-t { overflow-wrap: normal; word-break: normal; hyphens: manual; }
+.reveal .qcm.revealed .qcm-opt.ok .qcm-t { padding-right: 0; }
+.reveal .qcm.revealed .qcm-opt.ok::after { top: .05em; bottom: auto; right: .3em; font-size: 1.2em; }
+.reveal .qcm[data-count="3"] .qcm-opt { font-size: .82em; padding: .4em .5em; }

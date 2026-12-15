@@ -66,7 +66,7 @@
   // insécable : plus de mot, d'unité ou de signe isolé sur la dernière ligne (« … 20 000 / Hz. »).
   function typographie() {
     var BLOCS = '.reveal .slides p, .reveal .slides li, .reveal .slides h1, .reveal .slides h2, .reveal .slides h3, ' +
-                '.reveal .slides .qcm-q, .reveal .slides .qcm-expl, .reveal .slides .qcm-t, .reveal .slides .w-note';
+                '.reveal .slides .qcm-q, .reveal .slides .qcm-expl, .reveal .slides .w-note';   // pas les propositions des QCM : cartes étroites, un espace insécable y ferait déborder les mots
     $$(BLOCS).forEach(function (b) {
       var fins = [], cur = null;
       (function marche(n) {

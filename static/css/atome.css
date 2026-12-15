@@ -193,7 +193,7 @@ body::before {
 .reveal .w-btn:hover { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 16%, transparent); }
 .reveal .w-btn:active { transform: scale(.94); }
 .reveal .w-btn.on { background: color-mix(in srgb, var(--acc) 30%, transparent); border-color: var(--acc); color: #fff; }
-.reveal .w-btn.go { background: linear-gradient(135deg, var(--acc2), var(--acc)); border-color: transparent; color: #08101f; font-weight: 800; }
+.reveal .w-btn.go { background: linear-gradient(135deg, var(--acc2), var(--acc)) border-box; border-color: transparent; color: #08101f; font-weight: 800; }
 .reveal .w-btn.big { font-size: 1.5em; padding: .35em 1.4em; }
 .reveal .w-note { font-size: .6em; color: var(--mut); min-height: 1.4em; }
 .reveal .w-res { font-size: .68em; line-height: 1.4; min-height: 1.4em; }

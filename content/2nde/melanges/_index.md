@@ -12,7 +12,7 @@ highlight_theme = "atom-one-dark-reasonable"
   Style    : static/css/melanges.css (feuille propre : fond de gouttelettes, ambiance par partie, cartes, votes, widgets)
   Scripts  : static/js/son/core.js (votes aux doigts, boîte à outils, ambiance par partie)
              static/js/melanges/widgets.js (widgets) ; chargés par le shortcode melanges-scripts
-  Widgets  : <div class="sw" data-w="heromel|echelle|lait|phases|air|fusion|kofler|rho|chromato"></div>
+  Widgets  : <div class="sw" data-w="heromel|echelle|lait|air|fusion|kofler|rho|chromato"></div>
              echelle, lait et air avancent avec les fragments .cpt de la diapo
   Votes    : shortcode qcm (touches 1-4 ou clic = un vote ; → = correction)
   Réponses : <span class="arr">→</span> puis <span class="fragment corr">…</span> (toujours en vert)
@@ -140,16 +140,6 @@ Plus tard dans l'année, on apprendra à dénombrer cette multitude.
 
 ---
 
-<h3>Une ou plusieurs phases ?</h3>
-
-<div class="sw" data-w="phases"></div>
-
-{{% note %}}
-Choisir un mélange puis « Agiter » : l'huile remonte et forme une couche (deux phases), le sable tombe au fond (deux phases), le sel se dissout et le sirop se répartit partout (une seule phase).
-{{% /note %}}
-
----
-
 {{< qcm
     q=`Le lait est-il un mélange homogène&nbsp;?`
     a1=`Oui`
@@ -177,6 +167,14 @@ Choisir un mélange puis « Agiter » : l'huile remonte et forme une couche (deu
 Le lait est une émulsion naturelle (dispersion d'un liquide dans un autre avec lequel il ne se mélange pas, ici matière grasse et eau).
 Que se passe-t-il quand on fait une vinaigrette ? Comment la stabiliser (moutarde ou jaune d'oeuf -> mayonnaise).
 {{% /note %}}
+
+---
+
+<div class="carte piege">
+<span class="ct">Attention</span>
+<p>Au microscope, les dimensions observées (supérieures au micromètre environ) sont largement supérieures aux dimensions des entités : pour la physique, on est donc encore à l'<b>échelle macroscopique</b>&nbsp;!</p>
+<p class="fragment fade-up">Le terme « microscopique » n'est donc pas vraiment adapté : on devrait plutôt dire <span class="imp">nanoscopique</span> (les dimensions des entités sont de l'ordre du nanomètre).</p>
+</div>
 
 ---
 
