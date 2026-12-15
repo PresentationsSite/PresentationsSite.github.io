@@ -252,7 +252,7 @@
         '<label><span class="le">e⁻</span><span class="nb-pm">' + btn('−', '', 'data-de="-1"') + '<b class="v ve"></b>' + btn('+', '', 'data-de="1"') + '</span></label>' +
         '</div></div>' +
         '<div class="w-row nb-pre">' + NB_PRE.map(function (p, i) { return btn(p[0], '', 'data-p="' + i + '"'); }).join('') + '</div></div>';
-      s.cv = canvas($('.nb-cv', el), 400, 380);
+      s.cv = canvas($('.nb-cv', el), 400, 340);
       var rz = $('.nb-z', el), rn = $('.nb-n', el);
       function maj(nouveauZ) {
         if (nouveauZ) { s.N = EL[s.Z][2] - s.Z; s.e = s.Z; }
@@ -293,7 +293,7 @@
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 185, 0, 2 * Math.PI); ctx.fill();
       var rn = Math.max(2.4, Math.min(15, 58 / s.nuc.rayon));        // le noyau tient dans ~60 px de rayon
       dessinNoyau(ctx, cx, cy, s.nuc, rn, t);
-      electrons(ctx, cx, cy, 178, s.els, s.e, dt);
+      electrons(ctx, cx, cy, 165, s.els, s.e, dt);
     }
   });
 })();
