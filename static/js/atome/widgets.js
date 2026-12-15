@@ -112,15 +112,25 @@
   /* Électrons ponctuels (constructeur d'atome / d'ion) : petits, mouvement erratique (marche au hasard),
      tenus dans une couronne assez loin du noyau. */
   function electrons(ctx, cx, cy, Rc, st, ne, dt) {
-    while (st.length < ne) { var a0 = 6.28 * Math.random(), r0 = Rc * (0.6 + 0.35 * Math.random()); st.push({ x: r0 * Math.cos(a0), y: r0 * Math.sin(a0), vx: 0, vy: 0 }); }
+    while (st.length < ne) {
+      var a0 = 6.28 * Math.random(), r0 = Rc * (0.5 + 0.45 * Math.random()), b0 = 6.28 * Math.random(), v0 = 300 + 200 * Math.random();
+      st.push({ x: r0 * Math.cos(a0), y: r0 * Math.sin(a0), vx: v0 * Math.cos(b0), vy: v0 * Math.sin(b0), tr: [] });
+    }
     st.length = ne;
+    var Rmin = 0.42 * Rc;
     st.forEach(function (e) {
-      e.vx += (Math.random() - .5) * 2600 * dt; e.vy += (Math.random() - .5) * 2600 * dt;          // chocs aléatoires
-      var r = Math.hypot(e.x, e.y) || 1, ux = e.x / r, uy = e.y / r, f = 0;
-      if (r < 0.55 * Rc) f = (0.55 * Rc - r) * 40; else if (r > 0.98 * Rc) f = -(r - 0.98 * Rc) * 40;  // couronne
-      e.vx += ux * f * dt; e.vy += uy * f * dt;
-      e.vx *= 0.92; e.vy *= 0.92; e.x += e.vx * dt; e.y += e.vy * dt;
+      // virevoltes : changements brusques de direction, au hasard, et petites secousses permanentes
+      if (Math.random() < dt * 6) { var b = 6.28 * Math.random(), v = 280 + 260 * Math.random(); e.vx = v * Math.cos(b); e.vy = v * Math.sin(b); }
+      e.vx += (Math.random() - .5) * 5200 * dt; e.vy += (Math.random() - .5) * 5200 * dt;
+      var sp = Math.hypot(e.vx, e.vy); if (sp > 620) { e.vx *= 620 / sp; e.vy *= 620 / sp; }
+      e.x += e.vx * dt; e.y += e.vy * dt;
+      var r = Math.hypot(e.x, e.y) || 1, ux = e.x / r, uy = e.y / r, vr = e.vx * ux + e.vy * uy;
+      if (r > Rc && vr > 0) { e.vx -= 2 * vr * ux; e.vy -= 2 * vr * uy; e.x = ux * Rc; e.y = uy * Rc; }            // rebond au bord du nuage
+      if (r < Rmin && vr < 0) { e.vx -= 2 * vr * ux; e.vy -= 2 * vr * uy; e.x = ux * Rmin; e.y = uy * Rmin; }      // et loin du noyau
       var x = cx + e.x, y = cy + e.y;
+      e.tr.push([x, y]); if (e.tr.length > 7) e.tr.shift();
+      ctx.strokeStyle = 'rgba(95,208,255,.35)'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      ctx.beginPath(); e.tr.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.stroke();
       ctx.fillStyle = 'rgba(95,208,255,.28)'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 2 * Math.PI); ctx.fill();
       ctx.fillStyle = '#e8fbff'; ctx.beginPath(); ctx.arc(x, y, 2, 0, 2 * Math.PI); ctx.fill();
     });

@@ -305,7 +305,7 @@ Passage par le complexe en plus
 
 ---
 
-{{< slide background-image="/cyclecuivre.png" background-size="contain" background-color="#414a66" background-transition="concave" >}}
+<img class="halo-img" src="/cyclecuivre.png" alt="Cycle du cuivre : Cu, Cu²⁺, Cu(OH)₂, CuO, Cu(NH₃)₄²⁺">
 
 ---
 
@@ -373,11 +373,20 @@ Tous les éléments connus sont répertoriés<br>dans le <span class="imp">table
 
 ---
 
-{{< slide background-image="/ecrconvnu.png" background-size="contain" background-transition="none" >}}
+<h3>L'écriture conventionnelle d'un noyau</h3>
 
----
-
-{{< slide background-image="/ecrconv.png" background-size="contain" background-transition="none" >}}
+<div class="azx-sc">
+<svg class="azx-fl" viewBox="0 0 820 420" aria-hidden="true">
+<defs><marker id="pointe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+<path class="fragment" data-fragment-index="1" d="M262 88 C 310 88, 330 110, 352 132" style="color:#ffb84a"/>
+<path class="fragment" data-fragment-index="2" d="M262 316 C 310 316, 330 300, 352 282" style="color:#ff7b85"/>
+<path class="fragment" data-fragment-index="3" d="M590 262 C 545 262, 520 240, 492 220" style="color:#ffffff"/>
+</svg>
+<div class="azx-carte"><span class="a">A</span><span class="z">Z</span><span class="x">X</span></div>
+<div class="azx-lab l1 fragment" data-fragment-index="1"><b class="cnoy">nombre de masse</b><br>= nombre de <span class="cnoy">nucléons</span></div>
+<div class="azx-lab l2 fragment" data-fragment-index="2"><b class="cp">numéro atomique</b><br>= nombre de <span class="cp">protons</span></div>
+<div class="azx-lab l3 fragment" data-fragment-index="3"><b>symbole chimique</b><br><span class="mut">(une majuscule, parfois suivie d'une minuscule)</span></div>
+</div>
 
 ---
 
