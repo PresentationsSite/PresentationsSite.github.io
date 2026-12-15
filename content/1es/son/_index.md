@@ -227,7 +227,8 @@ Histoire à raconter sur la vidéo :
 ---
 
 <h3>Des ondes stationnaires<br>dans l’instrument</h3>
-<iframe width="800" height="600" data-src="https://www.edumedia.com/media/frame/fr/369/?auth=38d173deaf17cc0296268cc434cb75d4/27824" frameborder="0" style="border-radius:10px;"></iframe>
+
+<iframe width="625px" height="500px" data-src="https://www.edumedia.com/media/frame/fr/369/?auth=38d173deaf17cc0296268cc434cb75d4/27824" frameborder="0" style="border-radius:10px;"></iframe>
 
 ---
 
