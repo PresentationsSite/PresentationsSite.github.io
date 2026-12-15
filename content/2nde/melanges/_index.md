@@ -1,61 +1,49 @@
 +++
 title = "Mélanges"
 outputs = ["Reveal"]
+deck_css = "css/melanges.css"
 [reveal_hugo]
 theme = "black"
-custom_css = "css/noir-moderne.css"
 highlight_theme = "atom-one-dark-reasonable"
-
 +++
 
+<!--
+  Présentation « Corps purs et mélanges » (2nde), modernisée sur le modèle de « Son », « Maths », « Atome » et « Électricité ».
+  Style    : static/css/melanges.css (feuille propre : fond de gouttelettes, ambiance par partie, cartes, votes, widgets)
+  Scripts  : static/js/son/core.js (votes aux doigts, boîte à outils, ambiance par partie)
+             static/js/melanges/widgets.js (widgets) ; chargés par le shortcode melanges-scripts
+  Widgets  : <div class="sw" data-w="heromel|echelle|lait|phases|air|fusion|kofler|rho|chromato"></div>
+             echelle, lait et air avancent avec les fragments .cpt de la diapo
+  Votes    : shortcode qcm (touches 1-4 ou clic = un vote ; → = correction)
+  Réponses : <span class="arr">→</span> puis <span class="fragment corr">…</span> (toujours en vert)
+-->
 
-<style>
-img {border: none !important}
+<div class="hero">
+<div class="sw" data-w="heromel"></div>
+<h1>Corps purs et mélanges</h1>
+<p class="sub">Une ou plusieurs espèces chimiques ?</p>
+<p class="topics">échelles de description · homogène, hétérogène · identification · changement d'état · masse volumique · chromatographie</p>
+<p class="hint">→ parties &nbsp;&nbsp;·&nbsp;&nbsp; ↓ sous-parties</p>
+</div>
 
-.imp {font-weight:bold;color:#00A2FF;}
-
-span {font-weight:normal;color:white;}
-
-ul {
-color:#929292;
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-}
-</style>
-
-
+---
 
 {{% section %}}
 
-## Les différentes échelles<br>de description<br> de la matière
-
-
-
----
-
-
-
-{{< slide  background-image="/verredeaumacro.png" background-size="50%" background-transition="concave">}}
-
-<span class="imp">Échelle macroscopique</span>
-<br><br><br><br><br><br><br><br><br><br><br><br>
-
-
+<div class="part-title">
+<i data-part="echelles" hidden></i>
+<span class="num">01</span>
+<h2>Les échelles de description<br>de la matière</h2>
+<p>Ce que l'on voit, et ce qu'il y a dedans</p>
+</div>
 
 ---
 
-{{< slide  background-image="/verredeaumicro.png" background-size="50%" background-transition="concave">}}
+<h3>Deux échelles pour un verre d'eau</h3>
 
-<span class="imp">Échelle microscopique</span>
-<br><br><br><br><br><br><br><br><br><br><br><br>
+<p><span class="imp">Échelle macroscopique</span> <span class="fragment cpt">&nbsp;·&nbsp; <span class="imp" style="color:#b69cff">échelle microscopique</span></span></p>
+
+<div class="sw" data-w="echelle"></div>
 
 {{% note %}}
 Est-ce qu'une loupe est suffisante ? Que faut-il ?
@@ -63,7 +51,7 @@ Est-ce qu'une loupe est suffisante ? Que faut-il ?
 
 ---
 
-{{< slide  background-image="/mgmacromicro.png" background-size="contain" background-transition="concave">}}
+<img class="photo" src="/mgmacromicro.png" alt="Bobines de magnésium (espèce chimique) et image au microscope électronique de ses atomes (entités chimiques), échelle 5 nm">
 
 {{% note %}}
 Le mot micro n'est pas vraiment adapté à la physique (plus à la biologie), mais on le garde quand même. On devrait plutôt dire l'échelle nano...
@@ -71,7 +59,7 @@ Le mot micro n'est pas vraiment adapté à la physique (plus à la biologie), ma
 
 ---
 
-{{< slide  background-image="/tem.png" background-size="contain" background-transition="concave">}}
+<img class="photo" src="/tem.png" alt="Microscopes électroniques en transmission">
 
 {{% note %}}
 L'image des atomes de magnésium a été prise par ce genre de bêtes là : un microscope électronique en transmission. Prix : plusieurs millions d'euros.
@@ -79,21 +67,23 @@ L'image des atomes de magnésium a été prise par ce genre de bêtes là : un m
 
 ---
 
+<div class="glass">
+<p>À l'échelle microscopique,<br>on parle d'<span class="imp">entités chimiques</span>.</p>
+</div>
 
-À l'échelle microscopique,<br>on parle d'<span class="imp">entités chimiques</span>.
+<p class="fragment fade-up"><span class="ask">Exemples d'entités chimiques ?</span></p>
 
-<p class="fragment fade-up">Exemple d'entités chimiques ?</p>
-<ul class="imp">
-  <li class="fragment fade-up">les atomes</li>
-  <li class="fragment fade-up">les molécules <span class="fragment" >(assemblage d'atomes)</span></li>
-  <li class="fragment fade-up">les ions <span class="fragment">(entités électriquement chargées)</span></li>
+<ul>
+<li class="fragment fade-up">les <b>atomes</b></li>
+<li class="fragment fade-up">les <b>molécules</b> <span class="arr">→</span> <span class="fragment corr">assemblages d'atomes</span></li>
+<li class="fragment fade-up">les <b>ions</b> <span class="arr">→</span> <span class="fragment corr">entités électriquement chargées</span></li>
 </ul>
-
-
 
 ---
 
-À l'échelle macro, on parle d'<span class="imp">espèce chimique</span> pour désigner une grande collection d'entités identiques.
+<div class="glass">
+<p>À l'échelle macroscopique, on parle d'<span class="imp">espèce chimique</span> pour désigner une grande collection d'entités identiques.</p>
+</div>
 
 <p class="fragment fade-up">Exemple : l'espèce chimique eau est constituée<br>d'une multitude de molécules d'eau.</p>
 
@@ -103,19 +93,13 @@ Plus tard dans l'année, on apprendra à dénombrer cette multitude.
 
 ---
 
-L'échelle macroscopique sert à la description globale<br>d'un échantillon de matière.
+<div class="carte savoir">
+<span class="ct">Échelle macroscopique</span>
+<p>Elle sert à la description globale d'un échantillon de matière.</p>
+<p class="fragment fade-up">Certaines grandeurs (une grandeur est quelque chose de mesurable) ne peuvent être définies qu'à cette échelle.</p>
+</div>
 
----
-
-Certaines grandeurs (une grandeur est quelque chose de mesurable) ne peuvent être définies<br>qu'à cette échelle macroscopique.
-
-<p class="fragment fade-up">Exemples :</p>
-<ul>
-  <li class="fragment fade-up">la pression</li>
-  <li class="fragment fade-up">la température</li>
-  <li class="fragment fade-up">la masse volumique</li>
-</ul>
-
+<p class="fragment fade-up"><span class="ask">Exemples ?</span><br><span class="arr">→</span> <span class="fragment corr">la pression, la température, la masse volumique</span></p>
 
 {{% /section %}}
 
@@ -123,48 +107,71 @@ Certaines grandeurs (une grandeur est quelque chose de mesurable) ne peuvent êt
 
 {{% section %}}
 
-## Corps purs et mélanges
+<div class="part-title">
+<i data-part="melanges" hidden></i>
+<span class="num">02</span>
+<h2>Corps purs et mélanges</h2>
+<p>Une ou plusieurs espèces, une ou plusieurs phases</p>
+</div>
 
 ---
 
-
-
-Un <span class="imp">mélange</span> est un échantillon de matière<br>constitué de <span style="font-weight:bold">plusieurs espèces chimiques</span>,<br>par opposition à un <span class="imp">corps pur</span><br>constitué d’<span style="font-weight:bold">une seule espèce chimique</span>.
-
----
-
-Un mélange est dit <span style="font-weight:bold;color:#FFE46D">homogène</span><br>s’il ne présente qu’<span style="font-weight:bold;color:#FFE46D">une seule phase</span><br>(pas de frontières).
-
-<p class="fragment fade-up">
-Exemples ?
-</p>
+<div class="carte savoir">
+<span class="ct">Définitions</span>
+<p>Un <span class="imp">mélange</span> est un échantillon de matière constitué de <b>plusieurs espèces chimiques</b>,</p>
+<p>par opposition à un <span class="imp">corps pur</span>, constitué d'<b>une seule espèce chimique</b>.</p>
+</div>
 
 ---
 
-Un mélange est dit <span class="imp">hétérogène</span><br>s’il présente <span class="imp">plusieurs phases</span><br>(présence de frontières). 
+<div class="rcard g">
+<p>Un mélange est dit <span class="imp">homogène</span><br>s'il ne présente qu'<b>une seule phase</b><br>(pas de frontière).</p>
+</div>
 
-<p class="fragment fade-up">
-Exemples ?
-</p>
-
----
-
-Le lait est-il un mélange homogène ?
-
-<ol class="vote">
-<li class="fragment">Oui</li>
-<li class="fragment">Non</li>
-<li class="fragment juste">Ça dépend de l'échelle d'observation</li>
-</ol>
-<div class="fragment revele"></div>
+<p class="fragment fade-up"><span class="ask">Exemples ?</span><br><span class="arr">→</span> <span class="fragment corr">eau salée, eau sucrée, sirop dilué, air…</span></p>
 
 ---
 
-La frontière entre mélange hétérogène ou homogène peut dépendre de l'échelle de description.
+<div class="rcard r">
+<p>Un mélange est dit <span class="imp">hétérogène</span><br>s'il présente <b>plusieurs phases</b><br>(présence de frontières).</p>
+</div>
+
+<p class="fragment fade-up"><span class="ask">Exemples ?</span><br><span class="arr">→</span> <span class="fragment corr">eau et huile, eau boueuse, jus d'orange avec pulpe…</span></p>
 
 ---
 
-{{< slide  background-image="/laitmicrosc.png" background-size="contain" background-transition="concave">}}
+<h3>Une ou plusieurs phases ?</h3>
+
+<div class="sw" data-w="phases"></div>
+
+{{% note %}}
+Choisir un mélange puis « Agiter » : l'huile remonte et forme une couche (deux phases), le sable tombe au fond (deux phases), le sel se dissout et le sirop se répartit partout (une seule phase).
+{{% /note %}}
+
+---
+
+{{< qcm
+    q=`Le lait est-il un mélange homogène&nbsp;?`
+    a1=`Oui`
+    a2=`Non`
+    a3=`Ça dépend de l'échelle d'observation`
+    bonne="3"
+    expl=`À l'œil nu, une seule phase ; au microscope, des gouttelettes de matière grasse dispersées dans l'eau.` >}}
+
+---
+
+<div class="carte methode">
+<span class="ct">Attention</span>
+<p>La frontière entre mélange homogène et mélange hétérogène peut dépendre de l'<b>échelle de description</b>.</p>
+</div>
+
+---
+
+<h3>Le lait, à l'œil et au microscope</h3>
+
+<p><span class="imp">À l'œil nu</span> <span class="fragment cpt">&nbsp;·&nbsp; <span class="imp" style="color:#ffc84a">au microscope</span></span></p>
+
+<div class="sw" data-w="lait"></div>
 
 {{% note %}}
 Le lait est une émulsion naturelle (dispersion d'un liquide dans un autre avec lequel il ne se mélange pas, ici matière grasse et eau).
@@ -176,21 +183,22 @@ Que se passe-t-il quand on fait une vinaigrette ? Comment la stabiliser (moutard
 {{< youtube-slide id="NoMeoMygVy0" ratio="4x3" >}}
 
 {{% note %}}
-La majorité du lait entier vendu en France a été "homogénéisé" procédé consistant à le faire passer à travers des buses à haute pression (de l'ordre de la centaine de bars). Le lait n'est alors toujours pas à proprement parler homogène mais la taille des globules de graisse a diminué (divisé par 3 environ) rendant l'émulsion plus stable (il n'y a pas de couche de graisse se formant en surface). 
+La majorité du lait entier vendu en France a été "homogénéisé" procédé consistant à le faire passer à travers des buses à haute pression (de l'ordre de la centaine de bars). Le lait n'est alors toujours pas à proprement parler homogène mais la taille des globules de graisse a diminué (divisé par 3 environ) rendant l'émulsion plus stable (il n'y a pas de couche de graisse se formant en surface).
 {{% /note %}}
 
 ---
 
-{{< slide  background-image="/vinaigrette.png" background-size="50%" background-transition="concave">}}
+<p><span class="ask">Une vinaigrette : homogène ou hétérogène ?</span></p>
+
+<img class="photo moy" src="/vinaigrette.png" alt="Vinaigrette dans une cuillère en bois au-dessus d'une salade">
 
 {{% note %}}
-Qu'est-ce que c'est ? 
+Qu'est-ce que c'est ?
 Homogène ou hétérogène ?
 Pourquoi on doit agiter vigoureusement ? Plus les gouttelettes sont fines et donc la dispersion grande, plus l'huile est longue à remonter à la surface.
 Est-ce que c'est stable ? Pourquoi l'huile remonte ?
 Comment stabiliser une vinaigrette ?
 {{% /note %}}
-
 
 ---
 
@@ -203,30 +211,23 @@ Comme le lait, ça dépend de l'échelle.
 
 ---
 
-L'air est-il un corps pur ?
-
-<br>
-<br>
-
-<p class="fragment fade-up">S'agit-il d'un mélange homogène ou hétérogène ?</p>
-
-<ol class="vote">
-<li class="fragment">un corps pur</li>
-<li class="fragment juste">un mélange homogène</li>
-<li class="fragment">un mélange hétérogène</li>
-</ol>
-<div class="fragment revele"></div>
-
-
-<br>
-<br>
+{{< qcm
+    q=`L'air est&nbsp;:`
+    a1=`un corps pur`
+    a2=`un mélange homogène`
+    a3=`un mélange hétérogène`
+    bonne="2"
+    expl=`L'air contient plusieurs espèces chimiques (diazote, dioxygène…) et ne présente qu'une seule phase : c'est un mélange homogène.` >}}
 
 ---
 
-Quelle est la composition volumique<br>approximative de l'air ?
+<h3>Composition de l'air</h3>
 
-<p class="fragment fade-up"><img src="/compositionair.png">
-</p>
+<p><span class="ask">Quelle est la composition volumique approximative de l'air ?</span></p>
+
+<p class="fragment cpt" style="display:none"></p>
+
+<div class="sw" data-w="air"></div>
 
 {{% /section %}}
 
@@ -234,32 +235,38 @@ Quelle est la composition volumique<br>approximative de l'air ?
 
 {{% section %}}
 
-
-## Identification<br>d'espèces chimiques
+<div class="part-title">
+<i data-part="identif" hidden></i>
+<span class="num">03</span>
+<h2>Identifier<br>des espèces chimiques</h2>
+<p>Mesures physiques et tests chimiques</p>
+</div>
 
 ---
 
-Pour identifier des espèces chimiques dans un échantillon de matière, on peut procéder à des <span class="imp">mesures physiques</span> ou à des <span class="imp">tests chimiques</span>.
+<div class="glass">
+<p>Pour identifier des espèces chimiques dans un échantillon de matière, on peut procéder à des <span class="imp">mesures physiques</span> ou à des <span class="imp">tests chimiques</span>.</p>
+</div>
 
 ---
 
-Les tests chimiques à connaître :
+<h3>Les tests chimiques à connaître</h3>
+
 <ul>
-<li class="fragment fade-up"> <a href="../testschimiques/#/1">test de présence d'eau ($\ce{H2O}$)</a></li>
-<li class="fragment fade-up"> <a href="../testschimiques/#/2">test de présence de dihydrogène ($\ce{H2}$)</a></li>
-<li class="fragment fade-up"> <a href="../testschimiques/#/3">test de présence de dioxygène ($\ce{O2}$)</a></li>
-<li class="fragment fade-up"> <a href="../testschimiques/#/4">test de présence de dioxyde de carbone ($\ce{CO2}$)</a></li>
+<li class="fragment fade-up"><a href="../testschimiques/#/1">test de présence d'eau ($\ce{H2O}$)</a></li>
+<li class="fragment fade-up"><a href="../testschimiques/#/2">test de présence de dihydrogène ($\ce{H2}$)</a></li>
+<li class="fragment fade-up"><a href="../testschimiques/#/3">test de présence de dioxygène ($\ce{O2}$)</a></li>
+<li class="fragment fade-up"><a href="../testschimiques/#/4">test de présence de dioxyde de carbone ($\ce{CO2}$)</a></li>
 </ul>
 
 ---
 
-Deux mesures physiques permettant<br>d'identifier une espèce chimique :
+<h3>Deux mesures physiques<br>pour identifier une espèce chimique</h3>
 
 <ul>
-<li class="fragment fade-up"> mesure de la <span class="imp">température<br>de changement d'état</span></li>
-<li class="fragment fade-up"> la mesure de la <span class="imp">masse volumique</span></li>
+<li class="fragment fade-up">la mesure d'une <span class="imp">température de changement d'état</span></li>
+<li class="fragment fade-up">la mesure de la <span class="imp">masse volumique</span></li>
 </ul>
-
 
 {{% /section %}}
 
@@ -267,75 +274,92 @@ Deux mesures physiques permettant<br>d'identifier une espèce chimique :
 
 {{% section %}}
 
-
-### Caractériser une espèce chimique par la mesure d'une température de changement d'état
+<div class="part-title">
+<i data-part="fusion" hidden></i>
+<span class="num">04</span>
+<h2>Température<br>de changement d'état</h2>
+<p>Caractériser une espèce chimique… et sa pureté</p>
+</div>
 
 ---
 
-Les températures de changement d'état comme la <span class="imp">température de fusion</span> et la <span class="imp">température d'ébullition</span> peuvent aider à identifier un corps pur<br>en comparant aux températures<br>répertoriées dans les tables.
+<div class="glass">
+<p>Les températures de changement d'état, comme la <span class="imp">température de fusion</span> et la <span class="imp">température d'ébullition</span>, peuvent aider à identifier un corps pur en comparant aux températures répertoriées dans les <b>tables</b>.</p>
+</div>
 
 ---
 
-Exemples avec quelques températures de fusion :
+<h3>Quelques températures de fusion</h3>
 
 <ul>
-<li class="fragment fade-up"> eau : <span class="fragment">0°C</span></li>
-<li class="fragment fade-up"> cyclohexane : 6°C</li>
-<li class="fragment fade-up"> fer : 1535°C</li>
-<li class="fragment fade-up"> ammoniac : -77°C</li>
-<li class="fragment fade-up"> aspirine : 135°C</li>
+<li class="fragment fade-up">eau <span class="arr">→</span> <span class="fragment corr">0 °C</span></li>
+<li class="fragment fade-up">cyclohexane <span class="arr">→</span> <span class="fragment corr">6 °C</span></li>
+<li class="fragment fade-up">fer <span class="arr">→</span> <span class="fragment corr">1 535 °C</span></li>
+<li class="fragment fade-up">ammoniac <span class="arr">→</span> <span class="fragment corr">−77 °C</span></li>
+<li class="fragment fade-up">aspirine <span class="arr">→</span> <span class="fragment corr">135 °C</span></li>
 </ul>
 
 ---
 
-La mesure de la température de changement d'état permet aussi de distinguer<br>un corps pur d'un mélange&nbsp;!
+<div class="rcard b">
+<p>La mesure de la température de changement d'état permet aussi de distinguer<br>un <b>corps pur</b> d'un <b>mélange</b>&nbsp;!</p>
+</div>
 
 ---
 
-{{< slide  background-image="/fusionmelange.png" background-size="contain" background-transition="concave">}}
+<h3>Chauffer un solide jusqu'à sa fusion</h3>
+
+<div class="sw" data-w="fusion"></div>
 
 ---
 
-Que remarquez-vous ?
+<p><span class="ask">Que peut-on remarquer ?</span></p>
 
 <ul>
-<li class="fragment fade-up"> la température de changement d'état d'un corps pur est fixe alors que celle d'un mélange est étalée</li>
-<li class="fragment fade-up"> la température de fusion est inférieure<br>pour le mélange</li>
+<li class="fragment fade-up">corps pur <span class="arr">→</span> <span class="fragment corr">température de changement d'état fixe (palier)</span></li>
+<li class="fragment fade-up">mélange <span class="arr">→</span> <span class="fragment corr">changement d'état étalé sur une plage de températures</span></li>
+<li class="fragment fade-up">fusion du mélange <span class="arr">→</span> <span class="fragment corr">elle commence plus bas que pour le corps pur</span></li>
 </ul>
 
 ---
 
-Pour les températures d'ébullition,<br>il faut faire attention à deux choses :
-
-<ul>
-<li class="fragment fade-up">Elles dépendent plus de la pression que les températures de fusion (l'eau bout à 85°C en haut du mont Blanc et à plus de 360°C à 2000m de profondeur dans l'océan).
-</li>
-</ul>
-
----
-
-<ul>
-<li>
-La température d'ébullition d'un mélange n'est pas systématiquement plus faible que celle d'un corps pur (un mélange d'eau et d'éthanol a une température d'ébullition plus faible que celle de l'eau pure mais pour de l'eau salée c'est le contraire).
-</li>
-</ul>
+<div class="carte piege">
+<span class="ct">Ébullition : deux précautions</span>
+<p class="fragment fade-up">Les températures d'ébullition dépendent bien plus de la <b>pression</b> que les températures de fusion : l'eau bout à 85 °C en haut du mont Blanc, et à plus de 360 °C à 2 000 m de profondeur dans l'océan.</p>
+<p class="fragment fade-up">La température d'ébullition d'un mélange n'est pas toujours plus faible que celle d'un corps pur : plus faible pour un mélange d'eau et d'éthanol, mais plus <b>forte</b> pour de l'eau salée.</p>
+</div>
 
 ---
 
-En laboratoire, on peut utiliser le banc Kofler pour tenter d'identifier un solide et s'assurer de sa pureté.
+<div class="glass">
+<p>En laboratoire, on peut utiliser le <span class="imp">banc Kofler</span> pour tenter d'identifier un solide et s'assurer de sa pureté.</p>
+</div>
 
 ---
 
 {{< youtube-slide id="GC3a6cMenUU" ratio="16x9" start="5">}}
 
+---
+
+<p class="alerte"><i class="fas fa-exclamation-triangle"></i> Pourquoi ne met-il pas de gants ? <i class="fas fa-exclamation-triangle"></i></p>
 
 ---
 
-<i class="fas fa-exclamation-triangle" style="color:#E22146"></i> Pourquoi ne met-il pas de gants ? <i class="fas fa-exclamation-triangle" style="color:#E22146"></i>
+<h3>Le banc Kofler</h3>
+
+<div class="sw" data-w="kofler"></div>
+
+{{% note %}}
+Le banc est chauffé d'un côté seulement : sa température varie d'environ 50 °C à 260 °C. On dépose une traînée de poudre, elle fond là où le banc est plus chaud que sa température de fusion. On amène l'index sur le front de fusion et on lit la température. Comparer l'aspirine pure et l'aspirine impure.
+{{% /note %}}
 
 ---
 
-Un corps pur possède un point de fusion précis (moins de 1°C d'écart), alors qu'un produit comportant des impuretés aura un intervalle de fusion plus étalé,<br>et une température différente (inférieure)<br>de celle du corps pur. 
+<div class="carte savoir">
+<span class="ct">Pureté</span>
+<p>Un corps pur possède un <b>point de fusion précis</b> (moins de 1 °C d'écart).</p>
+<p class="fragment fade-up">Un produit comportant des impuretés a un <b>intervalle de fusion plus étalé</b>, à une température différente (inférieure) de celle du corps pur.</p>
+</div>
 
 {{% /section %}}
 
@@ -343,75 +367,71 @@ Un corps pur possède un point de fusion précis (moins de 1°C d'écart), alors
 
 {{% section %}}
 
-### Caractériser une espèce chimique<br>par la mesure de sa<br>masse volumique
-
----
-
-La <span class="imp">masse volumique</span> $\rho$ d'un échantillon de matière est sa masse par unité de volume (on l'obtient en divisant sa masse par son volume).
-
-<br>
-
-
-<div class="fragment fade-up" style="margin:auto; background-color:#FF644E; padding:20px 60px; width:fit-content; color:white; border-radius:10px; font-size:1.2em;">
-$$\rho = \frac{m}{V}$$
+<div class="part-title">
+<i data-part="rho" hidden></i>
+<span class="num">05</span>
+<h2>Masse volumique</h2>
+<p>Caractériser une espèce chimique par sa masse volumique</p>
 </div>
 
-<br>
+---
 
-<p class="fragment fade-up">Unité : $\pu{kg/m3}$</p>
+<div class="glass">
+<p>La <span class="imp">masse volumique</span> $\rho$ d'un échantillon de matière est sa masse par unité de volume : on l'obtient en divisant sa masse par son volume.</p>
+</div>
+
+<div class="fragment fade-up"><span class="formule">$\rho = \dfrac{m}{V}$</span></div>
+
+<p class="fragment fade-up">Unité SI : $\pu{kg/m3}$</p>
 
 ---
 
-Conversions :
+<h3>Conversions</h3>
 
-<br>
-
-
-<div style="margin:auto; background-color:#3E74D1;padding:30px 20px 40px 0px ;width:fit-content; color:white; border-radius:10px; ">
-<ul style="color:white">
-<li class="fragment fade-up"> 1 $\pu{kg/L}$ = <span class="fragment">1</span> $\pu{kg/dm3}$ <span class="fragment">=  <span class="fragment">$10^3$</span> $\pu{kg/m3}$ </span></li><br>
-<li class="fragment fade-up"> 1 $\pu{kg/L}$ = <span class="fragment">1</span> $\pu{t/m^3}$ </li><br>
-<li class="fragment fade-up"> 1 $\pu{kg/L}$ = <span class="fragment">1</span> $\pu{g/mL}$ <span class="fragment">=  <span class="fragment">1</span> $\pu{g/cm3}$</span></li>
+<ul>
+<li class="fragment fade-up">1 $\pu{kg/L}$ = <span class="fragment corr">1</span> $\pu{kg/dm3}$ <span class="fragment">= <span class="fragment corr">$10^3$</span> $\pu{kg/m3}$</span></li>
+<li class="fragment fade-up">1 $\pu{kg/L}$ = <span class="fragment corr">1</span> $\pu{t/m3}$</li>
+<li class="fragment fade-up">1 $\pu{kg/L}$ = <span class="fragment corr">1</span> $\pu{g/mL}$ <span class="fragment">= <span class="fragment corr">1</span> $\pu{g/cm3}$</span></li>
 </ul>
-</div>
-
 
 ---
 
-La masse volumique d'un échantillon peut permettre de l'identifier en comparant aux valeurs<br>répertoriées dans les tables.
-
----
-
-Quelle est la masse volumique de l'eau pure ?
-
-<br>
-
-<p class="fragment fade-up">1 litre d'eau a une masse de <span class="fragment"> 1 </span> kilogramme.</p>
-
-<br>
-
-
-<div class="fragment fade-up" style="margin:auto; background-color:#45B53C;padding:10px 20px 20px 20px ;width:fit-content; color:white; border-radius:10px;">
-
-<span class="fragment">Donc $\rho_{eau} = $ <span class="fragment"> 1</span> $\pu{kg/L}$ </span><br>
-<span class="fragment">soit $\rho_{eau}=$<span class="fragment"> 1000</span> $\pu{kg/m^3}$ </span><br>
-<span class="fragment">ou encore $\rho_{eau} = $<span class="fragment"> 1</span> $\pu{g/cm^3}$ </span>
-
+<div class="glass">
+<p>La masse volumique d'un échantillon peut permettre de l'<b>identifier</b> en comparant aux valeurs répertoriées dans les <b>tables</b>.</p>
 </div>
 
 ---
 
-Et la masse volumique approximative de l'air ?
+<h3>Identifier un liquide</h3>
 
-<br>
+<div class="sw" data-w="rho"></div>
 
+{{% note %}}
+Choisir un échantillon : la balance (tarée) donne la masse du liquide, l'éprouvette son volume. Faire calculer ρ = m / V avant de cliquer sur « ρ = m / V », puis identifier le liquide dans la table.
+{{% /note %}}
 
-<div class="fragment fade-up" style="margin:auto; background-color:#FF8B25;padding:10px 20px 20px 20px ;width:fit-content; color:white; border-radius:10px;">
+---
 
-<span class="fragment"><span class="fragment"> 1</span>  $\pu{g/L}$ </span><br>
-<span class="fragment">soit <span class="fragment"> 1</span> $\pu{kg/m^3}$ </span>
+<p><span class="ask">Quelle est la masse volumique de l'eau pure ?</span></p>
 
+<p class="fragment fade-up">1 litre d'eau a une masse de <span class="fragment corr">1 kilogramme</span>.</p>
+
+<div class="rcard b fragment fade-up">
+<p>donc $\rho_{\text{eau}} =$ <span class="fragment corr">$\pu{1 kg/L}$</span></p>
+<p class="fragment">soit $\rho_{\text{eau}} =$ <span class="fragment corr">$\pu{1000 kg/m3}$</span></p>
+<p class="fragment">ou encore $\rho_{\text{eau}} =$ <span class="fragment corr">$\pu{1 g/cm3}$</span></p>
 </div>
+
+---
+
+<p><span class="ask">Et la masse volumique approximative de l'air ?</span></p>
+
+<div class="rcard g fragment fade-up">
+<p>$\rho_{\text{air}} \approx$ <span class="fragment corr">$\pu{1 g/L}$</span></p>
+<p class="fragment">soit $\rho_{\text{air}} \approx$ <span class="fragment corr">$\pu{1 kg/m3}$</span></p>
+</div>
+
+<p class="fragment fade-up">L'air est environ <b>1 000 fois</b> moins dense que l'eau.</p>
 
 {{% /section %}}
 
@@ -419,12 +439,18 @@ Et la masse volumique approximative de l'air ?
 
 {{% section %}}
 
-### Chromatographie
+<div class="part-title">
+<i data-part="chromato" hidden></i>
+<span class="num">06</span>
+<h2>Chromatographie</h2>
+<p>Séparer et identifier les constituants d'un mélange</p>
+</div>
 
 ---
 
-Pour séparer et identifier les constituants<br>d'un mélange en phase homogène,<bR>on peut utiliser une chromatographie.
-
+<div class="glass">
+<p>Pour séparer et identifier les constituants d'un mélange en phase homogène, on peut utiliser une <span class="imp">chromatographie</span>.</p>
+</div>
 
 ---
 
@@ -432,17 +458,113 @@ Pour séparer et identifier les constituants<br>d'un mélange en phase homogène
 
 ---
 
-Pour identifier les différents constituants<br>du mélange, on utilise des témoins.
-
-<p class="fragment fade-up">Si la tache d'un constituant monte à la même hauteur que celle d'un témoin, le constituant est probablement le témoin.</p>
+<div class="carte methode">
+<span class="ct">Les témoins</span>
+<p>Pour identifier les différents constituants du mélange, on dépose aussi des <span class="imp">témoins</span> (espèces chimiques pures connues).</p>
+<p class="fragment fade-up">Si la tache d'un constituant monte à la même hauteur que celle d'un témoin, le constituant est probablement ce témoin.</p>
+</div>
 
 ---
 
-Pourquoi l'identification n'est-elle possible que si on enlève la plaque de la cuve avant que le solvant n'atteigne le haut de la plaque ?
+<h3>Une chromatographie sur couche mince</h3>
 
+<div class="sw" data-w="chromato"></div>
+
+{{% note %}}
+Lancer l'élution puis sortir la plaque à temps : M contient A et C. Recommencer en laissant le solvant atteindre le haut de la plaque : les taches s'y entassent, on ne peut plus rien comparer.
+{{% /note %}}
+
+---
+
+<p><span class="ask">Pourquoi l'identification n'est-elle possible que si on enlève la plaque de la cuve avant que le solvant n'atteigne le haut de la plaque ?</span></p>
+
+<p class="fragment fade-up"><span class="arr">→</span> <span class="fragment corr">Sinon, toutes les espèces finissent par arriver en haut de la plaque : leurs taches se rejoignent et on ne peut plus comparer leurs hauteurs.</span></p>
 
 {{% /section %}}
 
 ---
 
-[Retour site](https://coursphychi.github.io/2nde/melanges/)
+{{% section %}}
+
+<div class="part-title">
+<i data-part="bilan" hidden></i>
+<span class="num">★</span>
+<h2>Bilan</h2>
+<p>6 questions pour vérifier ce que l'on a retenu</p>
+</div>
+
+---
+
+{{< qcm
+    q=`À l'échelle microscopique, on parle&nbsp;:`
+    a1=`d'espèces chimiques`
+    a2=`d'entités chimiques`
+    a3=`de phases`
+    a4=`de masse volumique`
+    bonne="2"
+    expl=`Atomes, molécules et ions sont des entités chimiques ; une espèce chimique est une grande collection d'entités identiques.` >}}
+
+---
+
+{{< qcm
+    q=`Un mélange homogène est un mélange&nbsp;:`
+    a1=`constitué d'une seule espèce chimique`
+    a2=`qui ne présente qu'une seule phase`
+    a3=`qui présente plusieurs phases`
+    a4=`qui est un corps pur`
+    bonne="2"
+    expl=`Homogène : une seule phase, pas de frontière. Il contient pourtant plusieurs espèces chimiques.` >}}
+
+---
+
+{{< qcm
+    q=`Pendant la fusion d'un corps pur, la température&nbsp;:`
+    a1=`augmente`
+    a2=`diminue`
+    a3=`reste constante`
+    a4=`augmente puis diminue`
+    bonne="3"
+    expl=`C'est le palier de fusion. Pour un mélange, la température continue d'augmenter pendant la fusion.` >}}
+
+---
+
+{{< qcm
+    q=`Un liquide de volume $V = \pu{50 mL}$ a une masse $m = \pu{39,5 g}$. Sa masse volumique vaut&nbsp;:`
+    a1=`$\pu{0,79 g/mL}$`
+    a2=`$\pu{1,27 g/mL}$`
+    a3=`$\pu{1975 g/mL}$`
+    a4=`$\pu{89,5 g/mL}$`
+    bonne="1"
+    expl=`C'est l'éthanol : $\rho = \dfrac{m}{V} = \dfrac{\pu{39,5 g}}{\pu{50 mL}} = \pu{0,79 g/mL}$.` >}}
+
+---
+
+{{< qcm
+    q=`$\pu{1 g/cm3}$ correspond à&nbsp;:`
+    a1=`$\pu{1 kg/m3}$`
+    a2=`$\pu{10 kg/m3}$`
+    a3=`$\pu{1000 kg/m3}$`
+    a4=`$\pu{1000000 kg/m3}$`
+    bonne="3"
+    expl=`C'est la masse volumique de l'eau : $\pu{1 g/cm3} = \pu{1 kg/L} = \pu{1 kg/dm3} = \pu{10^3 kg/m3}$.` >}}
+
+---
+
+{{< qcm
+    q=`Une tache du mélange M monte aussi haut que celle du témoin B. Donc&nbsp;:`
+    a1=`M contient sans doute B`
+    a2=`M est un corps pur`
+    a3=`B est un mélange`
+    a4=`M ne contient pas B`
+    bonne="1"
+    expl=`Deux taches à la même hauteur : probablement la même espèce chimique.` >}}
+
+{{% /section %}}
+
+---
+
+<i data-part="bilan" hidden></i>
+
+<a href="https://coursphychi.github.io/2nde/melanges/">Retour au site</a>
+
+{{< melanges-scripts >}}
