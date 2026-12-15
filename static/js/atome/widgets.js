@@ -2,7 +2,8 @@
  * Présentation « L'atome » (2nde) : widgets interactifs.
  * Chaque widget se place avec :  <div class="sw" data-w="nom"></div>  (voir js/son/core.js).
  *
- *   heroatome    page de titre : zoom automatique du nuage électronique jusqu'au noyau, et retour
+ *   heroatome    page de titre : zoom automatique du nuage électronique (densité d'orbitale qui varie)
+ *                jusqu'au noyau (nucléons agglomérés en agitation thermique), et retour
  *   zoom         le même zoom, piloté par un curseur (taille de la fenêtre de 1 nm à 1 fm) avec barre d'échelle
  *   noyau        constructeur d'atome ou d'ion : Z, N et nombre d'électrons réglables ;
  *                écriture conventionnelle, nom de l'élément, charge, masse ; dessin du noyau et du nuage.
@@ -32,14 +33,37 @@
   /* Petit générateur pseudo-aléatoire reproductible */
   function rnd(seed) { var s = seed >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 
-  /* Nucléons tassés dans un disque (spirale du tournesol), protons et neutrons mélangés */
+  /* Noyau : nucléons AGGLOMÉRÉS. Empilement compact en 3D obtenu par relaxation (cohésion vers le centre +
+     répulsion au contact), puis projeté en 2D ; résultat mis en cache pour chaque couple (Z, N).
+     Unités : rayon d'un nucléon = 1. */
+  var CACHE = {};
   function nucleons(Z, N, seed) {
-    var A = Z + N, L = [], R = rnd(seed || 7), ga = Math.PI * (3 - Math.sqrt(5));
-    var kinds = []; for (var i = 0; i < Z; i++) kinds.push('p'); for (i = 0; i < N; i++) kinds.push('n');
-    for (i = kinds.length - 1; i > 0; i--) { var j = Math.floor(R() * (i + 1)), t = kinds[i]; kinds[i] = kinds[j]; kinds[j] = t; }
-    for (i = 0; i < A; i++) { var r = Math.sqrt(i + 0.5), a = i * ga; L.push({ x: r * Math.cos(a), y: r * Math.sin(a), k: kinds[i], z: R() }); }
-    L.sort(function (u, v) { return u.z - v.z; });                       // ordre de dessin : effet de relief
-    return { list: L, rayon: Math.sqrt(A + 0.5) };                         // rayon en « rayons de nucléon »
+    var key = Z + '/' + N; if (CACHE[key]) return CACHE[key];
+    var A = Z + N, R = rnd(seed || 7), P = [], d = 1.62, i, j, it, R0 = 0.9 * Math.cbrt(A);
+    for (i = 0; i < A; i++) {
+      var th = 2 * Math.PI * R(), ph = Math.acos(2 * R() - 1), r = R0 * Math.cbrt(R());
+      P.push([r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), r * Math.cos(ph)]);
+    }
+    for (it = 0; it < 90; it++) {
+      for (i = 0; i < A; i++) { P[i][0] *= 0.985; P[i][1] *= 0.985; P[i][2] *= 0.985; }          // cohésion
+      for (i = 0; i < A; i++) for (j = i + 1; j < A; j++) {                                        // contact
+        var p = P[i], q = P[j], dx = q[0] - p[0], dy = q[1] - p[1], dz = q[2] - p[2], dd = dx * dx + dy * dy + dz * dz;
+        if (dd < d * d) {
+          var dl = Math.sqrt(dd) || 1e-3, k = (d - dl) / dl * 0.5;
+          if (dd === 0) { dx = R() - .5; dy = R() - .5; dz = R() - .5; }
+          dx *= k; dy *= k; dz *= k; p[0] -= dx; p[1] -= dy; p[2] -= dz; q[0] += dx; q[1] += dy; q[2] += dz;
+        }
+      }
+    }
+    var kinds = []; for (i = 0; i < Z; i++) kinds.push('p'); for (i = 0; i < N; i++) kinds.push('n');
+    for (i = kinds.length - 1; i > 0; i--) { j = Math.floor(R() * (i + 1)); var t = kinds[i]; kinds[i] = kinds[j]; kinds[j] = t; }
+    var rmax = 0;
+    var L = P.map(function (p, i) {
+      rmax = Math.max(rmax, Math.hypot(p[0], p[1], p[2]));
+      return { x: p[0], y: p[1], z: p[2], k: kinds[i], f1: 5 + 4 * R(), f2: 5 + 4 * R(), ph: 6.28 * R() };
+    });
+    L.sort(function (u, v) { return u.z - v.z; });                       // du plus éloigné au plus proche
+    return (CACHE[key] = { list: L, rayon: rmax + 1 });
   }
 
   function bille(ctx, x, y, r, col) {
@@ -52,28 +76,54 @@
     return 'rgb(' + Math.round(r * .35) + ',' + Math.round(g * .35) + ',' + Math.round(b * .35) + ')';
   }
 
-  /* Dessine un noyau de nucléons (taille d'un nucléon : rn pixels) */
-  function dessinNoyau(ctx, cx, cy, nuc, rn) {
-    nuc.list.forEach(function (q) { bille(ctx, cx + q.x * rn * 1.75, cy + q.y * rn * 1.75, rn, C[q.k]); });
+  /* Noyau dessiné (rn : pixels par rayon de nucléon) ; agitation thermique : chaque nucléon tremble */
+  function dessinNoyau(ctx, cx, cy, nuc, rn, t) {
+    var Rr = nuc.rayon, amp = 0.16;
+    nuc.list.forEach(function (q) {
+      var jx = amp * Math.sin(q.f1 * t + q.ph) + 0.06 * Math.sin(17 * t + q.ph * 3);
+      var jy = amp * Math.cos(q.f2 * t + q.ph * 1.3) + 0.06 * Math.cos(19 * t + q.ph * 2);
+      var zn = q.z / Rr, r = rn * (0.94 + 0.08 * zn), x = cx + (q.x + jx) * rn, y = cy + (q.y + jy) * rn;
+      bille(ctx, x, y, r, C[q.k]);
+      if (zn < 0) { ctx.fillStyle = 'rgba(5,6,15,' + (-zn * 0.45) + ')'; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); }
+    });
   }
 
-  /* Nuage électronique : halo flou + électrons ponctuels qui « grouillent » */
-  function dessinNuage(ctx, cx, cy, R, ne, t, alpha) {
-    if (R > 1) {
-      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
-      g.addColorStop(0, 'rgba(95,208,255,' + (0.30 * alpha) + ')');
-      g.addColorStop(.55, 'rgba(95,208,255,' + (0.14 * alpha) + ')');
-      g.addColorStop(1, 'rgba(95,208,255,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.fill();
+  /* Nuage électronique : seulement un nuage (aucun électron ponctuel). À chaque image, des « positions
+     probables » sont tirées au hasard : la densité suit une orbitale (cœur sphérique + deux lobes) dont
+     l'orientation tourne lentement et la forme respire (mélange s / p variable). */
+  function nuage(ctx, cx, cy, R, t, alpha, W, H) {
+    if (alpha <= 0.01 || R < 2) return;
+    var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * 1.15);
+    g.addColorStop(0, 'rgba(95,208,255,' + (0.30 * alpha) + ')');
+    g.addColorStop(.45, 'rgba(95,208,255,' + (0.13 * alpha) + ')');
+    g.addColorStop(1, 'rgba(95,208,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.15, 0, 2 * Math.PI); ctx.fill();
+    var a = R / 4.4, phi = 0.35 * t, k = 0.55 + 0.4 * Math.sin(0.5 * t), Np = 2200;
+    ctx.fillStyle = 'rgba(170,232,255,' + (0.5 * alpha) + ')';
+    for (var i = 0; i < Np; i++) {
+      var r = -a * Math.log(Math.random() * Math.random() + 1e-9), th, n = 0;
+      do { th = 2 * Math.PI * Math.random(); n++; } while (n < 8 && Math.random() > (1 - k) + k * Math.pow(Math.cos(th - phi), 2));
+      var x = cx + r * Math.cos(th), y = cy + r * Math.sin(th);
+      if (x < -2 || y < -2 || x > W + 2 || y > H + 2) continue;
+      ctx.fillRect(x, y, 1.3, 1.3);
     }
-    for (var i = 0; i < ne; i++) {
-      // trajectoire « nuageuse » : somme de sinus incommensurables (pas d'orbite)
-      var a = t * (0.9 + 0.13 * i) + i * 2.4, b = t * (1.37 + 0.07 * i) + i * 1.1;
-      var rr = R * (0.25 + 0.6 * (0.5 + 0.5 * Math.sin(b))) ;
-      var x = cx + rr * Math.cos(a) * (0.8 + 0.2 * Math.sin(1.7 * b)), y = cy + rr * Math.sin(a) * (0.8 + 0.2 * Math.cos(1.3 * a));
-      ctx.fillStyle = 'rgba(95,208,255,.3)'; ctx.beginPath(); ctx.arc(x, y, 9, 0, 2 * Math.PI); ctx.fill();
-      ctx.fillStyle = '#e8fbff'; ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 2 * Math.PI); ctx.fill();
-    }
+  }
+
+  /* Électrons ponctuels (constructeur d'atome / d'ion) : petits, mouvement erratique (marche au hasard),
+     tenus dans une couronne assez loin du noyau. */
+  function electrons(ctx, cx, cy, Rc, st, ne, dt) {
+    while (st.length < ne) { var a0 = 6.28 * Math.random(), r0 = Rc * (0.6 + 0.35 * Math.random()); st.push({ x: r0 * Math.cos(a0), y: r0 * Math.sin(a0), vx: 0, vy: 0 }); }
+    st.length = ne;
+    st.forEach(function (e) {
+      e.vx += (Math.random() - .5) * 2600 * dt; e.vy += (Math.random() - .5) * 2600 * dt;          // chocs aléatoires
+      var r = Math.hypot(e.x, e.y) || 1, ux = e.x / r, uy = e.y / r, f = 0;
+      if (r < 0.55 * Rc) f = (0.55 * Rc - r) * 40; else if (r > 0.98 * Rc) f = -(r - 0.98 * Rc) * 40;  // couronne
+      e.vx += ux * f * dt; e.vy += uy * f * dt;
+      e.vx *= 0.92; e.vy *= 0.92; e.x += e.vx * dt; e.y += e.vy * dt;
+      var x = cx + e.x, y = cy + e.y;
+      ctx.fillStyle = 'rgba(95,208,255,.28)'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = '#e8fbff'; ctx.beginPath(); ctx.arc(x, y, 2, 0, 2 * Math.PI); ctx.fill();
+    });
   }
 
   /* ================================================================= */
@@ -96,23 +146,21 @@
   /* largeur : largeur de la fenêtre, en mètres */
   function scene(ctx, w, h, largeur, t) {
     ctx.clearRect(0, 0, w, h);
-    var s = w / largeur, cx = w / 2, cy = h / 2;
-    var Rn = R_NUCLEON * s;                                      // pixels par rayon de nucléon
-    var Rnoyau = NOYAU_C.rayon * Rn * 1.75;
-    var Ra = R_ATOME * s;
-    // nuage : visible tant qu'il n'est pas démesuré
+    var sc = w / largeur, cx = w / 2, cy = h / 2;
+    var Rn = R_NUCLEON * sc;                                     // pixels par rayon de nucléon
+    var Rnoyau = NOYAU_C.rayon * Rn;
+    var Ra = R_ATOME * sc;
+    // nuage : il s'efface quand on zoome au-delà de sa taille
     var alpha = Ra < 4 * w ? 1 : Math.max(0, 1 - (Math.log10(Ra / (4 * w))) / 1.5);
-    var Rv = Math.min(Ra, 60 * w);
-    dessinNuage(ctx, cx, cy, Rv, 0, t, alpha);
-    // noyau : un point lumineux tant qu'il est trop petit, puis les nucléons
-    if (Rnoyau < 3) {
+    nuage(ctx, cx, cy, Math.min(Ra, 60 * w), t, alpha, w, h);
+    // noyau : un point lumineux tant qu'il est trop petit, puis ses nucléons agglomérés
+    if (Rnoyau < 4) {
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 9);
       g.addColorStop(0, 'rgba(255,220,160,1)'); g.addColorStop(.3, 'rgba(255,140,90,.8)'); g.addColorStop(1, 'rgba(255,120,80,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 9, 0, 2 * Math.PI); ctx.fill();
-    } else dessinNoyau(ctx, cx, cy, NOYAU_C, Rn);
-    if (Ra < 3 * w) dessinNuage(ctx, cx, cy, Rv, 6, t, 0);         // les 6 électrons du carbone (hors champ une fois zoomé)
+    } else dessinNoyau(ctx, cx, cy, NOYAU_C, Rn, t);
     // barre d'échelle
-    var lm = pasRond(largeur * 0.22), lp = lm * s, x0 = w - 30 - lp, y0 = h - 26;
+    var lm = pasRond(largeur * 0.22), lp = lm * sc, x0 = w - 30 - lp, y0 = h - 26;
     ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0 + lp, y0);
     ctx.moveTo(x0, y0 - 7); ctx.lineTo(x0, y0 + 7); ctx.moveTo(x0 + lp, y0 - 7); ctx.lineTo(x0 + lp, y0 + 7); ctx.stroke();
     ctx.fillStyle = '#fff'; ctx.font = '600 20px Outfit, sans-serif'; ctx.textAlign = 'center';
@@ -131,7 +179,7 @@
       var s = I.s; if (s.t0 === null) s.t0 = t;
       var T = 14, u = ((t - s.t0) % T) / T, k;                        // cycle : atome · zoom · noyau · dézoom
       if (u < .25) k = 0; else if (u < .5) k = ease((u - .25) / .25); else if (u < .75) k = 1; else k = 1 - ease((u - .75) / .25);
-      var lmin = Math.log10(2.4e-10), lmax = Math.log10(2.6e-14);
+      var lmin = Math.log10(2.4e-10), lmax = Math.log10(1.6e-14);
       var larg = Math.pow(10, lmin + (lmax - lmin) * k);
       scene(s.cv.ctx, s.cv.w, s.cv.h, larg, t - s.t0);
       var txt = k < .02 ? 'l’atome : environ 10' + sup(-10) + ' m' : k > .98 ? 'son noyau : environ 10' + sup(-15) + ' m' : 'zoom × ' + Math.round(Math.pow(10, (lmin - Math.log10(larg)))).toLocaleString('fr-FR');
@@ -148,7 +196,7 @@
         '<div class="w-ctrl long"><span class="w-lab">atome</span><input class="w-range zm-r" type="range" min="0" max="1000" value="0" aria-label="Zoom"><span class="w-lab">noyau</span></div>' +
         '<div class="zm-info"></div><div class="w-row">' + btn('▶ Zoom automatique', 'go', 'data-auto="1"') + btn('Atome', '', 'data-k="0"') + btn('Noyau', '', 'data-k="1000"') + '</div></div>';
       s.cv = canvas($('.zm-cv', el), 760, 360); s.r = $('.zm-r', el); s.info = $('.zm-info', el); s.anim = null;
-      s.lmin = Math.log10(2.4e-10); s.lmax = Math.log10(2.6e-14);
+      s.lmin = Math.log10(2.4e-10); s.lmax = Math.log10(1.6e-14);
       el.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         if (b.getAttribute('data-k') != null) { s.anim = null; s.r.value = b.getAttribute('data-k'); }
@@ -235,12 +283,17 @@
     },
     tick: function (el, I, t) {
       var s = I.s, ctx = s.cv.ctx, w = s.cv.w, h = s.cv.h, cx = w / 2, cy = h / 2;
+      if (s.tp == null) s.tp = t;
+      var dt = Math.min(0.05, Math.max(0, t - s.tp)); s.tp = t;
+      if (!s.els) s.els = [];
       ctx.clearRect(0, 0, w, h);
-      var rr = s.nuc.rayon, rn = Math.max(2.2, Math.min(13, 70 / (rr * 1.75)));    // le noyau tient dans ~70 px de rayon
-      // halo, puis noyau (pas à l'échelle : en vrai il est 100 000 fois plus petit que le nuage), puis électrons
-      dessinNuage(ctx, cx, cy, 175, 0, t, 1);
-      dessinNoyau(ctx, cx, cy, s.nuc, rn);
-      dessinNuage(ctx, cx, cy, 175, s.e, t, 0);
+      // halo très léger, noyau (pas à l'échelle : en vrai il est 100 000 fois plus petit que le nuage), électrons
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, 185);
+      g.addColorStop(0, 'rgba(95,208,255,.16)'); g.addColorStop(1, 'rgba(95,208,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 185, 0, 2 * Math.PI); ctx.fill();
+      var rn = Math.max(2.4, Math.min(15, 58 / s.nuc.rayon));        // le noyau tient dans ~60 px de rayon
+      dessinNoyau(ctx, cx, cy, s.nuc, rn, t);
+      electrons(ctx, cx, cy, 178, s.els, s.e, dt);
     }
   });
 })();

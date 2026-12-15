@@ -228,16 +228,6 @@ Comme les atomes et les molécules sont<br>électriquement <span class="cn">neut
     bonne="2"
     expl=`Il a gagné une charge négative : il devient l'anion chlorure $\ce{Cl-}$.` >}}
 
----
-
-<h3>Atomes et ions : jouez avec les électrons</h3>
-
-<div class="sw" data-w="noyau" data-z="11" data-n="12" data-e="11"></div>
-
-{{%note%}}
-Départ : atome de sodium. Retirer un électron (bouton −) pour obtenir Na⁺ ; essayer aussi le chlore (Z = 17) en ajoutant un électron. Les boutons du bas proposent des atomes et des ions déjà construits. Le dessin n'est pas à l'échelle : le noyau est en réalité 100 000 fois plus petit que le nuage.
-{{%/note%}}
-
 {{% /section %}}
 
 ---
@@ -315,7 +305,7 @@ Passage par le complexe en plus
 
 ---
 
-{{< slide background-image="/cyclecuivre.png" background-size="contain" background-transition="concave" >}}
+{{< slide background-image="/cyclecuivre.png" background-size="contain" background-color="#414a66" background-transition="concave" >}}
 
 ---
 
@@ -404,19 +394,19 @@ Tous les éléments connus sont répertoriés<br>dans le <span class="imp">table
 
 ---
 
-<h3>Composez un noyau</h3>
+<h3>Composer un noyau, jouer avec les électrons</h3>
 
 <div class="sw" data-w="noyau" data-z="6" data-n="6" data-e="6"></div>
 
 {{%note%}}
-Faire varier Z : l'élément change (nom, symbole) et le nombre de neutrons se règle sur l'isotope le plus abondant ; puis faire varier N : le symbole ne change pas, seul A change (isotopes, par exemple carbone 12 et carbone 14). Le pavé de droite donne A = Z + N, la charge et la masse approchée.
+Faire varier Z : l'élément change (nom, symbole) et le nombre de neutrons se règle sur l'isotope le plus abondant ; puis faire varier N : le symbole ne change pas, seul A change (isotopes, par exemple carbone 12 et carbone 14). Avec les boutons − et + des électrons, on fabrique des ions (Na⁺ en retirant un électron au sodium, Cl⁻ en en ajoutant un au chlore) : la charge apparaît dans l'écriture. Le dessin n'est pas à l'échelle : le noyau est en réalité 100 000 fois plus petit que le nuage.
 {{%/note%}}
 
 ---
 
 <h3>Petits exercices (1/2)</h3>
 
-<p class="ask">Donner la composition des noyaux<br>$\ce{^{15}_{7}N}$, $\ce{^{1}H}$ et $\ce{^{63}Cu}$</p>
+<p><span class="ask">Donner la composition de chacun de ces noyaux :</span></p>
 
 <ul style="font-size:.85em">
 <li class="fragment fade-up">$\ce{^{15}_{7}N}$ <span class="arr">→</span> <span class="fragment corr">$Z = 7$ : 7 protons<br>$N = 15 - 7 = 8$ neutrons</span></li>
@@ -428,7 +418,7 @@ Faire varier Z : l'élément change (nom, symbole) et le nombre de neutrons se r
 
 <h3>Petits exercices (2/2)</h3>
 
-<p class="ask">Donner l'écriture conventionnelle de ces noyaux</p>
+<p><span class="ask">Donner l'écriture conventionnelle de chacun de ces noyaux :</span></p>
 
 <ul style="font-size:.85em">
 <li class="fragment fade-up">6 protons et 8 neutrons <span class="arr">→</span> <span class="fragment corr">$Z = 6$ : carbone<br>$A = 6 + 8 = 14$ : $\ce{^{14}_{6}C}$ (carbone 14)</span></li>
