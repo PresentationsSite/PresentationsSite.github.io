@@ -288,7 +288,7 @@
       el.innerHTML = '<div class="ec"><div class="ec-cv"></div>' + (s.schema ? '' : '<div class="ec-ctrl">' +
         curseur('E', 'Générateur E', 0, 12, 0.5, 6, 'V') + curseur('RL', 'lampe', 10, 400, 10, 100, 'Ω') + curseur('RR', 'R', 10, 400, 10, 300, 'Ω') +
         '</div>' + bascule(el, s, 'mode', ['F', 'flèches sur les fils'], ['A', 'ampèremètres']) + '<div class="ec-bilan"></div>') + '</div>';
-      s.cv = canvas($('.ec-cv', el), 780, 330); s.d = [0, 0, 0];
+      s.cv = canvas($('.ec-cv', el), 780, 340); s.d = [0, 0, 0];
       var xg = 130, xn = 420, xb = 640, yh = 60, yb = 280;
       s.g = { xg: xg, xn: xn, xb: xb, yh: yh, yb: yb };
       s.ch = [chemin([[xg, 170], [xg, yh], [xn, yh]]), chemin([[xn, yh], [xn, yb]]), chemin([[xn, yh], [xb, yh], [xb, yb], [xn, yb]]), chemin([[xn, yb], [xg, yb], [xg, 170]])];
@@ -300,6 +300,7 @@
       var IL = s.E / s.RL, IR = s.E / s.RR, IG = IL + IR, k = 900;
       s.d[0] += dt * IG * k; s.d[1] += dt * IL * k; s.d[2] += dt * IR * k;
       ctx.clearRect(0, 0, s.cv.w, s.cv.h);
+      ctx.save(); ctx.translate(0, 24);                                   // place pour les étiquettes du haut
       s.ch.forEach(function (c) { fil(ctx, c); });
       charges(ctx, s.ch[0], s.d[0], 30); charges(ctx, s.ch[1], s.d[1], 30); charges(ctx, s.ch[2], s.d[2], 30); charges(ctx, s.ch[3], s.d[0], 30);
       ctx.fillStyle = '#fff'; [[g.xn, g.yh], [g.xn, g.yb]].forEach(function (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 2 * Math.PI); ctx.fill(); });
@@ -315,6 +316,7 @@
         courant(ctx, g.xn, 112, Math.PI / 2, COUL3[1], 'I_L' + vL, g.xn - (sch ? 34 : 70), 112);
         courant(ctx, 530, g.yh, 0, COUL3[2], 'I_R' + vR, 530, g.yh - 30);
       }
+      ctx.restore();
       if (!sch) {
         var b = 'Loi des nœuds : <b class="ci">I<sub>G</sub> = I<sub>L</sub> + I<sub>R</sub> = ' + fI(IL) + ' + ' + fI(IR) + ' = ' + fI(IG) + '</b>';
         if (b !== s.last) { s.last = b; $('.ec-bilan', el).innerHTML = b; }
