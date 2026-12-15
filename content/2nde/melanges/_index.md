@@ -75,8 +75,8 @@ L'image des atomes de magnésium a été prise par ce genre de bêtes là : un m
 
 <ul>
 <li class="fragment fade-up">les <b>atomes</b></li>
-<li class="fragment fade-up">les <b>molécules</b> <span class="arr">→</span> <span class="fragment corr">assemblages d'atomes</span></li>
-<li class="fragment fade-up">les <b>ions</b> <span class="arr">→</span> <span class="fragment corr">entités électriquement chargées</span></li>
+<li class="fragment fade-up">les <b>molécules</b> <span class="fragment"><span class="arr">→</span> <span class="corr">assemblages d'atomes</span></span></li>
+<li class="fragment fade-up">les <b>ions</b> <span class="fragment"><span class="arr">→</span> <span class="corr">entités électriquement chargées</span></span></li>
 </ul>
 
 ---
@@ -99,7 +99,7 @@ Plus tard dans l'année, on apprendra à dénombrer cette multitude.
 <p class="fragment fade-up">Certaines grandeurs (une grandeur est quelque chose de mesurable) ne peuvent être définies qu'à cette échelle.</p>
 </div>
 
-<p class="fragment fade-up"><span class="ask">Exemples ?</span><br><span class="arr">→</span> <span class="fragment corr">la pression, la température, la masse volumique</span></p>
+<p class="fragment fade-up"><span class="ask">Exemples ?</span><br><span class="fragment"><span class="arr">→</span> <span class="corr">la pression, la température,<br>la masse volumique</span></span></p>
 
 {{% /section %}}
 
@@ -128,7 +128,7 @@ Plus tard dans l'année, on apprendra à dénombrer cette multitude.
 <p>Un mélange est dit <span class="imp">homogène</span><br>s'il ne présente qu'<b>une seule phase</b><br>(pas de frontière).</p>
 </div>
 
-<p class="fragment fade-up"><span class="ask">Exemples ?</span><br><span class="arr">→</span> <span class="fragment corr">eau salée, eau sucrée, sirop dilué, air…</span></p>
+<p class="fragment fade-up"><span class="ask">Exemples ?</span><br><span class="fragment"><span class="arr">→</span> <span class="corr">eau salée, eau sucrée, sirop dilué, air…</span></span></p>
 
 ---
 
@@ -136,7 +136,7 @@ Plus tard dans l'année, on apprendra à dénombrer cette multitude.
 <p>Un mélange est dit <span class="imp">hétérogène</span><br>s'il présente <b>plusieurs phases</b><br>(présence de frontières).</p>
 </div>
 
-<p class="fragment fade-up"><span class="ask">Exemples ?</span><br><span class="arr">→</span> <span class="fragment corr">eau et huile, eau boueuse, jus d'orange avec pulpe…</span></p>
+<p class="fragment fade-up"><span class="ask">Exemples ?</span><br><span class="fragment"><span class="arr">→</span> <span class="corr">eau et huile, eau boueuse, jus d'orange avec pulpe…</span></span></p>
 
 ---
 
@@ -167,6 +167,7 @@ Plus tard dans l'année, on apprendra à dénombrer cette multitude.
 Le lait est une émulsion naturelle (dispersion d'un liquide dans un autre avec lequel il ne se mélange pas, ici matière grasse et eau).
 Que se passe-t-il quand on fait une vinaigrette ? Comment la stabiliser (moutarde ou jaune d'oeuf -> mayonnaise).
 {{% /note %}}
+
 
 ---
 
@@ -339,7 +340,7 @@ Comme le lait, ça dépend de l'échelle.
 
 ---
 
-<p class="alerte"><i class="fas fa-exclamation-triangle"></i> Pourquoi ne met-il pas de gants ? <i class="fas fa-exclamation-triangle"></i></p>
+<p class="alerte"><i class="fas fa-exclamation-triangle"></i><br>Pourquoi ne met-il<br>pas de gants ?</p>
 
 ---
 
@@ -476,7 +477,7 @@ Lancer l'élution puis sortir la plaque à temps : M contient A et C. Recommence
 
 <p><span class="ask">Pourquoi l'identification n'est-elle possible que si on enlève la plaque de la cuve avant que le solvant n'atteigne le haut de la plaque ?</span></p>
 
-<p class="fragment fade-up"><span class="arr">→</span> <span class="fragment corr">Sinon, toutes les espèces finissent par arriver en haut de la plaque : leurs taches se rejoignent et on ne peut plus comparer leurs hauteurs.</span></p>
+<p class="fragment fade-up"><span class="fragment"><span class="arr">→</span> <span class="corr">Sinon, toutes les espèces finissent par arriver en haut de la plaque : leurs taches se rejoignent et on ne peut plus comparer leurs hauteurs.</span></span></p>
 
 {{% /section %}}
 

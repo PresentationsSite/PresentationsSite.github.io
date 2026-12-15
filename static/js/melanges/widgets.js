@@ -360,7 +360,7 @@
         $$('[data-e]', el).forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-e') === s.e); });
         var E = ECH[s.e], L = LIQ[E[0]], m = L[1] * E[1];
         $$('tr[data-l]', el).forEach(function (tr) { tr.classList.toggle('on', s.calc && +tr.getAttribute('data-l') === E[0]); });
-        $('.rho-res', el).innerHTML = s.calc ? 'ρ = m / V = ' + fr(m, 1) + ' g ÷ ' + E[1] + ' mL = <span class="ok">' + fr(L[1], 2) + ' g/mL</span><br>soit ' + fr(L[1] * 1000, 0) + ' kg/m³ : c’est <b>' + L[0] + '</b>.' : 'Lire la masse m et le volume V,<br>puis calculer ρ = m / V.';
+        $('.rho-res', el).innerHTML = s.calc ? 'ρ = m / V<br>= ' + fr(m, 1) + ' g ÷ ' + E[1] + ' mL = <span class="ok">' + fr(L[1], 2) + ' g/mL</span><br>soit ' + fr(L[1] * 1000, 0) + ' kg/m³ :<br>c’est <b>' + L[0] + '</b>.' : 'Lire la masse m et le volume V,<br>puis calculer ρ = m / V.';
       }
       s.anim = 0; maj();
     },
@@ -443,7 +443,7 @@
       }
       var msg;
       if (s.f === 0) msg = 'Dépôts : le mélange <b>M</b> et trois témoins <b>A</b>, <b>B</b>, <b>C</b>. Lancer l’élution.';
-      else if (s.f >= 1) msg = 'Le solvant a atteint le haut de la plaque mais continue d’entraîner les espèces : les taches finissent par s’y entasser, <b>on ne peut plus comparer les hauteurs</b>. Il faut sortir la plaque avant !';
+      else if (s.f >= 1) msg = 'Le solvant a atteint le haut de la plaque mais continue d’entraîner les espèces :<br>les taches finissent par s’y entasser, <b>on ne peut plus comparer les hauteurs</b>.<br>Il faut sortir la plaque avant !';
       else if (s.sortie) msg = 'Les taches de M montent aussi haut que <b>A</b> et que <b>C</b> : <span class="ok">M contient A et C</span>, mais pas B.';
       else msg = 'Le solvant monte et entraîne les espèces, chacune à sa propre vitesse…';
       if (msg !== s.last) { s.last = msg; $('.mw-msg', el).innerHTML = msg; }
