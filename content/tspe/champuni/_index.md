@@ -1106,7 +1106,9 @@ v_B &= \sqrt{\frac{-2\times (\pu{-1,60E-19 C})\times(\pu{20,0E3 V})}{\pu{9,11E-3
 $$
 </div>
 
-<p class="fragment fade-up">La diapo suivante présente le principe de l'accélérateur<br>linéaire décrit dans l'exercice <span class="imp">LINAC</span>.</p>
+---
+
+La diapo suivante présente le principe<br>de l'accélérateur linéaire décrit <br>dans l'exercice <span class="imp">LINAC</span>.
 
 ---
 
