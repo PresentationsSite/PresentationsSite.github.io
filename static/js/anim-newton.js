@@ -282,7 +282,7 @@ function creerScene(hote, fabrique) {
     else if (debut) bLancer.innerHTML = ICONES.lecture + 'Lancer';
     else bLancer.innerHTML = ICONES.lecture + 'Reprendre';
     curseurT.value = Math.round(S.t / D * 1000);
-    lectureT.textContent = 't = ' + fmt(S.t) + ' s';
+    lectureT.textContent = spec.lectureT ? spec.lectureT(S.t) : 't = ' + fmt(S.t) + ' s';   // une scène peut afficher sa propre date (ralenti, autre unité)
   }
   bLancer.addEventListener('click', function () {
     if (enCours) enCours = false;

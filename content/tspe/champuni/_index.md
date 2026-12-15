@@ -1106,6 +1106,19 @@ v_B &= \sqrt{\frac{-2\times (\pu{-1,60E-19 C})\times(\pu{20,0E3 V})}{\pu{9,11E-3
 $$
 </div>
 
+<p class="fragment fade-up">La diapo suivante présente le principe de l'accélérateur<br>linéaire décrit dans l'exercice <span class="imp">LINAC</span>.</p>
+
+---
+
+<div class="anim-pe" data-anim="linac"></div>
+
+{{% note %}}
+Animation au ralenti (1 s ≈ 4 ns) avec les données de l'exercice LINAC : U = 2,00 MV, f = 25,0 MHz (T/2 = 20,0 ns), d = 10,0 cm.
+Les tubes reliés à la borne + du générateur sont en rouge, ceux reliés à la borne − en bleu ; le champ dans une cavité va du rouge vers le bleu.
+La tension bascule toutes les T/2, exactement quand le proton sort d'un tube : il est donc accéléré dans chaque cavité (+2,00 MeV), et les tubes doivent être de plus en plus longs (19,2 cm ; 43,7 cm ; 56,8 cm).
+Les points roses (une position par nanoseconde) montrent que le mouvement est accéléré dans les cavités et uniforme dans les tubes.
+{{% /note %}}
+
 {{%/section%}}
 
 

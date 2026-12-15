@@ -18,6 +18,9 @@
  *   equations-horaires  graphe de x(t) et z(t) avec le curseur de temps, les tangentes (pente = composante de la vitesse)
  *                 et les mêmes curseurs v₀, α, h (version interactive de l'image « equhoraires.png »)
  *
+ *   linac         principe de l'accélérateur linéaire de l'exercice LINAC : proton au ralenti, u(t) en créneau,
+ *                 branchement du générateur, tubes colorés selon leur borne, champ dans les cavités
+ *
  * Les scènes 3D (champ de pesanteur de la Terre, condensateur plan) sont dans anim-champ-3d.js.
  * Le moteur (barre de commandes, curseur de temps, mise en page) est celui de anim-newton.js.
  */
@@ -588,9 +591,202 @@ function sceneEquationsHoraires() {
   };
 }
 
+/* ====================================================================
+ *  Scène 6 — LINAC : principe de l'accélérateur linéaire (exercice LINAC)
+ *  Données de l'exercice : U = 2,00 MV, f = 25,0 MHz (T/2 = 20,0 ns), d = 10,0 cm, proton parti au repos.
+ *  Les longueurs des tubes sont calculées comme dans le corrigé (tube 1 : 19,2 cm).
+ * ==================================================================== */
+
+function sceneLinac() {
+  const QE = 1.60e-19, MP = 1.67e-27, U = 2.00e6, D = 0.100, F = 25.0e6, T2 = 0.5 / F;   // T/2 = 20 ns
+  const A = QE * U / (MP * D);                       // accélération dans une cavité (E = U/d)
+  const NS = 4;                                      // ralenti : 1 s d'animation = 4 ns
+  const T_FIN = 60;                                  // ns : après 3 accélérations, le proton arrive à la cavité 4
+  const ROUGE = '#FF4D5E', BLEU = '#3D8BFF', CHAMP = '#3EE6B5', COUL_U = '#FFD166', PROTON = '#EB53A0';
+  /* cavité i : de c[i] à c[i] + d ; tube i : de c[i] + d à c[i] + d + L[i] ; v[i] : vitesse dans le tube i */
+  const c = [], L = [], v = [0], tc = [];
+  let xx = 0;
+  for (let i = 1; i <= 4; i++) {
+    v[i] = Math.sqrt(v[i - 1] * v[i - 1] + 2 * QE * U / MP);       // théorème de l'énergie cinétique : +eU par cavité
+    tc[i] = 2 * D / (v[i - 1] + v[i]);                              // durée de traversée de la cavité (vitesse affine)
+    c[i] = xx; L[i] = v[i] * (T2 - tc[i]);                          // cavité + tube parcourus en T/2
+    xx += D + L[i];
+  }
+  const XMIN = -0.72, XMAX = 1.86;                   // fenêtre du schéma (m)
+  /** u(t) : +U sur [0 ; T/2[, −U sur [T/2 ; T[, etc. */
+  const signeU = (tns) => (Math.floor(tns / 20 + 1e-9) % 2 === 0 ? 1 : -1);
+  /** Position et vitesse du proton à la date t (ns). */
+  function etat(tns) {
+    const t = tns * 1e-9, k = Math.min(3, Math.floor(t / T2 + 1e-9)), tau = Math.max(0, t - k * T2), i = k + 1;
+    if (tau < tc[i]) return { x: c[i] + v[k] * tau + 0.5 * A * tau * tau, v: v[k] + A * tau, ou: 'cav', i: i };
+    return { x: c[i] + D + v[i] * (tau - tc[i]), v: v[i], ou: 'tube', i: i, reste: (T2 - tau) * 1e9 };
+  }
+  const Lb = { E: [] };
+  let sortie;
+
+  return {
+    alt: 'Accélérateur linéaire : un générateur de tension alternative en créneau est relié alternativement aux tubes. Les tubes reliés à la borne positive sont en rouge, les autres en bleu. Dans chaque cavité, le champ électrique va du rouge vers le bleu. Le proton est accéléré dans les cavités, garde une vitesse constante dans les tubes, et la tension bascule chaque fois qu\'il sort d\'un tube.',
+    duree: T_FIN / NS,
+    haut: 50,
+    monde: { w: 10, h: 6 },
+    lectureT: (tS) => 't = ' + fmt(Math.min(T_FIN, tS * NS), 1) + ' ns',
+    construire: function (S) {
+      S.aide('Ralenti : 1 s d\'animation ≈ 4 ns · le proton part de la source au repos');
+      S.vitesse(S.groupe(), [0.5, 1, 2], 1);
+      sortie = S.sortie(S.groupe());
+      sortie.style.minWidth = '30ch';
+      sortie.textContent = 'v = 0,00×10⁷ m·s⁻¹ · Ec = 0,00 MeV';
+      for (let i = 1; i <= 4; i++) Lb.E[i] = S.etiquette('\\vec{E}', CHAMP, 24, 'E');
+      Lb.u = S.etiquette('u(t)', COUL_U, 24, 'u(t)');
+      Lb.uG = S.etiquette('u(t)', COUL_U, 22, 'u(t)');
+      Lb.v = S.etiquette('\\vec{v}', COUL.vit, 22, 'v');
+    },
+    dessiner: function (S, tS) {
+      const ctx = S.ctx, z = S.zone, tns = Math.min(T_FIN, tS * NS), su = signeU(tns), e = etat(tns);
+      // facteur des textes et traits : celui du moteur (téléphone), mais limité par la largeur, car le schéma est très large
+      const k = Math.min(S.k, Math.max(1, S.W / 800));
+      const col = (j) => (((j % 2) === 0) === (su > 0) ? ROUGE : BLEU);      // élément j : 0 = source, i = tube i
+      const ANC = { c: '-50%,-50%', l: '0,-50%', r: '-100%,-50%' };
+      const place = (et, x, y, anc) => { et.vu = true; et.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + k.toFixed(3) + ') translate(' + ANC[anc] + ')'; };
+      const police = (t) => (t * k) + 'px "Times New Roman", serif';
+      const largeur = (txt, t) => { ctx.save(); ctx.font = police(t); const w = ctx.measureText(txt).width; ctx.restore(); return w; };
+      const titre = S.W < 900 * k ? 'Principe du LINAC (exercice)' : 'Principe de l’accélérateur linéaire de l’exercice LINAC';
+      S.texte(titre, S.W / 2, z.y - 24 * S.k, 24 * k / S.k, '#fff', 'center', false);
+
+      /* ---------------- chronogramme u(t) ---------------- */
+      const hc = Math.min(160 * k, z.h * 0.3), pw = Math.min(z.w * 0.94, 980 * k), px = (S.W - pw) / 2, py = z.y;
+      S.rect(px, py, pw, hc, 'rgba(10,22,42,0.78)', 'rgba(255,255,255,0.2)', 12 * k);
+      const ml = 100 * k, mr = 34 * k, mt = 26 * k, mb = 40 * k, TMAX = 64;
+      const gx0 = px + ml, gw = pw - ml - mr, gyc = py + mt + (hc - mt - mb) / 2, ga = (hc - mt - mb) / 2;
+      const GX = (t) => gx0 + gw * t / TMAX, GY = (sg) => gyc - sg * ga;
+      const T = (txt, x, y, t, coul, anc, ital) => S.texte(txt, x, y, t * k / S.k, coul, anc, ital);   // texte à l'échelle k
+      for (let i = 1; i <= 4; i++) {                     // le proton est dans une cavité : bande verte
+        const t0 = 20 * (i - 1), t1 = Math.min(TMAX, t0 + tc[i] * 1e9);
+        S.rect(GX(t0), py + 8 * k, GX(t1) - GX(t0), hc - 8 * k - mb + 6 * k, CHAMP, null, 0, 0.16);
+        T('cavité ' + i, GX(t0) + 4 * k, py + 17 * k, 13, CHAMP, 'left', false);
+      }
+      S.ligne(gx0, gyc, gx0 + gw + 14 * k, gyc, '#fff', 1.6 * k / S.k, 0.7);
+      T('t', gx0 + gw + 22 * k, gyc, 18, '#fff', 'center');
+      T('+U', gx0 - 10 * k, GY(1), 17, ROUGE, 'right', false);
+      T('−U', gx0 - 10 * k, GY(-1), 17, BLEU, 'right', false);
+      T('0', gx0 - 10 * k, gyc, 16, 'rgba(255,255,255,0.8)', 'right', false);
+      place(Lb.u, px + 12 * k, py + 20 * k, 'l');
+      [[20, 'T/2'], [40, 'T'], [60, '3T/2']].forEach(function (q) {
+        S.ligne(GX(q[0]), GY(1), GX(q[0]), GY(-1) + 6 * k, '#fff', k / S.k, 0.25, 5);
+        T(q[1], GX(q[0]), py + hc - mb + 14 * k, 16, '#fff', 'center');
+        T(q[0] + ' ns', GX(q[0]), py + hc - mb + 31 * k, 13, 'rgba(255,255,255,0.6)', 'center', false);
+      });
+      function creneau(tA, tB, alpha, ep) {
+        ctx.save(); ctx.globalAlpha = alpha; ctx.strokeStyle = COUL_U; ctx.lineWidth = ep * k; ctx.lineJoin = 'round';
+        ctx.beginPath(); ctx.moveTo(GX(tA), GY(signeU(tA)));
+        for (let tb = 20 * Math.floor(tA / 20 + 1e-9) + 20; tb < tB; tb += 20) { ctx.lineTo(GX(tb), GY(signeU(tb - 0.01))); ctx.lineTo(GX(tb), GY(signeU(tb))); }
+        ctx.lineTo(GX(tB), GY(signeU(Math.max(tA, tB - 1e-6)))); ctx.stroke(); ctx.restore();
+      }
+      creneau(0, TMAX, 0.28, 2.4);
+      if (tns > 0) creneau(0, tns, 1, 3.4);
+      S.ligne(GX(tns), py + 8 * k, GX(tns), py + hc - mb + 4 * k, '#fff', 1.6 * k / S.k, 0.85);
+      S.disque(GX(tns), GY(su), 6 * k, COUL_U, '#fff', 1, 1.6 * k / S.k);
+
+      /* ---------------- schéma de l'accélérateur ---------------- */
+      const th = 34 * k, ep = 2.6 * k / S.k;
+      const hTxt = 76 * k;                                // légende + explication (deux lignes) sous le schéma
+      const libre = z.y + z.h - (py + hc) - 14 * k;
+      const wo = Math.max(th + 34 * k, Math.min(118 * k, (libre - hTxt - 16 * k) / 2));
+      const hBloc = 2 * wo + 16 * k + hTxt;
+      const ym = py + hc + 14 * k + Math.max(0, (libre - hBloc) / 2) + wo;
+      const s = z.w * 0.97 / (XMAX - XMIN), X = (m) => (S.W - (XMAX - XMIN) * s) / 2 + (m - XMIN) * s;
+      const xg = X(-0.43), xs0 = X(-0.13), xs1 = X(-0.015), xfin = X(XMAX), rg = 24 * k;
+      const att = (i, f) => X(c[i] + D + f * L[i]);     // point d'attache d'un fil sur le tube i
+      const fil = (x1, y1, x2, y2, coul) => S.ligne(x1, y1, x2, y2, coul, ep, 0.95);
+      /* fils : borne du haut → source, tube 2, tube 4 ; borne du bas → tubes 1 et 3 */
+      const cH = col(0), cB = col(1), x4 = X(1.80), xp4 = X(1.83);
+      fil(xg, ym - rg, xg, ym - wo, cH); fil(xg, ym - wo, xp4, ym - wo, cH); S.ligne(xp4, ym - wo, xfin, ym - wo, cH, ep, 0.6, 6);
+      fil((xs0 + xs1) / 2, ym - wo, (xs0 + xs1) / 2, ym - th * 0.85, cH);
+      fil(att(2, 0.75), ym - wo, att(2, 0.75), ym - th, cH);
+      fil(x4, ym - wo, x4, ym - th, cH);
+      fil(xg, ym + rg, xg, ym + wo, cB); fil(xg, ym + wo, xp4, ym + wo, cB); S.ligne(xp4, ym + wo, xfin, ym + wo, cB, ep, 0.6, 6);
+      fil(att(1, 0.75), ym + wo, att(1, 0.75), ym + th, cB);
+      fil(att(3, 0.75), ym + wo, att(3, 0.75), ym + th, cB);
+      [[(xs0 + xs1) / 2, ym - wo], [att(2, 0.75), ym - wo], [x4, ym - wo], [att(1, 0.75), ym + wo], [att(3, 0.75), ym + wo]]
+        .forEach(function (q) { S.disque(q[0], q[1], 3.6 * k, '#fff'); });
+      /* générateur de tension alternative */
+      S.disque(xg, ym, rg, '#0b1428', '#fff', 1, 2.4 * k / S.k);
+      ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.4 * k; ctx.beginPath();
+      for (let q = -1; q <= 1.0001; q += 0.05) { const xq = xg + q * rg * 0.6, yq = ym - Math.sin(q * Math.PI) * rg * 0.3; q > -1 ? ctx.lineTo(xq, yq) : ctx.moveTo(xq, yq); }
+      ctx.stroke(); ctx.restore();
+      const xa = xg - rg - 14 * k;
+      S.fleche(xa, ym + rg, xa, ym - rg, COUL_U, 2.6 * k / S.k);
+      place(Lb.uG, xa - 6 * k, ym - 11 * k, 'r');
+      T(su > 0 ? '= +U' : '= −U', xa - 6 * k, ym + 14 * k, 16, su > 0 ? ROUGE : BLEU, 'right', false);
+      T('générateur', xg + 6 * k, ym + rg + 15 * k, 14, 'rgba(255,255,255,0.75)', 'left', false);
+
+      /* source */
+      S.rect(xs0, ym - th * 0.85, xs1 - xs0, th * 1.7, col(0), null, 4 * k, 0.35);
+      S.rect(xs0, ym - th * 0.85, xs1 - xs0, th * 1.7, null, col(0), 4 * k);
+      T('source', xs0 - 6 * k, ym + th * 0.45, 14, 'rgba(255,255,255,0.8)', 'right', false);
+
+      /* tubes (vus en coupe : le proton circule dans le canal central) */
+      for (let i = 1; i <= 4; i++) {
+        const xa1 = X(c[i] + D), xb1 = Math.min(xfin, X(c[i] + D + L[i])), w = xb1 - xa1, cl = col(i), pale = i === 4;
+        const gr = ctx.createLinearGradient(0, ym - th, 0, ym + th);
+        gr.addColorStop(0, cl); gr.addColorStop(0.5, 'rgba(10,16,34,0.9)'); gr.addColorStop(1, cl);
+        S.rect(xa1, ym - th, w, 2 * th, gr, null, 6 * k, pale ? 0.4 : 0.55);
+        S.rect(xa1, ym - th, w, 2 * th, null, cl, 6 * k, pale ? 0.6 : 1);
+        S.rect(xa1 + 2 * k, ym - 6 * k, w - 4 * k, 12 * k, 'rgba(4,8,20,0.85)', null, 3 * k, pale ? 0.6 : 1);
+        T('tube ' + i, pale ? xa1 + 26 * k : xa1 + w / 2, ym - th - 13 * k, 15, '#fff', 'center', false);
+        if (!pale) T(fmt(L[i] * 100, 1) + ' cm', xa1 + w * 0.38, ym + 20 * k, 14, 'rgba(255,255,255,0.92)', 'center', false);
+      }
+      /* cavités : champ uniforme dirigé du tube rouge vers le tube bleu */
+      for (let i = 1; i <= 4; i++) {
+        const xa1 = X(c[i]), xb1 = X(c[i] + D), xm = (xa1 + xb1) / 2, sens = col(i - 1) === ROUGE ? 1 : -1;
+        const ici = e.ou === 'cav' && e.i === i, lg = (xb1 - xa1) * 0.36;
+        if (ici) S.rect(xa1, ym - th, xb1 - xa1, 2 * th, CHAMP, null, 0, 0.18);
+        [-0.74, 0.74].forEach(function (f) { S.fleche(xm - sens * lg, ym + f * th, xm + sens * lg, ym + f * th, CHAMP, (ici ? 3 : 2.2) * k / S.k); });
+        place(Lb.E[i], xm, ym - th - 14 * k, 'c');
+        T(i === 1 ? 'cav. 1' : 'cavité ' + i, xm, ym + th + 15 * k, 14, 'rgba(255,255,255,0.8)', 'center', false);
+      }
+
+      /* proton : chronophotographie (une position par nanoseconde), vecteur vitesse */
+      for (let q = 0; q <= tns + 1e-9; q += 1) S.disque(X(etat(q).x), ym, 2.6 * k, PROTON, null, 0.55);
+      const xp = X(e.x);
+      if (e.v > 1) {
+        const lv = e.v / v[3] * 95 * k;
+        S.fleche(xp, ym - 17 * k, xp + lv, ym - 17 * k, COUL.vit, 2.6 * k / S.k);
+        place(Lb.v, xp + lv + 11 * k, ym - 19 * k, 'c');
+      }
+      S.disque(xp, ym, 8.5 * k, PROTON, '#fff', 1, 1.6 * k / S.k);
+      T('+', xp, ym + 0.5 * k, 15, '#fff', 'center', false);
+
+      /* légende des couleurs (centrée ; sur deux lignes si la place manque) */
+      const l1 = 'tube relié à la borne + du générateur', l2 = 'tube relié à la borne −';
+      const w1 = largeur(l1, 15) + 22 * k, w2 = largeur(l2, 15) + 22 * k, gap = 36 * k, yl = ym + wo + 24 * k;
+      const uneLigne = w1 + gap + w2 < z.w * 0.94;
+      const pose = (txt, x, y, cl) => { S.rect(x, y - 7 * k, 14 * k, 14 * k, cl, null, 3 * k); T(txt, x + 22 * k, y, 15, '#fff', 'left', false); };
+      if (uneLigne) { const x0 = (S.W - w1 - gap - w2) / 2; pose(l1, x0, yl, ROUGE); pose(l2, x0 + w1 + gap, yl, BLEU); }
+      else { pose(l1, (S.W - w1) / 2, yl, ROUGE); pose(l2, (S.W - w1) / 2, yl + 22 * k, BLEU); }
+
+      /* explication de l'instant (texte qui passe à la ligne) */
+      const Ec = 0.5 * MP * e.v * e.v / (QE * 1e6);
+      sortie.textContent = 'v = ' + fmt(e.v / 1e7, 2) + '×10⁷ m·s⁻¹ · Ec = ' + fmt(Ec, 2) + ' MeV';
+      let msg;
+      if (tns <= 0) msg = 'La tension u vient de basculer à +U : dans la cavité 1, le champ va de la source (rouge) vers le tube 1 (bleu).';
+      else if (tns >= T_FIN - 1e-6) msg = 'La tension u a de nouveau basculé : le proton entre dans la cavité 4, où il sera encore accéléré… Il faut 25 cavités pour atteindre 50,0 MeV.';
+      else if (e.ou === 'cav') msg = 'Cavité ' + e.i + ' : le champ est dans le sens du mouvement, le proton est accéléré (+2,00 MeV par cavité).';
+      else if (e.reste < 3.5) msg = 'Le proton sort du tube ' + e.i + ' juste quand la tension u bascule : le champ de la cavité ' + (e.i + 1) + ' change de sens.';
+      else msg = 'Tube ' + e.i + ' : champ nul, le proton garde une vitesse constante. Dans la cavité ' + (e.i + 1) + ', le champ est pour l’instant dans le mauvais sens.';
+      const mots = msg.split(' '), lignes = [], lmax = z.w * 0.9;
+      let cur = '';
+      mots.forEach(function (m) { const essai = cur ? cur + ' ' + m : m; if (largeur(essai, 18) > lmax && cur) { lignes.push(cur); cur = m; } else cur = essai; });
+      if (cur) lignes.push(cur);
+      const ym0 = yl + (uneLigne ? 34 : 56) * k;
+      lignes.forEach(function (li, n) { T(li, S.W / 2, ym0 + n * 24 * k, 18, '#E8F1FF', 'center', false); });
+    }
+  };
+}
+
 /* ---------- Lancement ---------- */
 
-const SCENES = { 'chute-libre': sceneChuteLibre, 'parabole': sceneParabole, 'energies': sceneEnergies, 'service-volley': sceneServiceVolley, 'equations-horaires': sceneEquationsHoraires };
+const SCENES = { 'chute-libre': sceneChuteLibre, 'parabole': sceneParabole, 'energies': sceneEnergies, 'service-volley': sceneServiceVolley, 'equations-horaires': sceneEquationsHoraires, 'linac': sceneLinac };
 
 function lancer() {
   document.querySelectorAll('.anim-pe').forEach(function (h) {
