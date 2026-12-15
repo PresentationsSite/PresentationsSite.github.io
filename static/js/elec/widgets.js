@@ -83,13 +83,16 @@
   }
   function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   /* étiquette arrondie ; « I_G = 12 mA » : la lettre qui suit « _ » est écrite en indice */
-  function etiquette(ctx, txt, x, y, col) {
+  function etiquette(ctx, txt, x, y, col, cadre) {
     var m = /^([^_]*)_(.)(.*)$/.exec(txt), a = m ? m[1] : txt, b = m ? m[2] : '', c = m ? m[3] : '';
     ctx.font = '800 17px Outfit, sans-serif'; var wa = ctx.measureText(a).width, wc = ctx.measureText(c).width;
     ctx.font = '800 12px Outfit, sans-serif'; var wb = b ? ctx.measureText(b).width + 1 : 0;
     var w = wa + wb + wc + 18;
-    ctx.fillStyle = 'rgba(10,14,40,.92)'; ctx.strokeStyle = col; ctx.lineWidth = 1.5;
-    rrect(ctx, x - w / 2, y - 14, w, 28, 10); ctx.fill(); ctx.stroke();
+    // cadre seulement s'il y a une valeur numérique (sinon : « I_G », « U_L »… écrits simplement)
+    if (cadre || /\d/.test(a + c)) {
+      ctx.fillStyle = 'rgba(10,14,40,.92)'; ctx.strokeStyle = col; ctx.lineWidth = 1.5;
+      rrect(ctx, x - w / 2, y - 14, w, 28, 10); ctx.fill(); ctx.stroke();
+    }
     var x0 = x - w / 2 + 9;
     texte(ctx, a, x0, y + 1, col, 17, 'left', 800);
     if (b) texte(ctx, b, x0 + wa + 0.5, y + 6, col, 12, 'left', 800);
@@ -533,7 +536,7 @@
       ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.moveTo(X(IF), Y(UF)); ctx.lineTo(X(IF), y0); ctx.moveTo(X(IF), Y(UF)); ctx.lineTo(x0, Y(UF)); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#ffc43a'; ctx.shadowColor = '#ffc43a'; ctx.shadowBlur = 14; ctx.beginPath(); ctx.arc(X(IF), Y(UF), 8, 0, 2 * Math.PI); ctx.fill(); ctx.shadowBlur = 0;
-      etiquette(ctx, 'point de fonctionnement', Math.min(x1 - 110, X(IF) + 10), Math.max(y1 + 16, Y(UF) - 30), '#ffc43a');
+      etiquette(ctx, 'point de fonctionnement', Math.min(x1 - 110, X(IF) + 10), Math.max(y1 + 16, Y(UF) - 30), '#ffc43a', true);
       var bl = 'Point de fonctionnement : <b class="ci">I = ' + fr(IF, 2) + ' A</b> et <b class="cu">U = ' + fr(UF, 2) + ' V</b> (coordonnées de l’intersection des deux caractéristiques)';
       if (bl !== s.last) { s.last = bl; $('.ec-bilan', el).innerHTML = bl; }
     }
