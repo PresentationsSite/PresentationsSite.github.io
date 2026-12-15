@@ -111,28 +111,41 @@
 
   /* Électrons ponctuels (constructeur d'atome / d'ion) : petits, mouvement erratique (marche au hasard),
      tenus dans une couronne assez loin du noyau. */
-  function electrons(ctx, cx, cy, Rc, st, ne, dt) {
+  /* Électrons du constructeur : ils ORBITENT autour du noyau, vite, chacun sur sa propre orbite inclinée
+     (vue en perspective), dont l'orientation, le rayon et la vitesse changent sans cesse au hasard :
+     ils « dansent » en tout sens sans jamais faire de petits allers-retours sur place.
+     z < 0 : derrière le noyau (dessiné avant lui), z ≥ 0 : devant. */
+  function majElectrons(st, ne, dt, Rc) {
     while (st.length < ne) {
-      var a0 = 6.28 * Math.random(), r0 = Rc * (0.5 + 0.45 * Math.random()), b0 = 6.28 * Math.random(), v0 = 300 + 200 * Math.random();
-      st.push({ x: r0 * Math.cos(a0), y: r0 * Math.sin(a0), vx: v0 * Math.cos(b0), vy: v0 * Math.sin(b0), tr: [] });
+      st.push({
+        th: 6.28 * Math.random(), om: (Math.random() < .5 ? -1 : 1) * (2.6 + 2.6 * Math.random()),
+        inc: 0.2 + 1.0 * Math.random(), nod: 6.28 * Math.random(), dinc: (Math.random() - .5) * 1.6, dnod: (Math.random() - .5) * 1.8,
+        r: Rc * (0.55 + 0.4 * Math.random()), rc: Rc * (0.55 + 0.4 * Math.random()), tr: []
+      });
     }
     st.length = ne;
-    var Rmin = 0.42 * Rc;
     st.forEach(function (e) {
-      // virevoltes : changements brusques de direction, au hasard, et petites secousses permanentes
-      if (Math.random() < dt * 6) { var b = 6.28 * Math.random(), v = 280 + 260 * Math.random(); e.vx = v * Math.cos(b); e.vy = v * Math.sin(b); }
-      e.vx += (Math.random() - .5) * 5200 * dt; e.vy += (Math.random() - .5) * 5200 * dt;
-      var sp = Math.hypot(e.vx, e.vy); if (sp > 620) { e.vx *= 620 / sp; e.vy *= 620 / sp; }
-      e.x += e.vx * dt; e.y += e.vy * dt;
-      var r = Math.hypot(e.x, e.y) || 1, ux = e.x / r, uy = e.y / r, vr = e.vx * ux + e.vy * uy;
-      if (r > Rc && vr > 0) { e.vx -= 2 * vr * ux; e.vy -= 2 * vr * uy; e.x = ux * Rc; e.y = uy * Rc; }            // rebond au bord du nuage
-      if (r < Rmin && vr < 0) { e.vx -= 2 * vr * ux; e.vy -= 2 * vr * uy; e.x = ux * Rmin; e.y = uy * Rmin; }      // et loin du noyau
-      var x = cx + e.x, y = cy + e.y;
-      e.tr.push([x, y]); if (e.tr.length > 7) e.tr.shift();
-      ctx.strokeStyle = 'rgba(95,208,255,.35)'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      // le plan de l'orbite tourne et bascule au hasard (en restant assez ouvert : cos i ≥ 0,35)
+      if (Math.random() < dt * 1.5) { e.dinc = (Math.random() - .5) * 2.2; e.dnod = (Math.random() - .5) * 2.4; }
+      if (Math.random() < dt * 0.8) e.rc = Rc * (0.55 + 0.42 * Math.random());
+      if (Math.random() < dt * 0.6) e.om = Math.sign(e.om) * (2.4 + 3 * Math.random());
+      e.inc += e.dinc * dt; e.nod += e.dnod * dt;
+      if (e.inc > 1.21) { e.inc = 1.21; e.dinc = -Math.abs(e.dinc); } if (e.inc < 0) { e.inc = 0; e.dinc = Math.abs(e.dinc); }
+      e.r += (e.rc - e.r) * Math.min(1, dt * 2.5);
+      e.th += e.om * dt;
+      var ct = Math.cos(e.th), sn = Math.sin(e.th), ci = Math.cos(e.inc), si = Math.sin(e.inc), cO = Math.cos(e.nod), sO = Math.sin(e.nod);
+      e.x = e.r * (ct * cO - sn * ci * sO); e.y = e.r * (ct * sO + sn * ci * cO); e.z = e.r * sn * si;
+    });
+  }
+  function dessinElectrons(ctx, cx, cy, st, devant) {
+    st.forEach(function (e) {
+      if ((e.z >= 0) !== devant) return;
+      var x = cx + e.x, y = cy + e.y, k = 0.8 + 0.25 * (e.z / (e.r || 1));        // un peu plus gros quand il est devant
+      e.tr.push([x, y]); if (e.tr.length > 9) e.tr.shift();
+      ctx.strokeStyle = 'rgba(95,208,255,.32)'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       ctx.beginPath(); e.tr.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); }); ctx.stroke();
-      ctx.fillStyle = 'rgba(95,208,255,.28)'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 2 * Math.PI); ctx.fill();
-      ctx.fillStyle = '#e8fbff'; ctx.beginPath(); ctx.arc(x, y, 2, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = 'rgba(95,208,255,.28)'; ctx.beginPath(); ctx.arc(x, y, 5 * k, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = '#e8fbff'; ctx.beginPath(); ctx.arc(x, y, 2.1 * k, 0, 2 * Math.PI); ctx.fill();
     });
   }
 
@@ -302,8 +315,10 @@
       g.addColorStop(0, 'rgba(95,208,255,.16)'); g.addColorStop(1, 'rgba(95,208,255,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 185, 0, 2 * Math.PI); ctx.fill();
       var rn = Math.max(2.4, Math.min(15, 58 / s.nuc.rayon));        // le noyau tient dans ~60 px de rayon
+      majElectrons(s.els, s.e, dt, 165);
+      dessinElectrons(ctx, cx, cy, s.els, false);                      // derrière le noyau
       dessinNoyau(ctx, cx, cy, s.nuc, rn, t);
-      electrons(ctx, cx, cy, 165, s.els, s.e, dt);
+      dessinElectrons(ctx, cx, cy, s.els, true);                       // devant
     }
   });
 })();
