@@ -499,4 +499,10 @@ Faire varier Z : l'élément change (nom, symbole) et le nombre de neutrons se r
 
 {{% /section %}}
 
+---
+
+<i data-part="bilan" hidden></i>
+
+<a href="https://coursphychi.github.io/2nde/atome/">Retour au site</a>
+
 {{< atome-scripts >}}
