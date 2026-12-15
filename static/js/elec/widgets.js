@@ -143,8 +143,8 @@
     texte(ctx, lettre, x, y + 1, col, 24, 'center', 800);
     var ex = x - c * R, ey = y - s * R, ox = x + c * R, oy = y + s * R;
     ctx.fillStyle = '#fff'; [[ex, ey], [ox, oy]].forEach(function (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 3.6, 0, 2 * Math.PI); ctx.fill(); });
-    texte(ctx, lettre, ex + px * 17 - c * 4, ey + py * 17 - s * 4, COL.A, 14, 'center', 800);
-    texte(ctx, 'COM', ox + px * 17 + c * 10, oy + py * 17 + s * 10, COL.COM, 13, 'center', 800);
+    texte(ctx, lettre, ex + px * 21 - c * 6, ey + py * 21 - s * 6, COL.A, 14, 'center', 800);
+    texte(ctx, 'COM', ox + px * 22 + c * 16, oy + py * 22 + s * 12, COL.COM, 13, 'center', 800);
     if (val) etiquette(ctx, val, x + (vx || 0), y + (vy || 0), col);
   }
   /* flèche (tension, ou réglage) de a vers b */
@@ -246,7 +246,7 @@
       el.innerHTML = '<div class="ec"><div class="ec-cv"></div><div class="ec-ctrl">' +
         curseur('E', 'Générateur E', 0, 12, 0.5, 6, 'V') + curseur('R1', 'R₁', 10, 400, 10, 100, 'Ω') + curseur('R2', 'R₂', 10, 400, 10, 200, 'Ω') +
         '</div>' + bascule(el, s, 'mode', ['A', 'ampèremètres'], ['F', 'flèches sur les fils']) + '<div class="ec-bilan"></div></div>';
-      s.cv = canvas($('.ec-cv', el), 780, 320); s.d = 0;
+      s.cv = canvas($('.ec-cv', el), 780, 350); s.d = 0;
       s.ch = chemin([[110, 165], [110, 70], [680, 70], [680, 260], [110, 260], [110, 165]]);
       el.addEventListener('input', function () { lireCurseurs(el, s); });
       lireCurseurs(el, s); s._majmode();
@@ -256,6 +256,7 @@
       var Iv = s.E / (s.R1 + s.R2);
       s.d += dt * Iv * 2400;
       ctx.clearRect(0, 0, s.cv.w, s.cv.h);
+      ctx.save(); ctx.translate(0, 12);
       fil(ctx, s.ch); charges(ctx, s.ch, s.d, 30, COL.I);
       generateur(ctx, 110, 165); resistance(ctx, 395, 70, false); resistance(ctx, 680, 165, true);
       texte(ctx, 'R₁', 395, 40, COL.R, 18); texte(ctx, 'R₂', 718, 165, COL.R, 18);
@@ -269,6 +270,7 @@
         courant(ctx, 545, 70, 0, COL.I, 'I = ' + v, 545, 40);
         courant(ctx, 395, 260, Math.PI, COL.I, 'I = ' + v, 395, 290);
       }
+      ctx.restore();
       var b = 'Même intensité en tout point du circuit : <b class="ci">I = ' + v + '</b>';
       if (b !== s.last) { s.last = b; $('.ec-bilan', el).innerHTML = b; }
     }
@@ -307,7 +309,7 @@
         appareil(ctx, 530, g.yh, 'A', 0, -1, 'I_R' + vR, 0, -48);
       } else {
         courant(ctx, 280, g.yh, 0, COUL3[0], 'I_G' + vG, 280, g.yh - 30);
-        courant(ctx, g.xn, 112, Math.PI / 2, COUL3[1], 'I_L' + vL, g.xn - 80, 112);
+        courant(ctx, g.xn, 112, Math.PI / 2, COUL3[1], 'I_L' + vL, g.xn - (sch ? 34 : 70), 112);
         courant(ctx, 530, g.yh, 0, COUL3[2], 'I_R' + vR, 530, g.yh - 30);
       }
       if (!sch) {
@@ -326,8 +328,8 @@
       el.innerHTML = '<div class="ec"><div class="ec-cv"></div>' + (s.schema ? '' : '<div class="ec-ctrl">' +
         curseur('E', 'Générateur E', 0, 12, 0.5, 6, 'V') + curseur('RL', 'lampe', 10, 400, 10, 100, 'Ω') + curseur('RR', 'R', 10, 400, 10, 200, 'Ω') +
         '</div>' + bascule(el, s, 'mode', ['V', 'voltmètres'], ['F', 'flèches de tension']) + '<div class="ec-bilan"></div>') + '</div>';
-      s.cv = canvas($('.ec-cv', el), 780, 330); s.d = 0;
-      s.ch = chemin([[250, 165], [250, 50], [500, 50], [500, 285], [250, 285], [250, 165]]);
+      s.cv = canvas($('.ec-cv', el), 780, 380); s.d = 0;
+      s.ch = chemin([[260, 190], [260, 45], [480, 45], [480, 335], [260, 335], [260, 190]]);
       if (s.schema) { s.E = 6; s.RL = 100; s.RR = 200; }
       else { el.addEventListener('input', function () { lireCurseurs(el, s); }); lireCurseurs(el, s); s._majmode(); }
     },
@@ -339,22 +341,22 @@
       fil(ctx, s.ch); charges(ctx, s.ch, s.d, 30, COL.I);
       var sch = s.schema, vG = sch ? '' : ' = ' + fU(s.E), vL = sch ? '' : ' = ' + fU(UL), vR = sch ? '' : ' = ' + fU(UR);
       if (s.mode === 'V' && !sch) {
-        // voltmètres en dérivation : borne V du côté de la flèche de tension (en haut), COM en bas
-        trait(ctx, [[250, 115], [150, 115], [150, 141]], 2.4); trait(ctx, [[150, 189], [150, 215], [250, 215]], 2.4);
-        trait(ctx, [[500, 75], [610, 75], [610, 96]], 2.4); trait(ctx, [[610, 144], [610, 160], [500, 160]], 2.4);
-        trait(ctx, [[500, 190], [610, 190], [610, 206]], 2.4); trait(ctx, [[610, 254], [610, 270], [500, 270]], 2.4);
-        ctx.fillStyle = '#fff'; [[250, 115], [250, 215], [500, 75], [500, 160], [500, 190], [500, 270]].forEach(function (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 4.5, 0, 2 * Math.PI); ctx.fill(); });
+        // voltmètres en dérivation, tout près des dipôles : borne V du côté de la flèche de tension (en haut), COM en bas
+        trait(ctx, [[260, 125], [165, 125], [165, 165]], 2.4); trait(ctx, [[165, 215], [165, 255], [260, 255]], 2.4);
+        trait(ctx, [[480, 70], [570, 70], [570, 103]], 2.4); trait(ctx, [[570, 153], [570, 182], [480, 182]], 2.4);
+        trait(ctx, [[480, 205], [570, 205], [570, 233]], 2.4); trait(ctx, [[570, 283], [570, 312], [480, 312]], 2.4);
+        ctx.fillStyle = '#fff'; [[260, 125], [260, 255], [480, 70], [480, 182], [480, 205], [480, 312]].forEach(function (p) { ctx.beginPath(); ctx.arc(p[0], p[1], 4.5, 0, 2 * Math.PI); ctx.fill(); });
       }
-      generateur(ctx, 250, 165); lampe(ctx, 500, 118, Math.min(1, Iv * 25)); resistance(ctx, 500, 230, true);
-      texte(ctx, 'lampe', 445, 118, '#fff', 16); texte(ctx, 'R', 468, 230, COL.R, 18);
+      generateur(ctx, 260, 190); lampe(ctx, 480, 128, Math.min(1, Iv * 25)); resistance(ctx, 480, 258, true);
+      texte(ctx, 'lampe', 425, 128, '#fff', 16); texte(ctx, 'R', 448, 258, COL.R, 18);
       if (s.mode === 'V' && !sch) {
-        appareil(ctx, 150, 165, 'V', Math.PI / 2, -1, 'U_G' + vG, -75 + 0, 0);
-        appareil(ctx, 610, 120, 'V', Math.PI / 2, 1, 'U_L' + vL, 95, 0);
-        appareil(ctx, 610, 230, 'V', Math.PI / 2, 1, 'U_R' + vR, 95, 0);
+        appareil(ctx, 165, 190, 'V', Math.PI / 2, 1, 'U_G' + vG, 0, 100);
+        appareil(ctx, 570, 128, 'V', Math.PI / 2, -1, 'U_L' + vL, 125, 0);
+        appareil(ctx, 570, 258, 'V', Math.PI / 2, -1, 'U_R' + vR, 125, 0);
       } else {
-        fleche(ctx, 200, 270, 200, 60, COUL3[0], 'U_G' + vG, sch ? 160 : 110, 165);
-        fleche(ctx, 560, 150, 560, 86, COUL3[1], 'U_L' + vL, sch ? 605 : 650, 118);
-        fleche(ctx, 560, 268, 560, 192, COUL3[2], 'U_R' + vR, sch ? 605 : 650, 230);
+        fleche(ctx, 212, 300, 212, 80, COUL3[0], 'U_G' + vG, sch ? 172 : 120, 190);
+        fleche(ctx, 530, 152, 530, 104, COUL3[1], 'U_L' + vL, sch ? 572 : 620, 128);
+        fleche(ctx, 530, 290, 530, 226, COUL3[2], 'U_R' + vR, sch ? 572 : 620, 258);
       }
       if (!sch) {
         var b = 'Loi des mailles : <b class="cu">U<sub>G</sub> = U<sub>L</sub> + U<sub>R</sub> = ' + fr(UL, 2) + ' + ' + fr(UR, 2) + ' = ' + fr(UL + UR, 2) + ' V</b>';
@@ -411,7 +413,7 @@
       inconnu(ctx, 520, 170); texte(ctx, 'dipôle étudié', 466, 112, '#cfd6f5', 14, 'right');
       appareil(ctx, 640, 170, 'V', Math.PI / 2, 1, '', 0, 0);
       courant(ctx, 250, 60, 0, COL.I, '', 0, 0); texte(ctx, 'I', 250, 36, COL.I, 20);
-      fleche(ctx, 478, 215, 478, 128, COL.U, 'U', 448, 196);
+      fleche(ctx, 478, 215, 478, 128, COL.U); texte(ctx, 'U', 460, 172, COL.U, 22, 'center', 800);
       ctx.restore();
     }
   });
@@ -424,10 +426,10 @@
       txt: 'La tension reste la même (6 V) quelle que soit l’intensité débitée : c’est un générateur <b>idéal</b> de tension.' },
     ohm: { x: ['I', 'mA', 10, 2, 0], y: ['U', 'V', 20, 5, 0], f: function (i) { return 2 * i; }, sym: 'ohm',
       txt: 'Une droite qui passe par l’origine : <b>U et I sont proportionnelles</b> (loi d’Ohm, ici R = 2 kΩ).' },
-    lampe: { x: ['I', 'A', 0.1, 0.02, 2], y: ['U', 'V', 5, 1, 0], f: function (i) { return 30 * i + 2900 * i * i * i; }, sym: 'lampe',
+    lampe: { x: ['I', 'A', 0.1, 0.02, 2], y: ['U', 'V', 5, 1, 0], f: function (i) { return 30 * i + 1800 * i * i * i; }, sym: 'lampe',
       txt: 'Ce n’est pas une droite : la résistance de la lampe <b>augmente quand le filament chauffe</b>.' },
-    del: { x: ['U', 'V', 2.5, 0.5, 1], y: ['I', 'mA', 20, 5, 0], f: function (u) { return Math.min(21, 0.0002 * Math.exp(u / 0.2)); }, sym: 'del',
-      txt: 'Presque aucun courant <b>en dessous d’une tension seuil</b> (≈ 1,8 V), puis l’intensité augmente très vite. Attention : c’est I en fonction de U.' }
+    del: { x: ['U', 'V', 2.5, 0.5, 1], y: ['I', 'mA', 20, 5, 0], f: function (u) { return 0.0002 * Math.exp(u / 0.218); }, sym: 'del',
+      txt: 'Presque aucun courant <b>en dessous d’une tension seuil</b> (≈ 2 V), puis l’intensité augmente très vite. Attention : c’est I en fonction de U.' }
   };
   SonW.def('carac', {
     build: function (el, I) {
