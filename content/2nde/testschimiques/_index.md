@@ -83,7 +83,7 @@ Que veut dire anhydre ?
 
 ---
 
-[retour liste](../melanges/#/2/2)
+[retour liste](../melanges/#/3/2/3)
 
 {{% /section %}}
 
@@ -140,7 +140,7 @@ Pourquoi faut-il aller vite à l'ouverture du tube ?
 
 ---
 
-[retour liste](../melanges/#/2/2)
+[retour liste](../melanges/#/3/2/3)
 
 {{% /section %}}
 
@@ -167,7 +167,7 @@ Pourquoi faut-il aller vite à l'ouverture du tube ?
 
 ---
 
-[retour liste](../melanges/#/2/2)
+[retour liste](../melanges/#/3/2/3)
 
 {{% /section %}}
 
@@ -203,12 +203,12 @@ On fait <span style="font-weight:bold">barboter</span> (= buller) le gaz à test
 
 ---
 
-[retour liste](../melanges/#/2/2)
+[retour liste](../melanges/#/3/2/3)
 
 {{% /section %}}
 
 
 ---
 
-[retour liste](../melanges/#/2/2)
+[retour liste](../melanges/#/3/2/3)
 
