@@ -453,7 +453,7 @@ Faire varier Z : l'élément change (nom, symbole) et le nombre de neutrons se r
 
 ---
 
-<blockquote class="cit">Les protons donnent à l'élément son identité,<br>et les électrons sa personnalité.</blockquote>
+<blockquote class="cit">Les protons donnent<br>à l'élément son identité,<br>et les électrons sa personnalité.</blockquote>
 
 ---
 
