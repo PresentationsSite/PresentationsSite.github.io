@@ -207,7 +207,7 @@
       function render() {
         var F = UC[s.fam], v = lire(f.v.value), nA = F.n[+f.n1.value], dA = F.d[+f.d1.value], nB = F.n[+f.n2.value], dB = F.d[+f.d2.value];
         var uA = nA[0] + '/' + dlab(dA), uB = nB[0] + '/' + dlab(dB), si = F.sn + '/' + F.sd;
-        if (!isFinite(v) || v === 0) { out.innerHTML = '<span class="ln why">Entrez un nombre non nul pour voir le détail du calcul.</span>'; return; }
+        if (!isFinite(v) || v === 0) { out.innerHTML = '<span class="ln why">Entrer un nombre non nul pour voir le détail du calcul.</span>'; return; }
         var vs = nf(v), siA = nA[1] === 0 && dA[2] === 1, siB = nB[1] === 0 && dB[2] === 1, L = [];
         L.push('<span class="ln">' + vs + '&nbsp;' + uA + ' s’écrit aussi ' + vs + '&nbsp;' + nA[0] + '<span class="dot">·</span>' + dA[0] + '<span class="e-neg">' + sup(-dA[1]) + '</span></span>');
         if (siA && siB) { out.innerHTML = L.join('') + '<span class="ln">Ces deux écritures désignent la même unité : rien à convertir.</span>'; return; }

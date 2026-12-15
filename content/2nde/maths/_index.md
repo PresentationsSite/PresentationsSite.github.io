@@ -50,7 +50,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>Testez les règles</h3>
+<h3>Tester les règles</h3>
 
 <div class="sw" data-w="regles"></div>
 
@@ -175,7 +175,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>Explorez l'échelle des préfixes</h3>
+<h3>Explorer l'échelle des préfixes</h3>
 
 <div class="sw" data-w="echelle"></div>
 
@@ -398,7 +398,7 @@ $$\mathrm{m\cdot s^{-1}} = \mathrm m\times\frac{1}{\mathrm s} = \frac{\mathrm m}
 
 ---
 
-<h3>Décodez les unités</h3>
+<h3>Décoder les unités</h3>
 
 <div class="sw" data-w="unites"></div>
 
@@ -1049,7 +1049,7 @@ Un bloc d'aluminium de masse $m=\pu{54,0 g}$ occupe un volume $V=\pu{20,0 cm3}$.
 <div class="part-title">
 <i data-part="bilan" hidden></i>
 <span class="num">★</span>
-<h2>Bilan : à vous de jouer&nbsp;!</h2>
+<h2>Bilan : s'entraîner&nbsp;!</h2>
 <p>9 questions pour vérifier ce que l'on a retenu</p>
 </div>
 
