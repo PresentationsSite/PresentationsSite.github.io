@@ -751,8 +751,8 @@ function sceneLinac() {
       const xp = X(e.x);
       if (e.v > 1) {
         const lv = e.v / v[3] * 95 * k;
-        S.fleche(xp, ym - 17 * k, xp + lv, ym - 17 * k, COUL.vit, 2.6 * k / S.k);
-        place(Lb.v, xp + lv + 11 * k, ym - 19 * k, 'c');
+        S.fleche(xp, ym, xp + 8.5 * k + lv, ym, COUL.vit, 2.6 * k / S.k);         // part du centre du proton (dessiné par-dessus)
+        place(Lb.v, xp + 8.5 * k + lv - 4 * k, ym - 17 * k, 'c');
       }
       S.disque(xp, ym, 8.5 * k, PROTON, '#fff', 1, 1.6 * k / S.k);
       T('+', xp, ym + 0.5 * k, 15, '#fff', 'center', false);
