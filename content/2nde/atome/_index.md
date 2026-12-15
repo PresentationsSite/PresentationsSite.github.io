@@ -42,7 +42,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <div class="glass">
 <p>À partir des informations données dans la vidéo qui suit, on peut déterminer l'<a href="../maths">ordre de grandeur</a> de la <span class="imp" style="color:#5fd0ff">taille d'un atome</span> et de la <span class="imp" style="color:#ffb84a">taille de son noyau</span>.</p>
-<p class="fragment fade-up">Notez les informations utiles<br>et essayez de déterminer ces ordres de grandeur.</p>
+<p class="fragment fade-up">Noter les informations utiles<br>et essayer de déterminer ces ordres de grandeur.</p>
 </div>
 
 ---
@@ -70,7 +70,7 @@ En utilisant des unités plus adaptées<br>grâce aux bons <a href="../maths">so
 
 ---
 
-<h3>Plongez dans un atome</h3>
+<h3>Plonger dans un atome</h3>
 
 <div class="sw" data-w="zoom"></div>
 
@@ -149,7 +149,7 @@ Faire glisser le curseur (ou « Zoom automatique ») : on part d'un atome de car
 </tbody>
 </table>
 
-<p class="fragment fade-up"><span class="ask">Que remarquez-vous ?</span></p>
+<p class="fragment fade-up"><span class="ask">Que peut-on remarquer ?</span></p>
 
 ---
 

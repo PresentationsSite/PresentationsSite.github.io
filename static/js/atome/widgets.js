@@ -181,7 +181,7 @@
   /* -------- page de titre : zoom automatique (aller-retour) -------- */
   SonW.def('heroatome', {
     build: function (el, I) {
-      var cv = canvas(el, 620, 330); I.s.cv = cv; I.s.t0 = null;
+      var cv = canvas(el, 400, 400); I.s.cv = cv; I.s.t0 = null;
       var lab = document.createElement('div'); lab.className = 'ha-lab'; el.appendChild(lab); I.s.lab = lab;
     },
     enter: function (el, I) { I.s.t0 = null; },
@@ -205,7 +205,7 @@
       el.innerHTML = '<div class="zm"><div class="zm-cv"></div>' +
         '<div class="w-ctrl long"><span class="w-lab">atome</span><input class="w-range zm-r" type="range" min="0" max="1000" value="0" aria-label="Zoom"><span class="w-lab">noyau</span></div>' +
         '<div class="zm-info"></div><div class="w-row">' + btn('▶ Zoom automatique', 'go', 'data-auto="1"') + btn('Atome', '', 'data-k="0"') + btn('Noyau', '', 'data-k="1000"') + '</div></div>';
-      s.cv = canvas($('.zm-cv', el), 760, 360); s.r = $('.zm-r', el); s.info = $('.zm-info', el); s.anim = null;
+      s.cv = canvas($('.zm-cv', el), 430, 430); s.r = $('.zm-r', el); s.info = $('.zm-info', el); s.anim = null;
       s.lmin = Math.log10(2.4e-10); s.lmax = Math.log10(1.6e-14);
       el.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;

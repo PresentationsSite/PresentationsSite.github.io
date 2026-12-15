@@ -428,9 +428,9 @@ body::after {
 
 /* ------------------------------------------------------------ page de titre */
 .reveal .hero { text-align: center; }
-.reveal .hero .sw { position: relative; width: 620px; max-width: 100%; margin: 0 auto; }
+.reveal .hero .sw { position: relative; width: 400px; max-width: 100%; margin: 0 auto; }
 .reveal .hero .sw canvas { display: block; margin: 0 auto; }
-.reveal .ha-lab { position: absolute; left: 0; right: 0; bottom: 6px; font-size: .5em; color: var(--mut); letter-spacing: .04em; }
+.reveal .ha-lab { position: absolute; left: 0; right: 0; top: 4px; font-size: .5em; color: var(--mut); letter-spacing: .04em; }
 .reveal .hero h1 { font-size: 2.1em; line-height: 1.1; margin: .1em 0; }
 .reveal .hero .sub { color: var(--mut); font-size: .8em; margin: .1em 0 0; }
 .reveal .hero .topics { color: var(--mut); font-size: .48em; margin: .9em auto 0; opacity: .85; line-height: 1.5; }
