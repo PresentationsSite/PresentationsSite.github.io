@@ -498,3 +498,54 @@ body::after {
 .reveal .oh-d .w-row { font-size: .58em; }
 .reveal .oh-res { font-size: .64em; }
 .reveal .oh-d .ec-sl input[type=range].w-range { width: 150px; }
+
+/* fond : impulsions beaucoup plus diffuses et discrètes */
+body::after {
+  opacity: .5; filter: blur(7px);
+  background-image: linear-gradient(90deg, transparent 0 30%, rgba(95, 208, 255, .10) 50%, transparent 70%), linear-gradient(0deg, transparent 0 30%, rgba(255, 196, 58, .07) 50%, transparent 70%);
+  background-size: 900px 6px, 6px 600px; background-position: 0 40px, 150px 0;
+  animation: el-pulse-doux 40s linear infinite;
+}
+@keyframes el-pulse-doux { to { background-position: 900px 40px, 150px 600px; } }
+
+/* bascule de représentation (ampèremètres / flèches…) */
+.reveal .ec-mode { font-size: .48em; margin: .25em 0 0; }
+.reveal .ec-mode .w-btn { padding: .15em .8em; }
+
+/* insertion de l'ampèremètre : schéma + textes qui se remplacent */
+.reveal .br { width: 660px; max-width: 100%; margin: 0 auto; }
+.reveal .br canvas { display: block; margin: 0 auto; }
+.reveal .br-txt { display: grid; margin-top: .2em; }
+.reveal .br-txt > p { grid-area: 1 / 1; margin: 0; }
+
+/* rivière : image sous le texte */
+.reveal img.riviere { display: block; height: 520px; width: auto; margin: .3em auto 0; box-shadow: none; background: none; }
+
+/* QCM avec un schéma à gauche */
+.reveal .qd { display: grid; grid-template-columns: 520px minmax(0, 1fr); gap: 10px; align-items: center; width: 100%; }
+.reveal .qd .qcm { font-size: .9em; }
+.reveal .qd canvas { display: block; }
+
+/* caractéristiques des dipôles */
+.reveal .ca { width: 780px; max-width: 100%; margin: 0 auto; }
+.reveal .ca-cv { width: fit-content; margin: 0 auto; border-radius: 22px; background: rgba(6, 8, 22, .8); border: 1px solid rgba(255, 255, 255, .12); }
+.reveal .ca-cv canvas { display: block; }
+.reveal .ca-txt { font-size: .56em; margin-top: .4em; color: var(--mut); }
+.reveal .ca-txt b { color: #fff; }
+
+/* point de fonctionnement */
+.reveal .pf2 { width: 880px; max-width: 100%; margin: 0 auto; text-align: center; }
+.reveal .pf2-cv { width: fit-content; margin: 0 auto; border-radius: 22px; background: rgba(6, 8, 22, .8); border: 1px solid rgba(255, 255, 255, .12); }
+.reveal .pf2-cv canvas { display: block; }
+.reveal .pf2-rec { display: inline-flex; gap: .4em; }
+.reveal .pf2-rec .w-btn { padding: .1em .7em; }
+
+/* loi encadrée, avec des couleurs par grandeur (G, L, R) */
+.reveal .loi { display: inline-block; padding: .2em 1em; border-radius: 22px; font-size: 1.3em; font-weight: 800; background: rgba(10, 14, 40, .9); border: 2px solid color-mix(in srgb, var(--acc) 70%, transparent); box-shadow: 0 0 34px -10px var(--acc); }
+.reveal .loi .g { color: #ff8a5c; } .reveal .loi .l { color: #ffe066; } .reveal .loi .r { color: #7be0c4; }
+.reveal .loi sub { font-size: .55em; }
+
+/* QCM des tensions en dérivation : schéma en grand au-dessus */
+.reveal .qd { display: block; }
+.reveal .qd canvas { margin: -.4em auto 0; }
+.reveal .qd .qcm { font-size: .85em; }

@@ -12,7 +12,7 @@ highlight_theme = "atom-one-dark-reasonable"
   Style    : static/css/elec.css (feuille propre : fond de circuit imprimé, ambiance par partie, cartes, votes, widgets)
   Scripts  : static/js/son/core.js (votes aux doigts, boîte à outils, ambiance par partie)
              static/js/elec/widgets.js (widgets) ; chargés par le shortcode elec-scripts
-  Widgets  : <div class="sw" data-w="heroelec|serie|derivation|calibre|ohm"></div>
+  Widgets  : <div class="sw" data-w="heroelec|branchement|serie|derivation|mailles|schema|calibre|carac|pfonct"></div>
   Votes    : shortcode qcm (touches 1-4 ou clic = un vote ; → = correction)
   Couleurs : <span class="ci">intensité</span> · <span class="cu">tension</span> · <span class="cr">résistance</span>
 -->
@@ -65,29 +65,25 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="sw" data-w="serie"></div>
 
 {{%note%}}
-Les trois ampèremètres affichent toujours la même valeur, quelles que soient les résistances. Les points représentent les charges : leur vitesse est proportionnelle à l'intensité. On peut aussi y lire la loi des mailles (U₁ + U₂ = E), reprise dans la partie 02.
+Les trois ampèremètres (bornes A et COM indiquées) affichent toujours la même valeur, quelles que soient les résistances. Le bouton « flèches sur les fils » remplace les ampèremètres par des flèches d'intensité. Les points représentent les charges : leur vitesse est proportionnelle à l'intensité.
 {{%/note%}}
 
 ---
 
-{{< slide background-image="/commentmesi.png" background-size="contain" background-transition="concave" >}}
+<h3>Comment mesurer l'intensité <i>I</i> ?</h3>
 
-<br><br><br><br><br>
-<p class="sur-image">Comment effectuer les branchements<br>pour mesurer $I$ ?</p>
+<div class="br">
+<div class="sw" data-w="branchement"></div>
+<div class="br-txt">
+<p class="fragment fade-out" data-fragment-index="1">Comment effectuer les branchements<br>pour mesurer $I$ ?</p>
+<p class="fragment fade-in-then-out cpt" data-fragment-index="1">Il faut « casser » le circuit :<br>on retire un fil…</p>
+<p class="fragment fade-in cpt" data-fragment-index="2">… et on met l'ampèremètre à la place : il doit être <b>traversé</b> par le courant<br>(qui entre par la borne <b style="color:#ff7a6a">A</b> et sort par la borne <b style="color:#6fb0ff">COM</b>).</p>
+</div>
+</div>
 
----
-
-{{< slide background-image="/commentmesi.png" background-size="contain" >}}
-
-<br><br><br><br><br>
-<p class="sur-image">Il faut « casser » le circuit ! Retirer un fil<br>et mettre l'ampèremètre à la place<br>(l'ampèremètre doit être <b>traversé</b> par le courant).</p>
-
----
-
-{{< slide background-image="/commentmesi2.png" background-size="contain" >}}
-
-<br><br><br><br><br>
-<p class="sur-image">Il faut « casser » le circuit ! Retirer un fil<br>et mettre l'ampèremètre à la place<br>(l'ampèremètre doit être <b>traversé</b> par le courant).</p>
+{{%note%}}
+Premier clic : le fil du bas est retiré, le courant s'arrête. Second clic : l'ampèremètre prend sa place, le courant circule de nouveau.
+{{%/note%}}
 
 ---
 
@@ -129,20 +125,21 @@ Choisir une intensité « réelle » (ou 🎲 pour une valeur cachée), puis cli
 
 ---
 
-{{< slide background-image="/intensriviere.png" background-size="contain" background-transition="concave" >}}
+<p>Analogie ? &nbsp;<span class="fragment ci">Le débit d'une rivière !</span></p>
 
-<p class="sur-image">Analogie ? &nbsp;<span class="fragment ci">Le débit d'une rivière !</span></p>
-
-<br><br><br><br><br><br><br>
+<img class="riviere" src="/intensriviere.png" alt="Rivière : le débit d'eau, analogue de l'intensité">
 
 ---
 
-<p><span class="imp">Loi des nœuds</span></p>
-<p class="mut">(aussi appelée au collège « loi d'additivité des intensités »)</p>
+<p><span class="imp">Loi des nœuds</span> <span class="mut">(au collège : « loi d'additivité des intensités »)</span></p>
 
-<img src="/loidesnoeuds1.png" style="box-shadow:none;background:none;width:38%;">
-<br>
-<img class="fragment fade-up" src="/loidesnoeuds2.png" style="box-shadow:none;background:none;width:24%;">
+<div class="sw" data-w="derivation" data-mode="schema"></div>
+
+<p class="fragment fade-up"><span class="loi"><span class="g">I<sub>G</sub></span> = <span class="l">I<sub>L</sub></span> + <span class="r">I<sub>R</sub></span></span></p>
+
+{{%note%}}
+L'intensité du courant qui arrive à un nœud est égale à la somme des intensités des courants qui en repartent.
+{{%/note%}}
 
 ---
 
@@ -151,7 +148,7 @@ Choisir une intensité « réelle » (ou 🎲 pour une valeur cachée), puis cli
 <div class="sw" data-w="derivation"></div>
 
 {{%note%}}
-Faire varier R₁ et R₂ : le courant se partage davantage dans la branche la moins résistante, mais la somme I₁ + I₂ est toujours égale au courant principal I. Les tensions aux bornes des deux branches restent égales à E (partie 02).
+Faire varier la résistance de la lampe et R : le courant se partage davantage dans la branche la moins résistante, mais I_L + I_R reste égal à I_G. Le bouton « ampèremètres » remplace les flèches d'intensité par des ampèremètres (bornes A et COM).
 {{%/note%}}
 
 ---
@@ -196,11 +193,9 @@ Faire varier R₁ et R₂ : le courant se partage davantage dans la branche la m
 
 ---
 
-{{< slide background-image="/tensionriviere.png" background-size="contain" background-transition="concave" >}}
+<p>Analogie ? &nbsp;<span class="fragment cu">Le dénivelé d'une rivière !</span></p>
 
-<p class="sur-image">Analogie ? &nbsp;<span class="fragment cu">Le dénivelé d'une rivière !</span></p>
-
-<br><br><br><br><br><br><br>
+<img class="riviere" src="/tensionriviere.png" alt="Rivière : le dénivelé, analogue de la tension">
 
 ---
 
@@ -214,19 +209,17 @@ Faire varier R₁ et R₂ : le courant se partage davantage dans la branche la m
 
 ---
 
-<p><span class="imp">Loi des mailles</span></p>
-<p class="mut">(aussi appelée au collège « loi d'additivité des tensions »)</p>
+<p><span class="imp">Loi des mailles</span> <span class="mut">(au collège : « loi d'additivité des tensions »)</span></p>
 
-<div class="r-stack">
-<img src="/loidesmailles1.png" style="box-shadow:none;background:none;width:52%;max-height:none;">
-<img src="/loidesmailles2-formule.png" class="fragment fade-in" style="box-shadow:none;background:none;width:52%;transition-duration:0.8s;transition-timing-function:ease-in-out;max-height:none;">
-</div>
+<div class="sw" data-w="mailles" data-mode="schema"></div>
+
+<p class="fragment fade-up"><span class="loi"><span class="g">U<sub>G</sub></span> = <span class="l">U<sub>L</sub></span> + <span class="r">U<sub>R</sub></span></span></p>
 
 ---
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:230px;max-width:100%;margin-bottom:-.9em;margin-top:0;">
-<img src="/tensder.png" style="box-shadow:none;background:none;">
-</div>
+<div class="qd">
+<div class="sw" data-w="schema" data-t="tensder"></div>
+<div>
 
 {{< qcm
     q=`Que peut-on dire des tensions $U_1$ et $U_2$&nbsp;?`
@@ -237,14 +230,17 @@ Faire varier R₁ et R₂ : le courant se partage davantage dans la branche la m
     bonne="4"
     expl=`La tension est identique aux bornes de deux branches en dérivation (même dénivelé).` >}}
 
+</div>
+</div>
+
 ---
 
 <h3>Loi des mailles : les tensions s'ajoutent</h3>
 
-<div class="sw" data-w="serie"></div>
+<div class="sw" data-w="mailles"></div>
 
 {{%note%}}
-En série, la tension du générateur se partage entre R₁ et R₂ (proportionnellement à leurs résistances) : U₁ + U₂ = E à tout moment.
+En série, la tension du générateur se partage entre la lampe et R (proportionnellement à leurs résistances) : U_G = U_L + U_R à tout moment. Voltmètres branchés en dérivation, borne V du côté de la flèche de tension ; le bouton « flèches de tension » les remplace par des flèches.
 {{%/note%}}
 
 ---
@@ -369,7 +365,19 @@ Deux montages possibles<br>pour tracer une caractéristique :
 
 ---
 
-{{< slide background-image="/montagecaracteristique.png" background-size="contain" background-transition="concave" >}}
+<h3>Montage 1 : un générateur variable</h3>
+
+<div class="sw" data-w="schema" data-t="montage1"></div>
+
+<p class="petit">L'ampèremètre (en série) mesure <span class="ci">I</span>, le voltmètre (en dérivation) mesure <span class="cu">U</span> ;<br>on fait varier le réglage du générateur et on relève les couples (I ; U).</p>
+
+---
+
+<h3>Montage 2 : un rhéostat</h3>
+
+<div class="sw" data-w="schema" data-t="montage2"></div>
+
+<p class="petit">Le générateur est fixe : c'est la <b>résistance variable</b> (rhéostat), en série,<br>qui fait varier l'intensité du courant dans le dipôle étudié.</p>
 
 ---
 
@@ -379,7 +387,27 @@ Fonctionnement d'un rhéostat :
 
 ---
 
-{{< slide background-image="/exemplescarcteristiques.png" background-size="contain" background-transition="concave" >}}
+<h3>Caractéristique d'un générateur idéal de tension</h3>
+
+<div class="sw" data-w="carac" data-d="gen"></div>
+
+---
+
+<h3>Caractéristique d'un dipôle ohmique</h3>
+
+<div class="sw" data-w="carac" data-d="ohm"></div>
+
+---
+
+<h3>Caractéristique d'une lampe à incandescence</h3>
+
+<div class="sw" data-w="carac" data-d="lampe"></div>
+
+---
+
+<h3>Caractéristique d'une DEL</h3>
+
+<div class="sw" data-w="carac" data-d="del"></div>
 
 ---
 
@@ -387,16 +415,6 @@ Fonctionnement d'un rhéostat :
 <p>La caractéristique d'un <span class="imp">dipôle ohmique</span> a la particularité de pouvoir être modélisée par une <span class="imp">fonction linéaire</span>.</p>
 <p class="fragment fade-up">La tension $U_R$ aux bornes d'un dipôle ohmique est donc <span class="imp">proportionnelle</span> à l'intensité $I_R$ qui le traverse.</p>
 </div>
-
----
-
-<h3>Tracez la caractéristique</h3>
-
-<div class="sw" data-w="ohm"></div>
-
-{{%note%}}
-Le dipôle a une résistance cachée (🎲 pour en changer). Régler le générateur, « Mesurer » plusieurs fois avec des tensions différentes, puis « Modéliser » : les points sont alignés avec l'origine et la pente de la droite donne R. Les mesures ont une petite incertitude, comme en vrai.
-{{%/note%}}
 
 ---
 
@@ -436,7 +454,13 @@ C'est la <span class="imp">loi d'Ohm</span> :
 
 ---
 
-{{< slide background-image="/ptfctnmt.png" background-size="contain" background-transition="concave" >}}
+<h3>Point de fonctionnement</h3>
+
+<div class="sw" data-w="pfonct"></div>
+
+{{%note%}}
+Régler la pile (E, résistance interne r) et choisir le récepteur (lampe ou dipôle ohmique de résistance R) : le point de fonctionnement est l'intersection des deux caractéristiques ; ses coordonnées donnent l'intensité du courant et la tension aux bornes du récepteur, reportées sur le circuit.
+{{%/note%}}
 
 {{% /section %}}
 
