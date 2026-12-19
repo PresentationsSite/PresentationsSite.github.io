@@ -287,11 +287,11 @@
         var ch = q === 0 ? '' : (Math.abs(q) > 1 ? Math.abs(q) : '') + (q > 0 ? '+' : MOINS);
         $('.nb-not', el).innerHTML = '<span class="az"><span class="a">' + A + '</span><span class="z">' + s.Z + '</span></span><span class="x">' + E[0] + '</span>' + (ch ? '<span class="q">' + ch + '</span>' : '');
         var radio = s.Z === 43 || s.Z === 61 || s.Z >= 83 ? ' <span class="nb-rad">☢ radioactif</span>' : '';
-        var type = q === 0 ? 'atome ' + voyelle(E[1]) + E[1] : q > 0 ? 'cation (ion positif) : ' + E[1] + ' qui a <b>perdu</b> ' + q + ' électron' + (q > 1 ? 's' : '') : 'anion (ion négatif) : ' + E[1] + ' qui a <b>gagné</b> ' + (-q) + ' électron' + (q < -1 ? 's' : '');
+        var type = q === 0 ? 'atome ' + voyelle(E[1]) + E[1] : q > 0 ? 'cation (ion positif) :<br>' + E[1] + ' qui a <b>perdu</b> ' + q + ' électron' + (q > 1 ? 's' : '') : 'anion (ion négatif) :<br>' + E[1] + ' qui a <b>gagné</b> ' + (-q) + ' électron' + (q < -1 ? 's' : '');
         $('.nb-nom', el).innerHTML = '<b>' + E[1] + ' ' + A + '</b>' + radio + '<br><span class="nb-type">' + type + '</span>';
         var m = (A * 1.67).toLocaleString('fr-FR', { maximumFractionDigits: 1 });
         $('.nb-cpt', el).innerHTML = '<span class="lp">' + s.Z + ' proton' + (s.Z > 1 ? 's' : '') + '</span> · <span class="ln">' + s.N + ' neutron' + (s.N > 1 ? 's' : '') + '</span> · <span class="le">' + s.e + ' électron' + (s.e > 1 ? 's' : '') + '</span>' +
-          '<br>A = Z + N = ' + s.Z + ' + ' + s.N + ' = <b>' + A + '</b> nucléons · charge : <b>' + (q === 0 ? '0 (neutre)' : (q > 0 ? '+' : MOINS) + Math.abs(q) + ' e') + '</b>' +
+          '<br>A = Z + N = ' + s.Z + ' + ' + s.N + ' = <b>' + A + '</b> nucléons<br> charge : <b>' + (q === 0 ? '0 (neutre)' : (q > 0 ? '+' : MOINS) + Math.abs(q) + ' e') + '</b>' +
           '<br>masse ≈ A × 1,67 × 10' + sup(-27) + ' kg ≈ ' + m + ' × 10' + sup(-27) + ' kg';
       }
       s.maj = maj;

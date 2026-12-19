@@ -274,8 +274,8 @@ Comme les atomes et les molécules sont<br>électriquement <span class="cn">neut
 <p class="imp">Le noyau renferme l'identité de l'atome :</p>
 
 <ul>
-<li class="fragment fade-up">son <span class="cnoy">nombre de nucléons</span>, noté <span class="cnoy">$A$</span>, permet de déterminer approximativement sa masse ;<br><span class="mut">on appelle aussi $A$ le « nombre de masse ».</span></li>
-<li class="fragment fade-up">son <span class="cp">nombre de protons</span>, noté <span class="cp">$Z$</span> et appelé <span class="cp">numéro atomique</span>, conditionne le nombre d'électrons et ainsi toutes ses propriétés chimiques.</li>
+<li class="fragment fade-up">son <span class="cnoy">nombre de nucléons</span>,<br>noté <span class="cnoy">$A$</span>, permet de déterminer approximativement sa masse ;<br><span class="mut">on appelle aussi $A$ le « nombre de masse ».</span></li>
+<li class="fragment fade-up">son <span class="cp">nombre de protons</span>,<br>noté <span class="cp">$Z$</span> et appelé <span class="cp">numéro atomique</span>, conditionne le nombre d'électrons et ainsi toutes ses propriétés chimiques.</li>
 </ul>
 
 ---
@@ -330,6 +330,11 @@ Tous les éléments connus sont répertoriés<br>dans le <span class="imp">table
 <img src="/mendeleiev.png" style="width:36%; border-radius:20px">
 
 <p class="fragment fade-up">La première version du tableau a été conçue<br>par le chimiste russe Mendeleïev en 1869.</p>
+
+---
+
+
+{{< slide  background-image="https://upload.wikimedia.org/wikipedia/commons/b/bb/Mendeleev%27s_1869_periodic_table.png" background-size="contain" background-transition="concave">}}
 
 ---
 
@@ -431,7 +436,7 @@ Faire varier Z : l'élément change (nom, symbole) et le nombre de neutrons se r
 
 <h3>Petits exercices (2/2)</h3>
 
-<p><span class="ask">Donner l'écriture conventionnelle de chacun de ces noyaux :</span></p>
+<p><span class="ask">Donner l'écriture conventionnelle<br>de chacun de ces noyaux :</span></p>
 
 <ul style="font-size:.85em">
 <li class="fragment fade-up">6 protons et 8 neutrons <span class="arr">→</span> <span class="fragment corr">$Z = 6$ : carbone<br>$A = 6 + 8 = 14$ : $\ce{^{14}_{6}C}$ (carbone 14)</span></li>
