@@ -284,6 +284,10 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 
 ---
 
+<iframe src="https://ourworldindata.org/grapher/energy-consumption-by-source-and-country?tab=chart" loading="lazy" style="width:100%;height:600px;border:0;border-radius:18px;box-shadow:0 0 50px -10px rgba(92,200,255,.5)" allow="web-share; clipboard-write"></iframe>
+
+---
+
 {{< slide  background-image="/compsol.png" background-size="100%" background-transition="concave">}}
 
 ---
@@ -297,9 +301,6 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
     bonne="4"
     expl=`$\dfrac{3{,}8\times10^{24}}{6\times10^{20}}\approx6\,000$ : en une heure, la Terre reçoit du Soleil plus d’énergie que l’humanité n’en consomme en une année.` >}}
 
----
-
-<iframe src="https://ourworldindata.org/grapher/energy-consumption-by-source-and-country?tab=chart" loading="lazy" style="width:100%;height:600px;border:0;border-radius:18px;box-shadow:0 0 50px -10px rgba(92,200,255,.5)" allow="web-share; clipboard-write"></iframe>
 
 ---
 
@@ -539,7 +540,7 @@ Glisser le point P directement sur le globe, ou utiliser les boutons.
 ---
 
 <div class="qcm">
-<div class="qcm-tag"><span class="qcm-hand">✍</span> Question · sans propositions</div>
+<div class="qcm-tag"><span class="qcm-hand">✍</span> Question</div>
 <div class="qcm-q">Quelle est la durée du jour à <b>Reykjavik</b> (Islande, 64° N) le jour de l’<b>équinoxe de mars</b> (20 ou 21 mars) ?</div>
 <div class="qcm-expl fragment"><b>12 h</b>, comme partout sur Terre ce jour-là ! À l’équinoxe, l’axe de rotation ne penche ni vers le Soleil ni à l’opposé : la limite entre le jour et la nuit passe par les deux pôles et coupe chaque parallèle en deux moitiés égales.</div>
 <button type="button" class="qcm-go">Voir la réponse ▸</button>

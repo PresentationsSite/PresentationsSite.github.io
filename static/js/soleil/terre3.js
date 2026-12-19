@@ -225,7 +225,7 @@
         var lim = 90 - Math.abs(dec), r;
         if (Math.abs(dec) < .3) r = 'Le ' + A.dateStr(day) + ' (équinoxe) : le Soleil est au zénith à midi sur l’<b>équateur</b> ; la limite jour/nuit passe par les deux pôles : <b>12 h de jour partout</b>.';
         else r = 'Le ' + A.dateStr(day) + ' : Soleil au zénith à midi à la latitude <b>' + latStr(dec) + '</b>' + (Math.abs(Math.abs(dec) - 23.5) < .05 ? ' (<b>tropique du ' + (dec > 0 ? 'Cancer' : 'Capricorne') + '</b>)' : '') +
-          ' · au-delà de <b>' + f1(lim) + '° ' + (dec > 0 ? 'N' : 'S') + '</b> : jour 24 h/24 · au-delà de <b>' + f1(lim) + '° ' + (dec > 0 ? 'S' : 'N') + '</b> : nuit 24 h/24';
+          '<br>au-delà de <b>' + f1(lim) + '° ' + (dec > 0 ? 'N' : 'S') + '</b> : jour 24 h/24 · au-delà de <b>' + f1(lim) + '° ' + (dec > 0 ? 'S' : 'N') + '</b> : nuit 24 h/24';
         read.innerHTML = r;
       }
     };
@@ -341,7 +341,7 @@
         txt(g, 'élévation du Soleil à midi en P', W - 18, 50, '#c9d1f5', 13, 'right', 400, HALO);
         txt(g, 'faire glisser P sur le globe', W - 18, Hh - 12, '#7f89b3', 12, 'right');
         function sp(c, s) { return '<span style="color:' + c + ';font-weight:700">' + s + '</span>'; }
-        var leg = sp(CD, 'δ = ' + f1(dec) + '°') + ' (latitude de B, où les rayons sont perpendiculaires au sol) · ' + sp(CP, 'φ = ' + f1(lat) + '°') + ' (latitude de P) · ' + sp(CA, '|φ − δ| = ' + f1(Math.abs(alpha)) + '°') + ' (angle au centre = angle en P)';
+        var leg = sp(CD, 'δ = ' + f1(dec) + '°') + ' (latitude de B, où les rayons sont perpendiculaires au sol)<br>' + sp(CP, 'φ = ' + f1(lat) + '°') + ' (latitude de P) · ' + sp(CA, '|φ − δ| = ' + f1(Math.abs(alpha)) + '°') + ' (angle au centre = angle en P)';
         read.innerHTML = leg + '<br>' + (up
           ? 'Élévation du Soleil à midi en P : ' + sp(CH, 'h = 90° − |φ − δ| = 90° − ' + f1(Math.abs(alpha)) + '° = ' + f1(hval) + '°')
           : '|φ − δ| > 90° : le Soleil <b>ne se lève pas</b> de la journée en P (nuit polaire).');
