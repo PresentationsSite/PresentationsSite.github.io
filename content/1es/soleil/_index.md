@@ -351,16 +351,15 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 
 ---
 
-Quand le Soleil est à 30° au-dessus de l’horizon,<br>un faisceau de 1 m² de section éclaire au sol<br>une surface de 2 m² alors que la même section éclaire 1 m² lorsque le Soleil est à la verticale.
-
-<p class="fragment fade-up">Conséquence : plus le Soleil est bas et plus l'énergie du Soleil s'étale sur le sol, et donc moins le sol<br>est chauffée par le Soleil.</p>
-
----
-
-Cela permet de comprendre pourquoi il fait plus froid aux pôles qu'à l'équateur : les rayons du Soleil sont plus rasants (le Soleil est moins haut<br>dans le ciel) aux pôles.
+<p>Quand le Soleil est à <span class="imp">30°</span> au-dessus de l’horizon,<br>un faisceau de 1 m² de section éclaire au sol<br>une surface de <span class="imp">2 m²</span>, alors que la même section<br>n’éclaire que 1 m² lorsque le Soleil est à la verticale.</p>
+<p class="fragment fade-up">Conséquence : plus le Soleil est <span class="imp">bas</span>, plus son énergie s’étale sur le sol, et <span class="imp">moins le sol est chauffé</span>.</p>
 
 ---
 
+<p>Cela permet de comprendre pourquoi il fait<br>plus froid aux pôles qu’à l’équateur :</p>
+<p class="fragment fade-up">les rayons du Soleil y sont plus <span class="imp">rasants</span><br>(le Soleil est moins haut dans le ciel).</p>
+
+---
 
 <h3>Éclairement moyen selon la latitude</h3>
 <div class="sw" data-w="globe-insol" data-mode="annuel" data-prevent-swipe></div>
@@ -376,8 +375,7 @@ Cela permet de comprendre pourquoi il fait plus froid aux pôles qu'à l'équate
 
 ---
 
-Plutôt qu'une moyenne annuelle,<br>regardons maintenant l'évolution<br>de l'éclairement au cours de l'année.
-
+<p>Plutôt qu’une moyenne annuelle,<br>regardons maintenant l’évolution<br>de l’éclairement <span class="imp">au cours de l’année</span>.</p>
 
 ---
 
@@ -410,23 +408,97 @@ Plutôt qu'une moyenne annuelle,<br>regardons maintenant l'évolution<br>de l'é
 
 ---
 
-Comme on l'a déjà vu, <span class="imp">l'élévation du Soleil à midi</span> varie en <span class="imp">fonction de la latitude</span> (plus on s'approche des pôles, plus elle est faible), mais à un endroit donné, elle varie aussi en <span class="imp">fonction du moment de l'année</span> du fait de <span class="imp">l'axe de rotation inclinée</span>.
+<p>Comme on l’a déjà vu, <span class="imp">l’élévation du Soleil à midi</span><br>dépend de la <span class="imp">latitude</span> : plus on s’approche<br>des pôles, plus elle est faible.</p>
+<p class="fragment fade-up">Mais en un lieu donné, elle varie aussi<br>selon le <span class="imp">moment de l’année</span>, à cause<br>de l’<span class="imp">inclinaison de l’axe de rotation</span>.</p>
 
---- 
+---
 
 <p>Au cours de l’année, l’élévation du Soleil<br>est maximale dans l’hémisphère Nord le jour<br><span class="fragment" style="font-weight:normal">du <span class="imp">solstice d’été</span> (autour du 21 juin).</span></p>
 <p class="fragment fade-up">Et minimale le jour <span class="fragment" style="font-weight:normal">du <span class="imp">solstice d’hiver</span><br>(autour du 21 décembre).</span></p>
 
 ---
 
+<p>Cette inclinaison donne aussi tout leur sens<br>à des <span class="imp">cercles particuliers</span> du globe :<br>l’<span class="imp">équateur</span>, les <span class="imp">tropiques</span>, les <span class="imp">cercles polaires</span>.</p>
+<p class="fragment fade-up" style="font-size:.6em">On reprend ici l’activité <a href="https://coursphychi.github.io/act-hauteur.pdf" target="_blank" rel="noopener">« Saisons et hauteur du Soleil »</a>.</p>
+
+---
+
+<h3>Tropiques et cercles polaires</h3>
+<div class="sw" data-w="cercles" data-prevent-swipe></div>
+
+{{% note %}}
+Vue « de côté » : l’œil (vignette) regarde la Terre perpendiculairement à la direction du Soleil, les rayons arrivent donc horizontalement de la gauche.
+Faire défiler l’année : l’axe garde la même direction dans l’espace, donc, vu d’ici, il penche vers le Soleil en juin, s’en écarte en décembre et penche vers nous / loin de nous aux équinoxes.
+Le rayon central arrive perpendiculairement au sol (Soleil au zénith à midi) : ce point se déplace entre les deux tropiques, jamais au-delà.
+Les zones colorées sont celles qui restent entièrement du côté jour (ou nuit) pendant toute une rotation : leurs limites atteignent les cercles polaires aux solstices.
+{{% /note %}}
+
+---
+
 {{< qcm
-    q=`À <b>La Rochelle</b> (latitude ≈ 46° N), quelle est l’élévation maximale du Soleil le <b>21 juin</b> ?<br><span class="mut">(le 21 juin, le Soleil est à 23,4° au-dessus de l’équateur céleste)</span>`
-    a1=`23°`
+    q=`En quels lieux le Soleil peut-il passer <b>au zénith</b> (rayons perpendiculaires au sol) à midi, au moins un jour dans l’année ?`
+    a1=`Uniquement sur l’équateur`
+    a2=`Entre les deux tropiques`
+    a3=`Entre les deux cercles polaires`
+    a4=`Partout sur Terre, si on choisit bien le jour`
+    bonne="2"
+    expl=`Le point où les rayons arrivent à la verticale du sol se déplace au fil de l’année entre <b>23,5° N</b> (solstice de juin) et <b>23,5° S</b> (solstice de décembre) : ce sont les tropiques. En France métropolitaine, le Soleil n’est donc jamais au zénith.` >}}
+
+---
+
+{{< qcm
+    q=`Le <b>21 décembre</b>, que se passe-t-il au nord du <b>cercle polaire arctique</b> (66,5° N) ?`
+    a1=`Le Soleil ne se couche pas de la journée`
+    a2=`Le Soleil ne se lève pas de la journée`
+    a3=`Le Soleil passe au zénith à midi`
+    a4=`Il y a 12 h de jour et 12 h de nuit`
+    bonne="2"
+    expl=`Ce jour-là, le pôle Nord est incliné à l’opposé du Soleil : toute la calotte située au-delà de 90° − 23,5° = <b>66,5° N</b> reste dans l’ombre pendant une rotation complète. C’est la <b>nuit polaire</b> ; au même moment, il fait jour 24 h sur 24 au-delà de 66,5° S.` >}}
+
+---
+
+{{< qcm
+    q=`Si l’axe de rotation de la Terre était incliné de <b>30°</b> (au lieu de 23,5°), à quelles latitudes seraient les <b>tropiques</b> et les <b>cercles polaires</b> ?`
+    a1=`Tropiques : 23,5° · cercles polaires : 66,5°`
+    a2=`Tropiques : 30° · cercles polaires : 60°`
+    a3=`Tropiques : 30° · cercles polaires : 70°`
+    a4=`Tropiques : 60° · cercles polaires : 30°`
+    bonne="2"
+    expl=`Les tropiques sont à une latitude égale à l’inclinaison de l’axe (30°) et les cercles polaires à <b>90° − 30° = 60°</b>. Ces cercles ne sont pas des conventions arbitraires : ils découlent directement de la géométrie de la Terre inclinée.` >}}
+
+---
+
+<h3>À retenir : les cercles particuliers</h3>
+<div class="recap">
+<div class="fragment fade-up" style="--c:#ffa53c"><b>Tropiques</b><span>23,5° N et 23,5° S</span><p>Les rayons du Soleil n’arrivent <span class="imp">perpendiculairement au sol</span> (Soleil au zénith à midi) qu’<b>entre les tropiques</b>. Sur les tropiques, cela n’arrive qu’une fois par an, au solstice.</p></div>
+<div class="fragment fade-up" style="--c:#5adcff"><b>Cercles polaires</b><span>66,5° = 90° − 23,5°</span><p>Au-delà, il y a au moins un jour par an où le Soleil <span class="imp">ne se lève pas</span> (nuit polaire) et un jour où il <span class="imp">ne se couche pas</span> (jour polaire).</p></div>
+<div class="fragment fade-up" style="--c:#ffffff"><b>Équateur</b><span>0°</span><p>Le Soleil y est au zénith aux <span class="imp">équinoxes</span>. Ces jours-là, il fait <span class="imp">12 h de jour partout</span> sur Terre.</p></div>
+</div>
+<p class="fragment fade-up" style="font-size:.6em">Leurs latitudes découlent de l’<span class="imp">inclinaison de 23,5°</span> de l’axe de rotation de la Terre.</p>
+
+---
+
+<h3>L’élévation à midi, géométriquement</h3>
+<div class="sw" data-w="elevation-midi" data-prevent-swipe></div>
+
+{{% note %}}
+Même construction que dans la correction de l’activité : coupe de la Terre dans le plan qui contient l’axe et les rayons du Soleil (le méridien où il est midi).
+B : point où les rayons sont perpendiculaires au sol (latitude δ) ; on prolonge ce rayon en pointillés jusqu’au centre.
+P : le lieu étudié (latitude φ) ; on prolonge le rayon OP hors de la Terre (verticale du lieu) et on trace la tangente (horizon).
+Les deux angles verts sont égaux (angles correspondants) : |φ − δ|. L’élévation h est son complémentaire : h = 90° − |φ − δ|.
+Glisser le point P directement sur le globe, ou utiliser les boutons.
+{{% /note %}}
+
+---
+
+{{< qcm
+    q=`À <b>La Rochelle</b> (latitude ≈ 46° N), quelle est l’élévation du Soleil à midi le <b>21 juin</b> ?<br><span class="mut">(on prendra 23,5° pour l’inclinaison de l’axe de rotation de la Terre)</span>`
+    a1=`23,5°`
     a2=`44°`
-    a3=`67°`
+    a3=`67,5°`
     a4=`90°`
     bonne="3"
-    expl=`$h_{max}=90^\circ-\text{latitude}+\delta=90-46+23{,}4\approx67^\circ$. Le 21 décembre, ce serait $90-46-23{,}4\approx20^\circ$ seulement.` >}}
+    expl=`Le 21 juin, les rayons sont perpendiculaires au sol sur le tropique du Cancer ($\delta=23{,}5^\circ$) : $h=90^\circ-|46^\circ-23{,}5^\circ|=67{,}5^\circ$. Le 21 décembre ($\delta=-23{,}5^\circ$), ce n’est plus que $90^\circ-69{,}5^\circ=20{,}5^\circ$.` >}}
 
 ---
 
@@ -436,6 +508,42 @@ Comme on l'a déjà vu, <span class="imp">l'élévation du Soleil à midi</span>
 
 <h3>Durée du jour selon la latitude et la date</h3>
 <div class="sw" data-w="duree-carte" data-prevent-swipe></div>
+
+---
+
+{{< qcm
+    q=`Vrai ou faux ? À <b>La Rochelle</b> (46° N), le jour le plus long de l’année est celui du <b>solstice de juin</b> (21 juin).`
+    a1=`Vrai`
+    a2=`Faux`
+    bonne="1"
+    expl=`<b>Vrai</b> : le 21 juin, l’hémisphère Nord est incliné vers le Soleil ; à La Rochelle, le jour dure alors environ 15 h 35 (sans compter la réfraction atmosphérique, qui l’allonge un peu).` >}}
+
+---
+
+{{< qcm
+    q=`Vrai ou faux ? À <b>Santiago du Chili</b> (33° S), le jour le plus long de l’année est aussi celui du <b>21 juin</b>.`
+    a1=`Vrai`
+    a2=`Faux`
+    bonne="2"
+    expl=`<b>Faux</b> : dans l’hémisphère Sud, le 21 juin est le jour le <b>plus court</b> de l’année (environ 9 h 45 à Santiago) ; c’est le début de l’hiver austral.` >}}
+
+---
+
+{{< qcm
+    q=`Vrai ou faux ? À <b>Sydney</b> (34° S), la durée du jour est <b>minimale</b> le jour du <b>solstice de décembre</b> (21 décembre).`
+    a1=`Vrai`
+    a2=`Faux`
+    bonne="2"
+    expl=`<b>Faux</b> : le 21 décembre, l’hémisphère Sud est incliné vers le Soleil ; c’est le jour le <b>plus long</b> de l’année à Sydney (environ 14 h 15). C’est à La Rochelle que le jour est alors le plus court (environ 8 h 25).` >}}
+
+---
+
+<div class="qcm">
+<div class="qcm-tag"><span class="qcm-hand">✍</span> Question · sans propositions</div>
+<div class="qcm-q">Quelle est la durée du jour à <b>Reykjavik</b> (Islande, 64° N) le jour de l’<b>équinoxe de mars</b> (20 ou 21 mars) ?</div>
+<div class="qcm-expl fragment"><b>12 h</b>, comme partout sur Terre ce jour-là ! À l’équinoxe, l’axe de rotation ne penche ni vers le Soleil ni à l’opposé : la limite entre le jour et la nuit passe par les deux pôles et coupe chaque parallèle en deux moitiés égales.</div>
+<button type="button" class="qcm-go">Voir la réponse ▸</button>
+</div>
 
 {{% /section %}}
 
@@ -557,6 +665,7 @@ Comme on l'a déjà vu, <span class="imp">l'élévation du Soleil à midi</span>
 <script src="/js/soleil/astro1.js"></script>
 <script src="/js/soleil/astro2.js"></script>
 <script src="/js/soleil/spectre.js"></script>
-<script src="/js/soleil/terre.js"></script>
-<script src="/js/soleil/terre2.js"></script>
+<script src="/js/soleil/terre.js?v=20261219"></script>
+<script src="/js/soleil/terre2.js?v=20261219"></script>
+<script src="/js/soleil/terre3.js?v=20261219"></script>
 <script src="/js/soleil/climat.js"></script>

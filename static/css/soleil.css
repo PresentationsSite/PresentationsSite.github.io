@@ -277,6 +277,7 @@ body::after {
   opacity: 1; filter: none; border-color: var(--ok); background: rgba(53, 224, 138, .16);
   box-shadow: 0 0 44px rgba(53, 224, 138, .55); transform: scale(1.03);
 }
+.qcm.revealed .qcm-opt.ok { padding-right: 2.4em; }
 .qcm.revealed .qcm-opt.ok::after { content: "✓"; position: absolute; right: .6em; top: 50%; transform: translateY(-50%); font-size: 1.6em; font-weight: 800; color: var(--ok); text-shadow: 0 0 16px var(--ok); }
 .qcm-expl {
   margin-top: .8em; padding: .5em .9em; font-size: .62em; line-height: 1.3; border-radius: 0 16px 16px 0;
@@ -290,3 +291,14 @@ body::after {
 
 /* ------------------------------------------------------------- mobile / impression */
 @media print { body::before, body::after { display: none; } html { background: #0a0c20; } }
+
+/* Cartes récapitulatives (« À retenir ») : une couleur par carte via --c */
+.recap { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; max-width: 1000px; margin: .4em auto; text-align: left; }
+.recap > div {
+  flex: 1 1 260px; max-width: 316px; padding: .5em .75em .6em; border-radius: 18px; box-sizing: border-box;
+  background: rgba(255, 255, 255, .05); border: 1px solid color-mix(in srgb, var(--c, var(--acc)) 45%, transparent);
+  border-top: 4px solid var(--c, var(--acc)); box-shadow: 0 0 34px -12px var(--c, var(--acc));
+}
+.recap > div > b { display: block; font-size: .72em; color: var(--c, var(--acc)); text-shadow: 0 0 14px color-mix(in srgb, var(--c, var(--acc)) 60%, transparent); }
+.recap > div > span { display: block; font-size: .46em; color: var(--mut); margin-top: .1em; }
+.recap > div > p { font-size: .5em; line-height: 1.35; margin: .5em 0 0; }

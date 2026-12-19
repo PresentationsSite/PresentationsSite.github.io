@@ -81,6 +81,30 @@
       }
       og.putImageData(img, 0, 0);
     }
+    /* faisceau de rayons solaires horizontaux venant de la gauche (mode « moyenne annuelle ») :
+       au centre, ils arrivent à la verticale du sol ; près des pôles, ils sont rasants */
+    var BEAM = [-.95, -.8, -.6, -.4, -.2, 0, .2, .4, .6, .8, .95];
+    function beamBack(gx, gy, R, t) {
+      g.save(); g.lineWidth = 2; g.setLineDash([14, 10]); g.lineDashOffset = -t * 40;
+      BEAM.forEach(function (k) {
+        var y = gy + k * R, xh = gx - R * Math.sqrt(1 - k * k);
+        var gr = g.createLinearGradient(14, 0, xh, 0); gr.addColorStop(0, 'rgba(255,214,90,0)'); gr.addColorStop(.25, 'rgba(255,214,90,.75)'); gr.addColorStop(1, 'rgba(255,230,140,.95)');
+        g.strokeStyle = gr; g.beginPath(); g.moveTo(14, y); g.lineTo(xh - 9, y); g.stroke();
+      });
+      g.restore();
+    }
+    function beamFront(gx, gy, R) {
+      BEAM.forEach(function (k) {
+        var y = gy + k * R, xh = gx - R * Math.sqrt(1 - k * k);
+        g.fillStyle = '#ffe08a'; g.beginPath(); g.moveTo(xh, y); g.lineTo(xh - 11, y - 5); g.lineTo(xh - 11, y + 5); g.closePath(); g.fill();
+      });
+      var y0 = gy, x0 = gx - R;
+      U.rich(g, 'rayons verticaux', 18, y0 - 9, '#ffe9a6', 14, 'left', 600, 'rgba(5,7,24,.85)');
+      var k1 = -.95, y1 = gy + k1 * R, x1 = gx - R * Math.sqrt(1 - k1 * k1);
+      U.rich(g, 'rayons rasants', x1 - 14, y1 + 19, '#ffe9a6', 14, 'right', 600, 'rgba(5,7,24,.85)');
+      var k2 = .95, y2 = gy + k2 * R, x2 = gx - R * Math.sqrt(1 - k2 * k2);
+      U.rich(g, 'rayons rasants', x2 - 14, y2 - 9, '#ffe9a6', 14, 'right', 600, 'rgba(5,7,24,.85)');
+    }
     var drag = null;
     S.pointer(st, {
       down: function (x, y) { drag = [x, y]; auto = false; },
@@ -100,7 +124,9 @@
         var gx = 300, gy = 222, R = 190;
         var halo = g.createRadialGradient(gx, gy, R * .95, gx, gy, R * 1.22); halo.addColorStop(0, 'rgba(120,180,255,.45)'); halo.addColorStop(1, 'rgba(120,180,255,0)');
         g.fillStyle = halo; g.beginPath(); g.arc(gx, gy, R * 1.22, 0, TAU); g.fill();
+        if (annual) beamBack(gx, gy, R, t);
         g.drawImage(off, gx - R, gy - R, 2 * R, 2 * R);
+        if (annual) beamFront(gx, gy, R);
         // colonne latérale : échelle
         txt(g, 'Éclairement moyen', 600, 40, '#eef1ff', 15, 'left', 600); txt(g, '(W/m², moyenne sur 24 h)', 600, 58, '#a9b2d6', 13, 'left');
         colorbar(g, 600, 76, 22, 290, PAL_Q, [0, 100, 200, 300, 400, 500], VMAX, function (v) { return v + (v === 500 ? '' : ''); });
@@ -116,7 +142,7 @@
         // La Rochelle
         var yr = PY0 + (90 - LAROCHELLE.lat) / 180 * (PY1 - PY0), xr = PX0 + Qt[Math.round(LAROCHELLE.lat) + 90] / VMAX * (PX1 - PX0);
         g.fillStyle = '#fff'; g.beginPath(); g.arc(xr, yr, 4, 0, TAU); g.fill(); txt(g, 'La Rochelle', xr + 8, yr - 6, '#fff', 12, 'left', 600);
-        txt(g, annual ? 'Moyenne sur une année' : A.dateStr(day), 20, 34, '#ffd166', 24, 'left', 600);
+        U.rich(g, annual ? 'Moyenne sur une année' : A.dateStr(day), 20, 34, '#ffd166', 24, 'left', 600, 'rgba(5,7,24,.85)');
         txt(g, 'glisser pour faire tourner le globe', 20, 420, '#7f89b3', 13, 'left');
         var v = function (la) { return U.fr(Qt[Math.round(la) + 90], 0); };
         read.innerHTML = (annual ? 'Moyenne annuelle' : 'Le ' + A.dateStr(day)) + ' : équateur <b>' + v(0) + '</b> · La Rochelle (46° N) <b>' + v(LAROCHELLE.lat) + '</b> · pôle Nord <b>' + v(90) + '</b> · pôle Sud <b>' + v(-90) + '</b> W/m²';

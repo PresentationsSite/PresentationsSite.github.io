@@ -152,13 +152,13 @@
           });
           read.innerHTML = 'La même puissance traverse des surfaces de plus en plus grandes : à la distance <b>n·d</b>, elle se répartit sur <b>n²</b> fois plus de surface, donc <b>I ∝ 1/d²</b>.';
         } else {
-          var X0 = 80, X1 = 840, Y0 = 20, Y1 = 330, dm = 5.5, Imax = 9500;
+          var X0 = 80, X1 = 840, Y0 = 14, Y1 = 330, dm = 5.5, Imax = 11000;
           g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X0, Y0); g.lineTo(X0, Y1); g.lineTo(X1, Y1); g.stroke();
           function xo(v) { return X0 + v / dm * (X1 - X0); } function yo(v) { return Y1 - v / Imax * (Y1 - Y0); }
           for (var q = 0; q <= 5; q++) { txt(g, q, xo(q), Y1 + 20, '#c9d1f5', 14, 'center'); }
           txt(g, 'distance au Soleil (u.a.)', X1, Y1 + 42, '#c9d1f5', 14, 'right');
-          [0, 2000, 4000, 6000, 8000].forEach(function (v) { txt(g, U.fr(v, 0), X0 - 8, yo(v) + 5, '#c9d1f5', 13, 'right'); g.strokeStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(X0, yo(v)); g.lineTo(X1, yo(v)); g.stroke(); });
-          txt(g, 'I (W/m²)', X0 + 8, Y0 + 12, '#c9d1f5', 14, 'left');
+          [0, 2000, 4000, 6000, 8000, 10000].forEach(function (v) { txt(g, U.fr(v, 0), X0 - 8, yo(v) + 5, '#c9d1f5', 13, 'right'); g.strokeStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(X0, yo(v)); g.lineTo(X1, yo(v)); g.stroke(); });
+          txt(g, 'I (W/m²)', X0 + 10, Y0 + 12, '#c9d1f5', 14, 'left');
           var gr = g.createLinearGradient(0, Y0, 0, Y1); gr.addColorStop(0, 'rgba(255,196,58,.45)'); gr.addColorStop(1, 'rgba(255,196,58,.02)');
           g.beginPath(); g.moveTo(xo(.38), Y1);
           for (var x = .38; x <= dm; x += .02) g.lineTo(xo(x), yo(K / (x * x)));
