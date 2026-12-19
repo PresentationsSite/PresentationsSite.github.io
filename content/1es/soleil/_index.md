@@ -320,7 +320,7 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 ---
 
 {{< qcm
-    q=`À quelle période de l’année la Terre est-elle <b>au plus proche</b> du Soleil ?`
+    q=`Selon vous, à quelle période de l’année la Terre est-elle <b>au plus proche</b> du Soleil ?`
     a1=`En janvier`
     a2=`En avril`
     a3=`En juillet`
@@ -351,28 +351,33 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 
 ---
 
-{{< qcm
-    q=`Quand le Soleil est à <b>30°</b> au-dessus de l’horizon, un faisceau de 1 m² de section éclaire au sol une surface de…`
-    a1=`0,5 m²`
-    a2=`1 m²`
-    a3=`2 m²`
-    a4=`4 m²`
-    bonne="3"
-    expl=`$S=\dfrac1{\sin h}=\dfrac1{\sin30^\circ}=2$ m² : la puissance reçue par m² est <b>divisée par 2</b> ($I=K\sin h\approx680$ W/m²).` >}}
+Quand le Soleil est à 30° au-dessus de l’horizon,<br>un faisceau de 1 m² de section éclaire au sol<br>une surface de 2 m² alors que la même section éclaire 1 m² lorsque le Soleil est à la verticale.
+
+<p class="fragment fade-up">Conséquence : plus le Soleil est bas et plus l'énergie du Soleil s'étale sur le sol, et donc moins le sol<br>est chauffée par le Soleil.</p>
 
 ---
+
+Cela permet de comprendre pourquoi il fait plus froid aux pôles qu'à l'équateur : les rayons du Soleil sont plus rasants (le Soleil est moins haut<br>dans le ciel) aux pôles.
+
+---
+
 
 <h3>Éclairement moyen selon la latitude</h3>
 <div class="sw" data-w="globe-insol" data-mode="annuel" data-prevent-swipe></div>
 
 ---
 
-<p>Sans surprise, il y a un <span class="imp">maximum</span> d’énergie reçue au niveau de l’équateur et un <span class="imp">minimum</span><br>au niveau des pôles.</p>
+<p>Sans surprise, on retrouve <span class="imp">maximum</span> d’énergie reçue au niveau de l’équateur et un <span class="imp">minimum</span><br>au niveau des pôles.</p>
 <p class="fragment fade-up">Les températures moyennes au sol suivent logiquement (mais pas parfaitement)<br>ce gradient de l’équateur aux pôles.</p>
 
 ---
 
 <div class="photo"><img src="/tempglobe.png" alt="Températures moyennes annuelles au sol" style="max-height:600px"></div>
+
+---
+
+Plutôt qu'une moyenne annuelle,<br>regardons maintenant l'évolution<br>de l'éclairement au cours de l'année.
+
 
 ---
 
@@ -404,6 +409,10 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 <p class="fragment fade-up">On parle ici du <span class="imp">midi solaire</span> (moment où le Soleil<br>est à son zénith) qui peut être décalé<br>par rapport au midi administratif.</p>
 
 ---
+
+Comme on l'a déjà vu, <span class="imp">l'élévation du Soleil à midi</span> varie en <span class="imp">fonction de la latitude</span> (plus on s'approche des pôles, plus elle est faible), mais à un endroit donné, elle varie aussi en <span class="imp">fonction du moment de l'année</span> du fait de <span class="imp">l'axe de rotation inclinée</span>.
+
+--- 
 
 <p>Au cours de l’année, l’élévation du Soleil<br>est maximale dans l’hémisphère Nord le jour<br><span class="fragment" style="font-weight:normal">du <span class="imp">solstice d’été</span> (autour du 21 juin).</span></p>
 <p class="fragment fade-up">Et minimale le jour <span class="fragment" style="font-weight:normal">du <span class="imp">solstice d’hiver</span><br>(autour du 21 décembre).</span></p>
