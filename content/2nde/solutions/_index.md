@@ -98,9 +98,9 @@ Choisir le sel ou le sucre, puis « Dissoudre ». Les entités ne disparaissent 
 
 <img class="photo moy" src="/diffconc.png" alt="Quatre béchers de solution de sulfate de cuivre, de plus en plus bleus ; un dépôt est visible dans le dernier">
 
-<p><span class="ask">Qu'est-ce qui change&nbsp;?</span> <span class="fragment"><span class="arr">→</span> <span class="corr">la concentration</span></span></p>
+<p><span class="ask">Qu'est-ce qui change&nbsp;?</span>
 
-<p class="fragment fade-up"><span class="ask">Et qu'arrive-t-il à la dernière ?</span> <span class="fragment"><span class="arr">→</span> <span class="corr">elle est saturée</span></span></p>
+<p class="fragment fade-up"><span class="ask">Et qu'arrive-t-il à la dernière ?</span>
 
 ---
 
@@ -119,9 +119,21 @@ Choisir le sel ou le sucre, puis « Dissoudre ». Les entités ne disparaissent 
 <p>On connaît la concentration en masse $C_m$ d'un soluté et le volume $V$ de la solution.</p>
 </div>
 
-<p class="fragment fade-up"><span class="ask">Comment obtenir la masse $m$ de soluté ?</span><br><span class="fragment"><span class="arr">→</span> <span class="corr">$m = C_m \times V$</span></span></p>
+<p class="fragment fade-up"><span class="ask">Comment obtenir la masse $m$ de soluté ?</span>
 
-<p class="fragment fade-up"><span class="ask">Et le volume, si on connaît $m$ et $C_m$ ?</span><br><span class="fragment" style="display:inline-block;margin-top:.4em"><span class="arr">→</span> <span class="corr">$V = \dfrac{m}{C_m}$</span></span></p>
+<span class="fragment"><span class="arr">→</span> <span class="corr">$m = C_m \times V$</span></span></p>
+
+
+---
+
+<div class="glass">
+<p>On connaît la concentration en masse $C_m$ d'un soluté et la masse $m$ de soluté.</p>
+</div>
+
+<p class="fragment fade-up"><span class="ask">Comment obtenir le volume $V$ de la solution ?</span>
+
+<span class="fragment"><span class="arr">→</span> <span class="corr">$V = \dfrac{m}{C_m}$</span></span></p>
+
 
 ---
 
@@ -204,7 +216,7 @@ C_m = \frac{m}{V} \Rightarrow V &= \frac{m}{C_m}\\
 <p>Une masse volumique est aussi une masse divisée par un volume, mais ce n'est pas la même masse !</p>
 </div>
 
-<p class="fragment fade-up"><span class="ask">Pour la masse volumique d'une solution, quelle masse utiliser ?</span><br><span class="fragment"><span class="arr">→</span> <span class="corr">$m_{\text{solution}}$</span></span> <span class="fragment corr">et pas $m_{\text{soluté}}$ !</span></p>
+<p class="fragment fade-up"><span class="ask">Pour la masse volumique d'une solution,<br>quelle masse doit on utiliser ?</span><br><span class="fragment"><span class="arr">→</span> <span class="corr">$m_{\text{solution}}$</span></span> <span class="fragment corr">et pas $m_{\text{soluté}}$ !</span></p>
 
 ---
 
@@ -367,7 +379,7 @@ Chaque appui sur → passe à l'étape suivante ; les numéros sous l'animation 
 
 ---
 
-<p><span class="ask">Comment diminuer la concentration d'une solution ?</span></p>
+<p><span class="ask">Comment diminuer la concentration<br>d'une solution ?</span></p>
 
 <p><span class="fragment"><span class="arr">→</span> <span class="corr">on ajoute du solvant</span></span> <span class="fragment corr">= on dilue</span></p>
 
