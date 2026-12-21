@@ -53,12 +53,6 @@
     ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx - 12 * Math.cos(a - .4), by - 12 * Math.sin(a - .4)); ctx.lineTo(bx - 12 * Math.cos(a + .4), by - 12 * Math.sin(a + .4)); ctx.closePath(); ctx.fill();
   }
   function disque(ctx, x, y, r, col, alpha) { ctx.globalAlpha = alpha == null ? 1 : alpha; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1; }
-  function bille(ctx, x, y, r, col) {
-    var g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
-    g.addColorStop(0, '#fff'); g.addColorStop(.35, col); g.addColorStop(1, 'rgba(0,0,0,.5)');
-    ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
-    ctx.globalAlpha = .55; ctx.fillStyle = g; ctx.fill(); ctx.globalAlpha = 1;
-  }
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
   var VERRE = 'rgba(225,238,255,.88)', EAU = [95, 168, 255];
   var ORANGE = [255, 150, 50], MAGENTA = [235, 50, 140], BLEUC = [40, 120, 255];
@@ -220,55 +214,111 @@
   /* ================================================================= */
   /* Dissolution à l'échelle des entités                                   */
   /* ================================================================= */
-  function h2o(ctx, x, y, a) {
-    var d = 7.5, b = .91; ctx.globalAlpha = .38;
-    disque2(ctx, x + d * Math.cos(a + b), y + d * Math.sin(a + b), 4, '#e8efff'); disque2(ctx, x + d * Math.cos(a - b), y + d * Math.sin(a - b), 4, '#e8efff'); disque2(ctx, x, y, 6.4, '#ff6b77');
-    ctx.globalAlpha = 1;
+  /* sphères pré-dessinées (lumière en haut à gauche) : rendu doux et animation fluide */
+  var SPH = {};
+  function sphere(ctx, x, y, r, clair, moyen, sombre) {
+    var cle = moyen + r, c = SPH[cle];
+    if (!c) {
+      var q = 4, m = 2; c = SPH[cle] = document.createElement('canvas'); c.width = c.height = Math.ceil((r + m) * 2 * q); c.d = r + m;
+      var k = c.getContext('2d'); k.scale(q, q); k.translate(r + m, r + m);
+      var g = k.createRadialGradient(-r * .38, -r * .42, r * .05, 0, 0, r); g.addColorStop(0, clair); g.addColorStop(.45, moyen); g.addColorStop(1, sombre);
+      k.fillStyle = g; k.beginPath(); k.arc(0, 0, r, 0, 6.3); k.fill();
+      k.fillStyle = 'rgba(255,255,255,.5)'; k.beginPath(); k.ellipse(-r * .36, -r * .45, r * .26, r * .16, -.6, 0, 6.3); k.fill();
+    }
+    ctx.drawImage(c, x - c.d, y - c.d, 2 * c.d, 2 * c.d);
   }
-  function disque2(ctx, x, y, r, col) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill(); }
-  function entite(ctx, p) {
-    if (p.k === 'suc') {                                                          // saccharose : deux cycles accolés (6 et 5 sommets)
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.lineWidth = 2; ctx.strokeStyle = '#fff6cf'; ctx.lineJoin = 'round';
-      [[-10, 6, 10], [10, 5, 9]].forEach(function (c) { ctx.beginPath(); for (var i = 0; i < c[1]; i++) { var an = 2 * Math.PI * i / c[1] + (c[1] === 5 ? Math.PI : 0); ctx.lineTo(c[0] + c[2] * Math.cos(an), c[2] * Math.sin(an)); } ctx.closePath(); ctx.fillStyle = '#e8b93a'; ctx.fill(); ctx.stroke(); });
-      ctx.restore();
-    } else { var na = p.k === 'na'; bille(ctx, p.x, p.y, na ? 9.5 : 14, na ? '#b48cff' : '#52d48a'); texte(ctx, na ? '+' : '−', p.x, p.y + 1, '#0a1024', na ? 17 : 21, 'center', 800); }
+  function h2o(ctx, x, y, a) {                                                    // les deux H sont du côté de l'angle a, l'oxygène à l'opposé
+    var d = 6.4, b = .91, cx = x - 2 * Math.cos(a), cy = y - 2 * Math.sin(a);
+    sphere(ctx, cx + d * Math.cos(a + b), cy + d * Math.sin(a + b), 3.4, '#ffffff', '#dfe8fb', '#8c9cc4'); sphere(ctx, cx + d * Math.cos(a - b), cy + d * Math.sin(a - b), 3.4, '#ffffff', '#dfe8fb', '#8c9cc4');
+    sphere(ctx, cx, cy, 5.4, '#ffb3b3', '#ef5a66', '#8f1f33');
+  }
+  var RAYON = { na: 7.5, cl: 11, suc: 13 };
+  function entite(ctx, k, x, y, a) {
+    if (k === 'suc') {                                                            // saccharose : deux cycles accolés (6 et 5 sommets)
+      ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.lineJoin = 'round';
+      [[-7.4, 6, 7.2, 0], [7.4, 5, 6.6, Math.PI]].forEach(function (c) {
+        var g = ctx.createLinearGradient(0, -8, 0, 8); g.addColorStop(0, '#ffe08a'); g.addColorStop(1, '#d99a1e');
+        ctx.beginPath(); for (var i = 0; i < c[1]; i++) { var an = 2 * Math.PI * i / c[1] + c[3]; ctx.lineTo(c[0] + c[2] * Math.cos(an), c[2] * Math.sin(an)); } ctx.closePath();
+        ctx.fillStyle = g; ctx.strokeStyle = '#fff3c9'; ctx.lineWidth = 1.5; ctx.fill(); ctx.stroke();
+      });
+      ctx.restore(); return;
+    }
+    if (k === 'na') sphere(ctx, x, y, RAYON.na, '#efe2ff', '#a87bf5', '#4a2596'); else sphere(ctx, x, y, RAYON.cl, '#d6ffe6', '#45c47d', '#12633c');
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.9; ctx.lineCap = 'round'; var u = k === 'na' ? 3 : 4;
+    ctx.beginPath(); ctx.moveTo(x - u, y); ctx.lineTo(x + u, y); if (k === 'na') { ctx.moveTo(x, y - u); ctx.lineTo(x, y + u); } ctx.stroke();
   }
   SonW.def('dissolution', {
     build: function (el, I) {
-      var s = I.s; s.k = 'sel';
+      var s = I.s, LX = 820, LY = 350, YS = 46; s.k = 'sel'; s.geo = [LX, LY, YS];
       el.innerHTML = '<div class="mw"><div class="mw-cv"></div><div class="w-row">' + btn('sel (ions)', '', 'data-k="sel"') + btn('sucre (molécules)', '', 'data-k="suc"') + btn('Dissoudre', 'go', 'data-d="1"') + '</div><div class="mw-msg"></div></div>';
-      s.cv = canvas($('.mw-cv', el), 780, 330);
-      s.W = []; for (var i = 0; i < 105; i++) s.W.push({ x: hasard(18, 762), y: hasard(44, 312), a: hasard(0, 6), w: hasard(-1.5, 1.5), vx: 0, vy: 0 });
+      s.cv = canvas($('.mw-cv', el), LX, LY);
+      function boite() { return s.k === 'sel' ? { nx: 13, ny: 5, dx: 18.6, dy: 18.6, h: 11 } : { nx: 8, ny: 5, dx: 31.5, dy: 16.5, h: 8.5 }; }
       function init() {
-        s.P = []; s.go = false; s.reste = 0; s.t = 0; $$('[data-k]', el).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === s.k); });
-        var sel = s.k === 'sel', nx = sel ? 10 : 7, ny = sel ? 4 : 4, dx = sel ? 24 : 45, dy = sel ? 24 : 25;
-        for (var j = 0; j < ny; j++) for (var i = 0; i < nx; i++) s.P.push({ k: sel ? ((i + j) % 2 ? 'cl' : 'na') : 'suc', x: 390 + (i - (nx - 1) / 2) * dx, y: 312 - 14 - j * dy, a: 0, w: 0, vx: 0, vy: 0, fixe: true, i: i, j: j, nx: nx, ny: ny });
+        var B = boite(), sel = s.k === 'sel'; s.P = []; s.go = false; s.t = 0; s.age = 0;
+        $$('[data-k]', el).forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-k') === s.k); });
+        for (var j = 0; j < B.ny; j++) for (var i = 0; i < B.nx; i++) s.P.push({ k: sel ? ((i + j) % 2 ? 'na' : 'cl') : 'suc', x: LX / 2 + (i - (B.nx - 1) / 2) * B.dx, y: LY - 6 - B.h - j * B.dy, a: 0, w: 0, vx: 0, vy: 0, fixe: true, i: i, j: j });
         s.reste = s.P.length;
+        var lx = (B.nx * B.dx) / 2 + 22, hy = LY - B.ny * B.dy - 26; s.B = [LX / 2 - lx, LX / 2 + lx, hy];
       }
-      s.init = init; init();
+      init();
+      // eau : une molécule par case d'une grille irrégulière, hors du cristal
+      s.W = []; for (var gx = 0; gx < 22; gx++) for (var gy = 0; gy < 8; gy++) { var x = 20 + gx * 37.1 + hasard(-9, 9), y = YS + 18 + gy * 38 + hasard(-9, 9); if (x > s.B[0] && x < s.B[1] && y > s.B[2]) continue; s.W.push({ x: x, y: y, a: hasard(0, 6.3), w: 0, vx: 0, vy: 0 }); }
       el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.getAttribute('data-k')) { s.k = b.getAttribute('data-k'); init(); } else { if (s.reste === 0) init(); s.go = true; } });
     },
     tick: function (el, I, t) {
-      var s = I.s, ctx = s.cv.ctx, dt = horloge(s, t);
-      ctx.clearRect(0, 0, 780, 330); ctx.save(); rrect(ctx, 0, 0, 780, 330, 21); ctx.clip();
-      ctx.fillStyle = 'rgba(95,168,255,.16)'; ctx.fillRect(0, 28, 780, 310); ligne(ctx, 0, 28, 780, 28, 'rgba(200,225,255,.5)', 1.5);
-      if (s.go && s.reste > 0) {                                                 // une entité du bord du cristal se détache
+      var s = I.s, ctx = s.cv.ctx, dt = horloge(s, t), LX = s.geo[0], LY = s.geo[1], YS = s.geo[2], i, j, dx, dy, d, f;
+      s.age += dt;
+      if (s.go && s.reste > 0 && s.age > .8) {                                    // une entité du bord du cristal se détache
         s.t -= dt; if (s.t <= 0) {
-          s.t = .2; var bord = s.P.filter(function (p) { return p.fixe; }).map(function (p) { var v = s.P.filter(function (q) { return q.fixe && Math.abs(q.i - p.i) + Math.abs(q.j - p.j) === 1; }).length; return [v + Math.random() * .8, p]; }).sort(function (a, b) { return a[0] - b[0]; });
-          var p = bord[0][1]; p.fixe = false; p.vx = hasard(-70, 70); p.vy = hasard(-95, -35); p.w = hasard(-1.4, 1.4); s.reste--;
+          s.t = s.k === 'sel' ? .14 : .22;
+          // jamais sous une autre : le cristal se dissout par le haut et par les côtés
+          var fx = s.P.filter(function (p) { return p.fixe; }), min = 99, prem = null;
+          fx.forEach(function (p) { var v = Math.random() * .9; fx.forEach(function (q) { if (Math.abs(q.i - p.i) + Math.abs(q.j - p.j) === 1) v += q.j > p.j ? 4 : 1; }); if (p.j === 0) v++; if (v < min) { min = v; prem = p; } });
+          prem.fixe = false; prem.vx = hasard(-30, 30) + (prem.x - LX / 2) * .25; prem.vy = hasard(-70, -35); prem.w = hasard(-1.2, 1.2); s.reste--;
         }
       }
-      function bouge(p, f, x0, x1, y0, y1) { p.vx += hasard(-f, f) * dt; p.vy += hasard(-f, f) * dt; p.vx *= .987; p.vy *= .987; p.x += p.vx * dt; p.y += p.vy * dt; if (p.x < x0 || p.x > x1) p.vx *= -1; if (p.y < y0 || p.y > y1) p.vy *= -1; p.x = clamp(p.x, x0, x1); p.y = clamp(p.y, y0, y1); p.a += p.w * dt; }
-      s.W.forEach(function (w) { bouge(w, 330, 10, 770, 40, 318); if (!s.P.some(function (p) { return p.fixe && Math.abs(p.x - w.x) < 24 && Math.abs(p.y - w.y) < 20; })) h2o(ctx, w.x, w.y, w.a); });
-      // les entités dissoutes se repoussent doucement : elles se répartissent dans toute la solution
-      var L = s.P.filter(function (p) { return !p.fixe; });
-      for (var i = 0; i < L.length; i++) for (var j = i + 1; j < L.length; j++) { var dx = L[j].x - L[i].x, dy = L[j].y - L[i].y, d = Math.hypot(dx, dy) || 1; if (d < 62) { var f = (62 - d) * 3.2 * dt / d; L[i].vx -= f * dx; L[i].vy -= f * dy; L[j].vx += f * dx; L[j].vy += f * dy; } }
-      s.P.forEach(function (p) { if (!p.fixe) bouge(p, 420, 24, 756, 50, 306); var ax = p.x, ay = p.y; if (p.fixe) { p.x += Math.sin(t * 9 + p.i * 2.1 + p.j) * .7; p.y += Math.cos(t * 8 + p.i + p.j * 1.7) * .7; } entite(ctx, p); if (p.fixe) { p.x = ax; p.y = ay; } });
-      ctx.restore();
-      var sel = s.k === 'sel';
+      var L = s.P.filter(function (p) { return !p.fixe; }), W = s.W;
+      // eau – eau : répartition régulière
+      for (i = 0; i < W.length; i++) for (j = i + 1; j < W.length; j++) { dx = W[j].x - W[i].x; dy = W[j].y - W[i].y; if (Math.abs(dx) > 52 || Math.abs(dy) > 52) continue; d = Math.hypot(dx, dy) || 1; if (d < 52) { f = (52 - d) * 5 * dt / d; W[i].vx -= f * dx; W[i].vy -= f * dy; W[j].vx += f * dx; W[j].vy += f * dy; } }
+      W.forEach(function (m) {
+        var libre = s.age > 1 || !(m.x > s.B[0] && m.x < s.B[1] && m.y > s.B[2]), cible = null, dc = 46;
+        if (!libre) {                                                             // un nouveau cristal arrive : l'eau s'écarte vers le bord le plus proche
+          var g = m.x - s.B[0], dr = s.B[1] - m.x, h = m.y - s.B[2]; if (h < g && h < dr) m.vy -= 1500 * dt; else m.vx += (g < dr ? -1500 : 1500) * dt; return;
+        }
+        s.P.forEach(function (p) {                                                // l'eau contourne le soluté et entoure les entités libres
+          var ex = m.x - p.x, ey = m.y - p.y, R = RAYON[p.k] + 11; if (Math.abs(ex) > 46 || Math.abs(ey) > 46) return;
+          var e = Math.hypot(ex, ey) || 1, q = e < R ? (R - e) * 95 : !p.fixe && e < R + 20 ? -(e - R) * 12 : 0;
+          m.vx += q * dt * ex / e; m.vy += q * dt * ey / e; if (e - R < dc && p.k !== 'suc') { dc = e - R; cible = p; }
+        });
+        if (cible && dc < 16) {                                                   // oxygène tourné vers Na⁺, hydrogènes vers Cl⁻
+          var an = Math.atan2(cible.y - m.y, cible.x - m.x) + (cible.k === 'na' ? Math.PI : 0), da = Math.atan2(Math.sin(an - m.a), Math.cos(an - m.a)); m.w += da * 26 * dt;
+        }
+      });
+      // les entités dissoutes s'écartent du cristal et les unes des autres : elles se répartissent dans toute la solution
+      L.forEach(function (p) { s.P.forEach(function (q) { if (q === p) return; var ex = p.x - q.x, ey = p.y - q.y, R = q.fixe ? RAYON[p.k] + RAYON[q.k] + 5 : 78; if (Math.abs(ex) > R || Math.abs(ey) > R) return; var e = Math.hypot(ex, ey) || 1; if (e < R) { var h = (R - e) * (q.fixe ? 14 : 1.5) * dt / e; p.vx += h * ex; p.vy += h * ey; } }); });
+      function bouge(p, bruit, frein, r) {
+        var am = Math.exp(-frein * dt); p.vx = (p.vx + hasard(-bruit, bruit) * Math.sqrt(dt)) * am; p.vy = (p.vy + hasard(-bruit, bruit) * Math.sqrt(dt)) * am; p.w = (p.w + hasard(-3, 3) * Math.sqrt(dt)) * Math.exp(-2.2 * dt);
+        p.x += p.vx * dt; p.y += p.vy * dt; p.a += p.w * dt;
+        if (p.x < r || p.x > LX - r) { p.vx *= -.6; p.x = clamp(p.x, r, LX - r); } if (p.y < YS + r || p.y > LY - r) { p.vy *= -.6; p.y = clamp(p.y, YS + r, LY - r); }
+      }
+      W.forEach(function (m) { bouge(m, 62, 2.4, 12); }); L.forEach(function (p) { bouge(p, 50, 1.6, 18); });
+
+      /* ---- dessin ---- */
+      ctx.clearRect(0, 0, LX, LY); ctx.save(); rrect(ctx, 0, 0, LX, LY, 21); ctx.clip();
+      var g = ctx.createLinearGradient(0, YS, 0, LY); g.addColorStop(0, 'rgba(78,150,235,.34)'); g.addColorStop(1, 'rgba(24,56,130,.42)');
+      ctx.beginPath(); ctx.moveTo(0, LY); for (i = 0; i <= LX; i += 20) ctx.lineTo(i, YS + 1.8 * Math.sin(i * .021 + t * 1.3) + 1.1 * Math.sin(i * .05 - t * .9)); ctx.lineTo(LX, LY); ctx.closePath(); ctx.fillStyle = g; ctx.fill();
+      ctx.beginPath(); for (i = 0; i <= LX; i += 20) ctx.lineTo(i, YS + 1.8 * Math.sin(i * .021 + t * 1.3) + 1.1 * Math.sin(i * .05 - t * .9)); ctx.strokeStyle = 'rgba(190,224,255,.75)'; ctx.lineWidth = 2; ctx.stroke();
+      if (s.reste) { var hl = ctx.createRadialGradient(LX / 2, LY - 20, 10, LX / 2, LY - 20, 230); hl.addColorStop(0, s.k === 'sel' ? 'rgba(150,200,255,.20)' : 'rgba(255,214,120,.18)'); hl.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = s.reste / s.P.length; ctx.fillStyle = hl; ctx.fillRect(0, YS, LX, LY); ctx.globalAlpha = 1; }
+      ctx.globalAlpha = .82; W.forEach(function (m) { h2o(ctx, m.x, m.y, m.a); }); ctx.globalAlpha = seg(s.age, .4, .95);
+      s.P.forEach(function (p) { if (p.fixe) entite(ctx, p.k, p.x + .5 * Math.sin(t * 9 + p.i * 2.1 + p.j), p.y + .5 * Math.cos(t * 8 + p.i + p.j * 1.7), 0); });
+      L.forEach(function (p) { entite(ctx, p.k, p.x, p.y, p.a); }); ctx.globalAlpha = 1; ctx.restore();
+      // légende, au-dessus de l'eau
+      var sel = s.k === 'sel'; h2o(ctx, 28, 21, 1.57); texte(ctx, 'eau H₂O', 44, 22, '#cfe2ff', 15, 'left', 600);
+      if (sel) { entite(ctx, 'na', 156, 22, 0); texte(ctx, 'ion Na⁺', 170, 22, '#cdb4ff', 15, 'left', 600); entite(ctx, 'cl', 262, 22, 0); texte(ctx, 'ion Cl⁻', 279, 22, '#86ecb0', 15, 'left', 600); }
+      else { entite(ctx, 'suc', 164, 22, 0); texte(ctx, 'molécule de saccharose', 186, 22, '#ffd98a', 15, 'left', 600); }
       message(el, s, s.reste === 0 ? (sel ? 'Les ions <b>Na⁺</b> et <b>Cl⁻</b> sont dispersés parmi les molécules d’eau : <span class="ok">le sel est dissous</span>.' : 'Les molécules de <b>saccharose</b>, intactes, sont dispersées parmi les molécules d’eau : <span class="ok">le sucre est dissous</span>.')
-        : s.go ? (sel ? 'Les molécules d’eau arrachent les ions du cristal, un à un…' : 'Les molécules d’eau séparent les molécules de saccharose…')
-        : (sel ? 'Cristal de sel : un empilement d’ions <b style="color:#c9adff">Na⁺</b> et <b style="color:#6be8a0">Cl⁻</b>.' : 'Cristal de sucre : un empilement de <b style="color:#ffd76a">molécules de saccharose</b>.'));
+        : s.go ? (sel ? 'Les molécules d’eau arrachent les ions du cristal, un à un, et les entourent…' : 'Les molécules d’eau séparent les molécules de saccharose et les entourent…')
+        : (sel ? 'Cristal de sel : un empilement régulier d’ions <b>Na⁺</b> et <b>Cl⁻</b>.' : 'Cristal de sucre : un empilement de <b>molécules de saccharose</b>.'));
     }
   });
 
@@ -475,13 +525,14 @@
     texte(ctx, 'pipette jaugée', xb - 96, 220, '#cfd6f5', 18, 'right', 600); fleche(ctx, xb - 90, 220, xb - 20, 232, '#cfd6f5', 1.8);
   }
   function vider(ctx, p) {
-    var f = 1 - seg(p, .12, .88), xb = 400;
+    var f = 1 - seg(p, .12, .88), xb = 400, k = .7, yh = 384 + HAUT * k, yp = yh + 2, q = .16 * (1 - f);      // yh : ouverture de la fiole ; yp : pointe de la pipette
     sol(ctx);
-    fiole(ctx, { x: xb, y: 384, k: .72, q: .16 * (1 - f), col: MAGENTA, bas: .66, haut: .66 });
-    if (f > 0.01 && f < .99) ligne(ctx, xb, 262, xb, 382 - 12 * (1 - f), rgba(MAGENTA, .85), 3);
-    pipette(ctx, xb, 262, .8, f, MAGENTA, .72);
-    texte(ctx, 'solution mère', xb - 60, 150, '#ff8fc4', 18, 'right', 700); fleche(ctx, xb - 54, 150, xb - 14, 160, '#ff8fc4', 1.8);
-    texte(ctx, 'fiole jaugée', xb + 90, 330, '#cfd6f5', 18, 'left', 600); fleche(ctx, xb + 84, 330, xb + 46, 340, '#cfd6f5', 1.8);
+    if (f > .01 && f < .99) ligne(ctx, xb, yp, xb, 384 + (HAUT / 2 + surface(Math.max(q, .002), 0)) * k, rgba(MAGENTA, .85), 2.6);
+    fiole(ctx, { x: xb, y: 384, k: k, q: q, col: MAGENTA, bas: .66, haut: .66 });
+    pipette(ctx, xb, yp, .7, f, MAGENTA, .72);
+    texte(ctx, 'pipette jaugée', xb - 70, 120, '#cfd6f5', 18, 'right', 600); fleche(ctx, xb - 64, 120, xb - 14, 128, '#cfd6f5', 1.8);
+    texte(ctx, 'la pointe reste à', xb + 76, yh - 22, '#ffd23a', 18, 'left', 700); texte(ctx, 'l’ouverture de la fiole', xb + 76, yh + 3, '#ffd23a', 18, 'left', 700); fleche(ctx, xb + 70, yh - 10, xb + 14, yh, '#ffd23a', 2);
+    texte(ctx, 'fiole jaugée', xb + 90, 336, '#cfd6f5', 18, 'left', 600); fleche(ctx, xb + 84, 336, xb + 47, 346, '#cfd6f5', 1.8);
   }
   protocole('protdilu',
     ['Prélever la solution mère avec la pipette jaugée', 'Verser le prélèvement dans la fiole jaugée', 'Ajouter de l’eau jusqu’à la moitié, boucher et agiter', 'Compléter jusqu’au trait de jauge', 'Boucher et retourner pour homogénéiser'],
