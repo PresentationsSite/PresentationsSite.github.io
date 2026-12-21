@@ -438,7 +438,7 @@ body::after {
 .reveal .mw-cv canvas { display: block; }
 .reveal .mw .w-row { font-size: .52em; margin: .4em 0 0; }
 .reveal .mw .w-btn { padding: .15em .8em; }
-.reveal .mw-msg { font-size: .56em; margin-top: .4em; color: var(--mut); min-height: 1.4em; text-wrap: balance; }
+.reveal .mw-msg { font-size: .56em; margin-top: .4em; color: var(--mut); line-height: 1.35; min-height: 2.7em; text-wrap: balance; } /* deux lignes toujours réservées : le cadre ne bouge pas quand le texte change */
 .reveal .mw-msg b { color: #fff; }
 .reveal .mw-msg .ok { color: #4cf09a; font-weight: 700; }
 .reveal .mw-msg .ko { color: #ff8a7a; font-weight: 700; }
