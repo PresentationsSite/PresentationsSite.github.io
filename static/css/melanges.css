@@ -435,7 +435,10 @@ body::after {
 .reveal .mw-cv canvas { display: block; }
 .reveal .mw .w-row { font-size: .52em; margin: .35em 0 0; }
 .reveal .mw .w-btn { padding: .15em .8em; }
-.reveal .mw-msg { font-size: .54em; margin-top: .35em; color: var(--mut); min-height: 1.4em; }
+/* hauteur du texte toujours réservée (2 lignes, 3 pour la chromatographie) : le cadre ne bouge pas quand le texte change */
+.reveal .mw-msg { font-size: .54em; margin-top: .35em; color: var(--mut); line-height: 1.35; min-height: 2.7em; }
+.reveal .sw[data-w="chromato"] .mw-msg { min-height: 4.05em; }
+.reveal .mw-msg sub { line-height: 0; }
 .reveal .mw-msg b { color: #fff; }
 .reveal .mw-msg .ok { color: #4cf09a; font-weight: 700; }
 .reveal .sur-image { display: inline-block; padding: .2em .8em; border-radius: 16px; background: rgba(5, 6, 15, .72); }
@@ -469,7 +472,7 @@ body::after {
 /* QCM : la coche ne recouvre pas le texte */
 .reveal .qcm.revealed .qcm-opt.ok .qcm-t { padding-right: 1.3em; }
 .reveal .rho table.ref { font-size: .6em; }
-.reveal .rho .mw-msg { font-size: .6em; }
+.reveal .rho .mw-msg { font-size: .6em; min-height: 5.4em; } /* 4 lignes réservées */
 .reveal .qcm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .reveal .qcm-t { min-width: 0; overflow-wrap: break-word; }
 
