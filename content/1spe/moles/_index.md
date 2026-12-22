@@ -108,7 +108,44 @@ Le nombre de paquets s'obtient<br>en divisant la masse par la masse d'un paquet.
 et de la masse volumique $\rho$ :<span class="fragment imp" style="font-size:1.2em;">$$m=\rho \times V$$</span></li>
 </br>
 <li class="fragment fade-up">On détermine la quantité de matière $n$ comme précédemment :<span class="fragment imp" style="font-size:1.2em;">$$\displaystyle n=\frac{m}{M}=\frac{\rho V}{M}$$</span></li>
+</ul>
 
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+## Dans un mélange<br>(liquide ou solide)
+
+---
+
+La <span class="imp">composition</span> du mélange donne<br>la part de chaque espèce.
+
+<p class="fragment fade-up">On commence donc par déterminer<br>la masse (ou le volume) de <b>l'espèce seule</b>.</p>
+
+<p class="fragment fade-up">On détermine ensuite sa quantité de matière<br>comme pour un corps pur.</p>
+
+---
+
+Exemple : une clé en laiton de $\pu{10,0 g}$ contient,<br>en masse, 62 % de cuivre et 38 % de zinc.
+
+<ul>
+<li class="fragment fade-up">$m(\ce{Cu})=0{,}62\times 10{,}0=\pu{6,2 g}$<br><span class="fragment imp">$\displaystyle n(\ce{Cu})=\frac{6{,}2}{63{,}5}\approx\pu{0,098 mol}$</span></li>
+<br>
+<li class="fragment fade-up">$m(\ce{Zn})=0{,}38\times 10{,}0=\pu{3,8 g}$<br><span class="fragment imp">$\displaystyle n(\ce{Zn})=\frac{3{,}8}{65{,}4}\approx\pu{0,058 mol}$</span></li>
+</ul>
+
+---
+
+Exemple : $\pu{100 mL}$ d'alcool à 70° contiennent $\pu{70 mL}$ d'éthanol pur ($\rho=\pu{0,79 g*mL-1}$ et $M=\pu{46,0 g*mol-1}$).
+
+<ul>
+<li class="fragment fade-up">$m=\rho\times V=0{,}79\times 70\approx\pu{55 g}$</li>
+<br>
+<li class="fragment fade-up">$\displaystyle n=\frac{m}{M}=\frac{55}{46{,}0}\approx$ <span class="imp">$\pu{1,2 mol}$</span></li>
+</ul>
 
 {{%/section%}}
 
@@ -120,7 +157,7 @@ et de la masse volumique $\rho$ :<span class="fragment imp" style="font-size:1.2
 
 ---
 
-Si on connait la concentration molaire $[X]$ d'une espèce dissoute X, alors un volume $V$ de solution contiendra une quantité de matière $n$ donnée par :
+Si on connait la concentration en quantité<br>de matière $[X]$ d'une espèce dissoute X, alors un volume $V$ de solution contiendra une quantité de matière $n$ donnée par :
 
 <br>
 
@@ -129,6 +166,16 @@ Si on connait la concentration molaire $[X]$ d'une espèce dissoute X, alors un 
 $$n = [X]\times V$$
 </div>
 </div>
+
+---
+
+Et si on connait plutôt la concentration en masse $C_m$ ?
+
+<ul>
+<li>On détermine la masse $m$ de soluté :<span class="fragment imp" style="font-size:1.2em;">$$m=C_m \times V$$</span></li>
+<br>
+<li class="fragment fade-up">On détermine la quantité de matière $n$ comme précédemment :<span class="fragment imp" style="font-size:1.2em;">$$n=\frac{m}{M}=\frac{C_m \times V}{M}$$</span></li>
+</ul>
 
 
 

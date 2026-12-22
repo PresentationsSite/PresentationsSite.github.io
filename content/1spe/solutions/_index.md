@@ -46,11 +46,11 @@ padding-left: 1em;
 
 ---
 
-À partir de la masse $m$ et du volume $V$ d'un échantillon de matière, on peut déterminer sa <sapn class="imp">masse volumique $\rho$</span>.
+À partir de la masse $m$ et du volume $V$ d'un échantillon de matière, on peut déterminer sa <span class="imp">masse volumique $\rho$</span>.
 
 <p class="fragment fade-up">$\rho$ est la masse par unité de volume de l'échantillon.</p>
 
-<p class="fragment fade-up">La masse volumique caractérise un corps pur. </p>
+<p class="fragment fade-up">À température et pression données,<br>la masse volumique caractérise un corps pur.</p>
 
 ---
 
@@ -77,10 +77,11 @@ Conversions :
 <div style="display: flex; justify-content: center; align-items: center; height: 100%;">
 <div style="background-color:#0076BA; padding:30px 20px 40px 0px; width:fit-content; color:white; border-radius:15px;">
 <ul style="color:white">
-<li class="fragment fade-up"> 1 $\pu{kg*L-1}$ = <span class="fragment" style="color:white">1</span> $\pu{kg*dm-3}$ <span class="fragment" style="color:white">=  <span class="fragment" style="color:white">$10^3$</span> $\pu{kg*m-3}$ <span></li><br>
+<li class="fragment fade-up"> 1 $\pu{kg*L-1}$ = <span class="fragment" style="color:white">1</span> $\pu{kg*dm-3}$ <span class="fragment" style="color:white">=  <span class="fragment" style="color:white">$10^3$</span> $\pu{kg*m-3}$ </span></li><br>
 <li class="fragment fade-up"> 1 $\pu{kg*L-1}$ = <span class="fragment" style="color:white">1</span> $\pu{t*m-3}$ </li><br>
 <li class="fragment fade-up"> 1 $\pu{kg*L-1}$ = <span class="fragment" style="color:white">1</span> $\pu{g*mL-1}$ <span class="fragment" style="color:white">=  <span class="fragment" style="color:white">1</span> $\pu{g*cm-3}$</span></li>
 </ul>
+</div>
 </div>
 
 
@@ -106,18 +107,22 @@ Quelle est la masse volumique de l'eau pure ?
 <span class="fragment" style="color:white">ou encore $\rho\_{eau} = $<span class="fragment" style="color:white"> 1</span> $\pu{g\*cm-3}$ </span>
 
 </div>
+</div>
 
 ---
 
-Et la masse volumique approximative de l'air ?
+Et la masse volumique approximative de l'air à 20 °C ?
 
 <br>
 
 <div class="fragment fade-up" style="display: flex; justify-content: center; align-items: center; height: 100%;">
 <div style="background-color:#F27200; padding:10px 20px 20px 20px; width:fit-content; color:white; border-radius:15px;">
 
-<span class="fragment" style="color:white"><span class="fragment" style="color:white"> $\approx$ 1</span>  $\pu{g\*L-1}$ </span><br>
-<span class="fragment" style="color:white">soit <span class="fragment" style="color:white"> $\approx$ 1</span> $\pu{kg\*m-3}$ </span>
+<span class="fragment" style="color:white"><span class="fragment" style="color:white"> $\approx$ 1,2</span>  $\pu{g\*L-1}$ </span><br>
+<span class="fragment" style="color:white">soit <span class="fragment" style="color:white"> $\approx$ 1,2</span> $\pu{kg\*m-3}$ </span>
+
+</div>
+</div>
 
 {{%/section%}}
 
@@ -146,7 +151,7 @@ Unité ?
 <p class="fragment fade-up">⚠️‼️⚠️‼️⚠️<br>
 La densité n'a pas d'unité.</p>
 
-<p class="fragment fade-up">Mais il faut faire attention faire correspondre<br>les unités de $\rho$ et de $\rho_{\text{eau}}$.</p>
+<p class="fragment fade-up">Mais il faut faire attention à faire correspondre<br>les unités de $\rho$ et de $\rho_{\text{eau}}$.</p>
 
 {{%/section%}}
 
@@ -185,9 +190,9 @@ $$C_m = \frac{m_{soluté}}{V_{solution}}$$
 
 Les <span class="imp">moles</span> sont l'unité de comptage adaptée pour compter des entités microscopiques comme les atomes ou molécules dans un échantillon macroscopique.
 
-<p class="fragment fade-up">Dans une mole, il y a <span class="imp" "fragment">$N_A\approx \pu{6,02E23}$</span> éléments (602 mille milliards de milliards).</p>
+<p class="fragment fade-up">Dans une mole, il y a environ <span class="imp">$\pu{6,02E23}$</span> entités (602 mille milliards de milliards).</p>
 
-<p class="fragment fade-up">$N_A$ est le nombre d'Avogadro</p>
+<p class="fragment fade-up"><span class="imp">$N_A\approx \pu{6,02E23 mol-1}$</span> est la constante d'Avogadro.</p>
 
 ---
 
@@ -209,7 +214,7 @@ Les <span class="imp">moles</span> sont l'unité de comptage adaptée pour compt
 
 ---
 
-La <span class="imp">masse molaire atomique $M$</span> d'un élément<br>est la masse d'une mole de cet élément.
+La <span class="imp">masse molaire atomique $M$</span> d'un élément<br>est la masse d'une mole d'atomes de cet élément.
 
 <br>
 
@@ -226,7 +231,7 @@ Que remarque-t-on sur la classification périodique ? Ce sont les valeurs indiqu
 
 ---
 
-La masse molaire de $\text{X}$ s'obtient en multipliant la masse de l'entité $m_\text{X}$ par le nombre d'Avogadro : $M(X)=N_A\times m_\text{X}$
+La masse molaire de $\text{X}$ s'obtient en multipliant la masse de l'entité $m_\text{X}$ par la constante d'Avogadro : $M(X)=N_A\times m_\text{X}$
 
 <p class="fragment fade-up">Mais en pratique, les masses molaires atomiques<br>seront toujours données (à part peut-être les plus courantes comme celles de l'hydrogène,<br>du carbone et de l'oxygène).</p>
 
@@ -266,10 +271,10 @@ De même, les masses molaires des molécules<br>et ions moléculaires se déduis
 
 <ul>
 <li>$M(\ce{H2O})=$<span class="fragment"> $M(\ce O) + 2\times M(\ce H) $<br>
-</span><span class="fragment"> $\phantom{M(\ce{H2O})} = \pu{18 g*mol-1}$</span></li>
+</span><span class="fragment"> $\phantom{M(\ce{H2O})} = \pu{18,0 g*mol-1}$</span></li>
 <br>
 <li>$M(\ce{C3H8})=$<span class="fragment"> $ 3\times M(\ce C) + 8\times M(\ce H)$</span><br>
-<span class="fragment"> $\phantom{M(\ce{C3H8})} = \pu{44 g*mol-1}$</span></li>
+<span class="fragment"> $\phantom{M(\ce{C3H8})} = \pu{44,0 g*mol-1}$</span></li>
 <br>
 <li>$M(\ce{SO4^2-})=$<span class="fragment"> $ M(\ce S) + 4\times M(\ce O)$</span><br>
 <span class="fragment"> $\phantom{M(\ce{SO4^2-})} = \pu{96,1 g*mol-1}$</span></li>
@@ -300,7 +305,7 @@ et de la pression.
 <p class="fragment fade-up">
 ⚠️ ⚠️ ⚠️<br> 
 Le volume molaire ne dépend pas<br>
-de l'espèce chimique !!!</p>
+de la nature du gaz !!!</p>
 
 ---
 
@@ -314,13 +319,18 @@ Exemple :
 
 ---
 
-On peut obtenir le volume molaire<br>par la relation suivante :
+On peut obtenir le volume molaire d'un gaz<br>par la relation suivante :
 
 <p class="fragment fade-up">
 $$
 V_m = \frac{M}{\rho}
 $$
 </p>
+
+<p class="fragment fade-up">À température et pression données, un gaz de masse molaire deux fois plus grande a une masse volumique deux fois plus grande : le rapport est le même pour tous les gaz.</p>
+
+<p class="fragment fade-up" style="font-size:0.85em">À 20 °C, pour l'hélium : $\displaystyle \frac{4{,}0}{0{,}166} \approx \pu{24 L*mol-1}$<br>
+et pour le dioxyde de carbone : $\displaystyle \frac{44{,}0}{1{,}83} \approx \pu{24 L*mol-1}$</p>
 
 {{%/section%}}
 
@@ -357,13 +367,13 @@ On note $C_X$ ou $[X]$ la concentration<br>en quantité de matière d'une espèc
 ---
 
 Exemple : 
-imaginons que l'on dissolve $n=\pu{1,2 mol}$ d'un sel de chlorure de cuivre $\ce{CuCl2}$ dans un volume $V=\pu{0,50 L}$ d'eau distillée.
+imaginons que l'on dissolve $n=\pu{1,2 mol}$ de chlorure de cuivre(II) $\ce{CuCl2}$ dans de l'eau distillée pour obtenir un volume $V=\pu{0,50 L}$ de solution.
 
 <p class="fragment fade-up">Que vaut $C_{\ce{CuCl2}}$ ?</p>
 <div style="position:relative;margin-left:auto;margin-right:auto;width:fit-content;">
 <p class="fragment fade-up" style="text-align:left;">
 $\displaystyle C_{\ce{CuCl2}} =\frac{n}{V}$<br>
-$\displaystyle \phantom{C_{\ce{CuCl2}}}=\frac{1,2}{0,50}$<br>
+$\displaystyle \phantom{C_{\ce{CuCl2}}}=\frac{1{,}2}{0{,}50}$<br>
 $\displaystyle \phantom{C_{\ce{CuCl2}}}=\pu{2,4 mol*L-1}$
 </p>
 </div>
@@ -373,7 +383,7 @@ $\displaystyle \phantom{C_{\ce{CuCl2}}}=\pu{2,4 mol*L-1}$
 <p class="fragment fade-up">Supposons que le sel se dissolve complètement<br>
 $\ce{CuCl2 (s) -> Cu^2+ (aq) + 2 Cl- (aq)}$</p>
 
-<p class="fragment fade-up">Les concentrations en quantité de matière<br>des ions en solution s'écrirons alors :</p>
+<p class="fragment fade-up">Les concentrations en quantité de matière<br>des ions en solution s'écriront alors :</p>
 
 <p class="fragment fade-up">$\displaystyle [\ce{Cu^2+}] = \pu{2,4 mol*L-1}$</p>
 
