@@ -1,316 +1,308 @@
 +++
 title = "Réaction chimique"
 outputs = ["Reveal"]
+deck_css = "css/reaction.css"
 [reveal_hugo]
 theme = "black"
-custom_css = "css/noir-moderne.css"
 highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!--
+  Présentation « La réaction chimique » (2nde), modernisée sur le modèle de « Les changements d'état », « La mole » et « Mouvement ».
+  Style    : static/css/reaction.css (feuille propre : fond « paillasse », ambiance par partie, cartes, votes, widgets)
+  Scripts  : static/js/son/core.js (votes aux doigts, boîte à outils, ambiance par partie)
+             static/js/reaction/widgets.js (widgets, dont plusieurs viennent de la page de cours 2nde/cours/reaction)
+             chargés par le shortcode reaction-scripts
+  Widgets  : <div class="sw" data-w="herobal|ballons|chaux|bbt|limite|effet|thermo"></div>
+             ballons : data-r="bic|mg" et data-m="avant|apres|recap" · limite : data-r="sandwich|propane|alu" · effet : data-e="exo|endo|ath"
+             chaux et ballons (recap) avancent avec les fragments .cpt de la diapo
+  Équations à équilibrer : shortcode ajuster (▲ ▼ pour essayer, → pour la solution)
+  Images   : static/reaction/ (image d'origine allégée)
+  Votes    : shortcode qcm (touches 1-4 ou clic = un vote ; → = correction)
+  Couleurs : <span class="reactif">, <span class="produit">, <span class="limitant">, <span class="endo">, <span class="exo">
+  Réponses : <span class="fragment"><span class="arr">→</span> <span class="corr">…</span></span> (toujours en vert)
+-->
 
-<style>
-img {border: none !important}
-
-.imp {font-weight:bold;color:#56C1FF;}
-
-span {font-weight:normal;color:white;}
-
-ul {
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-color: #aaa;
-}
-</style>
-
-
-
-
-
-# Transformation chimique
-
-## La réaction chimique
+<div class="hero">
+<div class="sw" data-w="herobal"></div>
+<h1>La réaction chimique</h1>
+<p class="sub">Modéliser une transformation chimique</p>
+<p class="topics">réactifs · produits · réactif limitant · équation de réaction · effets thermiques</p>
+<p class="hint">→ parties &nbsp;&nbsp;·&nbsp;&nbsp; ↓ sous-parties</p>
+</div>
 
 ---
-
 
 {{% section %}}
 
-### Transformation 1 :
-
-{{%note%}}
-expérience décrite sur ce site : https://uwaterloo.ca/chem13-news-magazine/december-2015-january-2016/activities/sharing-chemistry-community-limiting-and-excess-reagents
-{{%/note%}}
-
----
-
-
-On verse de l'hydrogénocarbonate de sodium (bicarbonate de soude) dans une solution d'acide éthanoïque (vinaigre) en variant la masse de poudre.
-
+<div class="part-title">
+<i data-part="bicarbonate" hidden></i>
+<span class="num">01</span>
+<h2>Du bicarbonate dans du vinaigre</h2>
+<p>Première transformation</p>
+</div>
 
 ---
 
+<p>On verse de l'<span class="imp">hydrogénocarbonate de sodium</span> (bicarbonate de soude) dans une solution d'<span class="imp">acide éthanoïque</span> (vinaigre), en variant la masse de poudre.</p>
 
-{{< slide  background-image="/expreac2nde.png" background-size="contain" background-transition="concave">}}
+{{% note %}}
+Expérience décrite sur ce site : https://uwaterloo.ca/chem13-news-magazine/december-2015-january-2016/activities/sharing-chemistry-community-limiting-and-excess-reagents
+{{% /note %}}
 
 ---
 
-Que va-t-on observer ?
+<h3>Le montage</h3>
 
+<div class="sw" data-w="ballons" data-r="bic" data-m="avant"></div>
+
+---
+
+<p class="ask">Que va-t-on observer&nbsp;?</p>
 
 ---
 
 {{< youtube-slide id="r3xXKiFdUdU" ratio="16x9" start="312" >}}
 
+---
 
+<h3>Résultat</h3>
+
+<div class="sw" data-w="ballons" data-r="bic" data-m="apres"></div>
 
 ---
 
-{{< slide  background-image="/ballonsexp1.png" background-size="contain" background-transition="concave">}}
+<p class="ask">Comment prouver que le gaz produit est du dioxyde de carbone $\ce{CO2 (g)}$&nbsp;?</p>
 
+<div class="sw" data-w="chaux" style="margin-top:.5em"></div>
 
----
-
-Comment prouver que le gaz produit est<br>du dioxyde de carbone $\ce{CO2 (g)}$ ?
-
----
-
-En testant l'acidité des solutions, on se rend compte que les solutions 1 à 3 sont de moins en moins acides et que les solutions 4 à 6 ne sont plus acides du tout (elles sont basiques).
-
+<p><span class="fragment cpt"><span class="arr">→</span> <span class="corr">avec de l'eau de chaux</span></span></p>
 
 ---
 
-<div style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#D41876;padding:15px 10px 20px 10px; width:content; color:white;border-radius:5px;">
-Une <span style="font-weight:bold">transformation chimique</span> est une transformation au cours de laquelle des<br>espèces chimiques sont consommées<br>et d'autres sont produites.
-</div>
-</div>
-
----
-
-Les signes d'une transformation<br>chimique peuvent être :
-<ul>
-<li class = "fragment fade-up" style="color:#FFF056">un changement de couleur,</li>
-<li class = "fragment fade-up" style="color:#FFF056">l'apparition ou la disparition d'un solide,</li>
-<li class = "fragment fade-up" style="color:#FFF056">un dégagement gazeux,</li>
-<li class = "fragment fade-up" style="color:#FFF056">un dégagement de chaleur,</li>
-<li class = "fragment fade-up" style="color:#FFF056">une odeur,</li>
-<li class = "fragment fade-up">etc.</li>
-</ul>
-
-
-
----
-
-Lequel de ces phénomènes est<br>une transformation chimique ?
-
-<ol class="vote">
-<li class="fragment">La glace qui fond</li>
-<li class="fragment">Le sucre qui se dissout dans l'eau</li>
-<li class="fragment juste">Le bois qui brûle</li>
-<li class="fragment">L'eau qui s'évapore</li>
-</ol>
-<div class="fragment revele"></div>
-
-<p class="fragment fade-up">Seule la combustion produit de nouvelles espèces<br>chimiques (dioxyde de carbone, eau…).<br>Les autres sont des transformations physiques.</p>
-
----
-
-La transformation étudiée est-elle<br>une transformation chimique ?
-
-<p  class="fragment fade-up" style="color:#61D836">Oui, les indices sont la disparition totale ou partielle<br>de l'hydrogénocarbonate de sodium,<br>le dégagement gazeux et le changement d'acidité.</p>
-
----
-
-<div style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#0076BA;padding:15px 10px 20px 10px; width:content; color:white;border-radius:5px;">
-Les <span style="font-weight:bold">réactifs</span> sont les espèces chimiques dont<br>la quantité de matière <b>diminue</b> lors d'une transformation chimique.
-</div>
-</div>
-
----
-
-
-Quels sont les réactifs de la<br>transformation chimique étudiée ?
-
-<ul style="color:#1DB100">
-<li class="fragment fade-up" style="color:#61D836;">acide éthanoïque</li>
-<li class="fragment fade-up" style="color:#61D836;">hydrogénocarbonate de sodium</li>
-</ul>
-
-
----
-
-<div style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#B51700;padding:15px 10px 20px 10px; width:content; color:white;border-radius:5px;">
-Les <span style="font-weight:bold">produits</span> sont les espèces chimiques<br>dont la quantité de matière <b>augmente</b><br>lors d'une transformation chimique.
-</div>
-</div>
-
-
----
-
-Citer un produit de la<br>transformation chimique étudiée ?
-
-<p  class="fragment fade-up" style="color:#61D836">Le dioxyde de carbone.</p>
-
-
----
-
-<div style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#00AB8E;padding:15px 10px 20px 10px; width:content; color:white;border-radius:5px;">
-Un <span style="font-weight:bold">réactif limitant</span> est un réactif qui <b>disparaît entièrement</b> lors de la transformation chimique mettant ainsi fin à la transformation.
-</div>
-</div>
-
-<p class="fragment fade-up"><u>Rq</u> : la transformation doit être totale pour que<br>la notion de réactif limitant ait un sens.
-
-
----
-
-
-Quel est le réactif limitant<br>pour chacune des expériences ?
-
-<ul style="color:#1DB100">
-<li class="fragment fade-up">Transfos 1 à 3 : <span class="fragment" style="color:#61D836">l'hydrogénocarbonate de sodium</span></li>
-<li class="fragment fade-up">Transfos 4 à 6 : <span class="fragment" style="color:#61D836">l'acide éthanoïque</span></li>
-</ul>
-
-
----
-
-<u>Approche quantitative</u> :
-
-Calculons maintenant les quantités de matière des deux réactifs pour chacune des expériences.
-
-Données :
-- $m_\ce{NaHCO3} = \pu{1,4E-22 g}$
-- $m_\ce{CH3COOH} = \pu{1,0E-22 g}$
-- le vinaigre utilisé est une solution à 5% d'acide éthanoïque, ce qui signifie que pour 100 g de solution, il y a 5 g de $\ce{CH3COOH}$. 
-- $\rho_{\text{vinaigre}}\approx\rho_{\text{eau}}$
-
-
----
-
-<p style="color:#61D836">Pour l'hydrogénocarbonate de sodium :</p>
-
-<p style="color:#61D836">
-1<sup>re</sup> expérience : $m_{\ce{NaHCO3}} = \pu{2,0 g}$<br><span class="fragment" style="color:#61D836">$ N_{\ce{NaHCO3}}=$ </span><span class="fragment" style="color:#61D836">$\textstyle \frac{\pu{2,0 g}}{\pu{1,4E-22 g}} \approx \pu{1,4E22}$ entités</span><br><span class="fragment" style="color:#61D836">et donc $n_{\ce{NaHCO3}} \approx $</span><span class="fragment" style="color:#61D836">$\frac{\pu{1,4E22}}{\pu{6,02E23}} \approx \pu{24 mmol}$</span>
-</p>
-
-
----
+<p>En testant l'acidité des solutions, on se rend compte que&nbsp;:</p>
 
 <ul>
-<li style="color:#61D836">$\pu{2,0 g} \rightarrow \pu{24 mmol}$</li>
-<li style="color:#61D836">$\pu{4,0 g} \rightarrow \pu{47 mmol}$</li>
-<li style="color:#61D836">$\pu{6,0 g} \rightarrow \pu{71 mmol}$</li>
-<li style="color:#61D836">$\pu{8,0 g} \rightarrow \pu{95 mmol}$</li>
-<li style="color:#61D836">$\pu{10 g} \rightarrow \pu{0,12 mol}$</li>
-<li style="color:#61D836">$\pu{12 g} \rightarrow \pu{0,14 mol}$</li>
+<li class="fragment fade-up">les solutions 1 à 3 sont de moins en moins acides&nbsp;;</li>
+<li class="fragment fade-up">les solutions 4 à 6 ne sont plus acides du tout (elles sont basiques).</li>
 </ul>
 
+---
+
+<div class="carte trans">
+<span class="ct">Définition</span>
+<p>Une <span class="imp">transformation chimique</span> est une transformation au cours de laquelle des espèces chimiques sont <span class="reactif">consommées</span> et d'autres sont <span class="produit">produites</span>.</p>
+</div>
 
 ---
 
-<p style="color:#61D836">Et pour l'acide éthanoïque :</p>
-
-<p class="fragment fade-up" style="color:#61D836">Comme la masse volumique du vinaigre utilisé est approximativement celle de l'eau, les $\pu{100 mL}$ de l'expérience ont une masse d'environ <span class="fragment" style="color:#61D836">$\pu{100 g}$</span>.</p>
-
-<p class="fragment fade-up" style="color:#61D836">Mais il n'y a que 5% d'acide éthanoïque<br>dans ces $\pu{100 g}$, soit environ <span class="fragment" style="color:#61D836">$\pu{5,0 g}$</span>.</p>
-
-<p class="fragment fade-up" style="color:#61D836">Cela représente $n_{\ce{CH3COOH}} \approx$ <span class="fragment" style="color:#61D836">$\pu{83 mmol}$</span>.</p>
-
----
-
-
-Mesurer la masse de dioxyde de carbone<br>produit permet de déduire $n_{\ce{CO2}\text{ produit}}$.
-
-<br>
-
-<p class="fragment fade-up">
-Comment mesure-t-on la masse de dioxyde de carbone produit dans l'expérience de la vidéo&nbsp;?</p>
-
----
+<p>Les signes d'une transformation chimique peuvent être&nbsp;:</p>
 
 <ul>
-<li style="color:#61D836">1<sup>er</sup> ballon : $\pu{24 mmol}$</li>
-<li style="color:#61D836">2<sup>e</sup> ballon : $\pu{47 mmol}$</li>
-<li style="color:#61D836">3<sup>e</sup> ballon : $\pu{71 mmol}$</li>
-<li style="color:#61D836">4<sup>e</sup> ballon : $\pu{83 mmol}$</li>
-<li style="color:#61D836">5<sup>e</sup> ballon : $\pu{83 mmol}$</li>
-<li style="color:#61D836">6<sup>e</sup> ballon : $\pu{83 mmol}$</li>
+<li class="fragment fade-up">un changement de couleur,</li>
+<li class="fragment fade-up">l'apparition ou la disparition d'un solide,</li>
+<li class="fragment fade-up">un dégagement gazeux,</li>
+<li class="fragment fade-up">un dégagement de chaleur,</li>
+<li class="fragment fade-up">une odeur,</li>
+<li class="fragment fade-up">etc.</li>
 </ul>
 
 ---
 
-
-{{< slide  background-image="/recaptransfo1.png" background-size="contain" background-transition="concave">}}
-
-
----
-
-
-Lorsque l'hydrogénocarbonate de sodium est limitant,<br>quelle relation a-t-on entre la quantité de matière d'acide éthanoïque consommé et la quantité<br>de matière de dioxyde de carbone produit ?
-
-
-<p class="fragment fade-up" style="color:#61D836">$n_{\ce{NaHCO3}\text{ consommé}} \approx n_{\ce{CO2}\text{ produit}}$ </p>
+{{< qcm
+    q=`Lequel de ces phénomènes est une transformation chimique&nbsp;?`
+    a1=`La glace qui fond`
+    a2=`Le sucre qui se dissout dans l'eau`
+    a3=`Le bois qui brûle`
+    a4=`L'eau qui s'évapore`
+    bonne="3"
+    expl=`Seule la combustion produit de nouvelles espèces chimiques (dioxyde de carbone, eau…). Les autres sont des transformations physiques.` >}}
 
 ---
 
-Et lorsque c'est l'acide éthanoïque qui est limitant ?
+<p class="ask">La transformation étudiée est-elle une transformation chimique&nbsp;?</p>
 
-<p class="fragment fade-up" style="color:#61D836">$n_{\ce{CH3COOH}\text{ consommé}} \approx n_{\ce{CO2}\text{ produit}}$ </p>
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">oui</span></span></p>
 
----
+<p class="fragment fade-up">Les indices sont&nbsp;:</p>
 
-La notion de <span class="imp">réaction chimique</span> modélise<br>tout ce qu'on a vu jusque là et le résume<br>dans l'<span class="imp">équation de la réaction</span>.
-
-<p class="fragment fade-up">Ici, on a :
-<div class="fragment fade-up" style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="border:solid 5px white;padding:15px 10px 20px 10px; width:content;">
-<p style="font-size:0.5em;">
-$$\ce{NaHCO3 (s) + CH3COOH (aq) -> CO2 (g) + Na+(aq) + H2O (ℓ) + CH3COO- (aq)}$$
-</p>
-</div></div>
-</p>
+<ul>
+<li class="fragment fade-up corr">la disparition totale ou partielle de l'hydrogénocarbonate de sodium,</li>
+<li class="fragment fade-up corr">le dégagement gazeux,</li>
+<li class="fragment fade-up corr">le changement d'acidité.</li>
+</ul>
 
 ---
 
-On peut la lire ainsi :
+<div class="carte reac">
+<span class="ct">Définition</span>
+<p>Les <span class="reactif">réactifs</span> sont les espèces chimiques dont la quantité de matière <b>diminue</b> lors d'une transformation chimique.</p>
+</div>
 
-<p class="fragment fade-up">une mole d'hydrogénocarbonate de sodium réagit avec une mole d'acide éthanoïque pour donner une mole de dioxyde de carbone, une mole d'ions sodium,<br>une mole d'eau et une mole d'ions éthanoate.</p>
+---
 
+<p class="ask">Quels sont les réactifs de la transformation chimique étudiée&nbsp;?</p>
 
-{{%note%}}
+<ul class="reac-l">
+<li class="fragment fade-up corr">acide éthanoïque</li>
+<li class="fragment fade-up corr">hydrogénocarbonate de sodium</li>
+</ul>
+
+---
+
+<div class="carte prod">
+<span class="ct">Définition</span>
+<p>Les <span class="produit">produits</span> sont les espèces chimiques dont la quantité de matière <b>augmente</b> lors d'une transformation chimique.</p>
+</div>
+
+---
+
+<p class="ask">Citer un produit de la transformation chimique étudiée.</p>
+
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">le dioxyde de carbone</span></span></p>
+
+---
+
+<div class="carte lim">
+<span class="ct">Définition</span>
+<p>Un <span class="limitant">réactif limitant</span> est un réactif qui <b>disparaît entièrement</b> lors de la transformation chimique, mettant ainsi fin à la transformation.</p>
+</div>
+
+<p class="fragment fade-up petit" style="margin-top:1em"><u>Rq</u>&nbsp;: la transformation doit être totale pour que la notion de réactif limitant ait un sens.</p>
+
+---
+
+<p class="ask">Quel est le réactif limitant pour chacune des expériences&nbsp;?</p>
+
+<ul class="lim-l">
+<li class="fragment fade-up">Transformations 1 à 3&nbsp;: <span class="fragment corr">l'hydrogénocarbonate de sodium</span></li>
+<li class="fragment fade-up">Transformations 4 à 6&nbsp;: <span class="fragment corr">l'acide éthanoïque</span></li>
+</ul>
+
+---
+
+<h3>Approche quantitative</h3>
+
+<p>Calculer les quantités de matière des deux réactifs pour chacune des expériences.</p>
+
+<div class="carte methode fragment fade-up">
+<span class="ct">Données</span>
+<p>Masse d'une entité&nbsp;: $m_{\ce{NaHCO3}} = \pu{1,4E-22 g}$ et $m_{\ce{CH3COOH}} = \pu{1,0E-22 g}$</p>
+<p>Le vinaigre utilisé est une solution à 5&nbsp;% d'acide éthanoïque&nbsp;: pour 100&nbsp;g de solution, il y a 5&nbsp;g de $\ce{CH3COOH}$.</p>
+<p>$\rho_{\text{vinaigre}} \approx \rho_{\text{eau}}$</p>
+</div>
+
+---
+
+<h3>L'hydrogénocarbonate de sodium</h3>
+
+<p>1<sup>re</sup> expérience&nbsp;: $m = \pu{2,0 g}$</p>
+
+<div class="correction">
+<p class="phrase fragment">Nombre d'entités&nbsp;:</p>
+<p class="cal"><span class="fragment">$N = \dfrac{m}{m_{\ce{NaHCO3}}}$</span> <span class="fragment">$= \dfrac{\pu{2,0 g}}{\pu{1,4E-22 g}}$</span> <span class="fragment">$\approx \pu{1,4E22}$</span></p>
+<p class="phrase fragment">Quantité de matière&nbsp;:</p>
+<p class="cal"><span class="fragment">$n = \dfrac{N}{N_A}$</span> <span class="fragment">$= \dfrac{\pu{1,4E22}}{\pu{6,02E23 mol-1}}$</span> <span class="fragment">$\approx \pu{24 mmol}$</span></p>
+</div>
+
+---
+
+<h3>Pour les six expériences</h3>
+
+<table class="tbl exp">
+<tr><th>expérience</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>masse</td><td>2,0&nbsp;g</td><td>4,0&nbsp;g</td><td>6,0&nbsp;g</td><td>8,0&nbsp;g</td><td>10&nbsp;g</td><td>12&nbsp;g</td></tr>
+<tr><td class="reactif">$n_{\ce{NaHCO3}}$ (mmol)</td><td><span class="fragment corr">24</span></td><td><span class="fragment corr">47</span></td><td><span class="fragment corr">71</span></td><td><span class="fragment corr">95</span></td><td><span class="fragment corr">120</span></td><td><span class="fragment corr">140</span></td></tr>
+</table>
+
+---
+
+<h3>L'acide éthanoïque</h3>
+
+<p class="fragment fade-up">La masse volumique du vinaigre est proche de celle de l'eau&nbsp;: les $\pu{100 mL}$ de l'expérience ont une masse d'environ <span class="fragment corr">$\pu{100 g}$</span>.</p>
+
+<p class="fragment fade-up">Mais il n'y a que 5&nbsp;% d'acide éthanoïque dans ces $\pu{100 g}$, soit environ <span class="fragment corr">$\pu{5,0 g}$</span>.</p>
+
+<p class="fragment fade-up">Cela représente $n_{\ce{CH3COOH}} \approx$ <span class="fragment corr">$\pu{83 mmol}$</span>.</p>
+
+---
+
+<p>Mesurer la masse de dioxyde de carbone produit permet de déduire $n_{\ce{CO2}\text{ produit}}$.</p>
+
+<p class="ask fragment fade-up" style="margin-top:1.2em">Comment mesure-t-on la masse de dioxyde de carbone produit dans l'expérience de la vidéo&nbsp;?</p>
+
+---
+
+<h3>Dioxyde de carbone produit</h3>
+
+<table class="tbl exp">
+<tr><th>ballon</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td class="produit">$n_{\ce{CO2}}$ (mmol)</td><td><span class="fragment corr">24</span></td><td><span class="fragment corr">47</span></td><td><span class="fragment corr">71</span></td><td><span class="fragment corr">83</span></td><td><span class="fragment corr">83</span></td><td><span class="fragment corr">83</span></td></tr>
+</table>
+
+---
+
+<h3>Récapitulatif</h3>
+
+<div class="sw" data-w="ballons" data-r="bic" data-m="recap"></div>
+
+<span class="fragment etape cpt"></span><span class="fragment etape cpt"></span>
+
+---
+
+<p class="ask">Lorsque l'hydrogénocarbonate de sodium est limitant, quelle relation a-t-on entre la quantité de matière d'hydrogénocarbonate de sodium consommé et la quantité de matière de dioxyde de carbone produit&nbsp;?</p>
+
+<p class="fragment fade-up corr" style="margin-top:.8em">$n_{\ce{NaHCO3}\text{ consommé}} \approx n_{\ce{CO2}\text{ produit}}$</p>
+
+<p class="ask fragment fade-up" style="margin-top:1.4em">Et lorsque c'est l'acide éthanoïque qui est limitant&nbsp;?</p>
+
+<p class="fragment fade-up corr" style="margin-top:.8em">$n_{\ce{CH3COOH}\text{ consommé}} \approx n_{\ce{CO2}\text{ produit}}$</p>
+
+---
+
+<p>La notion de <span class="imp">réaction chimique</span> modélise tout ce qu'on a vu jusque-là et le résume dans l'<span class="imp">équation de la réaction</span>.</p>
+
+<p class="fragment fade-up" style="margin-top:1em">Ici, on a&nbsp;:</p>
+
+<div class="eqr longue fragment fade-up">$\ce{NaHCO3 (s) + CH3COOH (aq)}$<span class="p">$\longrightarrow \ce{CO2 (g) + Na+ (aq) + H2O (\ell) + CH3COO- (aq)}$</span></div>
+
+---
+
+<h3>Lire l'équation</h3>
+
+<div class="eqr longue">$\ce{NaHCO3 (s) + CH3COOH (aq)}$<span class="p">$\longrightarrow \ce{CO2 (g) + Na+ (aq) + H2O (\ell) + CH3COO- (aq)}$</span></div>
+
+<p class="fragment fade-up" style="margin-top:1em"><b>Une mole</b> d'hydrogénocarbonate de sodium réagit avec <b>une mole</b> d'acide éthanoïque…</p>
+
+<p class="fragment fade-up">… pour donner <b>une mole</b> de dioxyde de carbone, <b>une mole</b> d'ions sodium, <b>une mole</b> d'eau et <b>une mole</b> d'ions éthanoate.</p>
+
+{{% note %}}
 Je dis une mole mais ça pourrait être n'importe quelle quantité du moment que les proportions relatives sont respectées.
-{{%/note%}}
+{{% /note %}}
 
 ---
 
-Deux règles président à l'établissement<br>d'une équation de réaction :
+<p>Deux règles président à l'établissement d'une équation de réaction&nbsp;:</p>
 
-<br>
-
-<div class="fragment fade-up" style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#D41876;padding:15px 50px 20px 10px; width:content; color:white;border-radius:5px;">
-<ul>
-<li style="color:white" class="fragment fade-up" >la conservation des éléments</li>
-<li class="fragment fade-up" style="color:white">la conservation de la charge</li>
-</ul>
-</div>
+<div class="regle fragment fade-up">
+<span class="rb">la conservation des <b>éléments</b></span>
 </div>
 
-{{%note%}}
-Revenir sur l'équation pour vérifier
-{{%/note%}}
+<div class="regle fragment fade-up">
+<span class="rb">la conservation de la <b>charge</b></span>
+</div>
+
+---
+
+<h3>Vérification</h3>
+
+<div class="eqr longue">$\ce{NaHCO3 (s) + CH3COOH (aq)}$<span class="p">$\longrightarrow \ce{CO2 (g) + Na+ (aq) + H2O (\ell) + CH3COO- (aq)}$</span></div>
+
+<table class="tbl exp" style="margin-top:1em">
+<tr><th></th><th>Na</th><th>H</th><th>C</th><th>O</th><th>charge</th></tr>
+<tr><td class="reactif">réactifs</td><td><span class="fragment" data-fragment-index="1">1</span></td><td><span class="fragment" data-fragment-index="2">1 + 4 = 5</span></td><td><span class="fragment" data-fragment-index="3">1 + 2 = 3</span></td><td><span class="fragment" data-fragment-index="4">3 + 2 = 5</span></td><td><span class="fragment" data-fragment-index="5">0</span></td></tr>
+<tr><td class="produit">produits</td><td><span class="fragment corr" data-fragment-index="1">1</span></td><td><span class="fragment corr" data-fragment-index="2">2 + 3 = 5</span></td><td><span class="fragment corr" data-fragment-index="3">1 + 2 = 3</span></td><td><span class="fragment corr" data-fragment-index="4">2 + 1 + 2 = 5</span></td><td><span class="fragment corr" data-fragment-index="5">+1 − 1 = 0</span></td></tr>
+</table>
 
 {{% /section %}}
 
@@ -318,660 +310,446 @@ Revenir sur l'équation pour vérifier
 
 {{% section %}}
 
-### Transformation 2 :
-
-{{%note%}}
-expérience décrite sur ce site : https://www.colorado.edu/lab/lecture-demo-manual/general-reactions/s115-stoichiometry-limiting-reagents-mg-hcl
-{{%/note%}}
-
----
-
-
-On verse une certaine masse de poudre<br>de magnésium dans une solution<br>d'acide chlorhydrique.
-
+<div class="part-title">
+<i data-part="magnesium" hidden></i>
+<span class="num">02</span>
+<h2>Du magnésium dans un acide</h2>
+<p>Deuxième transformation</p>
+</div>
 
 ---
 
+<p>On verse une certaine masse de poudre de <span class="imp">magnésium</span> dans une solution d'<span class="imp">acide chlorhydrique</span>.</p>
+
+{{% note %}}
+Expérience décrite sur ce site : https://www.colorado.edu/lab/lecture-demo-manual/general-reactions/s115-stoichiometry-limiting-reagents-mg-hcl
+{{% /note %}}
+
+---
 
 {{< youtube-slide id="9oZZwdWvChw" ratio="4x3" start="95" >}}
 
+---
+
+<h3>Un indicateur coloré&nbsp;: le BBT</h3>
+
+<div class="sw" data-w="bbt"></div>
 
 ---
 
-On ajoute quelques gouttes de BBT dans les erlenmeyers (le BBT est un indicateur coloré qui est jaune en présence d'ions $\ce{H3O+}$ et vert ou bleu sinon).
+<h3>Résultat</h3>
+
+<div class="sw" data-w="ballons" data-r="mg" data-m="apres"></div>
 
 ---
 
+<p>Le gaz dégagé est cette fois&#8209;ci du dihydrogène $\ce{H2 (g)}$.</p>
 
-{{< slide  background-image="/ballonsexp2.png" background-size="contain" background-transition="concave">}}
+<p class="ask">Quel test aurait-on pu faire pour l'identifier&nbsp;?</p>
 
----
-
-Le gaz dégagé est cette fois-ci du dihydrogène $\ce{H2 (g)}$.<br>Quel test aurait-on pu faire pour l'identifier ?
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">approcher une flamme&nbsp;: une légère détonation se produit</span></span></p>
 
 ---
 
 {{< youtube-slide id="yMqYQKMmd3U" ratio="16x9" >}}
 
+---
+
+<video class="film" style="width:960px;aspect-ratio:16/9" data-src="/boom1.mp4" data-autoplay playsinline controls></video>
 
 ---
 
-{{< slide  background-video="/boom1.mp4" background-size="contain" background-transition="concave">}}
+<video class="film" style="height:620px;aspect-ratio:9/16" data-src="/boom2.mp4" data-autoplay playsinline controls></video>
 
 ---
 
-{{< slide  background-video="/boom2.mp4" background-size="contain" background-transition="concave">}}
+<h3>Les espèces chimiques présentes</h3>
 
----
-
-Les espèces chimiques présentes au début :
-
-- $\ce{H3O+ (aq)}$
-- $\ce{Cℓ- (aq)}$
-- $\ce{H2O (ℓ)}$
-- $\ce{Mg (s)}$
-
----
-
-Les espèces chimiques présentes à la fin :
-
-- $\ce{H3O+ (aq)}$ (seulement dans les ballons 1 et 2)
-- $\ce{Cℓ^- (aq)}$ (autant qu'au départ)
-- $\ce{H2O (ℓ)}$ (plus qu'au départ)
-- $\ce{Mg (s)}$ (seulement dans le ballon 4)
-- $\ce{Mg^{2+} (aq)}$
-- $\ce{H2 (g)}$
-
----
-
-L'ion chlorure $\ce{Cℓ^- (aq)}$<br>n'est ni un réactif, ni un produit.<br>Il ne participe pas à la réaction.<br>On parle d'<span class="imp" style="color:#61D836">espèce spectatrice</span>.
-
----
-
-Réactifs :
+<div class="split fin2">
+<div>
+<p>Au début&nbsp;:</p>
 <ul>
-<li class="fragment fade-up">
-$\ce{H3O+ (aq)}$
-</li>
-<li class="fragment fade-up">$\ce{Mg (s)}$
-</li>
+<li>$\ce{H3O+ (aq)}$</li>
+<li>$\ce{Cl- (aq)}$</li>
+<li>$\ce{H2O (\ell)}$</li>
+<li>$\ce{Mg (s)}$</li>
 </ul>
-
----
-
-Produits :
-<ul>
-<li class="fragment fade-up">
-$\ce{H2 (g)}$
-</li>
-<li class="fragment fade-up">
-$\ce{Mg^2+ (aq)}$
-</li>
-<li class="fragment fade-up">
-$\ce{H2O (ℓ)}$
-</li>
-</ul>
-
----
-
-Réactif limitant :
-<ul>
-<li class="fragment fade-up">
-$\ce{Mg (s)}$ dans les expériences 1, 2 et 3
-</li>
-<li class="fragment fade-up">
-$\ce{H3O+ (aq)}$ dans les expériences 3 et 4
-</li>
-</ul>
-
----
-
-L'expérience 3 est particulière. Pourquoi ?
-
-<br>
-
-<p class="fragment fade-up" style="color:#61D836">Les deux réactifs ont été entièrement consommés.<br>
-Ils sont donc tous les deux limitants.</p>
-
-<p class="fragment fade-up">On dit qu'ils sont en<br><span class="imp" style="color:#FF42A1">proportions stœchiométriques</span><br> (car leurs proportions respectent<br>la stœchiométrie de la réaction).</p>
-
-
----
-
-<p class="imp">Détermination de la stœchiométrie :</p>
-
-<br><br>
-
-<ul>
-<li>Dans le ballon 1 se trouve $\pu{13 mmol}$ de dihydrogène
-</li>
-<li>Dans le ballon 2, $\pu{25 mmol}$.
-</li>
-<li>Dans les ballons 3 et 4, $\pu{50 mmol}$.
-</li>
-</ul>
-
----
-
-{{< slide  background-image="/recaptransfo2.png" background-size="contain" background-transition="concave">}}
-
----
-
-Quelle est la relation entre $n_{\ce{H2 \text{produit}}}$ et  $n_{\ce{Mg \text{consommé}}}$<br>lorsque le magnésium est limitant ?
-
-<p class="fragment fade-up" style="color:#61D836">$n_{\ce{H2 \text{produit}}} = n_{\ce{Mg \text{consommé}}}$ </p>
-
----
-
-Et quelle est la relation<br>entre $n_{\ce{H2 \text{produit}}}$ et  $n_{\ce{H3O+ \text{consommé}}}$<br>lorsque l'ion oxonium est limitant ?
-
-<p class="fragment fade-up" style="color:#61D836">$n_{\ce{H2 \text{produit}}} = \frac{1}{2}n_{\ce{H3O+ \text{consommé}}}$ </p>
-
-
----
-
-Donc pour 1 mole de $\ce{H2 (g)}$ produite,<br>il y a 1 mole de $\ce{Mg (s)}$ <br>et <span class="imp fragment" style="color:#FF42A1">2</span> moles de $\ce{H3O+ (aq)}$  consommées !
-
----
-
-L'équation de la réaction modélisant tout ça s'écrit :
-
-<div class="fragment fade-up" style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="border:solid 5px white; padding:15px 10px 20px 10px; width:content;font-size:0.8em;">
-$$\ce{Mg + \color{#FF42A1}2\color{white}H3O+ (aq) -> Mg^2+ (aq) + H2 (g) + 2 H2O(ℓ)}$$
-</div></div>
-
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-
-### Équilibrer les équations<br>de réaction suivantes
-
-
----
-
-Rappel : 
-
-On doit avoir
-
-<div class="fragment fade-up" style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#D41876;padding:15px 50px 20px 10px; width:content; color:white">
-<ul>
-<li style="color:white">conservation des éléments</li>
-<li style="color:white">conservation de la charge</li>
+</div>
+<div>
+<p class="fragment">À la fin&nbsp;:</p>
+<ul class="fin">
+<li class="fragment">$\ce{H3O+ (aq)}$ <small>n° 1 et 2 seulement</small></li>
+<li class="fragment">$\ce{Cl- (aq)}$ <small>autant qu'au départ</small></li>
+<li class="fragment">$\ce{H2O (\ell)}$ <small>plus qu'au départ</small></li>
+<li class="fragment">$\ce{Mg (s)}$ <small>n° 4 seulement</small></li>
+<li class="fragment">$\ce{Mg^2+ (aq)}$</li>
+<li class="fragment">$\ce{H2 (g)}$</li>
 </ul>
 </div>
 </div>
 
 ---
 
-{{% slide transition="concave-in fade-out" transition-speed="fast" %}}
+<p>L'ion chlorure $\ce{Cl- (aq)}$ n'est ni un réactif, ni un produit.</p>
 
-🐣 Combustion du carbone 🐣
+<p>Il ne participe pas à la réaction.</p>
 
-$\color{#00A2FF}\text{_}$
-$\ce{C(s)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{O2 (g)}$
-$ \ce{->} $
-$\color{#00A2FF}\text{\_}$
-$\ce{CO2 (g)}$ 
-
+<p class="fragment fade-up" style="margin-top:1em">On parle d'<span class="corr">espèce spectatrice</span>.</p>
 
 ---
 
-{{% slide transition="fade-in concave-out" transition-speed="fast" %}}
-
-🐣 Combustion du carbone 🐣
-
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{C(s)}$
-$ + $
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{O2 (g)}$
-$ \ce{->} $
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{CO2 (g)}$ 
-
----
-
-{{% slide transition="concave-in fade-out" transition-speed="fast" %}}
-
-🐣 Combustion du méthane 🐣
-
-$\color{#00A2FF}\text{_}$
-$\ce{CH4(g)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{O2 (g)}$
-$ \ce{->} $
-$\color{#00A2FF}\text{\_}$
-$\ce{CO2 (g)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{H2O (g)}$
-
----
-
-{{% slide transition="fade-in concave-out" transition-speed="fast" %}}
-
-🐣 Combustion du méthane 🐣
-
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{CH4(g)}$
-$ + $
-$\color{#00A2FF}2$
-$\ce{O2 (g)}$
-$ \ce{->} $
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{CO2 (g)}$
-$ + $
-$\color{#00A2FF}2$
-$\ce{H2O (g)}$
-
----
-
-{{% slide transition="concave-in fade-out" transition-speed="fast" %}}
-
-🐥 Combustion du propane 🐥
-
-$\color{#00A2FF}\text{_}$
-$\ce{C3H8(g)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{O2 (g)}$
-$ \ce{->} $
-$\color{#00A2FF}\text{\_}$
-$\ce{CO2 (g)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{H2O (g)}$
-
----
-
-{{% slide transition="fade-in concave-out" transition-speed="fast" %}}
-
-🐥 Combustion du propane 🐥
-
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{C3H8(g)}$
-$ + $
-$\color{#00A2FF}5$
-$\ce{O2 (g)}$
-$ \ce{->} $
-$\color{#00A2FF}3$
-$\ce{CO2 (g)}$
-$ + $
-$\color{#00A2FF}4$
-$\ce{H2O (g)}$
-
----
-
-{{% slide transition="concave-in fade-out" transition-speed="fast" %}}
-
-🐓 Combustion du butane 🐓
-
-<div style="font-size:0.9em;">
-
-$\color{#00A2FF}\text{_}$
-$\ce{C4H10(g)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{O2 (g)}$
-$ \ce{->} $
-$\color{#00A2FF}\text{\_}$
-$\ce{CO2 (g)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{H2O (g)}$
-
+<div class="split">
+<div>
+<h3 class="reactif">Réactifs</h3>
+<ul class="reac-l">
+<li class="fragment fade-up">$\ce{H3O+ (aq)}$</li>
+<li class="fragment fade-up">$\ce{Mg (s)}$</li>
+</ul>
+</div>
+<div>
+<h3 class="produit">Produits</h3>
+<ul class="prod-l">
+<li class="fragment fade-up">$\ce{H2 (g)}$</li>
+<li class="fragment fade-up">$\ce{Mg^2+ (aq)}$</li>
+<li class="fragment fade-up">$\ce{H2O (\ell)}$</li>
+</ul>
+</div>
 </div>
 
 ---
 
-{{% slide transition="fade-in concave-out" transition-speed="fast" %}}
+<p class="ask">Quel est le réactif limitant&nbsp;?</p>
 
-🐓 Combustion du butane 🐓
+<ul class="lim-l">
+<li class="fragment fade-up">Expériences 1, 2 et 3&nbsp;: <span class="fragment corr">$\ce{Mg (s)}$</span></li>
+<li class="fragment fade-up">Expériences 3 et 4&nbsp;: <span class="fragment corr">$\ce{H3O+ (aq)}$</span></li>
+</ul>
 
-<div style="font-size:0.9em;">
+---
 
-$\color{#00A2FF}2$
-$\ce{C4H10(g)}$
-$ + $
-$\color{#00A2FF}13$
-$\ce{O2 (g)}$
-$ \ce{->} $
-$\color{#00A2FF}8$
-$\ce{CO2 (g)}$
-$ + $
-$\color{#00A2FF}10$
-$\ce{H2O (g)}$
+<p class="ask">L'expérience 3 est particulière. Pourquoi&nbsp;?</p>
 
+<p class="fragment fade-up corr">Les deux réactifs ont été entièrement consommés. Ils sont donc tous les deux limitants.</p>
+
+<p class="fragment fade-up" style="margin-top:1em">On dit qu'ils sont en <span class="limitant">proportions stœchiométriques</span> (car leurs proportions respectent la stœchiométrie de la réaction).</p>
+
+---
+
+<h3>Détermination de la stœchiométrie</h3>
+
+<table class="tbl exp">
+<tr><th>ballon</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+<tr><td class="produit">$n_{\ce{H2}}$ (mmol)</td><td><span class="fragment corr">13</span></td><td><span class="fragment corr">25</span></td><td><span class="fragment corr">50</span></td><td><span class="fragment corr">50</span></td></tr>
+</table>
+
+---
+
+<h3>Récapitulatif</h3>
+
+<div class="sw" data-w="ballons" data-r="mg" data-m="recap"></div>
+
+<span class="fragment etape cpt"></span><span class="fragment etape cpt"></span>
+
+---
+
+<p class="ask">Quelle est la relation entre $n_{\ce{H2}\text{ produit}}$ et $n_{\ce{Mg}\text{ consommé}}$ lorsque le magnésium est limitant&nbsp;?</p>
+
+<p class="fragment fade-up corr" style="margin-top:.8em">$n_{\ce{H2}\text{ produit}} = n_{\ce{Mg}\text{ consommé}}$</p>
+
+<p class="ask fragment fade-up" style="margin-top:1.3em">Et entre $n_{\ce{H2}\text{ produit}}$ et $n_{\ce{H3O+}\text{ consommé}}$ lorsque l'ion oxonium est limitant&nbsp;?</p>
+
+<p class="fragment fade-up corr" style="margin-top:.8em">$n_{\ce{H2}\text{ produit}} = \dfrac{1}{2}\,n_{\ce{H3O+}\text{ consommé}}$</p>
+
+---
+
+<p>Donc, pour <b>1</b> mole de $\ce{H2 (g)}$ produite,</p>
+
+<p class="fragment fade-up">il y a <b>1</b> mole de $\ce{Mg (s)}$</p>
+
+<p class="fragment fade-up">et <span class="fragment limitant" style="font-size:1.3em">2</span> moles de $\ce{H3O+ (aq)}$ consommées&nbsp;!</p>
+
+---
+
+<p>L'équation de la réaction modélisant tout ça s'écrit&nbsp;:</p>
+
+<div class="eqr moy fragment fade-up">$\ce{Mg (s) + {\color{#ff8ac6}2} H3O+ (aq) -> Mg^2+ (aq) + H2 (g) + 2 H2O (\ell)}$</div>
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<i data-part="ajuster" hidden></i>
+<span class="num">03</span>
+<h2>Équilibrer une équation de réaction</h2>
+<p>Autant d'atomes et de charges de chaque côté</p>
 </div>
 
 ---
 
-{{% slide transition="concave-in fade-out" transition-speed="fast" %}}
+<h3>Rappel</h3>
 
-🐓 Combustion de l'éthanol 🐓
+<p>On doit avoir&nbsp;:</p>
 
-<div style="font-size:0.9em;">
+<ul>
+<li class="fragment fade-up">conservation des <b>éléments</b></li>
+<li class="fragment fade-up">conservation de la <b>charge</b></li>
+</ul>
 
-$\color{#00A2FF}\text{_}$
-$\ce{C2H6O(ℓ)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{O2 (g)}$
-$ \ce{->} $
-$\color{#00A2FF}\text{\_}$
-$\ce{CO2 (g)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{H2O (g)}$
+<div class="carte piege fragment fade-up" style="margin-top:1em">
+<p>Seuls les nombres placés <b>devant</b> les formules peuvent changer, jamais les formules elles-mêmes.</p>
+</div>
 
+{{% note %}}
+Les entités dessinées dans les diapos suivantes ne servent qu'à compter les atomes : l'équation est un bilan à l'échelle macroscopique, elle ne décrit pas ce qui se passe entre les entités.
+{{% /note %}}
+
+---
+
+{{< ajuster niveau="🐣" titre="Combustion du carbone" g=`C (s)|O2 (g)` d=`CO2 (g)` sol="1 1 1" >}}
+
+---
+
+{{< ajuster niveau="🐣" titre="Combustion du méthane" g=`CH4 (g)|O2 (g)` d=`CO2 (g)|H2O (g)` sol="1 2 1 2" >}}
+
+---
+
+{{< ajuster niveau="🐥" titre="Combustion du propane" g=`C3H8 (g)|O2 (g)` d=`CO2 (g)|H2O (g)` sol="1 5 3 4" >}}
+
+---
+
+{{< ajuster niveau="🐓" titre="Combustion du butane" g=`C4H10 (g)|O2 (g)` d=`CO2 (g)|H2O (g)` sol="2 13 8 10" >}}
+
+---
+
+{{< ajuster niveau="🐓" titre="Combustion de l'éthanol" g=`C2H6O (\ell)|O2 (g)` d=`CO2 (g)|H2O (g)` sol="1 3 2 3" >}}
+
+---
+
+{{< ajuster niveau="🐣" titre="Corrosion du zinc par un acide" g=`Zn (s)|H+ (aq)` d=`Zn^2+ (aq)|H2 (g)` sol="1 2 1 1" >}}
+
+---
+
+{{< ajuster niveau="🐥" titre="Corrosion du lithium par un acide" g=`Li (s)|H+ (aq)` d=`Li+ (aq)|H2 (g)` sol="2 2 2 1" >}}
+
+---
+
+{{< ajuster niveau="🐓" titre="Corrosion de l'aluminium par un acide" g=`Al (s)|H+ (aq)` d=`Al^3+ (aq)|H2 (g)` sol="2 6 2 3" >}}
+
+---
+
+{{< ajuster niveau="🐥" titre="Action d'un acide sur le calcaire" g=`CaCO3 (s)|H+ (aq)` d=`Ca^2+ (aq)|CO2 (g)|H2O (\ell)` sol="1 2 1 1 1" >}}
+
+---
+
+{{< ajuster niveau="🐥" titre="Un acide et une base en solution" sous=`acide chlorhydrique $\ce{(H3O+ (aq) + Cl- (aq))}$ et hydroxyde de sodium $\ce{(Na+ (aq) + OH- (aq))}$` g=`H3O+ (aq)|OH- (aq)` d=`H2O (\ell)` sol="1 1 2" >}}
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<i data-part="limitant" hidden></i>
+<span class="num">04</span>
+<h2>Trouver l'espèce<br>chimique limitante</h2>
+<p>Qui sera épuisé le premier&nbsp;?</p>
 </div>
 
 ---
 
-{{% slide transition="fade-in concave-out" transition-speed="fast" %}}
+<h3>Des sandwichs</h3>
 
-🐓 Combustion de l'éthanol 🐓
+<div class="sw" data-w="limite" data-r="sandwich"></div>
 
-<div style="font-size:0.9em;">
+---
 
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{C2H6O(ℓ)}$
-$ + $
-$\color{#00A2FF}3$
-$\ce{O2 (g)}$
-$ \ce{->} $
-$\color{#00A2FF}2$
-$\ce{CO2 (g)}$
-$ + $
-$\color{#00A2FF}3$
-$\ce{H2O (g)}$
+<div class="eqr moy">$\ce{C3H8 (g) + 5 O2 (g) -> 3 CO2 (g) + 4 H2O (g)}$</div>
 
+<p class="ask">Quel est le réactif limitant si on mélange&nbsp;:</p>
+
+<ul class="lim-l rep">
+<li>5 moles de propane et 5 moles de dioxygène&nbsp;? <span class="fragment"><span class="arr">→</span> <span class="corr">le dioxygène</span></span></li>
+<li>1 mole de propane et 5 moles de dioxygène&nbsp;? <span class="fragment"><span class="arr">→</span> <span class="corr">les deux</span></span></li>
+<li>1 mole de propane et 10 moles de dioxygène&nbsp;? <span class="fragment"><span class="arr">→</span> <span class="corr">le propane</span></span></li>
+</ul>
+
+---
+
+<h3>Combustion du propane</h3>
+
+<div class="sw" data-w="limite" data-r="propane"></div>
+
+---
+
+<div class="eqr moy">$\ce{2 Al (s) + 6 H+ (aq) -> 2 Al^3+ (aq) + 3 H2 (g)}$</div>
+
+<p class="ask">Quel est le réactif limitant si on mélange&nbsp;:</p>
+
+<ul class="lim-l rep">
+<li>6 moles d'aluminium et 6 moles d'ions hydrogène&nbsp;? <span class="fragment"><span class="arr">→</span> <span class="corr">$\ce{H+}$</span></span></li>
+<li>1 mole d'aluminium et 3 moles d'ions hydrogène&nbsp;? <span class="fragment"><span class="arr">→</span> <span class="corr">les deux</span></span></li>
+<li>5 moles d'aluminium et 14 moles d'ions hydrogène&nbsp;? <span class="fragment"><span class="arr">→</span> <span class="corr">$\ce{H+}$</span></span></li>
+</ul>
+
+{{% note %}}
+5 moles d'aluminium nécessiteraient 15 moles d'ions hydrogène : il n'y en a que 14.
+{{% /note %}}
+
+---
+
+<h3>Corrosion de l'aluminium</h3>
+
+<div class="sw" data-w="limite" data-r="alu"></div>
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<i data-part="thermique" hidden></i>
+<span class="num">05</span>
+<h2>Effets thermiques</h2>
+<p>Quand une transformation réchauffe ou refroidit</p>
 </div>
 
 ---
 
-{{% slide transition="concave-in fade-out" transition-speed="fast" %}}
-
-🐣 Corrosion du zinc par un acide 🐣
-
-$\color{#00A2FF}\text{_}$
-$\ce{Zn (s)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{H+ (aq)}$
-$ \ce{->} $
-$\color{#00A2FF}\text{\_}$
-$\ce{Zn^2+ (aq)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{H2 (g)}$
+<div class="cote etat">
+<div class="sw" data-w="effet" data-e="exo"></div>
+<div>
+<p>Une transformation chimique est <span class="exo">exothermique</span> si elle <b>libère</b> de l'énergie thermique, réchauffant ainsi son environnement.</p>
+</div>
+</div>
 
 ---
 
-{{% slide transition="fade-in concave-out" transition-speed="fast" %}}
-
-🐣 Corrosion du zinc par un acide 🐣
-
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{Zn (s)}$
-$ + $
-$\color{#00A2FF}2$
-$\ce{H+ (aq)}$
-$ \ce{->} $
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{Zn^2+ (aq)}$
-$ + $
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{H2 (g)}$
+<div class="cote etat">
+<div class="sw" data-w="effet" data-e="endo"></div>
+<div>
+<p>Une transformation chimique est <span class="endo">endothermique</span> si elle <b>récupère</b> de l'énergie thermique de son environnement (ce qui le refroidit).</p>
+</div>
+</div>
 
 ---
 
-{{% slide transition="concave-in fade-out" transition-speed="fast" %}}
+<p>Si la masse du réactif limitant <span class="imp">↗</span>,</p>
 
-🐥 Corrosion du lithium par un acide 🐥
+<p class="fragment fade-up">la quantité de produits formés <span class="fragment corr">↗</span>,</p>
 
-$\color{#00A2FF}\text{_}$
-$\ce{Li (s)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{H+ (aq)}$
-$ \ce{->} $
-$\color{#00A2FF}\text{\_}$
-$\ce{Li+ (aq)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{H2 (g)}$
+<p class="fragment fade-up">et donc l'énergie absorbée ou libérée par la transformation <span class="fragment corr">↗</span>.</p>
+
+<p class="fragment fade-up" style="margin-top:1.2em">Plus la masse du réactif limitant est élevée, plus la variation de température observée sera <span class="fragment corr">grande</span>.</p>
 
 ---
 
-{{% slide transition="fade-in concave-out" transition-speed="fast" %}}
+<h3>Suivre la température</h3>
 
-🐥 Corrosion du lithium par un acide 🐥
-
-$\color{#00A2FF}2$
-$\ce{Li (s)}$
-$ + $
-$\color{#00A2FF}2$
-$\ce{H+ (aq)}$
-$ \ce{->} $
-$\color{#00A2FF}2$
-$\ce{Li+ (aq)}$
-$ + $
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{H2 (g)}$
+<div class="sw" data-w="thermo"></div>
 
 ---
 
-{{% slide transition="concave-in fade-out" transition-speed="fast" %}}
-
-🐓 Corrosion de l'aluminium par un acide 🐓
-
-$\color{#00A2FF}\text{_}$
-$\ce{Al (s)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{H+ (aq)}$
-$ \ce{->} $
-$\color{#00A2FF}\text{\_}$
-$\ce{Al^3+ (aq)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{H2 (g)}$
-
----
-
-{{% slide transition="fade-in concave-out" transition-speed="fast" %}}
-
-🐓 Corrosion de l'aluminium par un acide 🐓
-
-$\color{#00A2FF}2$
-$\ce{Al (s)}$
-$ + $
-$\color{#00A2FF}6$
-$\ce{H+ (aq)}$
-$ \ce{->} $
-$\color{#00A2FF}2$
-$\ce{Al^3+ (aq)}$
-$ + $
-$\color{#00A2FF}3$
-$\ce{H2 (g)}$
-
----
-
-{{% slide transition="concave-in fade-out" transition-speed="fast" %}}
-
-🐥 Action d'un acide sur le calcaire 🐥
-
-<p style="font-size:30px">
-$\color{#00A2FF}\text{_}$
-$\ce{CaCO3 (s)}$
-$ + $
-$\color{#00A2FF}\text{_}$
-$\ce{H+ (aq)}$
-$ \ce{->} $
-$\color{#00A2FF}\text{_}$
-$\ce{Ca^2+ (aq)}$
-$ + $
-$\color{#00A2FF}\text{_}$
-$\ce{CO2 (g)}$
-$ + $
-$\color{#00A2FF}\text{_}$
-$\ce{H2O (ℓ)}$
-</p>
-
-
----
-
-{{% slide transition="fade-in concave-out" transition-speed="fast" %}}
-
-🐥 Action d'un acide sur le calcaire 🐥
-
-<p style="font-size:30px">
-$\color{#00A2FF}\hphantom{\text{_}}$
-$\ce{CaCO3 (s)}$
-$ + $
-$\color{#00A2FF}2$
-$\ce{H+ (aq)}$
-$ \ce{->} $
-$\color{#00A2FF}\hphantom{\text{_}}$
-$\ce{Ca^2+ (aq)}$
-$ + $
-$\color{#00A2FF}\hphantom{\text{_}}$
-$\ce{CO2 (g)}$
-$ + $
-$\color{#00A2FF}\hphantom{\text{_}}$
-$\ce{H2O (ℓ)}$
-</p>
-
----
-
-{{% slide transition="concave-in fade-out" transition-speed="fast" %}}
-
-🐥<br>Action de l'acide chlorhydrique<br>$\ce{(H3O+ (aq) + Cl- (aq))}$<br>sur l'hydroxyde de sodium<br>$\ce{(Na+ (aq) + OH- (aq))}$<br>en solution :
-
-<br>
-
-$\color{#00A2FF}\text{\_}$
-$\ce{H3O+ (aq)}$
-$ + $
-$\color{#00A2FF}\text{\_}$
-$\ce{OH- (aq)}$
-$ \ce{->} $
-$\color{#00A2FF}\text{\_}$
-$\ce{H2O (ℓ)}$
-
-
----
-
-{{% slide transition="fade-in concave-out" transition-speed="fast" %}}
-
-🐥<br>Action de l'acide chlorhydrique<br>$\ce{(H3O+ (aq) + Cl- (aq))}$<br>sur l'hydroxyde de sodium<br>$\ce{(Na+ (aq) + OH- (aq))}$<br>en solution :
-
-<br>
-
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{H3O+ (aq)}$
-$ + $
-$\color{#00A2FF}\hphantom{\text{\_}}$
-$\ce{OH- (aq)}$
-$ \ce{->} $
-$\color{#00A2FF}2$
-$\ce{H2O (ℓ)}$
-
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-## Trouver l'espèce<br>chimique limitante
-
----
-
-$\ce{C3H8 (g) + 5 O2 (g)  -> 3 CO2 (g) + 4 H2O (g)}$
-
-Quel est le réactif limitant si on mélange :
-
-- 5 moles de propane et 5 moles de dioxygène ?
-- 1 mole de propane et 5 moles de dioxygène ?
-- 1 mole de propane et 10 moles de dioxygène ?
-
----
-
-$\ce{2 Al (s) + 6 H+ (aq)  -> 2 Al^3+ (aq) + 3 H2 (g)}$
-
-Quel est le réactif limitant si on mélange :
-
-- 6 moles d'aluminium et 6 moles d'ions hydrogène ?
-- 1 mole d'aluminium et 3 moles d'ions hydrogène ?
-- 5 moles d'aluminium et 14 moles d'ions hydrogène ?
-
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-Une transformation chimique est <span class="imp" style="color:#FF644E">exothermique</span><br>si elle libère de l'énergie thermique,<br>réchauffant ainsi son environnement.
-
-
----
-
-Une transformation chimique est <span class="imp">endothermique</span><br>si elle récupère de l'énergie thermique de son environnement (ce qui le refroidit).
-
----
-
-
-Si la masse du réactif limitant <span class="imp">$\nearrow$</span>,<br>
-<span class="fragment">la quantité de produits formés <span class="imp fragment">$\nearrow$</span>,</span><br>
-<span class="fragment">et donc l'énergie absorbée<br>ou libérée par la transformation <span class="imp fragment">$\nearrow$</span>. </span>
-
-<br>
-
-<p class="fragment fade-up">
-Plus la masse du réactif limitant est élevée, plus la variation de température observée sera <span class="fragment">grande</span>.</p>
-
----
-
-Les dissolutions par exemple peuvent être<br>exothermiques ou endothermiques...
+<p>Les dissolutions par exemple peuvent être <span class="exo">exothermiques</span> ou <span class="endo">endothermiques</span>…</p>
 
 ---
 
 {{< youtube-slide id="o7adWQqvDUU" ratio="4x3" >}}
 
-
 ---
 
-La vidéo suivante montre comment une dissolution endothermique est utilisée dans les pochettes de froid et comment un changement d'état exothermique<br>sert dans les "chaufferettes à main".
+<p>La vidéo suivante montre comment une dissolution <span class="endo">endothermique</span> est utilisée dans les pochettes de froid et comment un changement d'état <span class="exo">exothermique</span> sert dans les «&nbsp;chaufferettes à main&nbsp;».</p>
 
-
-<img src="/chaufferette.png" style="width:500px;background:none">
+<img class="photo libre" style="max-height:340px;margin-top:.8em" src="/reaction/chaufferettes.webp" alt="Une compresse froide instantanée et une bouillotte rouge sur laquelle est écrit « Concentré de chaleur »">
 
 ---
-
 
 {{< youtube-slide id="_VYueePBvdw" ratio="16x9" >}}
 
+---
+
+<div class="cote etat">
+<div class="sw" data-w="effet" data-e="ath"></div>
+<div>
+<p>S'il n'y a aucune variation de température au cours de la transformation, celle&#8209;ci est dite <span class="imp">athermique</span>.</p>
+</div>
+</div>
+
+{{% /section %}}
 
 ---
 
-S'il n'y a aucune variation de température<br>au cours de la transformation,<br>celle-ci est dite <span class="imp" style="color:#00AB8E">athermique</span>.
+{{% section %}}
 
-
-{{%/section%}}
+<div class="part-title">
+<i data-part="bilan" hidden></i>
+<span class="num">★</span>
+<h2>Bilan</h2>
+<p>Quelques questions pour vérifier l'essentiel</p>
+</div>
 
 ---
 
-[Retour site](https://coursphychi.github.io/2nde/reaction/)
+{{< qcm
+    q=`Au cours d'une transformation chimique, la quantité de matière d'une espèce spectatrice&nbsp;:`
+    a1=`augmente`
+    a2=`diminue`
+    a3=`ne varie pas`
+    bonne="3"
+    expl=`Elle ne participe pas à la réaction et n'apparaît pas dans l'équation.` >}}
+
+---
+
+{{< qcm
+    q=`Quelle équation est correctement équilibrée&nbsp;?`
+    a1=`<span class="eq-s">$\ce{H2 + O2 -> H2O}$</span>`
+    a2=`<span class="eq-s">$\ce{H2 + O2 -> H2O2}$</span>`
+    a3=`<span class="eq-s">$\ce{2 H2 + O2 -> 2 H2O}$</span>`
+    a4=`<span class="eq-s">$\ce{H2 + 2 O2 -> H2O}$</span>`
+    bonne="3"
+    expl=`Il faut 4 atomes d'hydrogène et 2 d'oxygène de chaque côté. L'eau oxygénée $\ce{H2O2}$ est une autre espèce que l'eau.` >}}
+
+---
+
+{{< qcm
+    q=`Le réactif limitant est celui qui&nbsp;:`
+    a1=`a la plus petite masse au départ`
+    a2=`est entièrement consommé`
+    a3=`a la plus petite quantité de matière au départ`
+    a4=`a le plus petit coefficient`
+    bonne="2"
+    expl=`C'est lui qui met fin à la transformation.` >}}
+
+---
+
+{{< qcm
+    q=`$\ce{N2 (g) + 3 H2 (g) -> 2 NH3 (g)}$<br>On mélange 2 moles de $\ce{N2}$ et 3 moles de $\ce{H2}$.<br>Le réactif limitant est&nbsp;:`
+    a1=`le diazote`
+    a2=`le dihydrogène`
+    a3=`les deux`
+    bonne="2"
+    expl=`2 moles de diazote nécessiteraient 6 moles de dihydrogène&nbsp;: il n'y en a que 3.` >}}
+
+---
+
+{{< qcm
+    q=`La température du mélange diminue pendant une transformation chimique. Celle&#8209;ci est&nbsp;:`
+    a1=`exothermique`
+    a2=`endothermique`
+    a3=`athermique`
+    bonne="2"
+    expl=`Elle prend de l'énergie thermique à son environnement, qui se refroidit.` >}}
+
+{{% /section %}}
+
+---
+
+<i data-part="bilan" hidden></i>
+
+<a href="https://coursphychi.github.io/2nde/reaction/">Retour au site</a>
+
+{{< reaction-scripts >}}

@@ -1,0 +1,25 @@
+{{- /*
+  Shortcode : ajuster  (présentation « La réaction chimique »)
+  Une équation de réaction à ajuster : coefficients à trouver, entités dessinées pour compter les atomes, bilan par élément.
+  La pression suivante sur → donne la solution.
+
+    {{< ajuster titre="Combustion du méthane" niveau="🐣" g="CH4 (g)|O2 (g)" d="CO2 (g)|H2O (g)" sol="1 2 1 2" >}}
+
+  g, d : réactifs et produits (écriture mhchem), séparés par | · sol : coefficients, dans l'ordre · sous : ligne facultative sous le titre.
+  Le comportement est dans static/js/reaction/widgets.js (widget « ajuster »), le style dans static/css/reaction.css.
+*/ -}}
+{{- $g := split (.Get "g") "|" -}}{{- $d := split (.Get "d") "|" -}}{{- $n := len $g -}}{{- $T := $g | append $d -}}
+<h3 class="aj-h"><span class="niv">{{ .Get "niveau" }}</span>{{ .Get "titre" }}</h3>
+{{- with .Get "sous" }}
+<p class="mut">{{ . | safeHTML }}</p>
+{{- end }}
+<div class="sw aj{{ if gt (len $T) 4 }} cinq{{ end }}" data-w="ajuster" data-n="{{ $n }}" data-sol="{{ .Get "sol" }}">
+<div class="aj-l">
+{{- range $i, $e := $T }}
+{{- if eq $i $n }}<span class="aj-o fl">$\longrightarrow$</span>{{ else if $i }}<span class="aj-o">$+$</span>{{ end }}
+<div class="aj-t" data-f="{{ index (split $e " ") 0 }}" data-l="{{ len (replaceRE `[\^ ]|\\el` "" $e) }}"><div class="aj-f"><span class="aj-c"><button type="button" data-d="1" aria-label="augmenter">▲</button><b>_</b><button type="button" data-d="-1" aria-label="diminuer">▼</button></span><span>$\ce{ {{- $e | safeHTML -}} }$</span></div><div class="aj-cv"></div></div>
+{{- end }}
+</div>
+<table class="tbl aj-tab"></table>
+</div>
+<span class="fragment etape cpt"></span>
