@@ -1,48 +1,45 @@
 +++
 title = "Inertie"
 outputs = ["Reveal"]
+deck_css = "css/inertie.css"
 [reveal_hugo]
 theme = "black"
-custom_css = "css/noir-moderne.css"
 highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!--
+  Présentation « Principe d'inertie » (2nde), modernisée sur le modèle de « Mouvement », « Solutions » et « Lewis ».
+  Style    : static/css/inertie.css (feuille propre : fond étoilé, points également espacés, ambiance par partie, cartes, votes, widgets)
+  Scripts  : static/js/son/core.js (votes aux doigts, boîte à outils, ambiance par partie)
+             static/js/inertie/widgets.js (widgets, dont beaucoup viennent de la page de cours 2nde/cours/inertie)
+             chargés par le shortcode inertie-scripts
+  Widgets  : <div class="sw" data-w="heroinertie|iss|boost|palet|velo|ourson|pousse|terrelune|uab|grav|poidsterre|alt|canon|chute|premier"></div>
+             <div class="sw" data-w="doi" data-ex="para|seau|balle|moto" data-vue="doi|forces|tout"></div>
+             <div class="sw" data-w="saut" data-choix="1"></div> ; <div class="sw" data-w="dv" data-mode="chute|cercle"></div>
+             doi, ourson, terrelune et dv avancent avec les fragments .cpt de la diapo
+  Votes    : shortcode qcm (touches 1-4 ou clic = un vote ; → = correction)
+  Couleurs : <span class="act">action, force</span> · <span class="vit">vitesse</span> · <span class="dv">variation de vitesse</span>
+  Réponses : <span class="fragment"><span class="arr">→</span> <span class="corr">…</span></span> (toujours en vert)
+-->
 
-<style>
-img {border: none !important}
+<div class="hero">
+<div class="sw" data-w="heroinertie"></div>
+<h1>Principe d'inertie</h1>
+<p class="sub">Que fait un objet quand rien n'agit sur lui ?</p>
+<p class="topics">principe d'inertie · actions et forces · actions réciproques · gravitation et poids · variation de vitesse</p>
+<p class="hint">→ parties &nbsp;&nbsp;·&nbsp;&nbsp; ↓ sous-parties</p>
+</div>
 
-.imp {font-weight:bold;color:#00A2FF;}
+---
 
-span {font-weight:normal;color:white;}
+{{% section %}}
 
-ul {
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-}
-
-td {
-text-align: center !important;
-}
-
-th:not(:last-child), td:not(:last-child) { border-right: 1px solid #00A2FF; }
-</style>
-
-
-
-
-
-{{%section%}}
-
-# Principe d'inertie
-
+<div class="part-title">
+<i data-part="principe" hidden></i>
+<span class="num">01</span>
+<h2>Principe d'inertie</h2>
+<p>Ce que montre la station spatiale</p>
+</div>
 
 ---
 
@@ -50,7 +47,15 @@ th:not(:last-child), td:not(:last-child) { border-right: 1px solid #00A2FF; }
 
 ---
 
-Comment décrire le mouvement de tous les objets qu'il lâche (en les assimilant à des points matériels) ?
+<div class="glass">
+<p class="ask">Comment décrire le mouvement de tous les objets qu'il lâche (en les assimilant à des points matériels) ?</p>
+</div>
+
+---
+
+<h3>Des objets lâchés dans l'ISS</h3>
+
+<div class="sw" data-w="iss"></div>
 
 ---
 
@@ -58,124 +63,79 @@ Comment décrire le mouvement de tous les objets qu'il lâche (en les assimilant
 
 ---
 
-{{< slide  background-image="/pingpongspatial.png" background-size="contain" background-transition="concave">}}
+<h3>Ping-pong spatial</h3>
 
-
----
-
-<span class="imp" style="color:#FF42A1">Principe d'inertie :</span>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border: solid #FF42A1 5px;padding: 20px 20px 20px 20px;border-radius:10px;">
-Tout système persévère dans son état de <span class="imp" style="color:#FFD932">repos</span><br>ou de <span class="imp">mouvement rectiligne</span> <span class="imp" style="color:#FFD932">uniforme</span>,<br>à moins qu'il ne soit contraint, par des <span class="imp" style="color:#FF644E">actions</span> s'exerçant sur lui, à changer cet état. 
-</div></div>
+<img class="photo" src="/pingpongspatial.png" alt="Positions successives d'une balle lancée dans l'ISS : alignées et également espacées">
 
 ---
 
-C'est une équivalence<br>qu'on peut réexprimer ainsi :
+<h3>Principe d'inertie</h3>
 
-<div class="fragment fade-up" style="display: flex;justify-content: center;">
-<div style = "border: solid #FF42A1 5px;padding: 20px 20px 20px 20px;border-radius:10px;">
-Si <span class="imp" style="color:#FF644E">aucune action non compensée</span> ne s'exerce<br>sur un système, alors le <span class="imp" style="color:#FFD932">vecteur vitesse</span><br>de ce système <span class="imp">reste constant</span>.<br>
+<div class="regle">
+<span class="rb">Tout système persévère dans son état de <span class="vit">repos</span><br>ou de <span class="vit">mouvement rectiligne uniforme</span>,<br>à moins qu'il ne soit contraint, par des <span class="act">actions</span><br>s'exerçant sur lui, à changer cet état.</span>
+</div>
 
-<span class="fragment">Et inversement, si  le <span class="imp" style="color:#FFD932">vecteur vitesse</span><br><span class="imp">reste constant</span> alors <span class="imp" style="color:#FF644E">aucune action<br>non compensée</span> ne s'exerce.</span>
-</div></div>
+---
+
+C'est une équivalence qu'on peut réexprimer ainsi :
+
+<div class="carte savoir fragment fade-up">
+<p>Si <span class="act">aucune action non compensée</span> ne s'exerce sur un système, alors le <span class="vit">vecteur vitesse</span> de ce système <span class="vit">reste constant</span>.</p>
+<p class="fragment">Et inversement, si le <span class="vit">vecteur vitesse reste constant</span>, alors <span class="act">aucune action non compensée</span> ne s'exerce.</p>
+</div>
 
 ---
 
 Et plus schématiquement :
 
-<div class="fragment fade-up" style="display: flex;justify-content: center;">
-<div style = "border: solid #FF42A1 5px;padding: 10px 20px 10px 20px;border-radius:10px;">
-<span class="imp" style="color:#FF644E"><strike>action</strike></span> <span>$\Leftrightarrow$</span> <span class="imp" style="color:#FFD932">$\vec{v}=\vec{cst}$</span>
-</div></div>
-
-<br>
-
-<p class="fragment fade-up">Ce qu'on peut décomposer en :</p>
-
-<div class="fragment fade-up" style="display: flex;justify-content: center;">
-<div style = "border: solid #FF42A1 5px;padding: 10px 10px 10px 10px;border-radius:10px;">
-<table style="width:60%; border:none;">
-  <tr style="border:none;">
-<td style="border:none; text-align:right;"><span class="imp fragment" style="color:#FF644E"><strike>action</strike></span></td>
-<td style="border:none; text-align:center;" class="fragment">⇒</td>
-<td style="border:none; text-align:left;"><span class="imp fragment" style="color:#FFD932">$\vec{v}=\vec{cst}$</span></td>
-  </tr>
-  <tr style="border:none;">
-    <td style="border:none; text-align:right;"><span class="imp fragment" style="color:#FFD932">$\vec{v}=\vec{cst}$</span></td>
-    <td style="border:none; text-align:center;" class="fragment">⇒</td>
-    <td style="border:none; text-align:left;"><span class="imp fragment" style="color:#FF644E"><strike>action</strike></span></td>
-  </tr>
-</table>
-</div>
+<div class="fragment fade-up">
+<div class="equiv"><span class="act barre">action</span><span>$\Leftrightarrow$</span><span class="vit">$\vec{v}=\overrightarrow{\mathrm{cst}}$</span></div>
 </div>
 
+<p class="fragment fade-up" style="margin-top:1.2em">Ce qu'on peut décomposer en :</p>
+
+<div class="fragment fade-up">
+<div class="equiv">
+<span class="act barre">action</span><span class="fragment">$\Rightarrow$</span><span class="vit fragment">$\vec{v}=\overrightarrow{\mathrm{cst}}$</span>
+<span class="vit fragment">$\vec{v}=\overrightarrow{\mathrm{cst}}$</span><span class="fragment">$\Rightarrow$</span><span class="act barre fragment">action</span>
+</div>
+</div>
 
 ---
 
-<u>Rq</u> :
-
-<p class="fragment fade-up">Le principe d'inertie n'est valable<br>que dans un <span class="imp">référentiel galiléen</span>.</p> 
-
+<div class="carte piege">
+<span class="ct">Attention au référentiel</span>
+<p>Le principe d'inertie n'est valable que dans un <span class="imp">référentiel galiléen</span>.</p>
 <p class="fragment fade-up">Le référentiel terrestre peut être considéré comme galiléen sur des petites distances et des petites durées.</p>
-
-<p class="fragment fade-up">Tout référentiel en mouvement rectiligne uniforme<br>par rapport au référentiel terrestre peut être<br>considéré comme galiléen.</p>
+<p class="fragment fade-up">Tout référentiel en mouvement rectiligne uniforme par rapport au référentiel terrestre peut être considéré comme galiléen.</p>
+</div>
 
 ---
 
 <ul>
-<li>exemple : <span class="fragment">le wagon d'un train avançant en ligne droite à vitesse constante.</span></li>
-
-<br>
-
+<li>Exemple : <span class="fragment">le wagon d'un train avançant en ligne droite à vitesse constante.</span></li>
 <li class="fragment fade-up">Contre-exemple : <span class="fragment">le wagon d'un train accélérant, freinant ou tournant.</span></li>
-
 </ul>
 
 ---
 
-La <span class="imp" style="color:#FF42A1">contraposée du principe d'inertie</span><br>est tout aussi utile :
+La <span class="imp">contraposée du principe d'inertie</span> est tout aussi utile :
 
-<div style="display: flex;justify-content: center;">
-<div style = "border: solid #FF42A1 5px;padding: 20px 20px 20px 20px;border-radius:10px;">
-
-<span class="fragment">Si  le <span class="imp" style="color:#FFD932">vecteur vitesse</span> d'un système <span class="imp">n'est pas constant</span> alors <span class="imp" style="color:#FF644E">il y a au moins une action<br>non compensée</span> qui s'exerce sur le système.</span><br>
-
-<span class="fragment">Et inversement, s'il y a <span class="imp" style="color:#FF644E">une action<br>non compensée</span>, alors le <span class="imp" style="color:#FFD932">vecteur vitesse</span><br>de ce système <span class="imp">n'est pas constant</span>.</span>
-
-</div></div>
-
+<div class="carte savoir">
+<p class="fragment">Si le <span class="vit">vecteur vitesse</span> d'un système <span class="vit">n'est pas constant</span>, alors il y a au moins <span class="act">une action non compensée</span> qui s'exerce sur le système.</p>
+<p class="fragment">Et inversement, s'il y a <span class="act">une action non compensée</span>, alors le <span class="vit">vecteur vitesse</span> de ce système <span class="vit">n'est pas constant</span>.</p>
+</div>
 
 ---
 
+<div class="equiv"><span class="vit">$\vec{v}\neq\overrightarrow{\mathrm{cst}}$</span><span>$\Leftrightarrow$</span><span class="act">action</span></div>
 
+<p class="fragment fade-up" style="margin-top:1.2em">Ce qu'on peut décomposer en :</p>
 
-<div style="display: flex;justify-content: center;">
-<div style = "border: solid #FF42A1 5px;padding: 10px 20px 10px 20px;border-radius:10px;">
-<span class="imp" style="color:#FFD932">$\vec{v}\neq\vec{cst}$</span> $\Leftrightarrow$ <span class="imp" style="color:#FF644E">action</span>
-</div></div>
-
-<br>
-
-<br>
-
-<div class="fragment fade-up" style="display: flex;justify-content: center;">
-<div style = "border: solid #FF42A1 5px;padding: 10px 10px 10px 10px;border-radius:10px;">
-<table style="width:60%; border:none;">
-  <tr style="border:none;">
-<td style="border:none; text-align:right;">
-<span class="imp fragment" style="color:#FFD932">$\vec{v}\neq\vec{cst}$</span>
-</td>
-<td style="border:none; text-align:center;" class="fragment">⇒</td>
-<td style="border:none; text-align:left;"><span class="imp fragment" style="color:#FF644E">action</span></td>
-  </tr>
-  <tr style="border:none;">
-    <td style="border:none; text-align:right;"><span class="imp fragment" style="color:#FF644E">action</span></td>
-    <td style="border:none; text-align:center;" class="fragment">⇒</td>
-    <td style="border:none; text-align:left;"><span class="imp fragment" style="color:#FFD932">$\vec{v}\neq\vec{cst}$</span></td>
-  </tr>
-</table>
+<div class="fragment fade-up">
+<div class="equiv">
+<span class="vit">$\vec{v}\neq\overrightarrow{\mathrm{cst}}$</span><span class="fragment">$\Rightarrow$</span><span class="act fragment">action</span>
+<span class="act fragment">action</span><span class="fragment">$\Rightarrow$</span><span class="vit fragment">$\vec{v}\neq\overrightarrow{\mathrm{cst}}$</span>
 </div>
 </div>
 
@@ -185,320 +145,327 @@ La <span class="imp" style="color:#FF42A1">contraposée du principe d'inertie</s
 
 ---
 
-L'ISS se déplace à 28 000 km/h et pourtant<br>ses moteurs sont quasiment toujours éteints. 
+<div class="glass">
+<p>L'ISS se déplace à 28 000 km/h et pourtant ses moteurs sont quasiment toujours éteints.</p>
+<p class="ask fragment fade-up">Comment est-ce possible ?</p>
+</div>
 
-<p class="fragment fade-up">Comment est-ce possible ?</p>
-
----
-
-{{< slide  background-video="/inertie3.mp4" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-video="/inertie4.mp4" background-size="contain" background-transition="concave">}}
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">Presque rien ne la freine : nul besoin de moteur pour conserver sa vitesse.</span></span></p>
 
 ---
 
-{{< slide  background-video="/skylab.mp4" background-size="contain" background-transition="concave">}}
+<video class="film" style="width:960px;aspect-ratio:1280/720" data-src="/inertie3.mp4" data-autoplay playsinline controls></video>
 
 ---
 
-Une station spatiale ne peut être<br>considérée comme un référentiel galiléen<br>que lorsque ses moteurs sont éteints.
-
-<p class="fragment fade-up">Voyons ce qui se passe en cas de boost des moteurs.</p>
+<video class="film" style="width:960px;aspect-ratio:1280/720" data-src="/inertie4.mp4" data-autoplay playsinline controls></video>
 
 ---
 
-{{< slide  background-video="/inertie-reboost.mp4" background-size="contain" background-transition="concave">}}
+<video class="film" style="width:960px;aspect-ratio:1280/720" data-src="/skylab.mp4" data-autoplay playsinline controls></video>
 
 ---
 
-{{< slide  background-video="/inertie-boost-vieux.mp4" background-size="contain" background-transition="concave">}}
+<div class="carte piege">
+<p>Une station spatiale ne peut être considérée comme un <span class="imp">référentiel galiléen</span> que lorsque ses moteurs sont éteints.</p>
+</div>
 
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-## Actions et forces
+<p class="ask fragment fade-up">Que se passe-t-il quand on allume les moteurs ?</p>
 
 ---
 
-<div style="display: flex;justify-content: center;">
-<div style = "border: solid #FF644E 5px;padding: 10px 10px 10px 10px;border-radius:10px;">
-Une <span class="imp" style="color:#FF644E">action</span> est donc ce qui permet à un système<br>de modifier le mouvement d'un autre système.
-</div></div>
-
-<p class="fragment fade-up">On modélise une action par une <span class="imp" style="color:#FF644E">force</span> représentée<br>par un <span class="imp" style="color:#FF644E">vecteur</span> ayant  la direction et le sens<br>de la modification du mouvement qu'aurait <br>le système si la force était seule à agir sur lui.</p>
-
-<p class="fragment fade-up">La norme du vecteur (l'intensité<br>de la force), s'exprime en <span class="fragment imp" style="color:#FF644E">newton (N)</span>.</p>
-
+<video class="film" style="width:960px;aspect-ratio:1280/720" data-src="/inertie-reboost.mp4" data-autoplay playsinline controls></video>
 
 ---
 
-Pour savoir ce qui agit sur un système, on fait l'inventaire des objets en interaction avec lui<br>dans un diagramme objet-interaction (DOI).
-
-<br>
-
-<p class="fragment fade-up">Voyons quelques exemples :</p>
+<video class="film" style="width:827px;aspect-ratio:480/360" data-src="/inertie-boost-vieux.mp4" data-autoplay muted playsinline controls></video>
 
 ---
 
-{{< slide  background-image="/parabonhomme.png" background-size="contain" background-transition="concave">}}
+<h3>Moteurs allumés : deux observateurs</h3>
 
-Qu'est-ce qui agit sur un parachutiste ?<br>(système = parachutiste + parachute)
+<div class="sw" data-w="boost"></div>
 
-<br><br><br><br><br><br><br><br><br><br>
-
----
-
-{{< slide  background-image="/doipara.png" background-size="contain" background-transition="concave">}}
+{{% /section %}}
 
 ---
 
-Maintenant, on va assimiler le système<br>à un <span class="imp">point matériel</span> (un point concentrant<br>toute la masse du système) et on va représenter<br>les forces par des vecteurs partant de ce point.
+{{% section %}}
+
+<div class="part-title">
+<i data-part="forces" hidden></i>
+<span class="num">02</span>
+<h2>Actions et forces</h2>
+<p>Du système au diagramme objet-interaction</p>
+</div>
 
 ---
 
-{{< slide  background-image="/forcespara.png" background-size="contain" background-transition="concave">}}
+<div class="regle">
+<span class="rb">Une <span class="act">action</span> est donc ce qui permet à un système de modifier le mouvement d'un autre système.</span>
+</div>
+
+<p class="fragment fade-up dense">On modélise une action par une <span class="act">force</span> représentée par un <span class="act">vecteur</span> ayant la direction et le sens de la modification du mouvement qu'aurait le système si la force était seule à agir sur lui.</p>
+
+<p class="fragment fade-up">La norme du vecteur (l'intensité de la force) s'exprime en <span class="fragment act">newton (N)</span>.</p>
 
 ---
 
-Parachute ouvert, le parachutiste descend<br><b style="color:#FFD932">en ligne droite à vitesse constante</b>.<br>Que dire de son poids $P$ et de la force $F$ de l'air ?
+<div class="carte methode">
+<span class="ct">Diagramme objet-interaction (DOI)</span>
+<p>Pour savoir ce qui agit sur un système, on fait l'inventaire des objets en interaction avec lui dans un <span class="imp">diagramme objet-interaction</span>.</p>
+</div>
 
-<ol class="vote">
-<li class="fragment">$P > F$<br>puisqu'il descend</li>
-<li class="fragment juste">$P = F$</li>
-<li class="fragment">$P < F$<br>puisqu'il est freiné</li>
-<li class="fragment">Impossible à dire sans les valeurs</li>
-</ol>
-<div class="fragment revele"></div>
+<p class="fragment fade-up">Quelques exemples…</p>
 
 ---
 
-Le vecteur vitesse est constant<br>(mouvement <span class="imp">rectiligne uniforme</span>).
+<h3>Qu'est-ce qui agit sur un parachutiste ?</h3>
+<p class="mut">système = parachutiste + parachute</p>
 
-<p class="fragment fade-up">D'après le principe d'inertie,<br>les forces qui s'exercent sur le système<br><span class="imp">se compensent</span> : <span class="imp">$P = F$</span>.</p>
+<div class="sw" data-w="doi" data-ex="para" data-vue="doi"></div>
 
-<p class="fragment fade-up">Pas besoin que le poids «&nbsp;l'emporte&nbsp;»<br>pour descendre : sans action non compensée,<br>le parachutiste continue simplement sur sa lancée.</p>
-
----
-
-{{< slide  background-image="/systseau.png" background-size="contain" background-transition="concave">}}
-
-Qu'est-ce qui agit sur un seau<br>de peinture posé par terre ?<br>
-(système = seau de peinture)
-
-<br><br><br><br><br><br><br><br><br><br>
+<span class="fragment cpt"></span><span class="fragment cpt"></span>
 
 ---
 
-{{< slide  background-image="/doiseau.png" background-size="contain" background-transition="concave">}}
+<div class="carte methode">
+<span class="ct">Du DOI aux forces</span>
+<p>Maintenant, on va assimiler le système à un <span class="imp">point matériel</span> (un point concentrant toute la masse du système) et on va représenter les <span class="act">forces</span> par des vecteurs partant de ce point.</p>
+</div>
 
 ---
 
-{{< slide  background-image="/forceseau.png" background-size="contain" background-transition="concave">}}
+<h3>Les forces exercées sur le parachutiste</h3>
+<p class="mut">système = parachutiste + parachute</p>
+
+<div class="sw" data-w="doi" data-ex="para" data-vue="forces"></div>
+
+<span class="fragment cpt"></span>
 
 ---
 
-{{< slide  background-image="/balleficelle.png" background-size="contain" background-transition="concave">}}
-
-<br><br><br><br><br><br>
-
-Qu'est-ce qui agit sur cette balle accrochée<br>par une ficelle et qui se balance ?<br>
-(système = la balle seule)
-
-
----
-
-{{< slide  background-image="/doiballeficelle.png" background-size="contain" background-transition="concave">}}
+{{< qcm
+    q=`Parachute ouvert, le parachutiste descend <b>en ligne droite à vitesse constante</b>. Que dire de son poids $P$ et de la force $F$ de l'air&nbsp;?`
+    a1=`$P > F$<br>puisqu'il descend`
+    a2=`$P = F$`
+    a3=`$P < F$<br>puisqu'il est freiné`
+    a4=`Impossible à dire sans les valeurs`
+    bonne="2"
+    expl=`Vecteur vitesse constant : les forces se compensent.` >}}
 
 ---
 
-{{< slide  background-image="/forcesballeficelle.png" background-size="contain" background-transition="concave">}}
+Le vecteur vitesse est constant (mouvement <span class="vit">rectiligne uniforme</span>).
+
+<p class="fragment fade-up">D'après le principe d'inertie, les forces qui s'exercent sur le système <span class="act">se compensent</span> : $P = F$.</p>
+
+<div class="carte piege fragment fade-up">
+<p>Pas besoin que le poids «&nbsp;l'emporte&nbsp;» pour descendre : sans action non compensée, le parachutiste continue simplement sur sa lancée.</p>
+</div>
 
 ---
 
-{{< slide  background-image="/systmoto.png" background-size="contain" background-transition="concave">}}
+<h3>Et sur un seau posé par terre ?</h3>
+<p class="mut">système = seau de peinture</p>
 
-Enfin, qu'est-ce qui agit sur une moto en train d'accélérer ?
-(système = moto + pilote)
-<br><br><br><br><br><br><br><br><br><br>
+<div class="sw" data-w="doi" data-ex="seau"></div>
 
-
----
-
-{{< slide  background-image="/doimoto.png" background-size="contain" background-transition="concave">}}
+<span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
 
 ---
 
-{{< slide  background-image="/forcesmoto.png" background-size="contain" background-transition="concave-in none-out">}}
+<h3>Et sur une balle qui se balance ?</h3>
+<p class="mut">système = la balle seule, accrochée par une ficelle</p>
+
+<div class="sw" data-w="doi" data-ex="balle"></div>
+
+<span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
 
 ---
 
-{{< slide  background-image="/decompforcesmoto.png" background-size="contain" background-transition="none">}}
+<h3>Et sur une moto en train d'accélérer ?</h3>
+<p class="mut">système = moto + pilote</p>
 
+<div class="sw" data-w="doi" data-ex="moto"></div>
+
+<span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
 
 ---
+
+<h3>Le poids</h3>
 
 Le poids (force de la Terre sur le système) est <span class="imp">vertical</span>, orienté <span class="imp">vers le bas</span> et sa valeur est donnée par :
 
-<br>
+<p class="fragment fade-up"><span class="formule">$P=m\times g$</span></p>
 
-<div class="fragment fade-up" style="display: flex;justify-content: center;">
-<div style = "border: solid #FF644E 5px;padding: 20px 20px 20px 20px; color: #FF644E; font-size:60px;border-radius:10px;">
-$P=m\times g$
-</div></div>
+<ul>
+<li class="fragment fade-up">$m$ : masse du système, en <span class="fragment"><span class="arr">→</span> <span class="corr">kg</span></span></li>
+<li class="fragment fade-up">$g = \pu{9,8 m*s-2}$ : pesanteur terrestre</li>
+</ul>
 
-<br>
-
-<p class="fragment fade-up">où $m$ est la masse du système (en <span class="imp fragment">kg</span>)<br><span class="fragment">et $g = \pu{9,8 m*s-2}$ est la pesanteur terrestre.</span>
-
-
-{{%/section%}}
+{{% /section %}}
 
 ---
 
-{{%section%}}
+{{% section %}}
 
-### Principe d'inertie dans la vie<br>de tous les jours
+<div class="part-title">
+<i data-part="quotidien" hidden></i>
+<span class="num">03</span>
+<h2>L'inertie au quotidien</h2>
+<p>Le principe d'inertie dans la vie de tous les jours</p>
+</div>
 
 ---
 
-Pas besoin de vivre dans l'ISS<br>pour observer les effets du principe d'inertie.
-
-<p class="fragment fade-up">Exemples ?</p>
+<div class="glass">
+<p>Pas besoin de vivre dans l'ISS pour observer les effets du principe d'inertie.</p>
+<p class="ask fragment fade-up">Des exemples ?</p>
+</div>
 
 ---
-
 
 Exemple le plus simple :
 
-un objet au repos a tendance à rester<br>au repos si rien n'agit sur lui...
-
-
----
-
-Le poids (force de la Terre sur l'objet), va toujours agir empêchant les beaux mouvements rectilignes uniformes vus dans l'ISS, à moins que...
-
-<p class="fragment fade-up">Une autre force le compense.<br>Et c'est le cas si l'objet repose<br>sur un support horizontal.</p>
+<div class="glass">
+<p>un objet au repos a tendance à <span class="vit">rester au repos</span> si rien n'agit sur lui…</p>
+</div>
 
 ---
 
-L'autre problème, ce sont les frottements<br>qui freinent l'objet en mouvement.
+Le <span class="act">poids</span> (force de la Terre sur l'objet) va toujours agir, empêchant les beaux mouvements rectilignes uniformes vus dans l'ISS, à moins que…
 
-<p class="fragment fade-up">Y avait-il des frottements dans l'ISS ?</p>
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">une autre force le compense.</span></span></p>
 
-<p class="fragment fade-up">Oui ! Mais les frottements de l'air sur un objet<br>sont beaucoup plus faibles que ceux<br>d'un support solide.</p>
-
-
----
-
-
-
-Mais si on diminue ces frottements<br>(sur de la glace par exemple ou sur un coussin d'air),<br>on  illustre plutôt bien le principe d'inertie :<br>le mouvement est conservé...<br> du moins un certain temps.
+<p class="fragment fade-up">Et c'est le cas si l'objet repose sur un support horizontal.</p>
 
 ---
 
-Un palet glisse vers la droite sur une glace<br>parfaitement lisse, à vitesse constante.<br>Quelles actions s'exercent sur le palet ?
+L'autre problème, ce sont les <span class="act">frottements</span> qui freinent l'objet en mouvement.
 
-<ol class="vote">
-<li class="fragment">Aucune</li>
-<li class="fragment juste">Poids et action de la glace, qui se compensent</li>
-<li class="fragment">Poids, action de la glace et une force vers la droite</li>
-<li class="fragment">Une force vers la droite seulement</li>
-</ol>
-<div class="fragment revele"></div>
+<p class="ask fragment fade-up">Y avait-il des frottements dans l'ISS ?</p>
+
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">Oui ! Mais les frottements de l'air sur un objet sont beaucoup plus faibles que ceux d'un support solide.</span></span></p>
 
 ---
 
-Le palet avance… sans qu'aucune force<br>ne le pousse vers la droite !
+Mais si on diminue ces frottements (sur de la glace par exemple, ou sur un coussin d'air), on illustre plutôt bien le principe d'inertie : le mouvement est conservé…
 
-<p class="fragment fade-up">Le <span class="imp">poids</span> et l'<span class="imp">action de la glace</span> se compensent :<br>rien ne modifie son mouvement,<br>il continue sur sa lancée.</p>
-
-<p class="fragment fade-up">Une force vers la droite non compensée<br>le ferait <b style="color:#FF644E">accélérer</b>.</p>
-
+<p class="fragment fade-up">… du moins un certain temps.</p>
 
 ---
 
-{{< slide  background-video="/airhockey.mp4" background-size="contain" background-transition="concave">}}
+<div class="serre">
 
+{{< qcm
+    q=`Un palet glisse vers la droite sur une glace parfaitement lisse, à vitesse constante. Quelles actions s'exercent sur le palet&nbsp;?`
+    a1=`Aucune`
+    a2=`Poids et action de la glace, qui se compensent`
+    a3=`Poids, action de la glace et une force vers la droite`
+    a4=`Une force vers la droite seulement`
+    bonne="2"
+    expl=`Rien ne modifie son mouvement : il continue sur sa lancée.` >}}
+
+</div>
 
 ---
 
+Le palet avance… sans qu'aucune force ne le pousse vers la droite !
 
-{{< slide  background-image="/airhockey.png" background-size="contain" background-transition="concave">}}
+<p class="fragment fade-up">Le <span class="act">poids</span> et l'<span class="act">action de la glace</span> se compensent : rien ne modifie son mouvement, il continue sur sa lancée.</p>
 
-{{%note%}}
+<div class="carte piege fragment fade-up">
+<p>Une force vers la droite non compensée le ferait <b>accélérer</b>.</p>
+</div>
+
+---
+
+<video class="film" style="width:960px;aspect-ratio:1280/720" data-src="/airhockey.mp4" data-autoplay playsinline controls></video>
+
+---
+
+<h3>Un air hockey géant</h3>
+
+<img class="photo" src="/airhockey.png" alt="Positions successives d'un palet sur un air hockey géant">
+
+{{% note %}}
 Ils se sont amusés à construire un airhockey géant.
 On voit que ce n'est pas parfait (freine un peu) sur un petit laps de temps/d'espace (comme entre les lignes rouges), c'est nickel.
-{{%/note%}}
-
-
-
+{{% /note %}}
 
 ---
 
-Cela montre que l'échelle de temps de l'observation est primordiale. Sur un tout petit laps de temps,<br>on pourra facilement observer des mouvements rectilignes uniformes, alors que sur des temps<br>plus longs, c'est beaucoup plus difficile.
-
-
----
-
-{{< slide  background-video="/vraihockey.mp4" background-size="contain" background-transition="concave">}}
-
-
+<div class="carte savoir">
+<p>L'<span class="imp">échelle de temps</span> de l'observation est primordiale.</p>
+<p class="fragment fade-up">Sur un tout petit laps de temps, on pourra facilement observer des mouvements rectilignes uniformes, alors que sur des temps plus longs, c'est beaucoup plus difficile.</p>
+</div>
 
 ---
 
+<h3>Changer de surface, de durée</h3>
 
-{{< slide  background-image="/hockeyinertie.png" background-size="contain" background-transition="concave">}}
+<div class="sw" data-w="palet"></div>
 
+---
 
-{{%note%}}
+<video class="film" style="width:960px;aspect-ratio:1280/720" data-src="/vraihockey.mp4" data-autoplay playsinline controls></video>
+
+---
+
+<h3>Sur la glace, pendant un court instant</h3>
+
+<img class="photo" src="/hockeyinertie.png" alt="Positions successives d'un palet de hockey sur glace">
+
+{{% note %}}
 Là, ça dure suffisamment peu de temps pour être propre.
-{{%/note%}}
-
-
----
-
-Le principe d'inertie peut aussi<br>se limiter à une direction particulière.
-
-<p class="fragment fade-up">Le poids étant vertical, un système qui n'est soumis qu'au poids ne subit aucune action dans la direction horizontale. Et par conséquent, ce système<br>conserve sa vitesse horizontale.</p>
+{{% /note %}}
 
 ---
 
-{{< slide  background-video="/inertietramp.mp4" background-size="contain" background-transition="concave">}}
+Le principe d'inertie peut aussi se limiter à une <span class="imp">direction particulière</span>.
+
+<p class="fragment fade-up">Le <span class="act">poids</span> étant vertical, un système qui n'est soumis qu'au poids ne subit aucune action dans la direction horizontale.</p>
+
+<p class="fragment fade-up">Par conséquent, ce système <span class="vit">conserve sa vitesse horizontale</span>.</p>
 
 ---
 
-{{< slide  background-video="/baseballcasque.mp4" background-size="contain"  background-video-loop="true" transition="concave">}}
+<h3>Lâcher une balle à vélo</h3>
 
-
-{{%/section%}}
-
-
-----
-
-{{%section%}}
-
-### Principe des actions réciproques<br>
- ou <span class="imp">3<sup >e</sup> loi de Newton</span>
+<div class="sw" data-w="velo"></div>
 
 ---
 
-Une petite voiture percute un gros camion.<br>Pendant le choc, quelle force est la plus grande ?
+<video class="film" style="width:496px;aspect-ratio:384/480" data-src="/inertietramp.mp4" data-autoplay loop muted playsinline controls></video>
 
-<ol class="vote">
-<li class="fragment">Celle du camion sur la voiture</li>
-<li class="fragment">Celle de la voiture sur le camion</li>
-<li class="fragment juste">Elles sont égales</li>
-<li class="fragment">Ça dépend de leurs vitesses</li>
-</ol>
-<div class="fragment revele"></div>
+---
 
-<p class="fragment corr">Surprenant ! La suite va l'expliquer.</p>
+<video class="film" style="width:900px;aspect-ratio:480/270" data-src="/baseballcasque.mp4" data-autoplay loop muted playsinline controls></video>
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<i data-part="reciproque" hidden></i>
+<span class="num">04</span>
+<h2>Actions réciproques</h2>
+<p>ou 3<sup>e</sup> loi de Newton</p>
+</div>
+
+---
+
+{{< qcm
+    q=`Une petite voiture percute un gros camion. Pendant le choc, quelle force est la plus grande&nbsp;?`
+    a1=`Celle du camion sur la voiture`
+    a2=`Celle de la voiture sur le camion`
+    a3=`Elles sont égales`
+    a4=`Ça dépend de leurs vitesses`
+    bonne="3"
+    expl=`Surprenant ! La suite va l'expliquer.` >}}
 
 ---
 
@@ -506,77 +473,76 @@ Une petite voiture percute un gros camion.<br>Pendant le choc, quelle force est 
 
 ---
 
+<h3>Principe des actions réciproques</h3>
 
-Si un système A agit sur un système B,<br>alors le système B agit sur le système A avec une action <span class="imp">parfaitement opposée</span> à celle de A sur B.
+<div class="regle">
+<span class="rb">Si un système A agit sur un système B,<br>alors le système B agit sur le système A<br>avec une action <span class="act">parfaitement opposée</span><br>à celle de A sur B.</span>
+</div>
 
-<br>
-
-<div class="fragment fade-up" style="display: flex;justify-content: center;">
-<div style = "border: solid #FF644E 5px;padding: 20px 20px 20px 20px; color: #FF644E; font-size:60px;border-radius:10px;">
-$\vec{F}_{A\rightarrow B} = -\vec{F}_{B\rightarrow A} $
-</div></div>
+<p class="fragment fade-up"><span class="formule act">$\overrightarrow{F}_{\mathrm{A}\rightarrow \mathrm{B}} = -\overrightarrow{F}_{\mathrm{B}\rightarrow \mathrm{A}}$</span></p>
 
 ---
 
-{{< slide  background-image="/interoursonvoiture.png" background-size="contain" background-transition="concave">}}
+<h3>Un ourson pousse une voiture</h3>
+
+<div class="sw" data-w="ourson"></div>
+
+<span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
 
 ---
 
-{{< slide  background-image="/rebondterre.gif" background-size="contain" background-transition="concave">}}
+<p>La Terre agit sur nous autant qu'on agit sur la Terre…</p>
 
-
-Exemple :
-
-La Terre agit sur nous autant qu'on agit sur la Terre...<br>
-<p class="fragment fade-up">Pourquoi alors la Terre ne bouge pas quand on saute ?</p>
-<p class="fragment fade-up">Elle bouge !</p>
-
-<br><br><br><br>
+<p class="ask fragment fade-up">Pourquoi alors la Terre ne bouge-t-elle pas quand on saute ?</p>
 
 ---
 
-Appliquer la même force sur des objets de masses différentes n'a pas le même effet (pousser un vélo ou pousser un camion ne donne pas le même résultat).
+<div class="sw" data-w="saut"></div>
+
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">Elle bouge !</span></span></p>
 
 ---
 
+<p>Appliquer la même force sur des objets de masses différentes n'a pas le même effet (pousser un vélo ou pousser un camion ne donne pas le même résultat).</p>
 
-Cela ne semble pas déraisonnable de supposer<br>que les hauteurs des "sauts" du bonhomme<br>et de la Terre sont inversement proportionnelles<br>aux masses des deux corps.
+---
 
-<p class="fragment fade-up">Plus la masse est grande, plus le saut est <span class="fragment">petit.</span></p>
+<h3>Même force, masses différentes</h3>
 
-{{%note%}}
+<div class="sw" data-w="pousse"></div>
+
+---
+
+<div class="glass">
+<p>Il ne semble pas déraisonnable de supposer que les hauteurs des «&nbsp;sauts&nbsp;» du bonhomme et de la Terre sont <span class="imp">inversement proportionnelles</span> aux masses des deux corps.</p>
+</div>
+
+<p class="fragment fade-up">Plus la masse est grande, plus le saut est… <span class="fragment"><span class="arr">→</span> <span class="corr">petit.</span></span></p>
+
+{{% note %}}
 Justification : le centre de masse du système {Terre+bonhomme} ne doit pas bouger puisque ce système est isolé (aucune force n'agit sur lui) donc masse bonhomme * hauteur saut bonhomme = masse Terre * hauteur saut Terre
-{{%/note%}}
+{{% /note %}}
 
 ---
 
-<p>Si la planète avait la même masse, elle bougerait autant. Mais la masse de la Terre<br>vaut environ <span class="fragment">$\pu{6E24 kg}$ ...</span></p>
+<h3>Et si la planète avait la même masse ?</h3>
 
+<div class="sw" data-w="saut" data-choix="1"></div>
 
+<p>Masse de la Terre : <span class="fragment"><span class="arr">→</span> <span class="corr">environ $\pu{6E24 kg}$ !</span></span></p>
 
-{{%note%}}
+{{% note %}}
 10 moles d'un truc de masse 1 kg et on a la masse de la Terre !
-{{%/note%}}
+{{% /note %}}
 
 ---
 
-"Inversement proportionnel" équivaut à "proportionnel à l'inverse" :
+«&nbsp;Inversement proportionnel&nbsp;» équivaut à «&nbsp;proportionnel à l'inverse&nbsp;» :
 
-<table style="border:solid 1px #fff">
-<tr>
-<td style="border-bottom:solid 1px #0A8AD9; vertical-align: middle;">hauteur saut<br>bonhomme</td>
-<td style="border-bottom:solid 1px #0A8AD9; vertical-align: middle;">1<br>
-<div style="border-bottom:2px solid; width:80%; margin:-40px auto 10px auto;"><br></div>
-masse<br>bonhomme</td>
-</tr>
-<tr>
-<td style="vertical-align: middle;">hauteur<br>saut Terre</td>
-<td style="vertical-align: middle;">1<br>
-<div style="border-bottom:2px solid; width:80%; margin:-40px auto 10px auto;"><br></div>
-masse<br>Terre</td>
-</tr>
+<table class="prop">
+<tr><td>hauteur du saut<br>du bonhomme</td><td>$\dfrac{1}{\text{masse du bonhomme}}$</td></tr>
+<tr><td>hauteur du saut<br>de la Terre</td><td>$\dfrac{1}{\text{masse de la Terre}}$</td></tr>
 </table>
-
 
 {{% note %}}
 Et si on faisait sauter tous les humains au même moment (assez facile à faire si on les laisse où ils sont) mais les effets s'annulent. 
@@ -590,245 +556,333 @@ Et $\pu{0,5 m}\times\frac{\pu{6E11 kg}}{\pu{6E24 kg}} = \pu{0,5 m}\times \pu{1E-
 
 {{< youtube-slide id="p2M8Y0z9Rl0" ratio="16x9" >}}
 
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-### Force d'interaction gravitationnelle et poids
+{{% /section %}}
 
 ---
 
-{{< slide  background-image="/luneterre.png" background-size="contain" background-transition-in="concave" background-transition-out="none">}}
+{{% section %}}
 
-
-<p style="text-align:left">
-Ces deux forces ont-elles<br>la même intensité ?
-</p>
-
-<br><br><br><br><br>
-
----
-
-{{< slide  background-image="/luneterre.png" background-size="contain" background-transition-in="none" background-transition-out="concave">}}
-
-
-<p style="text-align:left">
-D'après la 3<sup>e</sup> loi de Newton,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;oui !
-</p>
-
-<br><br><br><br><br>
-
-
----
-
-
-En utilisant [cette petite simulation](https://phet.colorado.edu/sims/html/gravity-force-lab-basics/latest/gravity-force-lab-basics_all.html?locale=fr) essayez<br>de déterminer comment l'intensité de la force d'attraction gravitationnelle varie en fonction<br>des masses en présence et en fonction<br>de la distance qui les sépare.
-
-
----
-
-
-
-{{< slide  background-image="/fgravasurb.png" background-size="contain" background-transition="concave">}}
-
-La force d'attraction gravitationnelle d'un système A de masse $m_A$ sur un système B de masse $m_B$<br>s'écrit vectoriellement :
-
-<br><br><br><br>
-
-
----
-
-<div style="display: flex;justify-content: center;">
-<div style = "border: solid #B51700 5px;padding: 20px 20px 20px 20px; color: #FF644E; font-size:50px;border-radius:10px">
-$\displaystyle \overrightarrow{F}_{A\rightarrow B} =  {\color{#73FDEA}-}G\frac{m_A\!\times\!m_B}{\mathrm{AB}^2}\, {\color{#73FDEA}\overrightarrow{u}_{\mathrm{AB}}}$
-</div></div>
-
-<br>
-
-<ul>
-<li> $G=\pu{6,67E-11 N*m2*kg-2}$<br>est la <span class="imp">constante de gravitation universelle</span></li>
-<li> $m_A$ et $m_B$ en <b style="color:#FFF056">kg</b></li>
-<li> $\mathrm{AB}$  en <b style="color:#FFF056">m</b> </li>
-<li> $\vec{u}_{\mathrm{AB}}$ est le vecteur unitaire ($||\vec{u}_{\mathrm{AB}}||=1$) de direction (AB) et orienté de A vers B.</li>
-</ul>
-
----
-
-Pour faire les calculs, donc lorsqu'on cherche la norme de la force, on abandonne le ${\color{#73FDEA}-}$<br>et le vecteur unitaire ${\color{#73FDEA}\overrightarrow{u}_{\mathrm{AB}}}$ :
-
-<br>
-
-<div class="fragment fade-up" style="display: flex;justify-content: center;">
-<div style = "padding: 20px 20px 20px 20px; color: #FF644E; font-size:50px;">
-$\displaystyle F_{A\rightarrow B} =F_{B\rightarrow A} = G\frac{m_A\!\times\!m_B}{\mathrm{AB}^2}$
-</div></div>
-
-
----
-
-{{< slide  background-image="/fterrenounours.png" background-size="contain" background-transition="concave">}}
-
-Appliquons cette définition à un système de masse $m$ posé sur la surface terrestre.
-<br><br><br><br><br><br><br><br><br><br>
-
----
-
-$$
-\begin{aligned}
-F_{Terre\rightarrow nounours} &= G\frac{m\times M_T}{R_T^2} \\\\
-& = m\times \color{#FFD932}G\frac{M_T}{R_T^2} \\\\
-& = m\times \color{#FFD932}g\\\\
-\end{aligned}
-$$
-
-<p class="fragment fade-up">C'est la formule du poids !</p>
-
----
-
-avec :
-
-$$
-g = 6,67\times10^{-11} \\,\color{#1DB100}{\text{N}\\!\cdot\\!\text{m}^2\\!\cdot\\!\text{kg}^{-2}}\color{white}\times\frac{\pu{5,97E24 \color{#1DB100}kg}}{\left(\pu{6,37E6 \color{#1DB100}m}\right)^2}
-$$
-
-<p class="fragment fade-up">
-$\Rightarrow g = 9,81$ <span class="fragment">$\color{#1DB100}\text{N}\!\cdot\!\text{kg}^{-1}$</span>
-</p>
-
-<br>
-
-<p class="fragment fade-up">On retrouve bien la valeur de la pesanteur terrestre !</p>
-
----
-
-Que vaut la pesanteur $g$ sur l'ISS ?
-
-<br>
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/ISS.jpg" style="box-shadow:none;background:none;border-radius:15px;">
+<div class="part-title">
+<i data-part="gravitation" hidden></i>
+<span class="num">05</span>
+<h2>Gravitation et poids</h2>
+<p>Force d'interaction gravitationnelle, chute libre</p>
 </div>
 
 ---
 
-L'ISS orbite à environ 400 km d'altitude.<br>Que vaut la pesanteur $g$ à cette altitude ?
+<p class="ask">Ces deux forces ont-elles la même intensité ?</p>
 
-<ol class="vote">
-<li class="fragment">$0$ («&nbsp;apesanteur&nbsp;»)</li>
-<li class="fragment">environ $\pu{1 N*kg-1}$</li>
-<li class="fragment juste">environ $\pu{9 N*kg-1}$</li>
-<li class="fragment">$\pu{9,8 N*kg-1}$<br>comme au sol</li>
-</ol>
-<div class="fragment revele"></div>
+<div class="sw" data-w="terrelune"></div>
+
+<p><span class="fragment cpt"><span class="arr">→</span> <span class="corr">D'après la 3<sup>e</sup> loi de Newton, oui !</span></span></p>
 
 ---
 
-$$
-g_{\text{ISS}} = G\frac{M_T}{(R_T+h)^2} = 6,67\times10^{-11}\times\frac{5,97\times10^{24}}{\left(6,77\times10^{6}\right)^2} \approx \pu{8,7 N*kg-1}
-$$
+<h3>De quoi dépend la force de gravitation ?</h3>
 
-<p class="fragment fade-up">Le poids des astronautes n'a presque pas changé<br>(environ 11 % de moins qu'au sol) !</p>
+<div class="sw" data-w="grav"></div>
 
-<p class="fragment fade-up">S'ils flottent, c'est que la station et eux<br><span class="imp">tombent ensemble</span> : tout est en <span class="imp">chute libre</span>.</p>
-
-
-----
-
-On parle de <span class="imp">chute libre</span> lorsqu'un système n'est soumis qu'à son propre poids.
-
-
-{{< youtube-slide id="E43-CfukEgs" ratio="16x9" >}}
-
+<p class="mut">Pour aller plus loin : <a href="https://phet.colorado.edu/sims/html/gravity-force-lab-basics/latest/gravity-force-lab-basics_all.html?locale=fr">la simulation PhET</a></p>
 
 ---
 
-Que peut-on dire du mouvement<br>d'un objet en chute libre ?
+La force d'attraction gravitationnelle d'un système A de masse $m_\mathrm{A}$ sur un système B de masse $m_\mathrm{B}$ s'écrit vectoriellement :
 
-<br>
+<div class="sw" data-w="uab"></div>
 
-<ul>
-<li class="fragment fade-up">il est accéléré vers le bas,</li>
-<li class="fragment fade-up">il ne dépend pas de la masse.</li>
+<p class="fragment fade-up"><span class="formule haute act">$\displaystyle \overrightarrow{F}_{\mathrm{A}\rightarrow \mathrm{B}} = {\color{#73FDEA}{-}}\,G\,\frac{m_\mathrm{A}\times m_\mathrm{B}}{\mathrm{AB}^2}\; {\color{#73FDEA}{\overrightarrow{u}_{\mathrm{AB}}}}$</span></p>
+
+---
+
+<p><span class="formule haute act">$\displaystyle \overrightarrow{F}_{\mathrm{A}\rightarrow \mathrm{B}} = {\color{#73FDEA}{-}}\,G\,\frac{m_\mathrm{A}\times m_\mathrm{B}}{\mathrm{AB}^2}\; {\color{#73FDEA}{\overrightarrow{u}_{\mathrm{AB}}}}$</span></p>
+
+<ul class="exo-l">
+<li>$G=\pu{6,67E-11 N*m2*kg-2}$ est la <span class="imp">constante de gravitation universelle</span></li>
+<li>$m_\mathrm{A}$ et $m_\mathrm{B}$ en <span class="vit">kg</span></li>
+<li>$\mathrm{AB}$ en <span class="vit">m</span></li>
+<li>$\overrightarrow{u}_{\mathrm{AB}}$ est le <span class="uni">vecteur unitaire</span> <span class="ns">($\lVert\overrightarrow{u}_{\mathrm{AB}}\rVert=1$)</span> de direction (AB) et orienté de A vers B</li>
 </ul>
 
 ---
 
-Tentons maintenant d'expliquer<br>ce que l'on voit dans le gif qui suit.
+<p class="fl">Pour faire les calculs, donc lorsqu'on cherche la <span class="imp">norme</span> de la force, on abandonne le ${\color{#73FDEA}{-}}$ et le vecteur unitaire ${\color{#73FDEA}{\overrightarrow{u}_{\mathrm{AB}}}}$ :</p>
 
-
----
-
-
-{{< slide  background-image="https://media.tenor.com/kZh2R5EyEFQAAAAC/trampoline-fall.gif" background-size="contain" background-transition="concave">}}
+<p class="fragment fade-up"><span class="formule haute act">$\displaystyle F_{\mathrm{A}\rightarrow \mathrm{B}} = F_{\mathrm{B}\rightarrow \mathrm{A}} = G\,\frac{m_\mathrm{A}\times m_\mathrm{B}}{\mathrm{AB}^2}$</span></p>
 
 ---
 
-{{< slide  background-image="/premierinstant.png" background-size="contain" background-transition="concave">}}
+Appliquons cette définition à un système de masse $m$ posé sur la surface terrestre :
 
-La vitesse des feuilles augmente dès le premier instant, mais au bout d'un temps très court,<br>la vitesse est encore très faible et<br>les feuilles nous apparaissent<br>donc immobiles.
-
-<br><br><br><br><br><br>
+<div class="sw" data-w="poidsterre"></div>
 
 ---
 
-{{< slide  background-video="/dinochutelibre.mp4" background-size="contain" background-transition="concave">}}
+<div>
+$$
+\begin{aligned}
+F_{\text{Terre}\rightarrow \text{nounours}} &= G\,\frac{m\times M_\mathrm{T}}{R_\mathrm{T}^2} \\[.4em]
+& = m\times {\color{#FFD932}{G\,\frac{M_\mathrm{T}}{R_\mathrm{T}^2}}} \\[.4em]
+& = m\times {\color{#FFD932}{g}}
+\end{aligned}
+$$
+</div>
 
-
----
-
-{{< slide  background-image="https://gifdb.com/images/thumbnail/wile-e-coyote-oops-falling-off-cliff-edge-sliu9qrfcz7qlo84.gif" background-size="contain" background-transition="concave">}}
-
-{{%/section%}}
-
----
-{{%section%}}
-
-## Force  et variation<br>de la vitesse
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">C'est la formule du poids !</span></span></p>
 
 ---
 
-Définissons le <span class="imp" style="color:#FEAE00">vecteur variation de vitesse $\overrightarrow{\Delta v}$</span> comme la variation de vitesse entre<br>deux instants  voisins : 
+Avec :
 
-<p class="fragment fade-up">
-$\color{#FEAE00}\overrightarrow{\Delta v} = \color{#FFD932}\overrightarrow{ v}_{M'} - \overrightarrow{v}_M$ avec M' proche de M.
-</p>
+<div>
+$$
+g = 6{,}67\times10^{-11}\,{\color{#5fe08a}{\text{N}\!\cdot\!\text{m}^2\!\cdot\!\text{kg}^{-2}}}\times\frac{5{,}97\times10^{24}\,{\color{#5fe08a}{\text{kg}}}}{\left(6{,}37\times10^{6}\,{\color{#5fe08a}{\text{m}}}\right)^2}
+$$
+</div>
 
----
+<p class="fragment fade-up">$\Rightarrow g = 9{,}81$ <span class="fragment">${\color{#5fe08a}{\text{N}\!\cdot\!\text{kg}^{-1}}}$</span></p>
 
-
-Comme le stipule la contraposée du principe d'inertie, si $\color{#FEAE00}\Delta v \neq 0$ alors la somme des forces agissant<br>sur le système est non nulle.
-
-<p class="fragment fade-up">Mais en plus, la direction et le sens de cette résultante des forces sont celles de $\textstyle\color{#FEAE00}\Delta \vec{v}$ comme on l'a vu<br>dans le cas d'une chute libre (activité Python).</p>
-
----
-
-La Lune tourne autour de la Terre sur une trajectoire<br>quasi circulaire, à vitesse de valeur constante.<br>Subit-elle une action non compensée ?
-
-<ol class="vote">
-<li class="fragment">Non : sa vitesse est constante</li>
-<li class="fragment juste">Oui</li>
-<li class="fragment">Non : elle est trop loin de la Terre</li>
-<li class="fragment">Impossible à dire</li>
-</ol>
-<div class="fragment revele"></div>
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">On retrouve bien la valeur de la pesanteur terrestre !</span></span></p>
 
 ---
 
-La valeur de la vitesse ne change pas,<br>mais sa <span class="imp">direction</span> change sans cesse :<br><span class="imp">$\overrightarrow{\Delta v} \neq \vec 0$</span>.
+<p class="ask">Que vaut la pesanteur $g$ sur l'ISS ?</p>
 
-<p class="fragment fade-up">Une action non compensée s'exerce donc :<br>l'<b style="color:#FF644E">attraction gravitationnelle de la Terre</b>,<br>dirigée vers le centre de la Terre…<br>comme $\overrightarrow{\Delta v}$ !</p>
+<img class="photo" style="max-height:500px" src="/ISS.jpg" alt="La Station spatiale internationale en orbite">
+
+---
+
+{{< qcm
+    q=`L'ISS orbite à environ 400 km d'altitude. Que vaut la pesanteur $g$ à cette altitude&nbsp;?`
+    a1=`$0$ («&nbsp;apesanteur&nbsp;»)`
+    a2=`environ $\pu{1 N*kg-1}$`
+    a3=`environ $\pu{9 N*kg-1}$`
+    a4=`$\pu{9,8 N*kg-1}$<br>comme au sol`
+    bonne="3"
+    expl=`400 km, c'est peu devant le rayon de la Terre (6 370 km).` >}}
+
+---
+
+<div>
+$$
+\begin{aligned}
+g_{\text{ISS}} = G\,\frac{M_\mathrm{T}}{(R_\mathrm{T}+h)^2} &= 6{,}67\times10^{-11}\times\frac{5{,}97\times10^{24}}{\left(6{,}77\times10^{6}\right)^2} \\[.3em]
+&\approx \pu{8,7 N*kg-1}
+\end{aligned}
+$$
+</div>
+
+<p class="fragment fade-up">Le poids des astronautes n'a presque pas changé (environ 11 % de moins qu'au sol) !</p>
+
+<p class="fragment fade-up">S'ils flottent, c'est que la station et eux <span class="imp">tombent ensemble</span> : tout est en <span class="imp">chute libre</span>.</p>
+
+---
+
+<h3>Monter encore…</h3>
+
+<div class="sw" data-w="alt"></div>
+
+---
+
+<h3>Tomber sans jamais toucher le sol</h3>
+
+<div class="sw" data-w="canon"></div>
+
+---
+
+<div class="regle">
+<span class="rb">On parle de <span class="imp">chute libre</span> lorsqu'un système<br>n'est soumis qu'à son propre <span class="act">poids</span>.</span>
+</div>
+
+---
+
+{{< youtube-slide id="E43-CfukEgs" ratio="16x9" >}}
+
+---
+
+<h3>Une boule de bowling et une plume</h3>
+
+<div class="sw" data-w="chute"></div>
+
+---
+
+<p class="ask">Que peut-on dire du mouvement d'un objet en chute libre ?</p>
+
+<ul>
+<li><span class="fragment"><span class="arr">→</span> <span class="corr">il est accéléré vers le bas,</span></span></li>
+<li><span class="fragment"><span class="arr">→</span> <span class="corr">il ne dépend pas de la masse.</span></span></li>
+</ul>
+
+---
+
+<p class="ask">Comment expliquer ce que l'on voit dans le gif qui suit ?</p>
+
+---
+
+<img class="photo" style="height:600px;max-height:600px" src="https://media.tenor.com/kZh2R5EyEFQAAAAC/trampoline-fall.gif" alt="Un trampoline couvert de feuilles se dérobe : les feuilles semblent un instant immobiles en l'air">
+
+---
+
+<h3>Les tout premiers instants</h3>
+
+<div class="sw" data-w="premier"></div>
+
+---
+
+<video class="film" style="width:960px;aspect-ratio:728/408" data-src="/dinochutelibre.mp4" data-autoplay loop muted playsinline controls></video>
+
+---
+
+<img class="photo" style="height:600px;max-height:600px" src="https://gifdb.com/images/thumbnail/wile-e-coyote-oops-falling-off-cliff-edge-sliu9qrfcz7qlo84.gif" alt="Vil Coyote reste un instant suspendu au-dessus du vide avant de tomber">
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<i data-part="variation" hidden></i>
+<span class="num">06</span>
+<h2>Force et variation de vitesse</h2>
+<p>Le vecteur variation de vitesse</p>
+</div>
+
+---
+
+<div class="carte savoir">
+<p>Définissons le <span class="dv">vecteur variation de vitesse $\overrightarrow{\Delta v}$</span> comme la variation de vitesse entre deux instants voisins.</p>
+</div>
+
+<p class="fragment fade-up"><span class="formule">${\color{#c3a6ff}{\overrightarrow{\Delta v}}} = {\color{#FFD932}{\overrightarrow{v}_{\mathrm{M'}} - \overrightarrow{v}_\mathrm{M}}}$</span></p>
+
+<p class="fragment fade-up">avec M' proche de M.</p>
+
+---
+
+<div class="sw" data-w="dv" data-mode="chute"></div>
+
+<span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
+
+---
+
+<p>Comme le stipule la contraposée du principe d'inertie, si <span class="dv">$\overrightarrow{\Delta v} \neq \vec{0}$</span>, alors la <span class="act">somme des forces</span> agissant sur le système est non nulle.</p>
+
+<div class="regle fragment fade-up">
+<span class="rb">La <span class="act">somme des forces</span> a même <span class="imp">direction</span><br>et même <span class="imp">sens</span> que <span class="dv">$\overrightarrow{\Delta v}$</span>.</span>
+</div>
+
+<p class="fragment fade-up mut">C'est ce qu'on a vu dans le cas d'une chute libre (activité Python).</p>
+
+---
+
+{{< qcm
+    q=`La Lune tourne autour de la Terre sur une trajectoire quasi circulaire, à vitesse de valeur constante. Subit-elle une action non compensée&nbsp;?`
+    a1=`Non : sa vitesse est constante`
+    a2=`Oui`
+    a3=`Non : elle est trop loin de la Terre`
+    a4=`Impossible à dire`
+    bonne="2"
+    expl=`La valeur de la vitesse ne change pas, mais sa direction, si !` >}}
+
+---
+
+<div class="sw" data-w="dv" data-mode="cercle"></div>
+
+<span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
+
+---
+
+<p>La valeur de la vitesse ne change pas, mais sa <span class="imp">direction</span> change sans cesse : <span class="dv">$\overrightarrow{\Delta v} \neq \vec 0$</span>.</p>
+
+<p class="fragment fade-up">Une action non compensée s'exerce donc : l'<span class="act">attraction gravitationnelle de la Terre</span>, dirigée vers le centre de la Terre… comme <span class="dv">$\overrightarrow{\Delta v}$</span> !</p>
 
 ---
 
 {{< youtube-slide id="fRNUbLc6U8s" ratio="16x9" >}}
 
-
-
-{{%/section%}}
+{{% /section %}}
 
 ---
 
-[Retour site](https://coursphychi.github.io/2nde/inertie/)
+{{% section %}}
+
+<div class="part-title">
+<i data-part="bilan" hidden></i>
+<span class="num">★</span>
+<h2>Bilan</h2>
+<p>Quelques questions pour vérifier l'essentiel</p>
+</div>
+
+---
+
+{{< qcm
+    q=`Un système sur lequel les actions se compensent est&nbsp;:`
+    a1=`forcément immobile`
+    a2=`immobile ou en mouvement rectiligne uniforme`
+    a3=`en train de ralentir peu à peu`
+    bonne="2"
+    expl=`Il persévère dans son état : son vecteur vitesse reste constant.` >}}
+
+---
+
+{{< qcm
+    q=`Une voiture prend un virage à 50&nbsp;km/h, sans accélérer ni freiner. Alors&nbsp;:`
+    a1=`aucune action ne s'exerce sur elle`
+    a2=`les actions se compensent`
+    a3=`une action au moins n'est pas compensée`
+    bonne="3"
+    expl=`La direction du vecteur vitesse change : il n'est pas constant.` >}}
+
+---
+
+{{< qcm
+    q=`Quel est le poids, sur Terre, d'un objet de $\pu{2,0 kg}$&nbsp;?`
+    a1=`$\pu{2,0 kg}$`
+    a2=`$\pu{2,0 N}$`
+    a3=`$\pu{0,20 N}$`
+    a4=`environ $\pu{20 N}$`
+    bonne="4"
+    expl=`$P = m\times g = \pu{2,0 kg}\times\pu{9,8 N*kg-1} \approx \pu{20 N}$` >}}
+
+---
+
+{{< qcm
+    q=`Un ourson pousse une voiture avec une force de $\pu{3 N}$. La force de la voiture sur l'ourson vaut&nbsp;:`
+    a1=`$\pu{0 N}$`
+    a2=`$\pu{3 N}$, dans le sens opposé`
+    a3=`moins de $\pu{3 N}$`
+    a4=`plus de $\pu{3 N}$`
+    bonne="2"
+    expl=`Actions réciproques : même direction, même intensité, sens opposés.` >}}
+
+---
+
+{{< qcm
+    q=`Si on double la distance entre deux astres, la force d'attraction gravitationnelle est&nbsp;:`
+    a1=`multipliée par 2`
+    a2=`inchangée`
+    a3=`divisée par 2`
+    a4=`divisée par 4`
+    bonne="4"
+    expl=`La distance intervient au carré, au dénominateur : $2^2 = 4$.` >}}
+
+---
+
+{{< qcm
+    q=`Une balle lancée vers le haut est en chute libre. Pendant la montée, le vecteur $\overrightarrow{\Delta v}$ est&nbsp;:`
+    a1=`vertical, vers le haut`
+    a2=`vertical, vers le bas`
+    a3=`nul`
+    bonne="2"
+    expl=`Il a la direction et le sens de la seule force exercée : le poids.` >}}
+
+{{% /section %}}
+
+---
+
+<i data-part="bilan" hidden></i>
+
+<a href="https://coursphychi.github.io/2nde/inertie/">Retour au site</a>
+
+{{< inertie-scripts >}}
