@@ -1,97 +1,75 @@
 +++
 title = "quantité de matière"
 outputs = ["Reveal"]
-deck_css = "css/qcm-lune.css"
+deck_css = "css/premiere.css"
 [reveal_hugo]
-theme = "moon"
+theme = "black"
+width = 1120
+height = 700
 highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!--
+  Style de 1re spé (aplats, dessins naïfs) : static/css/premiere.css, où les briques sont décrites en tête de fichier.
+  Couleur d'une partie : <i data-part="…" hidden></i> dans sa première diapo.
+  Dessins : static/quantite/ · Votes : shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse)
+-->
 
-<style>
-img {border: none !important}
+{{< premiere-scripts >}}
 
-.imp {font-weight:bold;color:#FF968D;}
-
-span {font-weight:normal;color:#93a1a1;}
-
-ul {
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-color:#93a1a1;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-}
-
-</style>
-
-<!-- Bilan : votes avec le shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse). Images : static/quantite/ -->
-<script src="/js/qcm-ciel.js" defer></script>
-
-
-
-
-
-# Détermination d'une quantité de matière
+<div class="hero">
+<i data-part="intro" hidden></i>
+<img src="/quantite/titre-moles.svg" alt="Des sacs d'une mole, une balance, de la verrerie et un ballon posés sur une étagère">
+<h1>Déterminer<br>une quantité de matière</h1>
+<p class="sub">Compter les moles sans jamais compter les entités</p>
+</div>
 
 ---
 
 {{%section%}}
 
-## Par mesure de sa masse
-
----
-
-Comment déterminer la quantité de matière $n$<br>d'un échantillon à partir de sa masse $m$ ?
-
----
-
-En seconde, on partait de la masse de l'entité $m_{\text{entité}}$.
-
-<p class="fragment fade-up">On déterminait alors le nombre d'entités ainsi :</p>
-
-<span class="fragment">$\displaystyle N=\frac{m}{m_{\text{entité}}}$</span>
-
-<p class="fragment fade-up">Puis on convertissait en moles<br>pour obtenir la quantité de matière :
-
-<span class="fragment">$\displaystyle n=\frac{N}{N_A}$</span></p>
-
----
-
-En première, on va combiner ces deux étapes<br>en une seule en utilisant la <span class="imp">masse molaire $M$</span>.
-
-
----
-
-Déterminer la quantité de matière $n$ d'une espèce chimique connaissant la masse de l'échantillon $m$ devient alors très simple :
-
-<br>
-
-<div class="fragment fade-up" style="position: relative; margin: auto; width:fit-content;">
-<div style="color:#FF968D; padding:0px 50px 10px 50px; font-size:1.5em; border: 5px solid #FF968D; border-radius : 20px;">
-$$n = \frac{m}{M}$$
-</div>
+<div class="part-title">
+<i data-part="jaune" hidden></i>
+<img src="/quantite/p-masse.svg" alt="Trois sacs de masse M sur une balance qui affiche la masse m">
+<span class="num">1</span>
+<h2>À partir de la masse</h2>
 </div>
 
 ---
 
-$m$ est la masse<br>
+<p class="ask">Comment déterminer la quantité de matière $n$<br>d'un échantillon à partir de sa masse $m$&nbsp;?</p>
+<img class="dessin" style="width:400px" src="/quantite/tas.svg" alt="Un tas de grains posé sur une balance qui affiche m : combien de moles ?">
 
+---
+
+<p>En seconde, on partait de la masse de l'entité $m_{\text{entité}}$.</p>
+<img class="dessin" style="width:430px" src="/quantite/deux-etapes.svg" alt="On compte d'abord N entités, puis on divise par la constante d'Avogadro pour obtenir n paquets">
+<div class="cases">
+<div class="fragment fade-up">$\displaystyle N = \frac{m}{m_{\text{entité}}}$<small>nombre d'entités</small></div>
+<div class="fragment fade-up">$\displaystyle n = \frac{N}{N_A}$<small>conversion en moles</small></div>
+</div>
+
+---
+
+<p>En première, on va combiner ces deux étapes<br>en une seule en utilisant la <span class="imp">masse molaire $M$</span>.</p>
+<img class="dessin" style="width:330px" src="/quantite/p-m.svg" alt="Un sac d'une mole sur une balance qui affiche M">
+
+---
+
+<p>Déterminer la quantité de matière $n$ d'une espèce chimique connaissant la masse de l'échantillon $m$ devient alors très simple&nbsp;:</p>
+<div class="formule fragment fade-up">$\displaystyle n = \frac{m}{M}$</div>
+
+---
+
+<div class="cote">
+<div>
+<p>$m$ est la masse</p>
 <p class="fragment fade-up">$M$ est la masse d'un paquet (une mole)</p>
-
 <p class="fragment fade-up">$n$ est le nombre de paquets (nombre de moles)</p>
-
-<br>
-
-<p class="fragment fade-up imp">
-Le nombre de paquets s'obtient<br>en divisant la masse par la masse d'un paquet.
-</p>
+<p class="retiens fragment fade-up" style="margin-top:.8em">Le nombre de paquets s'obtient en divisant la masse par la masse d'un paquet.</p>
+</div>
+<img src="/quantite/p-masse.svg" alt="Trois sacs de masse M sur une balance qui affiche la masse m" style="width:360px">
+</div>
 
 {{%/section%}}
 
@@ -99,17 +77,20 @@ Le nombre de paquets s'obtient<br>en divisant la masse par la masse d'un paquet.
 
 {{%section%}}
 
-## Par mesure de son volume<br>(liquide ou solide pur)
+<div class="part-title">
+<i data-part="bleu" hidden></i>
+<img src="/quantite/p-volume.svg" alt="Une éprouvette graduée contenant un volume V">
+<span class="num">2</span>
+<h2>À partir du volume</h2>
+<p>d'un liquide ou d'un solide pur</p>
+</div>
 
 ---
 
 <ul>
-<li>On détermine la masse $m$ à partir du volume $V$<br>
-et de la masse volumique $\rho$ :<span class="fragment imp" style="font-size:1.2em;">$$m=\rho \times V$$</span></li>
-</br>
-<li class="fragment fade-up">On détermine la quantité de matière $n$ comme précédemment :<span class="fragment imp" style="font-size:1.2em;">$$\displaystyle n=\frac{m}{M}=\frac{\rho V}{M}$$</span></li>
+<li>On détermine la masse $m$ à partir du volume $V$<br>et de la masse volumique $\rho$&nbsp;:<div class="formule moy fragment fade-up">$m = \rho \times V$</div></li>
+<li class="fragment fade-up">On détermine la quantité de matière $n$<br>comme précédemment&nbsp;:<div class="formule moy fragment fade-up">$\displaystyle n = \frac{m}{M} = \frac{\rho \times V}{M}$</div></li>
 </ul>
-
 
 {{%/section%}}
 
@@ -117,35 +98,41 @@ et de la masse volumique $\rho$ :<span class="fragment imp" style="font-size:1.2
 
 {{%section%}}
 
-## Dans un mélange<br>(liquide ou solide)
+<div class="part-title">
+<i data-part="violet" hidden></i>
+<img src="/quantite/laiton.svg" alt="Une clé en laiton, et sa composition en masse : 62 % de cuivre, 38 % de zinc">
+<span class="num">3</span>
+<h2>Dans un mélange</h2>
+<p>liquide ou solide</p>
+</div>
 
 ---
 
-La <span class="imp">composition</span> du mélange donne<br>la part de chaque espèce.
-
+<p>La <span class="imp">composition</span> du mélange donne<br>la part de chaque espèce.</p>
 <p class="fragment fade-up">On commence donc par déterminer<br>la masse (ou le volume) de <b>l'espèce seule</b>.</p>
-
 <p class="fragment fade-up">On détermine ensuite sa quantité de matière<br>comme pour un corps pur.</p>
 
 ---
 
-Exemple : une clé en laiton de $\pu{10,0 g}$ contient,<br>en masse, 62 % de cuivre et 38 % de zinc.
-
-<ul>
-<li class="fragment fade-up">$m(\ce{Cu})=0{,}62\times 10{,}0=\pu{6,2 g}$<br><span class="fragment imp">$\displaystyle n(\ce{Cu})=\frac{6{,}2}{63{,}5}\approx\pu{0,098 mol}$</span></li>
-<br>
-<li class="fragment fade-up">$m(\ce{Zn})=0{,}38\times 10{,}0=\pu{3,8 g}$<br><span class="fragment imp">$\displaystyle n(\ce{Zn})=\frac{3{,}8}{65{,}4}\approx\pu{0,058 mol}$</span></li>
-</ul>
+<p>Exemple&nbsp;: une clé en laiton de $\pu{10,0 g}$ contient,<br>en masse, 62&nbsp;% de cuivre et 38&nbsp;% de zinc.</p>
+<img class="dessin" style="height:180px" src="/quantite/laiton.svg" alt="Une clé en laiton et sa composition en masse">
+<div class="cases" style="font-size:.84em">
+<div class="fragment fade-up">$m(\ce{Cu}) = 0{,}62 \times 10{,}0 = \pu{6,2 g}$<br><span class="imp fragment">$\displaystyle n(\ce{Cu}) = \frac{6{,}2}{63{,}5} \approx \pu{0,098 mol}$</span></div>
+<div class="fragment fade-up">$m(\ce{Zn}) = 0{,}38 \times 10{,}0 = \pu{3,8 g}$<br><span class="imp fragment">$\displaystyle n(\ce{Zn}) = \frac{3{,}8}{65{,}4} \approx \pu{0,058 mol}$</span></div>
+</div>
 
 ---
 
-Exemple : $\pu{100 mL}$ d'alcool à 70° contiennent $\pu{70 mL}$ d'éthanol pur ($\rho=\pu{0,79 g\*mL-1}$ et $M=\pu{46,0 g\*mol-1}$).
-
-<ul>
-<li class="fragment fade-up">$m=\rho\times V=0{,}79\times 70\approx\pu{55 g}$</li>
-<br>
-<li class="fragment fade-up">$\displaystyle n=\frac{m}{M}=\frac{55}{46{,}0}\approx$ <span class="imp">$\pu{1,2 mol}$</span></li>
-</ul>
+<div class="cote">
+<div>
+<p>Exemple&nbsp;: $\pu{100 mL}$ d'alcool à 70° contiennent $\pu{70 mL}$ d'éthanol pur.<br><span class="petit mut">$\rho = \pu{0,79 g*mL-1}$ &nbsp; $M = \pu{46,0 g*mol-1}$</span></p>
+<div class="calcul">
+<p class="fragment fade-up">$m = \rho \times V = 0{,}79 \times 70 \approx \pu{55 g}$</p>
+<p class="fragment fade-up">$\displaystyle n = \frac{m}{M} = \frac{55}{46{,}0} \approx \pu{1,2 mol}$</p>
+</div>
+</div>
+<img src="/quantite/alcool.svg" alt="Un flacon d'alcool à 70° : 70 mL d'éthanol pour 100 mL de mélange" style="width:390px">
+</div>
 
 {{%/section%}}
 
@@ -153,30 +140,31 @@ Exemple : $\pu{100 mL}$ d'alcool à 70° contiennent $\pu{70 mL}$ d'éthanol pur
 
 {{%section%}}
 
-## Par mesure de son volume<br>(solution)
-
----
-
-Si on connait la concentration en quantité<br>de matière $[X]$ d'une espèce dissoute X, alors un volume $V$ de solution contiendra une quantité de matière $n$ donnée par :
-
-<br>
-
-<div class="fragment fade-up" style="position: relative; margin: auto; width:fit-content;">
-<div style="color:#FFD932; padding:0px 50px 10px 50px; font-size:1.5em; border: 5px solid #FFD932; border-radius : 20px;">
-$$n = [X]\times V$$
-</div>
+<div class="part-title">
+<i data-part="vert" hidden></i>
+<img src="/quantite/p-c.svg" alt="Des entités de soluté réparties dans un bécher">
+<span class="num">4</span>
+<h2>À partir du volume</h2>
+<p>d'une solution</p>
 </div>
 
 ---
 
-Et si on connait plutôt la concentration en masse $C_m$ ?
+<p>Si on connait la concentration en quantité de matière $[\text{X}]$ d'une espèce dissoute X, alors un volume $V$ de solution contiendra une quantité de matière $n$ donnée par&nbsp;:</p>
+<div class="formule fragment fade-up">$n = [\text{X}] \times V$</div>
 
-<ul>
-<li>On détermine la masse $m$ de soluté :<span class="fragment imp" style="font-size:1.2em;">$$m=C_m \times V$$</span></li>
-<li class="fragment fade-up">On détermine la quantité de matière $n$ comme précédemment :<span class="fragment imp" style="font-size:1.2em;">$$n=\frac{m}{M}=\frac{C_m \times V}{M}$$</span></li>
+---
+
+<div class="cote">
+<div>
+<p>Et si on connait plutôt la concentration en masse $C_m$&nbsp;?</p>
+<ul style="font-size:.92em">
+<li>On détermine la masse $m$ de soluté&nbsp;:<div class="formule moy fragment fade-up">$m = C_m \times V$</div></li>
+<li class="fragment fade-up">On détermine la quantité de matière $n$ comme précédemment&nbsp;:<div class="formule moy fragment fade-up">$\displaystyle n = \frac{m}{M} = \frac{C_m \times V}{M}$</div></li>
 </ul>
-
-
+</div>
+<img src="/quantite/perfusion.svg" alt="Une poche de perfusion de glucose à 50 g/L" style="width:220px">
+</div>
 
 {{%/section%}}
 
@@ -184,41 +172,42 @@ Et si on connait plutôt la concentration en masse $C_m$ ?
 
 {{%section%}}
 
-## Par mesure de son volume<br>(gaz)
-
----
-
-On utilise le <span class="imp">volume molaire $V_m$</span>.
-
-
----
-
-Pour déterminer la quantité de matière $n$<br>
-à partir du volume de gaz $V$ :
-
-<br>
-
-<div class="fragment fade-up" style="position: relative; margin: auto; width:fit-content;">
-<div style="color:#73FDEA; padding:0px 50px 10px 50px; font-size:1.5em; border: 5px solid #73FDEA; border-radius : 20px;">
-$$n = \frac{V}{V_m}$$
-</div>
+<div class="part-title">
+<i data-part="orange" hidden></i>
+<img src="/quantite/p-vm.svg" alt="Un ballon d'une mole de gaz occupe le même volume que vingt-quatre briques d'un litre">
+<span class="num">5</span>
+<h2>À partir du volume</h2>
+<p>d'un gaz</p>
 </div>
 
-<br>
+---
+
+<p>On utilise le <span class="imp">volume molaire $V_m$</span>.</p>
+<img class="dessin" style="width:560px" src="/quantite/trois-ballons.svg" alt="Une mole de dihydrogène, de dioxygène ou de dioxyde de carbone occupe 24 L à 20 °C">
 
 ---
 
-nombre de paquets = volume<br>divisé par le volume d'un paquet
+<p>Pour déterminer la quantité de matière $n$<br>à partir du volume de gaz $V$&nbsp;:</p>
+<div class="formule fragment fade-up">$\displaystyle n = \frac{V}{V_m}$</div>
+
+---
+
+<img class="dessin" style="width:520px" src="/quantite/p-gaz.svg" alt="Un volume V de gaz fait trois paquets de volume molaire">
+<p class="retiens" style="margin-top:1em">Le nombre de paquets s'obtient en divisant<br>le volume par le volume d'un paquet.</p>
 
 {{%/section%}}
-
-
 
 ---
 
 {{%section%}}
 
-## Bilan
+<div class="part-title">
+<i data-part="bilan" hidden></i>
+<img src="/quantite/p-bilan.svg" alt="Trois mains levées qui montrent un, deux et trois doigts">
+<span class="num">★</span>
+<h2>Bilan</h2>
+<p>On vote avec les doigts !</p>
+</div>
 
 ---
 
@@ -258,7 +247,7 @@ nombre de paquets = volume<br>divisé par le volume d'un paquet
 ---
 
 {{< qcm-ciel
-    q=`La balance est en équilibre. De quel côté y a-t-il le plus d'atomes&nbsp;?<small>$M(\ce{Al}) = \pu{27,0 g*mol-1}$<br>$M(\ce{Pb}) = \pu{207,2 g*mol-1}$</small>`
+    q=`La balance est en équilibre. De quel côté <span class="nb">y a-t-il</span> le plus d'atomes&nbsp;?<small>$M(\ce{Al}) = \pu{27,0 g*mol-1}$<br>$M(\ce{Pb}) = \pu{207,2 g*mol-1}$</small>`
     a1=`du côté de l'aluminium`
     a2=`du côté du plomb`
     a3=`autant des deux côtés`
@@ -269,7 +258,7 @@ nombre de paquets = volume<br>divisé par le volume d'un paquet
 ---
 
 {{< qcm-ciel
-    q=`La dune du Pilat compte-t-elle plus de grains de sable qu'un diamant d'$\pu{1 mm3}$ ne compte d'atomes&nbsp;?<small>densité du diamant&nbsp;: 3,51</small>`
+    q=`La dune du Pilat compte-t-elle plus de grains de sable qu'un diamant <span class="nb">d'$\pu{1 mm3}$</span> ne compte d'atomes&nbsp;?<small>densité du diamant&nbsp;: 3,51</small>`
     a1=`oui`
     a2=`non`
     a3=`jaune`
@@ -280,7 +269,7 @@ nombre de paquets = volume<br>divisé par le volume d'un paquet
 ---
 
 {{< qcm-ciel
-    q=`Quelle quantité de matière y a-t-il dans $\pu{5,0 mL}$ d'éthanol pur&nbsp;?<small>$\rho = \pu{7,9E2 kg*m-3}$<br>$M = \pu{46 g*mol-1}$</small>`
+    q=`Quelle quantité de matière <span class="nb">y a-t-il</span> dans $\pu{5,0 mL}$ d'éthanol pur&nbsp;?<small>$\rho = \pu{7,9E2 kg*m-3}$<br>$M = \pu{46 g*mol-1}$</small>`
     a1=`$\pu{86 mmol}$`
     a2=`$\pu{0,11 mol}$`
     a3=`$\pu{0,14 mol}$`
@@ -292,7 +281,7 @@ nombre de paquets = volume<br>divisé par le volume d'un paquet
 ---
 
 {{< qcm-ciel
-    q=`Une bague en or 18 carats a une masse de $\pu{4,0 g}$. Quelle quantité de matière d'or contient-elle&nbsp;?<small>$M(\ce{Au}) = \pu{197 g*mol-1}$</small>`
+    q=`Une bague en or 18 carats a une masse de <span class="nb">$\pu{4,0 g}$.</span> Quelle quantité de matière d'or contient-elle&nbsp;?<small>$M(\ce{Au}) = \pu{197 g*mol-1}$</small>`
     a1=`$\pu{5,1 mmol}$`
     a2=`$\pu{15 mmol}$`
     a3=`$\pu{20 mmol}$`
@@ -338,7 +327,7 @@ nombre de paquets = volume<br>divisé par le volume d'un paquet
 ---
 
 {{< qcm-ciel
-    q=`On prélève $\pu{20 mL}$ d'une solution de concentration $\pu{0,10 mol*L-1}$. Quelle quantité de matière de soluté a-t-on prélevée&nbsp;?`
+    q=`On prélève $\pu{20 mL}$ d'une solution de concentration $\pu{0,10 mol*L-1}$. Quelle quantité de matière de soluté <span class="nb">a-t-on</span> prélevée&nbsp;?`
     a1=`$\pu{0,10 mol}$`
     a2=`$\pu{2,0 mol}$`
     a3=`$\pu{5,0 mmol}$`
@@ -387,4 +376,6 @@ nombre de paquets = volume<br>divisé par le volume d'un paquet
 
 ---
 
-[Retour site](https://coursphychi.github.io/1spe/moles/)
+<i data-part="bilan" hidden></i>
+
+<a class="bouton" href="https://coursphychi.github.io/1spe/moles/">Retour au site</a>

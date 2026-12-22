@@ -1,127 +1,98 @@
 +++
 title = "solutions"
 outputs = ["Reveal"]
-deck_css = "css/qcm-lune.css"
+deck_css = "css/premiere.css"
 [reveal_hugo]
-theme = "moon"
+theme = "black"
+width = 1120
+height = 700
 highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!--
+  Style de 1re spé (aplats, dessins naïfs) : static/css/premiere.css, où les briques sont décrites en tête de fichier.
+  Couleur d'une partie : <i data-part="…" hidden></i> dans sa première diapo.
+  Dessins : static/quantite/ · Votes : shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse)
+-->
 
-<style>
-img {border: none !important}
+{{< premiere-scripts >}}
 
-.imp {font-weight:bold;color:#FF968D;}
-
-span {font-weight:normal;color:#93a1a1;}
-
-ul {
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-color:#93a1a1;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-}
-
-</style>
-
-<!-- Bilan : votes avec le shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse). Images : static/quantite/ -->
-<script src="/js/qcm-ciel.js" defer></script>
-
-
-# Les grandeurs à connaître en chimie des solutions
+<div class="hero">
+<i data-part="intro" hidden></i>
+<img src="/quantite/titre-solutions.svg" alt="Verrerie, balance et ballon posés sur une étagère">
+<h1>Les grandeurs à connaître<br>en chimie des solutions</h1>
+<div class="pastilles"><span style="--k:#9ad6ff">masse volumique</span><span style="--k:#7eead9">densité</span><span style="--k:#ffb0d8">concentration en masse</span><span style="--k:#ffae9c">quantité de matière</span><span style="--k:#ffdd55">masse molaire</span><span style="--k:#ffba73">volume molaire</span><span style="--k:#aeea8e">concentration en quantité de matière</span></div>
+</div>
 
 ---
 
 {{%section%}}
 
-
-## Masse volumique
+<div class="part-title">
+<i data-part="bleu" hidden></i>
+<img src="/quantite/p-rho.svg" alt="Un bloc de plomb et un bloc de liège de même volume sur une balance qui penche du côté du plomb">
+<span class="num">1</span>
+<h2>Masse volumique</h2>
+<p>Même volume, mais pas la même masse</p>
+</div>
 
 ---
 
-À partir de la masse $m$ et du volume $V$ d'un échantillon de matière, on peut déterminer sa <span class="imp">masse volumique $\rho$</span>.
-
+<p>À partir de la masse $m$ et du volume $V$ d'un échantillon de matière, on peut déterminer sa <span class="imp">masse volumique $\rho$</span>.</p>
 <p class="fragment fade-up">$\rho$ est la masse par unité de volume de l'échantillon.</p>
-
+<div class="fragment fade-up"><img class="dessin" style="width:500px" src="/quantite/un-litre.svg" alt="Un litre de bois a une masse de 0,7 kg, un litre d'eau 1,0 kg, un litre de fer 7,9 kg"></div>
 <p class="fragment fade-up">À température et pression données,<br>la masse volumique caractérise un corps pur.</p>
 
 ---
 
-<span class="imp">Masse volumique</span> $\rho$ d'un échantillon de matière :
-
-<br>
-
-<div class="fragment fade-up" style="position: relative; margin: auto; width:fit-content;">
-<div style="color:#FF968D; padding:0px 50px 10px 50px; font-size:1.5em; border: 5px solid #FF968D; border-radius : 20px;">
-$$\rho = \frac{m}{V}$$
-</div>
-</div>
-
-<br>
-
-<p class="fragment fade-up">Unité : <b class="fragment" style="color:#FFF056">$\pu{kg*m-3}$</b></p>
+<p><span class="imp">Masse volumique</span> $\rho$ d'un échantillon de matière&nbsp;:</p>
+<div class="formule fragment fade-up">$\displaystyle \rho = \frac{m}{V}$</div>
+<p class="fragment fade-up" style="margin-top:1em">Unité&nbsp;: <span class="unite fragment">$\pu{kg*m-3}$</span></p>
 
 ---
 
-Conversions :
-
-<br>
-
-<div style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#0076BA; padding:30px 20px 40px 0px; width:fit-content; color:white; border-radius:15px;">
-<ul style="color:white">
-<li class="fragment fade-up"> 1 $\pu{kg*L-1}$ = <span class="fragment" style="color:white">1</span> $\pu{kg*dm-3}$ <span class="fragment" style="color:white">=  <span class="fragment" style="color:white">$10^3$</span> $\pu{kg*m-3}$ </span></li><br>
-<li class="fragment fade-up"> 1 $\pu{kg*L-1}$ = <span class="fragment" style="color:white">1</span> $\pu{t*m-3}$ </li><br>
-<li class="fragment fade-up"> 1 $\pu{kg*L-1}$ = <span class="fragment" style="color:white">1</span> $\pu{g*mL-1}$ <span class="fragment" style="color:white">=  <span class="fragment" style="color:white">1</span> $\pu{g*cm-3}$</span></li>
-</ul>
-</div>
-</div>
-
-
----
-
-La masse volumique d'un échantillon peut permettre de l'identifier en comparant aux valeurs<br>répertoriées dans les tables.
-
----
-
-Quelle est la masse volumique de l'eau pure ?
-
-<br>
-
-1 litre d'eau a une masse de <span class="fragment"> 1 </span> kilogramme.
-
-<br>
-
-<div class = "fragment fade-up" style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#017100; padding:10px 20px 20px 20px; width:fit-content; color:white; border-radius:15px;">
-
-<span class="fragment" style="color:white">Donc $\rho\_{eau} = $ <span class="fragment" style="color:white"> 1</span> $\pu{kg\*L-1}$ </span><br>
-<span class="fragment" style="color:white">soit $\rho\_{eau}=$<span class="fragment" style="color:white"> 1000</span> $\pu{kg\*m-3}$ </span><br>
-<span class="fragment" style="color:white">ou encore $\rho\_{eau} = $<span class="fragment" style="color:white"> 1</span> $\pu{g\*cm-3}$ </span>
-
-</div>
+<h3>Conversions</h3>
+<div class="calcul">
+<p class="fragment fade-up">$\pu{1 kg*L-1}$ = <span class="fragment">$\pu{1 kg*dm-3}$</span> <span class="fragment">= $\pu{E3 kg*m-3}$</span></p>
+<p class="fragment fade-up">$\pu{1 kg*L-1}$ = <span class="fragment">$\pu{1 t*m-3}$</span></p>
+<p class="fragment fade-up">$\pu{1 kg*L-1}$ = <span class="fragment">$\pu{1 g*mL-1}$</span> <span class="fragment">= $\pu{1 g*cm-3}$</span></p>
 </div>
 
 ---
 
-Et la masse volumique approximative de l'air à 20 °C ?
-
-<br>
-
-<div class="fragment fade-up" style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#F27200; padding:10px 20px 20px 20px; width:fit-content; color:white; border-radius:15px;">
-
-<span class="fragment" style="color:white"><span class="fragment" style="color:white"> $\approx$ 1,2</span>  $\pu{g\*L-1}$ </span><br>
-<span class="fragment" style="color:white">soit <span class="fragment" style="color:white"> $\approx$ 1,2</span> $\pu{kg\*m-3}$ </span>
-
+<div class="cote">
+<div>
+<p>La masse volumique d'un échantillon peut permettre de <b>l'identifier</b>, en la comparant aux valeurs répertoriées dans les tables.</p>
 </div>
+<img src="/quantite/table-rho.svg" alt="Une table de masses volumiques et une loupe posée sur la valeur de l'or" style="width:400px">
+</div>
+
+---
+
+<div class="cote">
+<div>
+<p class="ask">Quelle est la masse volumique de l'eau pure&nbsp;?</p>
+<p>1 litre d'eau a une masse de <span class="fragment"><b>1 kilogramme</b>.</span></p>
+<div class="calcul">
+<p class="fragment fade-up">$\rho_{\text{eau}} = \pu{1 kg*L-1}$</p>
+<p class="fragment fade-up">$\rho_{\text{eau}} = \pu{1000 kg*m-3}$</p>
+<p class="fragment fade-up">$\rho_{\text{eau}} = \pu{1 g*cm-3}$</p>
+</div>
+</div>
+<img src="/quantite/eau-kg.svg" alt="Une bouteille d'un litre d'eau équivaut à un poids d'un kilogramme" style="width:400px">
+</div>
+
+---
+
+<div class="cote">
+<div>
+<p class="ask">Et la masse volumique approximative de l'air à $\pu{20 °C}$&nbsp;?</p>
+<div class="calcul">
+<p class="fragment fade-up">$\rho_{\text{air}} \approx \pu{1,2 g*L-1}$</p>
+<p class="fragment fade-up">$\rho_{\text{air}} \approx \pu{1,2 kg*m-3}$</p>
+</div>
+</div>
+<img src="/quantite/air.svg" alt="Un cube d'air d'un mètre cube" style="width:390px">
 </div>
 
 {{%/section%}}
@@ -130,28 +101,24 @@ Et la masse volumique approximative de l'air à 20 °C ?
 
 {{%section%}}
 
-## Densité
-
----
-
-La densité $d$ d'une espèce chimique est le rapport de sa masse volumique $\rho$ à la masse volumique de l'eau $\rho_{\text{eau}}$.
-
-<br>
-
-<div class="fragment fade-up" style="position: relative; margin: auto; width:fit-content;">
-<div style="color:#FF968D; padding:0px 50px 10px 50px; font-size:1.2em; border: 5px solid #FF968D; border-radius : 20px;">
-$$d = \frac{\rho}{\rho_{\text{eau}}}$$
-</div>
+<div class="part-title">
+<i data-part="turquoise" hidden></i>
+<img src="/quantite/p-d.svg" alt="Un morceau de bois flotte sur l'eau, une pierre coule">
+<span class="num">2</span>
+<h2>Densité</h2>
+<p>Plus ou moins dense que l'eau&nbsp;?</p>
 </div>
 
 ---
 
-Unité ?
+<p>La <span class="imp">densité $d$</span> d'une espèce chimique est le rapport de sa masse volumique $\rho$ à la masse volumique de l'eau $\rho_{\text{eau}}$.</p>
+<div class="formule fragment fade-up">$\displaystyle d = \frac{\rho}{\rho_{\text{eau}}}$</div>
 
-<p class="fragment fade-up">⚠️‼️⚠️‼️⚠️<br>
-La densité n'a pas d'unité.</p>
+---
 
-<p class="fragment fade-up">Mais il faut faire attention à faire correspondre<br>les unités de $\rho$ et de $\rho_{\text{eau}}$.</p>
+<p class="ask">Et son unité&nbsp;?</p>
+<div class="carte piege fragment fade-up"><span class="ct">La densité n'a pas d'unité&nbsp;!</span>
+<p>Mais il faut faire attention à faire correspondre<br>les unités de $\rho$ et de $\rho_{\text{eau}}$.</p></div>
 
 {{%/section%}}
 
@@ -159,24 +126,19 @@ La densité n'a pas d'unité.</p>
 
 {{%section%}}
 
-## Concentration en masse
+<div class="part-title">
+<i data-part="rose" hidden></i>
+<img src="/quantite/p-cm.svg" alt="Des morceaux de sucre tombent dans un bécher">
+<span class="num">3</span>
+<h2>Concentration en masse</h2>
+<p>Combien de grammes par litre&nbsp;?</p>
+</div>
 
 ---
 
-La <span class="imp">concentration en masse $C_m$</span> d'un soluté (espèce chimique dissoute) dans une solution est<br>la masse du soluté par litre de solution.
-
-<br>
-
-<div class="fragment fade-up" style="position: relative; margin: auto; width:fit-content;">
-<div style="color:#FF968D; padding:0px 50px 10px 50px; font-size:1.1em; border: 5px solid #FF968D; border-radius : 20px;">
-$$C_m = \frac{m_{soluté}}{V_{solution}}$$
-</div>
-</div>
-
-<br>
-
-<p class="fragment fade-up">Unité : <b class="fragment" style="color:#FFF056">g/L</b></p>
-
+<p>La <span class="imp">concentration en masse $C_m$</span> d'un soluté (espèce chimique dissoute) dans une solution est la masse du soluté par litre de solution.</p>
+<div class="formule fragment fade-up">$\displaystyle C_m = \frac{m_{\text{soluté}}}{V_{\text{solution}}}$</div>
+<p class="fragment fade-up" style="margin-top:1em">Unité&nbsp;: <span class="unite fragment">$\pu{g*L-1}$</span></p>
 
 {{%/section%}}
 
@@ -184,46 +146,52 @@ $$C_m = \frac{m_{soluté}}{V_{solution}}$$
 
 {{%section%}}
 
-## Quantité de matière
+<div class="part-title">
+<i data-part="rouge" hidden></i>
+<img src="/quantite/p-n.svg" alt="Une boîte de douze œufs, et un sac d'une mole">
+<span class="num">4</span>
+<h2>Quantité de matière</h2>
+<p>Compter par paquets</p>
+</div>
 
 ---
 
-Les <span class="imp">moles</span> sont l'unité de comptage adaptée pour compter des entités microscopiques comme les atomes ou molécules dans un échantillon macroscopique.
-
-<p class="fragment fade-up">Dans une mole, il y a environ <span class="imp">$\pu{6,02E23}$</span> entités (602 mille milliards de milliards).</p>
-
-<p class="fragment fade-up"><span class="imp">$N_A\approx \pu{6,02E23 mol-1}$</span> est la constante d'Avogadro.</p>
+<p>Les <span class="imp">moles</span> sont l'unité de comptage adaptée pour compter des entités microscopiques, comme les atomes ou les molécules, dans un échantillon macroscopique.</p>
+<div class="carte fragment fade-up"><p>Dans une mole, il y a environ <span class="imp">$\pu{6,02E23}$</span> entités<br>(602 mille milliards de milliards).</p></div>
+<p class="fragment fade-up"><span class="imp">$N_A \approx \pu{6,02E23 mol-1}$</span> est la constante d'Avogadro.</p>
 
 ---
 
-![](/molexemple.png)
+<p class="ask">Qu'ont en commun ces huit échantillons&nbsp;?</p>
+<img class="photo dessin" style="height:430px" src="/molexemple.png" alt="65,4 g de zinc, 12,0 g de carbone, 24,3 g de magnésium, 63,5 g de cuivre, 32,1 g de soufre, 28,1 g de silicium, 207 g de plomb, 118,7 g d'étain">
+<p><span class="corr fragment fade-up">Chacun contient une mole d'atomes.</span></p>
 
 ---
 
 {{< slide  background-image="/molexemple2.png" background-size="contain" background-transition="concave">}}
 
-
-
 {{%/section%}}
 
 ---
 
 {{%section%}}
 
-## Masse molaire
+<div class="part-title">
+<i data-part="jaune" hidden></i>
+<img src="/quantite/p-m.svg" alt="Un sac d'une mole sur une balance qui affiche M">
+<span class="num">5</span>
+<h2>Masse molaire</h2>
+<p>La masse d'un paquet</p>
+</div>
 
 ---
 
-La <span class="imp">masse molaire atomique $M$</span> d'un élément<br>est la masse d'une mole d'atomes de cet élément.
-
-<br>
-
-<p class="fragment fade-up">Unité de $M$ :<br><span class="fragment imp">gramme par mole<br>$\pu{g*mol-1}$</span></p>
+<p>La <span class="imp">masse molaire atomique $M$</span> d'un élément<br>est la masse d'une mole d'atomes de cet élément.</p>
+<p class="fragment fade-up" style="margin-top:1em">Unité de $M$&nbsp;: <span class="fragment"><b>gramme par mole</b> &nbsp;<span class="unite">$\pu{g*mol-1}$</span></span></p>
 
 ---
 
-
-![](/molexemple.png)
+<img class="photo dessin" style="height:540px" src="/molexemple.png" alt="Huit échantillons d'une mole d'atomes, avec leurs masses">
 
 {{%note%}}
 Que remarque-t-on sur la classification périodique ? Ce sont les valeurs indiquées !
@@ -231,33 +199,35 @@ Que remarque-t-on sur la classification périodique ? Ce sont les valeurs indiqu
 
 ---
 
-La masse molaire de $\text{X}$ s'obtient en multipliant la masse de l'entité $m_\text{X}$ par la constante d'Avogadro : $M(X)=N_A\times m_\text{X}$
-
-<p class="fragment fade-up">Mais en pratique, les masses molaires atomiques<br>seront toujours données (à part peut-être les plus courantes comme celles de l'hydrogène,<br>du carbone et de l'oxygène).</p>
-
----
-
-La masse molaire atomique est généralement indiquée<br>dans la classification périodique des éléments. 
-
-<ul>
-<li class="imp">$M(\ce H)=$<span class="fragment imp"> $\pu{1,0 g*mol-1}$</span></li>
-<li class="imp">$M(\ce C)=$<span class="fragment imp"> $\pu{12,0 g*mol-1}$</span></li>
-<li class="imp">$M(\ce O)=$<span class="fragment imp"> $\pu{16,0 g*mol-1}$</span></li>
-<li>$M(\ce Cl)=$<span class="fragment"> $\pu{35,5 g*mol-1}$</span></li>
-<li>$M(\ce S)=$<span class="fragment"> $\pu{32,1 g*mol-1}$</span></li>
-</ul>
+<p>La masse molaire de X s'obtient en multipliant la masse de l'entité $m_{\text{X}}$ par la constante d'Avogadro&nbsp;:</p>
+<div class="formule moy">$M(\text{X}) = N_A \times m_{\text{X}}$</div>
+<p class="fragment fade-up" style="margin-top:.9em">Mais en pratique, les masses molaires atomiques seront toujours données (à part peut-être les plus courantes, comme celles de l'hydrogène, du carbone et de l'oxygène).</p>
 
 ---
 
-Les masses molaires des ions monoatomiques<br>se déduisent des masses molaires atomiques :
+<p>La masse molaire atomique est généralement indiquée<br>dans la classification périodique des éléments.</p>
+<div class="cases">
+<div class="fort">$M(\ce H)$<br><b class="fragment">$\pu{1,0}$</b></div>
+<div class="fort">$M(\ce C)$<br><b class="fragment">$\pu{12,0}$</b></div>
+<div class="fort">$M(\ce O)$<br><b class="fragment">$\pu{16,0}$</b></div>
+<div>$M(\ce{Cl})$<br><b class="fragment">$\pu{35,5}$</b></div>
+<div>$M(\ce S)$<br><b class="fragment">$\pu{32,1}$</b></div>
+</div>
+<p>en <span class="unite">$\pu{g*mol-1}$</span></p>
+<p class="petit fragment fade-up">Les trois premières sont à connaître.</p>
 
-<br>
+---
 
-<ul class="fragment fade-up">
-<li>$M(\ce{H+})=$<span class="fragment"> $\pu{1,0 g*mol-1}$</span></li>
-<br>
-<li>$M(\ce{Cl-})=$<span class="fragment"> $\pu{35,5 g*mol-1}$</span></li>
-</ul>
+<div class="cote">
+<div>
+<p>Les masses molaires des <b>ions monoatomiques</b> se déduisent des masses molaires atomiques&nbsp;:</p>
+<div class="calcul">
+<p class="fragment fade-up">$M(\ce{H+}) =$ <span class="fragment">$\pu{1,0 g*mol-1}$</span></p>
+<p class="fragment fade-up">$M(\ce{Cl-}) =$ <span class="fragment">$\pu{35,5 g*mol-1}$</span></p>
+</div>
+</div>
+<img src="/quantite/magnesium.svg" alt="L'atome de magnésium et l'ion Mg2+, qui a deux électrons de moins" style="width:390px">
+</div>
 
 {{%note%}}
 Rappel : la masse d'un électron est 2000 fois plus faible que celle d'un nucléon.
@@ -265,20 +235,20 @@ Rappel : la masse d'un électron est 2000 fois plus faible que celle d'un nuclé
 
 ---
 
-De même, les masses molaires des molécules<br>et ions moléculaires se déduisent de celles<br>des atomes qui les constituent :
+<p>De même, les masses molaires des <b>molécules</b> et des <b>ions moléculaires</b> se déduisent de celles des atomes qui les constituent&nbsp;:</p>
+<div class="cases">
+<div><img src="/quantite/m-eau.svg" alt="Molécule d'eau">$\ce{H2O}$</div>
+<div><img src="/quantite/m-propane.svg" alt="Molécule de propane">$\ce{C3H8}$</div>
+<div><img src="/quantite/m-sulfate.svg" alt="Ion sulfate">$\ce{SO4^2-}$</div>
+</div>
 
 ---
 
-<ul>
-<li>$M(\ce{H2O})=$<span class="fragment"> $M(\ce O) + 2\times M(\ce H) $<br>
-</span><span class="fragment"> $\phantom{M(\ce{H2O})} = \pu{18,0 g*mol-1}$</span></li>
-<br>
-<li>$M(\ce{C3H8})=$<span class="fragment"> $ 3\times M(\ce C) + 8\times M(\ce H)$</span><br>
-<span class="fragment"> $\phantom{M(\ce{C3H8})} = \pu{44,0 g*mol-1}$</span></li>
-<br>
-<li>$M(\ce{SO4^2-})=$<span class="fragment"> $ M(\ce S) + 4\times M(\ce O)$</span><br>
-<span class="fragment"> $\phantom{M(\ce{SO4^2-})} = \pu{96,1 g*mol-1}$</span></li>
-</ul>
+<div class="calcul">
+<p>$M(\ce{H2O}) =$ <span class="fragment">$M(\ce O) + 2 \times M(\ce H)$</span> <span class="fragment">$= \pu{18,0 g*mol-1}$</span></p>
+<p>$M(\ce{C3H8}) =$ <span class="fragment">$3 \times M(\ce C) + 8 \times M(\ce H)$</span> <span class="fragment">$= \pu{44,0 g*mol-1}$</span></p>
+<p>$M(\ce{SO4^2-}) =$ <span class="fragment">$M(\ce S) + 4 \times M(\ce O)$</span> <span class="fragment">$= \pu{96,1 g*mol-1}$</span></p>
+</div>
 
 {{%/section%}}
 
@@ -286,57 +256,51 @@ De même, les masses molaires des molécules<br>et ions moléculaires se déduis
 
 {{%section%}}
 
-## Volume molaire
+<div class="part-title">
+<i data-part="orange" hidden></i>
+<img src="/quantite/p-vm.svg" alt="Un ballon d'une mole de gaz occupe le même volume que vingt-quatre briques d'un litre">
+<span class="num">6</span>
+<h2>Volume molaire</h2>
+<p>Le volume d'un paquet de gaz</p>
+</div>
 
 ---
 
-Le <span class="imp">volume molaire</span> d'un gaz<br>est le volume occupé par une mole de ce gaz.
-
-<p class="fragment fade-up">Unité de $V_m$ :<br><span class="fragment imp">le litre par mole<br>$\pu{L*mol-1}$</span></p>
-
----
-
-⚠️<br> 
-Le volume molaire dépend<br>de la température
-et de la pression.
-
-<br>
-
-<p class="fragment fade-up">
-⚠️ ⚠️ ⚠️<br> 
-Le volume molaire ne dépend pas<br>
-de la nature du gaz !!!</p>
+<p>Le <span class="imp">volume molaire</span> d'un gaz<br>est le volume occupé par une mole de ce gaz.</p>
+<p class="fragment fade-up" style="margin-top:1em">Unité de $V_m$&nbsp;: <span class="fragment"><b>litre par mole</b> &nbsp;<span class="unite">$\pu{L*mol-1}$</span></span></p>
 
 ---
 
-Exemple :
+<p>Le volume molaire <b>dépend</b> de la température et de la pression.</p>
+<div class="carte piege fragment fade-up"><span class="ct">Il ne dépend pas de la nature du gaz&nbsp;!</span></div>
+<div class="fragment fade-up"><img class="dessin" style="width:560px" src="/quantite/trois-ballons.svg" alt="Une mole de dihydrogène, de dioxygène ou de dioxyde de carbone occupe 24 L ; les masses valent 2, 32 et 44 g"></div>
 
+---
+
+<div class="cote">
+<div>
+<p>À la pression atmosphérique<br>($\pu{1,013 bar}$)&nbsp;:</p>
 <ul>
-<li>à une température de 0°C et à pression atmosphérique ($P_{atm}=\pu{1,013 bar}$), ce qu'on appelle les conditions normales de température<br>et de pression (CNTP), $V_m = \pu{22,4 L*mol-1}$.</li>
-<br>
-<li class="fragment fade-up">à 20°C et pression atmosphérique, $V_m = \pu{24 L*mol-1}$</li>
+<li>à $\pu{0 °C}$, $V_m = \pu{22,4 L*mol-1}$<br><span class="petit mut">conditions normales de température et de pression (CNTP)</span></li>
+<li class="fragment fade-up">à $\pu{20 °C}$, $V_m = \pu{24 L*mol-1}$</li>
 </ul>
+</div>
+<img src="/quantite/deux-temp.svg" alt="Le même ballon occupe 22,4 L à 0 °C et 24 L à 20 °C" style="width:400px">
+</div>
 
 ---
 
-On peut obtenir le volume molaire d'un gaz<br>par la relation suivante :
-
-<p class="fragment fade-up">
-$$
-V_m = \frac{M}{\rho}
-$$
-</p>
+<p>On peut obtenir le volume molaire d'un gaz<br>par la relation suivante&nbsp;:</p>
+<div class="formule fragment fade-up">$\displaystyle V_m = \frac{M}{\rho}$</div>
 
 ---
 
-Pourquoi le résultat ne dépend-il pas du gaz ?
-
-<p class="fragment fade-up">À température et pression données, un gaz de masse molaire deux fois plus grande a une masse volumique deux fois plus grande : le rapport est le même pour tous les gaz.</p>
-
-<br>
-
-<p class="fragment fade-up">À 20 °C, pour l'hélium : $\displaystyle \frac{4{,}0}{0{,}166} \approx \pu{24 L*mol-1}$<br>
-et pour le dioxyde de carbone : $\displaystyle \frac{44{,}0}{1{,}83} \approx \pu{24 L*mol-1}$</p>
+<p class="ask">Pourquoi le résultat ne dépend-il pas du gaz&nbsp;?</p>
+<p class="fragment fade-up">À température et pression données, un gaz de masse molaire deux fois plus grande a une masse volumique deux fois plus grande&nbsp;:<br>le rapport est le même pour tous les gaz.</p>
+<div class="calcul">
+<p class="fragment fade-up">hélium, à $\pu{20 °C}$&nbsp;: $\displaystyle \frac{4{,}0}{0{,}166} \approx \pu{24 L*mol-1}$</p>
+<p class="fragment fade-up">dioxyde de carbone, à $\pu{20 °C}$&nbsp;: $\displaystyle \frac{44{,}0}{1{,}83} \approx \pu{24 L*mol-1}$</p>
+</div>
 
 {{%/section%}}
 
@@ -344,21 +308,19 @@ et pour le dioxyde de carbone : $\displaystyle \frac{44{,}0}{1{,}83} \approx \pu
 
 {{%section%}}
 
-## Concentration en quantité de matière
+<div class="part-title">
+<i data-part="vert" hidden></i>
+<img src="/quantite/p-c.svg" alt="Des entités de soluté réparties dans un bécher">
+<span class="num">7</span>
+<h2>Concentration<br>en quantité de matière</h2>
+<p>Combien de moles par litre&nbsp;?</p>
+</div>
 
 ---
 
-On peut définir la <span class="imp">concentration en quantité<br>de matière $C$</span> d'un soluté sur le modèle<br>de la concentration en masse $C_m$ :
-
-<div class="fragment fade-up" style="position: relative; margin: auto; width:fit-content;">
-<div style="color:#FF968D; padding:0px 50px 10px 50px; font-size:1.2em; border: 5px solid #FF968D; border-radius : 20px;">
-$$C = \frac{n_{\text{soluté}}}{V_{\text{solution}}}$$
-</div>
-</div>
-
-
-<p class="fragment fade-up">Unité de $C$ :<br><span class="fragment imp">mole par litre<br>$\pu{mol*L-1}$</span></p>
-
+<p>On peut définir la <span class="imp">concentration en quantité de matière $C$</span> d'un soluté sur le modèle de la concentration en masse $C_m$&nbsp;:</p>
+<div class="formule fragment fade-up">$\displaystyle C = \frac{n_{\text{soluté}}}{V_{\text{solution}}}$</div>
+<p class="fragment fade-up" style="margin-top:1em">Unité de $C$&nbsp;: <span class="fragment"><b>mole par litre</b> &nbsp;<span class="unite">$\pu{mol*L-1}$</span></span></p>
 
 {{%note%}}
 On dira seulement concentration la plupart du temps puisque l'unité permet de lever toute ambigüité.
@@ -366,35 +328,37 @@ On dira seulement concentration la plupart du temps puisque l'unité permet de l
 
 ---
 
-On note $C_X$ ou $[X]$ la concentration<br>en quantité de matière d'une espèce X.
-
-<p class="fragment fade-up">On utilise généralement $C$ lorsqu'on parle de la concentration apportée en soluté et $[X]$ lorsqu'il s'agit de la concentration de l'espèce dissoute.</p>
-
----
-
-Exemple : 
-imaginons que l'on dissolve $n=\pu{1,2 mol}$ de chlorure de cuivre(II) $\ce{CuCl2}$ dans de l'eau distillée pour obtenir un volume $V=\pu{0,50 L}$ de solution.
-
-<p class="fragment fade-up">Que vaut $C_{\ce{CuCl2}}$ ?</p>
-<div style="position:relative;margin-left:auto;margin-right:auto;width:fit-content;">
-<p class="fragment fade-up" style="text-align:left;">
-$\displaystyle C_{\ce{CuCl2}} =\frac{n}{V}$<br>
-$\displaystyle \phantom{C_{\ce{CuCl2}}}=\frac{1{,}2}{0{,}50}$<br>
-$\displaystyle \phantom{C_{\ce{CuCl2}}}=\pu{2,4 mol*L-1}$
-</p>
+<p>On note $C_{\text{X}}$ ou $[\text{X}]$ la concentration<br>en quantité de matière d'une espèce X.</p>
+<div class="cases fragment fade-up">
+<div><b class="imp">$C$</b><small>concentration <b>apportée</b><br>en soluté</small></div>
+<div><b class="imp">$[\text{X}]$</b><small>concentration de l'espèce<br><b>dissoute</b>, dans la solution</small></div>
 </div>
 
 ---
 
-<p class="fragment fade-up">Supposons que le sel se dissolve complètement<br>
-$\ce{CuCl2 (s) -> Cu^2+ (aq) + 2 Cl- (aq)}$</p>
+<div class="cote">
+<div>
+<p>Exemple&nbsp;: on dissout $n = \pu{1,2 mol}$ de chlorure de cuivre(II) $\ce{CuCl2}$ dans de l'eau distillée pour obtenir un volume $V = \pu{0,50 L}$ de solution.</p>
+<p class="ask fragment fade-up">Que vaut $C$&nbsp;?</p>
+<div class="calcul"><p class="fragment fade-up">$\displaystyle C = \frac{n}{V} = \frac{1{,}2}{0{,}50} = \pu{2,4 mol*L-1}$</p></div>
+</div>
+<img src="/quantite/fiole-cucl2.svg" alt="Fiole jaugée de 0,50 L contenant 1,2 mol de chlorure de cuivre" style="width:290px">
+</div>
 
-<p class="fragment fade-up">Les concentrations en quantité de matière<br>des ions en solution s'écriront alors :</p>
+---
 
-<p class="fragment fade-up">$\displaystyle [\ce{Cu^2+}] = \pu{2,4 mol*L-1}$</p>
-
-<p class="fragment fade-up">et $\displaystyle [\ce{Cl-}] = \pu{4,8 mol*L-1}$</p>
-
+<div class="cote">
+<div>
+<p>Supposons que le sel se dissolve complètement&nbsp;:</p>
+<p>$\ce{CuCl2 (s) -> Cu^2+ (aq) + 2 Cl- (aq)}$</p>
+<p class="fragment fade-up">Les concentrations en quantité de matière des ions en solution s'écriront alors&nbsp;:</p>
+<div class="calcul">
+<p class="fragment fade-up">$\ce{[Cu^2+]} = \pu{2,4 mol*L-1}$</p>
+<p class="fragment fade-up">$\ce{[Cl-]} = \pu{4,8 mol*L-1}$</p>
+</div>
+</div>
+<img src="/quantite/cucl2.svg" alt="Une solution contenant trois ions cuivre et six ions chlorure" style="width:350px">
+</div>
 
 {{%note%}}
 On reviendra sur les dissolutions des solides ioniques dans un prochain chapitre
@@ -402,45 +366,33 @@ On reviendra sur les dissolutions des solides ioniques dans un prochain chapitre
 
 ---
 
-Si on connait la masse de soluté dissoute $m$ dans<br>un volume de solution $V$, on peut déterminer<br>la concentration en quantité de matière en<br>calculant la quantité de matière dissoute :
+<h3>Dissoudre, puis diluer</h3>
+{{< youtube-slide id="8du_PjM7CE4" end="1:14" >}}
 
-<p class="fragment fade-up imp">$\displaystyle n=\frac{m}{M}$</p>
-
-<p class="fragment fade-up">
-Et on détermine ensuite<br>la concentration en quantité de matière :
-</p>
-
-<p class="fragment fade-up imp">$\displaystyle C=\frac{n}{V}$</p>
+{{%note%}}
+Chaque bille représente 1 mmol. Solide moléculaire (0:10), solide ionique (0:23), dilution (0:45). La vidéo s'arrête avant le titrage.
+{{%/note%}}
 
 ---
 
-Mais on peut aussi passer de la <b style="color:#FFD932">concentration en masse</b> à la <span class="imp">concentration en quantité de matière</span> :
-
-<br>
-
-<div class="fragment fade-up" style="position: relative; margin: auto; width:fit-content;">
-<div style="color:white; padding:0px 50px 10px 50px; font-size:1.2em; border:5px solid #FF968D; border-radius:20px;">
-$${\color{#FF968D}C} = \frac{\color{#FFD932}C_m}{M}$$
-</div>
-</div>
+<p>Si on connait la masse de soluté dissoute $m$ dans un volume de solution $V$, on détermine d'abord la quantité de matière dissoute&nbsp;:</p>
+<div class="formule moy fragment fade-up">$\displaystyle n = \frac{m}{M}$</div>
+<p class="fragment fade-up" style="margin-top:.9em">puis la concentration en quantité de matière&nbsp;:</p>
+<div class="formule moy fragment fade-up">$\displaystyle C = \frac{n}{V}$</div>
 
 ---
 
+<p>Mais on peut aussi passer de la concentration en masse<br>à la concentration en quantité de matière&nbsp;:</p>
+<img class="dessin" style="width:430px" src="/quantite/cm-c.svg" alt="On divise la concentration en masse par la masse molaire pour obtenir la concentration en quantité de matière">
+<div class="formule fragment fade-up">$\displaystyle C = \frac{C_m}{M}$</div>
 
-<a href="https://phet.colorado.edu/sims/html/concentration/latest/concentration_fr.html">
-<div style="display: flex; justify-content: center; align-items: center; height: 100%;">
-<div style="background-color:#0076BA;padding:20px 10px 30px 10px;width:50%;color:white; font-size:1em; border-radius:15px;">
-Simulation
-</div>
-</div>
-</a>
+---
 
-<br>
-
+<p><a class="bouton" href="https://phet.colorado.edu/sims/html/concentration/latest/concentration_fr.html">Simulation</a></p>
 <ul>
-<li>Comment varie $C$ si on ouvre le robinet du bas ?</li>
-<li>Comment augmenter $C$ ?</li>
-<li>Comment diminuer $C$ ?</li>
+<li>Comment varie $C$ si on ouvre le robinet du bas&nbsp;?</li>
+<li>Comment augmenter $C$&nbsp;?</li>
+<li>Comment diminuer $C$&nbsp;?</li>
 <li>Déterminer la masse $m$ de soluté présent.</li>
 </ul>
 
@@ -450,12 +402,17 @@ On peut afficher la masse en cliquant sur les réglages en bas à droite. Masse 
 
 {{%/section%}}
 
-
 ---
 
 {{%section%}}
 
-## Bilan
+<div class="part-title">
+<i data-part="bilan" hidden></i>
+<img src="/quantite/p-bilan.svg" alt="Trois mains levées qui montrent un, deux et trois doigts">
+<span class="num">★</span>
+<h2>Bilan</h2>
+<p>On vote avec les doigts !</p>
+</div>
 
 ---
 
@@ -467,7 +424,7 @@ On peut afficher la masse en cliquant sur les réglages en bas à droite. Masse 
     a4=`de fer`
     img="/quantite/archimede.webp" alt="Deux éprouvettes graduées en cL, posées sur des balances : eau seule (65 cL, 770 g), puis eau et couronne (74 cL, 2507 g)" img_clair="true"
     bonne="1"
-    expl=`$m = 2507 - 770 = \pu{1737 g}$ et $V = 74 - 65 = \pu{9 cL} = \pu{90 cm3}$, donc $\rho = \dfrac{1737}{90} \approx \pu{19,3 g*cm-3}$. Un alliage donnerait une valeur entre 10,5 et 19,3.` >}}
+    expl=`$m = 2507 - 770 = \pu{1737 g}$ et $V = 74 - 65 = \pu{9 cL} = \pu{90 cm3}$, donc $\rho = \dfrac{1737}{90} \approx \pu{19,3 g*cm-3}$<br>Un alliage donnerait une valeur entre 10,5 et 19,3.` >}}
 
 ---
 
@@ -496,7 +453,7 @@ On peut afficher la masse en cliquant sur les réglages en bas à droite. Masse 
 ---
 
 {{< qcm-ciel
-    q=`Combien y a-t-il d'<b>atomes</b> dans $\pu{0,50 mol}$ d'eau $\ce{H2O}$&nbsp;?`
+    q=`Combien <span class="nb">y a-t-il</span> d'<b>atomes</b> dans $\pu{0,50 mol}$ d'eau $\ce{H2O}$&nbsp;?`
     a1=`$\pu{0,50}$`
     a2=`$\pu{3,0E23}$`
     a3=`$\pu{6,0E23}$`
@@ -610,4 +567,6 @@ On peut afficher la masse en cliquant sur les réglages en bas à droite. Masse 
 
 ---
 
-[Retour site](https://coursphychi.github.io/1spe/moles/)
+<i data-part="bilan" hidden></i>
+
+<a class="bouton" href="https://coursphychi.github.io/1spe/moles/">Retour au site</a>

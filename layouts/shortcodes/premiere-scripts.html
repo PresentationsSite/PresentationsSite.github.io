@@ -1,0 +1,8 @@
+{{- /*
+  Shortcode : premiere-scripts  (présentations de 1re spé, style css/premiere.css)
+  Charge le noyau commun (couleur par partie, boîte à outils, mise en page stable) et les QCM (shortcode qcm-ciel),
+  avec un numéro de version qui change à chaque construction du site (pas de vieux fichiers en cache).
+    {{< premiere-scripts >}}
+*/ -}}
+<script src="{{ "js/son/core.js" | relURL }}?v={{ now.Unix }}"></script>
+<script src="{{ "js/qcm-ciel.js" | relURL }}?v={{ now.Unix }}"></script>

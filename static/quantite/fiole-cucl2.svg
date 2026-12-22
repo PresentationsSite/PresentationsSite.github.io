@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 415" width="320" height="415" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+<defs></defs>
+<path d="M139 110H181V205Q184 222 202 242Q267 291 267 345Q267 397 210 397H110Q53 397 53 345Q53 291 118 242Q136 222 139 205Z" fill="#4fb3f0"/><path d="M136 30V205Q136 222 118 240Q50 290 50 345Q50 400 110 400H210Q270 400 270 345Q270 290 202 240Q184 222 184 205V30" fill="#dff1fa" fill-opacity=".1" stroke="#dff1fa" stroke-width="5" stroke-linejoin="round"/><path d="M126 110H194" stroke="#FF968D" stroke-width="5"/><text x="160" y="330" font-size="30" fill="#fff" text-anchor="middle" font-weight="700" >0,50 L</text><text x="160" y="362" font-size="26" fill="#fff" text-anchor="middle" font-weight="400" >1,2 mol</text>
+</svg>
