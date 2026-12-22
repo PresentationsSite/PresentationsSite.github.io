@@ -37,6 +37,21 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`La balance est en équilibre. De quel côté <span class="nb">y a-t-il</span> le plus d'atomes&nbsp;?<small>$M(\ce{Al}) = \pu{27,0 g*mol-1}$<br>$M(\ce{Pb}) = \pu{207,2 g*mol-1}$</small>`
+    a1=`du côté de l'aluminium`
+    a2=`du côté du plomb`
+    a3=`autant des deux côtés`
+    img="/quantite/balance.svg" alt="Un bloc d'aluminium et un bloc de plomb, plus petit, s'équilibrent sur une balance"
+    bonne="1"
+    expl=`Les atomes d'aluminium sont près de 8 fois plus légers&nbsp;: pour faire la même masse, il en faut près de 8 fois plus.` >}}
+
+{{%note%}}
+Conceptions visées : même masse, donc même nombre d'atomes ; ou bien le métal le plus dense en contient le plus.
+{{%/note%}}
+
+---
+
 <p class="ask">Comment déterminer la quantité de matière $n$<br>d'un échantillon à partir de sa masse $m$&nbsp;?</p>
 <img class="dessin" style="width:400px" src="/quantite/tas.svg" alt="Un tas de grains posé sur une balance qui affiche m : combien de moles ?">
 
@@ -150,6 +165,21 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`Quel bécher contient la plus grande quantité de matière de soluté&nbsp;?`
+    a1=`le bécher A`
+    a2=`le bécher B`
+    a3=`autant dans les deux`
+    img="/quantite/q-deux-bechers.svg" alt="Bécher A : 100 mL à 0,20 mol/L, foncé ; bécher B : 400 mL à 0,10 mol/L, plus clair"
+    bonne="2"
+    expl=`B est deux fois moins concentré, mais son volume est quatre fois plus grand&nbsp;: il contient $\pu{0,040 mol}$ de soluté, contre $\pu{0,020 mol}$ pour A.` >}}
+
+{{%note%}}
+Conception visée : la solution la plus concentrée contient le plus de soluté.
+{{%/note%}}
+
+---
+
 <p>Si on connait la concentration en quantité de matière $[\text{X}]$ d'une espèce dissoute X, alors un volume $V$ de solution contiendra une quantité de matière $n$ donnée par&nbsp;:</p>
 <div class="formule fragment fade-up">$n = [\text{X}] \times V$</div>
 
@@ -179,6 +209,21 @@ highlight_theme = "atom-one-dark-reasonable"
 <h2>À partir du volume</h2>
 <p>d'un gaz</p>
 </div>
+
+---
+
+{{< qcm-ciel tag="À votre avis"
+    q=`On dispose de $\pu{10 g}$ d'hélium et de $\pu{10 g}$ de dioxyde de carbone, tous deux gazeux, à la même température et à la même pression. Lequel occupe le plus grand volume&nbsp;?<small>$M(\ce{He}) = \pu{4,0 g*mol-1}$ ; $M(\ce{CO2}) = \pu{44,0 g*mol-1}$</small>`
+    a1=`l'hélium`
+    a2=`le dioxyde de carbone`
+    a3=`le même pour les deux`
+    a4=`on ne peut pas savoir`
+    bonne="1"
+    expl=`$\pu{10 g}$ d'hélium font $\pu{2,5 mol}$, contre $\pu{0,23 mol}$ pour le dioxyde de carbone&nbsp;: 11 fois plus de moles, donc un volume 11 fois plus grand.` >}}
+
+{{%note%}}
+Conceptions visées : même masse, donc même volume ; ou bien le gaz le plus lourd prend le plus de place.
+{{%/note%}}
 
 ---
 
@@ -247,17 +292,6 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 {{< qcm-ciel
-    q=`La balance est en équilibre. De quel côté <span class="nb">y a-t-il</span> le plus d'atomes&nbsp;?<small>$M(\ce{Al}) = \pu{27,0 g*mol-1}$<br>$M(\ce{Pb}) = \pu{207,2 g*mol-1}$</small>`
-    a1=`du côté de l'aluminium`
-    a2=`du côté du plomb`
-    a3=`autant des deux côtés`
-    img="/quantite/balance.svg" alt="Un bloc d'aluminium et un bloc de plomb, plus petit, s'équilibrent sur une balance"
-    bonne="1"
-    expl=`À masse égale, $n = \dfrac{m}{M}$ est plus grand quand $M$ est petit. Les atomes d'aluminium sont près de 8 fois plus légers&nbsp;: il en faut 8 fois plus.` >}}
-
----
-
-{{< qcm-ciel
     q=`La dune du Pilat compte-t-elle plus de grains de sable qu'un diamant <span class="nb">d'$\pu{1 mm3}$</span> ne compte d'atomes&nbsp;?<small>densité du diamant&nbsp;: 3,51</small>`
     a1=`oui`
     a2=`non`
@@ -301,17 +335,6 @@ highlight_theme = "atom-one-dark-reasonable"
     img="/quantite/ballon.svg" alt="Ballon contenant 2,4 L d'hélium"
     bonne="1"
     expl=`$n = \dfrac{V}{V_m} = \dfrac{2{,}4}{24} = \pu{0,10 mol}$. La masse molaire ne sert pas ici&nbsp;: le volume d'une mole est le même pour tous les gaz.` >}}
-
----
-
-{{< qcm-ciel
-    q=`On dispose de $\pu{10 g}$ d'hélium et de $\pu{10 g}$ de dioxyde de carbone, tous deux gazeux, à la même température et à la même pression. Lequel occupe le plus grand volume&nbsp;?<small>$M(\ce{He}) = \pu{4,0 g*mol-1}$ ; $M(\ce{CO2}) = \pu{44,0 g*mol-1}$</small>`
-    a1=`l'hélium`
-    a2=`le dioxyde de carbone`
-    a3=`le même pour les deux`
-    a4=`on ne peut pas savoir`
-    bonne="1"
-    expl=`$\pu{10 g}$ d'hélium font $\pu{2,5 mol}$, contre $\pu{0,23 mol}$ pour le dioxyde de carbone&nbsp;: 11 fois plus de moles, donc un volume 11 fois plus grand.` >}}
 
 ---
 

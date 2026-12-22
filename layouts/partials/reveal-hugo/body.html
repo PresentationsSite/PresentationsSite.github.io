@@ -8,7 +8,10 @@ MathJax = {
   },
   svg: {
     fontCache: 'global'
-  }
+  },
+  // .aria-status : copie cachée du texte de la diapo (lecteurs d'écran), réécrite par reveal.js à chaque changement ;
+  // si MathJax la traitait, changer de diapo pendant le chargement interromprait la mise en forme de toutes les formules
+  options: { ignoreHtmlClass: 'tex2jax_ignore|mathjax_ignore|aria-status' }
 };
 </script>
 

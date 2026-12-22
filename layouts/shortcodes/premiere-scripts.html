@@ -3,6 +3,11 @@
   Charge le noyau commun (couleur par partie, boîte à outils, mise en page stable) et les QCM (shortcode qcm-ciel),
   avec un numéro de version qui change à chaque construction du site (pas de vieux fichiers en cache).
     {{< premiere-scripts >}}
+  Avec un nom, charge aussi les animations propres à la présentation (js/premiere/nom.js) :
+    {{< premiere-scripts "spectro" >}}
 */ -}}
 <script src="{{ "js/son/core.js" | relURL }}?v={{ now.Unix }}"></script>
 <script src="{{ "js/qcm-ciel.js" | relURL }}?v={{ now.Unix }}"></script>
+{{- with .Get 0 }}
+<script src="{{ printf "js/premiere/%s.js" . | relURL }}?v={{ now.Unix }}"></script>
+{{- end }}

@@ -8,6 +8,8 @@
   Image facultative : img="/dossier/image.svg" (et alt="description") ; img_clair="true" la pose sur un fond clair.
   Sa place est réglée par la feuille de style (dans css/premiere.css : à droite, propositions en colonne).
   Sans paramètre « bonne », c'est un simple vote : on compte, rien n'est révélé.
+  Étiquette : tag="À votre avis" remplace « QCM » pour une question posée avant une notion, qui fait émerger les idées préalables
+  (chaque proposition fausse correspond à une conception fréquente ; la conception visée est rappelée dans la note de la diapo).
   Le comportement est dans static/js/qcm-ciel.js (à charger une fois dans la présentation).
 
     {{< qcm-ciel
@@ -21,7 +23,7 @@
 {{- with .Get "img" }}
 <img class="qc-img{{ if $.Get "img_clair" }} clair{{ end }}" src="{{ . }}" alt="{{ $.Get "alt" }}">
 {{- end }}
-<div class="qc-tag"><span class="qc-hand">☝</span> {{ if gt $b 0 }}QCM{{ else }}Vote{{ end }}</div>
+<div class="qc-tag"><span class="qc-hand">☝</span> {{ with .Get "tag" }}{{ . }}{{ else }}{{ if gt $b 0 }}QCM{{ else }}Vote{{ end }}{{ end }}</div>
 <div class="qc-q">{{ .Get "q" | safeHTML }}</div>
 <div class="qc-grid">
 {{- range $i, $k := slice "a1" "a2" "a3" "a4" "a5" }}
