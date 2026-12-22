@@ -118,7 +118,7 @@
     ['pellicule', 'Pellicule photo', 1889, 'a', 'La <b>quantité de lumière</b> reçue en chaque point fixe la teinte du film, avec toutes les nuances possibles. Ici un négatif : le clair et le sombre sont inversés.'],
     ['vhs', 'Cassette vidéo VHS', 1976, 'a', 'Image et son sont enregistrés sous forme de <b>signaux magnétiques continus</b>. À chaque copie, l’image se dégrade.'],
     ['usb', 'Clé USB', 2000, 'n', 'De la <b>mémoire flash</b> également. 4 Go, c’est 32 milliards de bits, soit environ 6 h de musique de qualité CD.'],
-    ['cylindre', 'Cylindre de phonographe', 1877, 'a', 'L’ancêtre du disque, inventé par Edison : une aiguille grave dans la cire un <b>sillon dont la profondeur suit la vibration</b> de la voix.']
+    ['cylindre', 'Cylindre de phonographe', 1877, 'a', 'L’ancêtre du disque, inventé par Edison : une aiguille y grave un <b>sillon dont la profondeur suit la vibration</b> de la voix (sur étain, puis sur cire).']
   ];
   /* pastilles : onde pour l'analogique, 01 pour le numérique */
   var ICO = {
@@ -141,7 +141,7 @@
     }
     function bilan() {
       box.innerHTML = ''; var d = el('div', 'sup-bilan');
-      [['a', NOM.a, ORG, 'une grandeur qui varie continûment, à l’image de l’original'], ['n', NOM.n, MINT, 'une suite de nombres, écrits avec des 0 et des 1']].forEach(function (c) {
+      [['a', NOM.a, ORG, 'une grandeur qui varie de façon continue'], ['n', NOM.n, MINT, 'une suite de nombres, écrits avec des 0 et des 1']].forEach(function (c) {
         var k = el('div', '', '<h4 style="color:' + c[2] + '">' + ICO[c[0]] + c[1] + '</h4>'), v = el('div', 'v'); SUP.filter(function (s) { return s[3] === c[0]; }).sort(function (a, b) { return a[2] - b[2]; }).forEach(function (s) { v.appendChild(el('figure', '', '<img alt="" src="/numerisation/' + s[0] + '.jpg"><figcaption>' + s[1] + '<br>' + s[2] + '</figcaption>')); });
         k.appendChild(v); k.appendChild(el('p', 'sup-q', c[3])); d.appendChild(k);
       });

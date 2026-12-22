@@ -361,4 +361,4 @@ highlight_theme = "atom-one-dark-reasonable"
 <p><a class="lien" href="https://coursphychi.github.io/1es/son/numerisation/">↩ Retour au site</a></p>
 
 <script src="/js/soleil/core.js"></script>
-<script src="/js/son/numerisation.js?v=20261223a"></script>
+<script src="/js/son/numerisation.js?v=20261223b"></script>

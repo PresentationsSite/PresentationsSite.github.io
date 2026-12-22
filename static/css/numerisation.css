@@ -33,6 +33,7 @@
 .sup-pts i.ok { background: #5df08a; } .sup-pts i.ko { background: #ff6f7f; } .sup-pts i.cur { box-shadow: 0 0 0 3px rgba(255, 255, 255, .55); }
 .sup-bilan { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin: 0 auto; font-size: 17px; }
 .sup-bilan > div { padding: .6em; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); }
+.sup-bilan .sup-q { margin: .5em 0 .2em !important; }
 .sup-bilan h4 { display: flex; align-items: center; justify-content: center; gap: .45em; margin: 0 0 .5em !important; font-size: 1.4em; }
 .sup-bilan .v { display: grid; grid-template-columns: repeat(4, 92px); justify-content: center; gap: 8px 10px; }
 .sup-bilan figure { margin: 0; } .reveal .sup-bilan img { width: 100% !important; margin: 0 !important; border-radius: 12px; display: block; }
