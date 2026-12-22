@@ -233,6 +233,25 @@ Expérience décrite sur ce site : https://uwaterloo.ca/chem13-news-magazine/dec
 
 ---
 
+<h3>Peser avant, peser après</h3>
+
+<ul>
+<li class="fragment fade-up"><span class="corr">Au début&nbsp;: erlenmeyer + vinaigre + ballon + poudre</span> &nbsp;<span class="arr">→</span> $m_{\text{début}}$</li>
+<li class="fragment fade-up"><span class="corr">À la fin&nbsp;: erlenmeyer + mélange réactionnel + ballon vide</span> &nbsp;<span class="arr">→</span> $m_{\text{fin}}$</li>
+</ul>
+
+<p class="fragment fade-up">La masse qui manque est celle du dioxyde de carbone échappé&nbsp;:</p>
+
+<p class="fragment fade-up"><span class="formule">$m_{\ce{CO2}} = m_{\text{début}} - m_{\text{fin}}$</span></p>
+
+{{% note %}}
+La masse se conserve : seul le dioxyde de carbone s'est échappé, la masse « manquante » est donc la sienne.
+
+Pourquoi vider le ballon ? Gonflé, il subit la poussée d'Archimède de l'air : la balance indiquerait une masse trop faible, et la différence ne donnerait pas la masse du gaz.
+{{% /note %}}
+
+---
+
 <h3>Dioxyde de carbone produit</h3>
 
 <table class="tbl exp">

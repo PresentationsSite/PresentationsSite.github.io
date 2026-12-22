@@ -119,6 +119,28 @@ Et plus schématiquement :
 
 ---
 
+<video class="film" style="width:496px;aspect-ratio:720/900" data-src="/drone.mp4" data-autoplay loop muted playsinline controls></video>
+
+---
+
+<p class="ask">Pourquoi le drone reste-t-il à côté du conducteur alors que la voiture avance ?</p>
+
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">En ligne droite et à vitesse constante, les actions exercées sur le drone se compensent : il reste au repos dans la voiture.</span></span></p>
+
+<p class="ask fragment fade-up" style="margin-top:1.2em">Et si la voiture freine brusquement ?</p>
+
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">La voiture n'est plus un référentiel galiléen : le drone continue sur sa lancée, vers le pare-brise.</span></span></p>
+
+{{% note %}}
+Par rapport à la route, le drone avance à la même vitesse que la voiture : il l'avait déjà en décollant, et il la conserve.
+
+Verticalement, l'action de l'air sur les hélices compense le poids.
+
+L'air de l'habitacle avance lui aussi avec la voiture : pas de « vent » qui repousserait le drone vers l'arrière. Fenêtres ouvertes, ce serait autre chose.
+{{% /note %}}
+
+---
+
 La <span class="imp">contraposée du principe d'inertie</span> est tout aussi utile :
 
 <div class="carte savoir">

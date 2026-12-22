@@ -563,3 +563,6 @@ body::after {
 .reveal .slides section ul.rep > li { font-size: .84em; }
 .reveal .split.fin2 { grid-template-columns: minmax(0, 34fr) minmax(0, 66fr); }
 .reveal h3.aj-h { font-size: 1.12em; }
+
+/* réponses en liste : en vert, comme les autres réponses */
+.reveal .slides section ul > li.corr { color: #4cf09a; }
