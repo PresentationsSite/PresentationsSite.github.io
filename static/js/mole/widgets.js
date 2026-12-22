@@ -79,13 +79,15 @@
     ctx.strokeStyle = 'rgba(225,238,255,.85)'; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x - lv / 2, sol - hv); ctx.lineTo(x - lv * .4, sol - lv * .05); ctx.quadraticCurveTo(x - lv * .4, sol, x - lv * .35, sol); ctx.lineTo(x + lv * .35, sol); ctx.quadraticCurveTo(x + lv * .4, sol, x + lv * .4, sol - lv * .05); ctx.lineTo(x + lv / 2, sol - hv); ctx.stroke(); ell(ctx, x, sol - hv, lv / 2, lv * .06); ctx.stroke();
     ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = lw * 2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - lv * .37, sol - hv * .86); ctx.lineTo(x - lv * .31, sol - hv * .14); ctx.stroke(); ctx.restore();
   }
-  /* balance électronique : (x, y) milieu du plateau */
+  /* balance électronique : (x, y) milieu du plateau, vu légèrement de dessus ; la dessiner AVANT l'objet, dont le bas est vers y + 4 */
   function balance(ctx, x, y, w, s, col) {
-    var h = w * .3; ctx.fillStyle = 'rgba(0,0,0,.35)'; ell(ctx, x, y + h + 12, w * .5, 7); ctx.fill();
-    ctx.fillStyle = grad(ctx, 0, y + 10, 0, y + 12 + h, ['#4a5580', '#262d50']); ctx.beginPath(); ctx.moveTo(x - w * .4, y + 12); ctx.lineTo(x + w * .4, y + 12); ctx.lineTo(x + w * .48, y + 8 + h); ctx.quadraticCurveTo(x + w * .48, y + 13 + h, x + w * .45, y + 13 + h); ctx.lineTo(x - w * .45, y + 13 + h); ctx.quadraticCurveTo(x - w * .48, y + 13 + h, x - w * .48, y + 8 + h); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#8f9bc4'; ctx.fillRect(x - w * .1, y + 6, w * .2, 7); ctx.fillStyle = grad(ctx, x - w / 2, 0, x + w / 2, 0, ['#8c98bd', '#f1f5ff', '#aab4d4', '#6f7aa3']); rr(ctx, x - w / 2, y, w, 8, 4); ctx.fill();
-    ctx.fillStyle = '#071018'; rr(ctx, x - w * .29, y + 17, w * .58, h - 11, 5); ctx.fill(); txt(ctx, s, x, y + 18 + (h - 11) / 2, { size: h * .5, col: col || '#5dffa4', poids: 600 });
+    var h = w * .3, e = w * .062; ctx.fillStyle = 'rgba(0,0,0,.35)'; ell(ctx, x, y + h + 16, w * .5, 7); ctx.fill();
+    ctx.fillStyle = grad(ctx, 0, y + 10, 0, y + 16 + h, ['#39436c', '#4a5580', '#262d50']); ctx.beginPath(); ctx.moveTo(x - w * .4, y + 10); ctx.lineTo(x + w * .4, y + 10); ctx.lineTo(x + w * .48, y + 12 + h); ctx.quadraticCurveTo(x + w * .48, y + 17 + h, x + w * .45, y + 17 + h); ctx.lineTo(x - w * .45, y + 17 + h); ctx.quadraticCurveTo(x - w * .48, y + 17 + h, x - w * .48, y + 12 + h); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = grad(ctx, x - w / 2, 0, x + w / 2, 0, ['#5d688f', '#c3cce6', '#7a85ad', '#4b5579']); ell(ctx, x, y + 6, w / 2, e); ctx.fill();
+    ctx.fillStyle = grad(ctx, x - w / 2, y - e, x + w / 2, y + e, ['#aab4d4', '#eef2ff', '#b7c1de', '#8c97bd']); ell(ctx, x, y, w / 2, e); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#071018'; rr(ctx, x - w * .29, y + 11 + e, w * .58, h - 4 - e, 5); ctx.fill(); txt(ctx, s, x, y + 12 + e + (h - 4 - e) / 2, { size: h * .48, col: col || '#5dffa4', poids: 600 });
   }
+  function ombre(ctx, x, y, a, b) { ctx.fillStyle = 'rgba(20,26,56,.42)'; ell(ctx, x, y, a, b); ctx.fill(); }
 
   /* ------------------------------------------------------------------ page de titre */
   (function () {
@@ -111,7 +113,7 @@
   /* Compter des huîtres en les pesant                                     */
   /* ================================================================= */
   (function () {
-    var N = 48, VAR = null, PL = [];
+    var N = 48, PAS = .06, VAR = null, PL = [];                                      // une huître sort du sac toutes les 0,06 s
     function coquille(g) {                                                          // coquille feuilletée, dessinée une fois pour toutes
       var c = document.createElement('canvas'), h = hasard(g), C = ['#e2dcc6', '#6d6054', '#b3a993', '#51463d', '#91866f', '#c9c0a8']; c.width = 200; c.height = 150; var x = c.getContext('2d'); x.translate(100, 75);
       C.forEach(function (col, k) {
@@ -123,12 +125,15 @@
     }
     function huitre(ctx, i, x, y, l, a) { VAR = VAR || [11, 23, 37, 58].map(coquille); ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.drawImage(VAR[i % 4], -l / 2, -l * .375, l, l * .75); ctx.restore(); }
     (function () { var h = hasard(19); for (var i = 0; i < N; i++) { var c = i % 12, l = Math.floor(i / 12); PL.push({ tas: [421 + (i % 8) * 59 + (h() - .5) * 34, 44 + Math.floor(i / 8) * 54 + (h() - .5) * 26, h() * 6], rang: [421 + c * 38.5, 62 + l * 84, (h() - .5) * .5] }); } PL.sort(function (a, b) { return a.tas[1] - b.tas[1]; }); PL.forEach(function (p, i) { p.rang = [421 + (i % 12) * 38.5, 62 + Math.floor(i / 12) * 84, (h() - .5) * .5]; }); })();
-    function sac(ctx, x, y, f) {                                                      // sac de jute, plus ou moins plein
-      var h = 60 + 92 * f, l = 70 + 14 * f; ctx.fillStyle = grad(ctx, x - l, 0, x + l, 0, ['#7a5426', '#c0914f', '#a87a3c', '#6c4a20']);
-      ctx.beginPath(); ctx.moveTo(x - l * .8, y); ctx.quadraticCurveTo(x - l * 1.25, y - h * .55, x - l * .62, y - h); ctx.lineTo(x + l * .62, y - h); ctx.quadraticCurveTo(x + l * 1.25, y - h * .55, x + l * .8, y); ctx.closePath(); ctx.save(); ctx.fill(); ctx.clip();
-      ctx.strokeStyle = 'rgba(60,36,10,.28)'; ctx.lineWidth = 1; for (var i = -14; i < 30; i++) { ctx.beginPath(); ctx.moveTo(x - 130 + i * 9, y - 170); ctx.lineTo(x - 90 + i * 9, y); ctx.moveTo(x + 130 - i * 9, y - 170); ctx.lineTo(x + 90 - i * 9, y); ctx.stroke(); } ctx.restore();
-      ctx.fillStyle = '#3b2712'; ell(ctx, x, y - h, l * .62, 11); ctx.fill(); ctx.strokeStyle = '#d9b071'; ctx.lineWidth = 5; ctx.stroke();
-      if (f > .15) for (i = 0; i < 6; i++) huitre(ctx, i, x - 30 + i * 12, y - h - 6 - (i % 3) * 5 * f, 44, (i - 2) * .5);
+    var TAS = (function () { var h = hasard(29), L = [], i; [[7, 4], [6, -9], [5, -21], [3, -32]].forEach(function (c, l) { for (i = 0; i < c[0]; i++) L.push([(i - (c[0] - 1) / 2) * 15.5 + (h() - .5) * 5, c[1] + (h() - .5) * 5, (h() - .5) * 1.5, Math.floor(h() * 4)]); }); return L; })();
+    function sac(ctx, x, y, f) {                                                      // sac de jute ; f : part des huîtres encore dedans
+      var h = 74 + 62 * f, l = 72 + 12 * f, a = l * .66, b = 12, yo = y - h, i;
+      ctx.fillStyle = grad(ctx, x - l, 0, x + l, 0, ['#7a5426', '#c0914f', '#a87a3c', '#6c4a20']);
+      ctx.beginPath(); ctx.moveTo(x - l * .74, y); ctx.quadraticCurveTo(x - l * 1.22, y - h * .5, x - a, yo); ctx.lineTo(x + a, yo); ctx.quadraticCurveTo(x + l * 1.22, y - h * .5, x + l * .74, y); ctx.quadraticCurveTo(x, y + 9, x - l * .74, y); ctx.closePath(); ctx.save(); ctx.fill(); ctx.clip();
+      ctx.strokeStyle = 'rgba(60,36,10,.28)'; ctx.lineWidth = 1; for (i = -14; i < 30; i++) { ctx.beginPath(); ctx.moveTo(x - 130 + i * 9, y - 170); ctx.lineTo(x - 90 + i * 9, y + 8); ctx.moveTo(x + 130 - i * 9, y - 170); ctx.lineTo(x + 90 - i * 9, y + 8); ctx.stroke(); } ctx.restore();
+      ctx.fillStyle = '#3b2712'; ell(ctx, x, yo, a, b); ctx.fill(); ctx.strokeStyle = '#b98b4c'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, yo, a, b, 0, Math.PI, PI2); ctx.stroke();   /* intérieur et bord arrière */
+      if (f > 0) { ctx.save(); ctx.beginPath(); ctx.rect(x - 130, yo - 120, 260, 120); ctx.ellipse(x, yo, a, b, 0, 0, Math.PI); ctx.clip(); TAS.slice().reverse().forEach(function (q) { huitre(ctx, q[3], x + q[0] * a / 56, yo + q[1] - 2 + 52 * (1 - f), 46, q[2]); }); ctx.restore(); }   /* le tas dépasse de l'ouverture, puis s'y enfonce */
+      ctx.strokeStyle = '#d9b071'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(x, yo, a, b, 0, 0, Math.PI); ctx.stroke(); ctx.lineCap = 'butt';
     }
     SonW.def('huitres', {
       build: function (el, I) { var s = I.s; el.innerHTML = corps([], { titre: 1, sansMsg: 1 }); s.o = toile($('.mw-cv', el), 880, 400, 880); s.k = 0; s.u = 9; },
@@ -138,16 +143,17 @@
         titre(el, s, ['<span class="n">1</span>Peser le <span class="mas">sac</span>, puis <span class="mas">une huître</span>', '<span class="n">2</span>Nombre d’huîtres : <span class="mas">3 600 g</span> ÷ <span class="mas">75 g</span> = <span class="corr">48</span>', '<span class="n">3</span>Nombre de douzaines : <span class="nbr">48</span> ÷ 12 = <span class="corr">4</span>'][k]);
         ctx.clearRect(0, 0, 880, 400);
         /* à gauche : le sac et une huître, chacun sur sa balance */
-        var plein = k === 0 ? 1 : k === 1 ? 1 - lisse(u / 1.9) : 0; sac(ctx, 112, 278, plein); balance(ctx, 112, 278, 176, k ? '3 600 g' : '3 600 g', MASSE); txt(ctx, 'le sac plein', 112, 372, { size: 19, col: SLATE });
-        huitre(ctx, 1, 288, 264, 62, -.1); balance(ctx, 288, 286, 126, '75 g', MASSE); txt(ctx, 'une huître', 288, 372, { size: 19, col: SLATE });
+        var parties = k === 0 ? 0 : k === 1 ? clamp(Math.ceil(u / PAS), 0, N) : N, reste = k === 1 ? clamp(1 - u / (N * PAS), 0, 1) : 1 - parties / N; s.f = Math.abs(reste - (s.f == null ? reste : s.f)) > .3 ? reste : (s.f == null ? reste : s.f) + (reste - (s.f == null ? reste : s.f)) * Math.min(1, dt * 9);
+        balance(ctx, 112, 280, 176, fmt(75 * (N - parties)) + ' g', MASSE); ombre(ctx, 112, 283, 66, 7); sac(ctx, 112, 282, s.f); txt(ctx, parties === 0 ? 'le sac plein' : parties === N ? 'le sac vide' : 'le sac se vide…', 112, 374, { size: 19, col: SLATE });
+        balance(ctx, 288, 296, 126, '75 g', MASSE); ombre(ctx, 288, 299, 28, 4.5); ctx.save(); ctx.translate(288, 299); ctx.scale(1, .72); huitre(ctx, 1, 0, -14, 62, 0); ctx.restore(); txt(ctx, 'une huître', 288, 374, { size: 19, col: SLATE });
         ctx.strokeStyle = 'rgba(160,190,255,.2)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(376, 24); ctx.lineTo(376, 376); ctx.stroke();
         if (!k) { txt(ctx, 'Combien de douzaines ?', 628, 190, { size: 30, col: 'rgba(255,255,255,.75)' }); return; }
         if (k === 2) { var q = lisse((u - .2) / .6); ctx.globalAlpha = q; for (i = 0; i < 4; i++) { ctx.fillStyle = 'rgba(255,180,94,.10)'; ctx.strokeStyle = 'rgba(255,180,94,.55)'; ctx.lineWidth = 1.8; rr(ctx, 396, 28 + i * 84, 470, 68, 14); ctx.fill(); ctx.stroke(); } ctx.globalAlpha = 1; }
         PL.forEach(function (p, j) {
-          if (k === 1) { var a = lisse((u - j * .035) / .6); if (u - j * .035 <= 0) return; huitre(ctx, j, 112 + (p.tas[0] - 112) * a, 130 + (p.tas[1] - 130) * a - 90 * Math.sin(Math.PI * a), 62 - 4 * a, p.tas[2] * a); }
+          if (k === 1) { var a = lisse((u - j * PAS) / .7); if (u - j * PAS <= 0) return; huitre(ctx, j, 112 + (p.tas[0] - 112) * a, 148 + (p.tas[1] - 148) * a - 90 * Math.sin(Math.PI * a), 62 - 4 * a, p.tas[2] * a); }
           else { var b = lisse((u - .3 - j * .03) / .7); huitre(ctx, j, p.tas[0] + (p.rang[0] - p.tas[0]) * b, p.tas[1] + (p.rang[1] - p.tas[1]) * b, 58 - 18 * b, p.tas[2] + (p.rang[2] - p.tas[2]) * b); }
         });
-        if (k === 1) txt(ctx, Math.min(N, Math.max(0, Math.floor((u - .5) / .035))) + ' huîtres', 628, 366, { size: 24, col: NOMBRE });
+        if (k === 1) txt(ctx, Math.min(N, Math.max(0, Math.floor((u - .55) / PAS))) + ' huîtres', 628, 366, { size: 24, col: NOMBRE });
         if (k === 2) txt(ctx, '4 douzaines', 628, 378, { size: 24, col: QDM });
       }
     });
@@ -167,27 +173,36 @@
   /* Un gramme de nucléons par mole : A nucléons, A grammes                 */
   /* ================================================================= */
   (function () {
-    var E = [['carbone 12', 12, 6, 'de carbone 12'], ['aluminium 27', 27, 13, 'd’aluminium 27'], ['soufre 32', 32, 16, 'de soufre 32'], ['or 197', 197, 79, 'd’or 197']], P = [], h = hasard(8);
-    for (var i = 0; i < 197; i++) P.push([9 * Math.sqrt(i + .4), i * 2.39996]);
-    var ORD = {}; E.forEach(function (e) { var L = []; for (var j = 0; j < e[1]; j++) L.push([h(), j]); L.sort(function (a, b) { return a[0] - b[0]; }); ORD[e[1]] = {}; L.slice(0, e[2]).forEach(function (q) { ORD[e[1]][q[1]] = 1; }); });
+    var E = [['carbone 12', 12, 6, 'de carbone 12'], ['aluminium 27', 27, 13, 'd’aluminium 27'], ['soufre 32', 32, 16, 'de soufre 32'], ['or 197', 197, 79, 'd’or 197']], P = {}, h = hasard(8);
+    /* noyau en trois dimensions : les nucléons, attirés vers le centre, se tassent jusqu'à se toucher ; chacun : x, y, z (unité : rayon d'un nucléon), proton ? */
+    function noyau(A, Z) {
+      var L = [], i, j, n, R = 1.7 * Math.pow(A, 1 / 3), dx, dy, dz, d; for (i = 0; i < A; i++) { do { dx = 2 * h() - 1; dy = 2 * h() - 1; dz = 2 * h() - 1; } while (dx * dx + dy * dy + dz * dz > 1); L.push([dx * R, dy * R, dz * R, 0, h()]); }
+      for (n = 0; n < 220; n++) { for (i = 0; i < A; i++) { d = n < 160 ? .97 : 1; L[i][0] *= d; L[i][1] *= d; L[i][2] *= d; } for (i = 0; i < A; i++) for (j = 0; j < i; j++) { dx = L[i][0] - L[j][0]; dy = L[i][1] - L[j][1]; dz = L[i][2] - L[j][2]; d = Math.sqrt(dx * dx + dy * dy + dz * dz) || .01; if (d < 1.82) { d = (1.82 - d) / d / 2 * .9; dx *= d; dy *= d; dz *= d; L[i][0] += dx; L[i][1] += dy; L[i][2] += dz; L[j][0] -= dx; L[j][1] -= dy; L[j][2] -= dz; } } }
+      L.slice().sort(function (a, b) { return a[4] - b[4]; }).slice(0, Z).forEach(function (q) { q[3] = 1; }); return L;
+    }
+    var IMG = null;
+    function nucleon(ctx, p, x, y, r, z) {                                             // z de −1 (au fond) à 1 (devant) : plus sombre au fond
+      if (!IMG) IMG = [['#ffffff', '#b8c2dc', '#4c5a80'], ['#ffd0cb', '#f0605a', '#7d1822']].map(function (c) { return [0, 1, 2, 3, 4, 5].map(function (n) { var k = document.createElement('canvas'); k.width = k.height = 96; var g = k.getContext('2d'); boule(g, 48, 48, 46, c[0], c[1], c[2]); g.fillStyle = 'rgba(8,10,34,' + (.55 - .11 * n) + ')'; disque(g, 48, 48, 46.5); g.fill(); return k; }); });
+      ctx.drawImage(IMG[p][Math.round(clamp((z + 1) / 2, 0, 1) * 5)], x - r * 1.045, y - r * 1.045, r * 2.09, r * 2.09);
+    }
     function tas(ctx, i, x, y) {                                                        // échantillons à la même échelle (35 px par cm)
       var j, g = hasard(5 + i), n;
-      if (i === 0) { for (j = 0; j < 34; j++) { var q = g() + g() - 1, a = 72 * q, b = g() * 42 * (1 - Math.abs(q)); ctx.fillStyle = ['#1b1e2b', '#2b2f41', '#3b4056'][j % 3]; ctx.save(); ctx.translate(x + a, y - 7 - b); ctx.rotate(g() * 3); rr(ctx, -9, -7, 18, 14, 4); ctx.fill(); ctx.strokeStyle = 'rgba(200,210,255,.35)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore(); } }
-      else if (i === 1) { cube(ctx, x, y, 75, 75, 26, ['#f4f7ff', '#c3cbe0', '#8791b3']); }
-      else if (i === 2) { ctx.fillStyle = grad(ctx, x - 90, 0, x + 90, 0, ['#fff08a', '#f5d62f', '#c39d12']); ctx.beginPath(); ctx.moveTo(x - 96, y); ctx.quadraticCurveTo(x - 30, y - 62, x, y - 64); ctx.quadraticCurveTo(x + 34, y - 62, x + 96, y); ctx.fill(); for (j = 0; j < 90; j++) { q = g() * 1.9 - .95; n = 58 * (1 - q * q); ctx.fillStyle = j % 2 ? 'rgba(255,250,190,.8)' : 'rgba(140,110,0,.45)'; ctx.fillRect(x + q * 88, y - 2 - g() * n, 2, 2); } }
-      else { ctx.fillStyle = grad(ctx, 0, y - 46, 0, y, ['#ffe27a', '#d99a14']); ctx.beginPath(); ctx.moveTo(x - 74, y); ctx.lineTo(x - 58, y - 44); ctx.lineTo(x + 46, y - 44); ctx.lineTo(x + 62, y); ctx.fill(); ctx.fillStyle = '#fff1ad'; ctx.beginPath(); ctx.moveTo(x - 58, y - 44); ctx.lineTo(x - 40, y - 60); ctx.lineTo(x + 60, y - 60); ctx.lineTo(x + 46, y - 44); ctx.fill(); ctx.fillStyle = '#a56f08'; ctx.beginPath(); ctx.moveTo(x + 46, y - 44); ctx.lineTo(x + 60, y - 60); ctx.lineTo(x + 78, y - 16); ctx.lineTo(x + 62, y); ctx.fill(); txt(ctx, 'Au', x - 6, y - 21, { size: 24, col: '#8a5a00', poids: 800 }); }
+      if (i === 0) { ombre(ctx, x, y - 4, 80, 9); for (j = 0; j < 34; j++) { var q = g() + g() - 1, a = 72 * q, b = g() * 42 * (1 - Math.abs(q)); ctx.fillStyle = ['#1b1e2b', '#2b2f41', '#3b4056'][j % 3]; ctx.save(); ctx.translate(x + a, y - 7 - b); ctx.rotate(g() * 3); rr(ctx, -9, -7, 18, 14, 4); ctx.fill(); ctx.strokeStyle = 'rgba(200,210,255,.35)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore(); } }
+      else if (i === 1) { ombre(ctx, x + 12, y - 5, 62, 8); cube(ctx, x, y, 75, 75, 24, ['#f4f7ff', '#c3cbe0', '#8791b3']); }
+      else if (i === 2) { ctx.fillStyle = grad(ctx, x - 90, 0, x + 90, 0, ['#fff08a', '#f5d62f', '#c39d12']); ombre(ctx, x, y - 3, 96, 10); ctx.fillStyle = grad(ctx, x - 90, 0, x + 90, 0, ['#fff08a', '#f5d62f', '#c39d12']); ctx.beginPath(); ctx.moveTo(x - 88, y - 5); ctx.quadraticCurveTo(x - 30, y - 62, x, y - 64); ctx.quadraticCurveTo(x + 34, y - 62, x + 88, y - 5); ctx.quadraticCurveTo(x, y + 9, x - 88, y - 5); ctx.fill(); for (j = 0; j < 90; j++) { q = g() * 1.9 - .95; n = 54 * Math.pow(1 - Math.abs(q), 1.1); ctx.fillStyle = j % 2 ? 'rgba(255,250,190,.8)' : 'rgba(140,110,0,.45)'; ctx.fillRect(x + q * 84, y - 4 - g() * n, 2, 2); } }
+      else { x -= 4; ombre(ctx, x + 6, y - 5, 84, 9); ctx.fillStyle = grad(ctx, 0, y - 46, 0, y, ['#ffe27a', '#d99a14']); ctx.beginPath(); ctx.moveTo(x - 74, y); ctx.lineTo(x - 58, y - 44); ctx.lineTo(x + 46, y - 44); ctx.lineTo(x + 62, y); ctx.fill(); ctx.fillStyle = '#fff1ad'; ctx.beginPath(); ctx.moveTo(x - 58, y - 44); ctx.lineTo(x - 40, y - 60); ctx.lineTo(x + 60, y - 60); ctx.lineTo(x + 46, y - 44); ctx.fill(); ctx.fillStyle = '#a56f08'; ctx.beginPath(); ctx.moveTo(x + 46, y - 44); ctx.lineTo(x + 60, y - 60); ctx.lineTo(x + 78, y - 16); ctx.lineTo(x + 62, y); ctx.fill(); txt(ctx, 'Au', x - 6, y - 21, { size: 24, col: '#8a5a00', poids: 800 }); }
     }
     function cube(ctx, x, y, l, h, p, c) { ctx.fillStyle = grad(ctx, x - l / 2, y - h, x + l / 2, y, [c[0], c[1]]); ctx.fillRect(x - l / 2 - p / 2, y - h, l, h); ctx.fillStyle = c[0]; ctx.beginPath(); ctx.moveTo(x - l / 2 - p / 2, y - h); ctx.lineTo(x - l / 2 + p / 2, y - h - p * .7); ctx.lineTo(x + l / 2 + p / 2, y - h - p * .7); ctx.lineTo(x + l / 2 - p / 2, y - h); ctx.fill(); ctx.fillStyle = c[2]; ctx.beginPath(); ctx.moveTo(x + l / 2 - p / 2, y - h); ctx.lineTo(x + l / 2 + p / 2, y - h - p * .7); ctx.lineTo(x + l / 2 + p / 2, y - p * .7); ctx.lineTo(x + l / 2 - p / 2, y); ctx.fill(); }
     SonW.def('nucleons', {
-      build: function (el, I) { var s = I.s; s.i = 0; s.n = 0; el.innerHTML = corps([E.map(function (e, i) { return btn(e[0], '', 'data-i="' + i + '"'); }).join('')]); s.o = toile($('.mw-cv', el), 880, 380, 880); choisir(el, 'data-i', 0); clics(el, function (b, a) { s.i = +a('data-i'); s.v = 0; choisir(el, 'data-i', s.i); }); },
+      build: function (el, I) { var s = I.s; s.i = 0; el.innerHTML = corps([E.map(function (e, i) { return btn(e[0], '', 'data-i="' + i + '"'); }).join('')]); s.o = toile($('.mw-cv', el), 880, 380, 880); choisir(el, 'data-i', 0); clics(el, function (b, a) { s.i = +a('data-i'); s.v = 0; choisir(el, 'data-i', s.i); }); },
       enter: function (el, I) { I.s.tp = null; I.s.v = 0; },
       tick: function (el, I, t) {
         var s = I.s, ctx = s.o.ctx, dt = horloge(s, t), e = E[s.i], q; s.v = Math.min(1, (s.v || 0) + dt / .9); q = lisse(s.v); ctx.clearRect(0, 0, 880, 380);
-        s.n = e[1]; var pr = ORD[e[1]];
-        for (var j = e[1] - 1; j >= 0; j--) { var a = lisse(q * 1.6 - .6 * j / e[1]); if (a <= 0) continue; var r = P[j][0] + (1 - a) * 60, x = 180 + r * Math.cos(P[j][1]), y = 156 + r * Math.sin(P[j][1]); ctx.globalAlpha = a; if (pr[j]) boule(ctx, x, y, 9.6, '#ffc9c4', '#f0605a', '#8f1f28'); else boule(ctx, x, y, 9.6, '#ffffff', '#b8c2dc', '#5c678c'); } ctx.globalAlpha = 1;
+        var L = P[s.i] = P[s.i] || noyau(e[1], e[2]), RN = 17, ca = Math.cos(t * .35), sa = Math.sin(t * .35), Rm = 1.75 * Math.pow(e[1], 1 / 3), ec = 1 + 1.6 * (1 - q);   /* le noyau tourne lentement : on voit tous ses nucléons */
+        ctx.globalAlpha = Math.min(1, 2 * q); L.map(function (n) { return [n[0] * ca + n[2] * sa, n[1], n[2] * ca - n[0] * sa, n[3]]; }).sort(function (a, b) { return a[2] - b[2]; }).forEach(function (n) { nucleon(ctx, n[3], 180 + n[0] * RN * ec, 156 + n[1] * RN * ec, RN, n[2] / Rm); }); ctx.globalAlpha = 1;
         txt(ctx, 'le noyau d’un atome', 180, 320, { size: 20, col: SLATE }); txt(ctx, e[1] + ' nucléons', 180, 350, { size: 24, col: NOMBRE });
         passage(ctx, 352, 156, 196, 84, '#6fd3ff', '#ffc43a');
-        ctx.globalAlpha = q; tas(ctx, s.i, 710, 200); ctx.globalAlpha = 1; balance(ctx, 710, 200, 230, '≈ ' + fmt(e[1] * q) + ' g', MASSE);
+        balance(ctx, 710, 196, 230, '≈ ' + fmt(e[1] * q) + ' g', MASSE); ctx.globalAlpha = q; tas(ctx, s.i, 710, 203); ctx.globalAlpha = 1;
         txt(ctx, 'une mole d’atomes', 710, 320, { size: 20, col: SLATE }); txt(ctx, 'environ ' + e[1] + ' g', 710, 350, { size: 24, col: MASSE });
         message(el, s, 'Une mole d’atomes ' + e[3] + ', c’est <b>' + e[1] + ' moles de nucléons</b> : sa masse est donc d’environ <b class="mas">' + e[1] + ' g</b>.');
       }

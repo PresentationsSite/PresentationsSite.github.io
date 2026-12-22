@@ -60,9 +60,9 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <div class="chaine">
 <div class="ch"><b>masse</b>du sac</div>
-<div class="op fragment" data-fragment-index="0"><span class="d">÷</span>masse<br>d'une huître</div>
+<div class="op fragment" data-fragment-index="0"><span class="t"><span class="d">÷</span> masse<br>d'une huître</span></div>
 <div class="ch n fragment" data-fragment-index="1"><b>nombre</b>d'huîtres</div>
-<div class="op fragment" data-fragment-index="2"><span class="d">÷ 12</span></div>
+<div class="op fragment" data-fragment-index="2"><span class="t"><span class="d">÷ 12</span></span></div>
 <div class="ch q fragment" data-fragment-index="3"><b>nombre</b>de douzaines</div>
 </div>
 
@@ -212,9 +212,9 @@ Par osmolarité (équilibre des concentrations à l'intérieur et à l'extérieu
 
 <div class="chaine">
 <div class="ch"><b>masse</b>d'eau</div>
-<div class="op fragment" data-fragment-index="0"><span class="d">÷</span>masse<br>d'une molécule</div>
+<div class="op fragment" data-fragment-index="0"><span class="t"><span class="d">÷</span> masse<br>d'une molécule</span></div>
 <div class="ch n fragment" data-fragment-index="1"><b>nombre</b>de molécules</div>
-<div class="op fragment" data-fragment-index="2"><span class="d">÷ 6,02×10<sup>23</sup></span></div>
+<div class="op fragment" data-fragment-index="2"><span class="t"><span class="d">÷ 6,02×10<sup>23</sup></span></span></div>
 <div class="ch q fragment" data-fragment-index="3"><b>nombre</b>de moles</div>
 </div>
 
