@@ -38,7 +38,7 @@
           '<div class="track"><i class="dot"></i></div><span class="lr"></span></div>';
       });
       h += '<div class="w-row">' + btn('▶ Top départ !', 'go big') + '</div>' +
-        '<div class="w-note">Avant l\u2019arrivée : calculez de tête $\\Delta t=d/v$ pour chaque milieu !</div></div>';
+        '<div class="w-note">Avant l\u2019arrivée : calculer de tête $\\Delta t=d/v$ pour chaque milieu !</div></div>';
       el.innerHTML = h;
       var rng = $('input', el), val = $('.w-val', el);
       function reset() {
@@ -88,7 +88,7 @@
         reset(); s.run = true; s.t0 = performance.now(); s.dt = s.d * 1000 / 340; s.sonne = false;
         SonW.preload('/tonnerre.mp3');
         var fl = $('.ecl-flash', el); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on');
-        $('.w-res', el).innerHTML = 'Comptez à voix haute : « 1… 2… 3… »';
+        $('.w-res', el).innerHTML = 'Compter à voix haute : « 1… 2… 3… »';
         SonW.audio();
       });
       s.reset = reset; reset();
@@ -300,7 +300,7 @@
     build: function (el, I) {
       var s = I.s; s.taps = [];
       el.innerHTML = '<div class="w-box" style="width:520px"><button type="button" class="heart-btn" aria-label="Battement">🫀</button>' +
-        '<div class="w-note">Trouvez votre pouls (poignet ou cou), puis touchez le cœur à chaque battement.</div>' +
+        '<div class="w-note">Trouver son pouls (poignet ou cou), puis toucher le cœur à chaque battement.</div>' +
         '<div class="w-res">&nbsp;</div><div class="w-row">' + btn('↺ Recommencer', '', 'data-r="1"') + '</div></div>';
       var box = $('.w-box', el), h = $('.heart-btn', box), res = $('.w-res', box), note = $('.w-note', box);
       h.addEventListener('click', function () {
@@ -313,10 +313,10 @@
           res.innerHTML = '<b style="color:#ff6fb5">' + fmt(f * 60) + ' battements par minute</b><br>$f\\approx ' + fmt(f, 2).replace(',', '{,}') + '\\ \\mathrm{Hz}$ et $T\\approx ' + fmt(T, 2).replace(',', '{,}') + '\\ \\mathrm{s}$';
           if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([res]).catch(function () { });
           note.textContent = '';
-        } else note.textContent = 'Continuez…';
+        } else note.textContent = 'Continuer…';
       });
       box.addEventListener('click', function (e) {
-        if (e.target.closest('[data-r]')) { s.taps = []; res.innerHTML = '&nbsp;'; note.textContent = 'Trouvez votre pouls (poignet ou cou), puis touchez le cœur à chaque battement.'; }
+        if (e.target.closest('[data-r]')) { s.taps = []; res.innerHTML = '&nbsp;'; note.textContent = 'Trouver son pouls (poignet ou cou), puis toucher le cœur à chaque battement.'; }
       });
     }
   });

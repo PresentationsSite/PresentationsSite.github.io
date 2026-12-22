@@ -156,7 +156,7 @@ Il faut donc <span class="imp">diviser par 3,6</span><br>pour passer <span class
 <tr class="kmh"><th>vitesse du son (km/h)</th><td class="rv" data-v="1&#8239;224">?</td><td class="rv" data-v="5&#8239;400">?</td><td class="rv" data-v="20&#8239;880">?</td></tr>
 </table>
 
-<p class="mut"><span class="imp">À vous&nbsp;!</span> Convertissez, puis cliquez sur chaque «&nbsp;?&nbsp;» pour vérifier.</p>
+<p class="mut">Convertir, puis cliquer sur chaque «&nbsp;?&nbsp;» pour vérifier.</p>
 
 ---
 
@@ -358,7 +358,7 @@ Le chronomètre démarre au premier « Top » et s'arrête au second ; l'animati
 
 ---
 
-<h3>Mesurons notre fréquence cardiaque</h3>
+<h3>Mesurer sa fréquence cardiaque</h3>
 
 <div class="sw" data-w="pouls"></div>
 
@@ -384,7 +384,7 @@ Le chronomètre démarre au premier « Top » et s'arrête au second ; l'animati
 {{%note%}}
 - piège de bien mesurer entre deux couleurs identiques
 - Permet de parler de comment améliorer la précision lorsque phénomène répétitif :mesurer un nombre n de répétitions puis diviser le résultat par n (l'unique mesure a théoriquement la même précision que l'on mesure 1 ou 10 périodes mais par contre, dans le cas de 10, on divise cette précision d'une mesure unique par 10. Donc la mesure est 10 fois meilleure !)
-- Défi classe : monter la fréquence jusqu'à ce que les élèves n'entendent plus rien (levez la main quand vous n'entendez plus !). Les plus âgés perdent les aigus en premier. Prévenir du volume avant de lancer le son.
+- Défi classe : monter la fréquence jusqu'à ce que les élèves n'entendent plus rien (lever la main quand on n'entend plus !). Les plus âgés perdent les aigus en premier. Prévenir du volume avant de lancer le son.
 - Changer la forme du signal : la hauteur (donc la période) ne change pas mais le son n'est plus le même, ce qui prépare la notion de timbre.
 {{%/note%}}
 
@@ -581,7 +581,7 @@ il faut 3 tel, 1 choisit le capteur "niveau de bruit" (qui moyenne le niveau son
 <div class="part-title">
 <i data-part="bilan" hidden></i>
 <span class="num">★</span>
-<h2>Bilan : à vous de jouer&nbsp;!</h2>
+<h2>Bilan : s'entraîner&nbsp;!</h2>
 <p>6 questions pour vérifier ce que l'on a retenu</p>
 </div>
 
