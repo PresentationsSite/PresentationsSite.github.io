@@ -38,6 +38,21 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`On coupe une barre de fer en deux. La masse volumique de chaque moitié est&nbsp;:`
+    a1=`deux fois plus petite`
+    a2=`la même`
+    a3=`deux fois plus grande`
+    img="/quantite/q-moitie-fer.svg" alt="Une barre de fer coupée en deux moitiés"
+    bonne="2"
+    expl=`Chaque moitié a deux fois moins de masse, mais aussi deux fois moins de volume. Une masse par unité de volume ne dépend pas de la taille du morceau.` >}}
+
+{{%note%}}
+Conception visée : masse volumique et masse confondues.
+{{%/note%}}
+
+---
+
 <p>À partir de la masse $m$ et du volume $V$ d'un échantillon de matière, on peut déterminer sa <span class="imp">masse volumique $\rho$</span>.</p>
 <p class="fragment fade-up">$\rho$ est la masse par unité de volume de l'échantillon.</p>
 <div class="fragment fade-up"><img class="dessin" style="width:500px" src="/quantite/un-litre.svg" alt="Un litre de bois a une masse de 0,7 kg, un litre d'eau 1,0 kg, un litre de fer 7,9 kg"></div>
@@ -108,6 +123,21 @@ highlight_theme = "atom-one-dark-reasonable"
 <h2>Densité</h2>
 <p>Plus ou moins dense que l'eau&nbsp;?</p>
 </div>
+
+---
+
+{{< qcm-ciel tag="À votre avis"
+    q=`On verse un peu d'eau sur beaucoup d'huile. Où va l'eau&nbsp;?`
+    a1=`elle reste au-dessus`
+    a2=`elle descend au fond`
+    a3=`elle se mélange à l'huile`
+    img="/quantite/q-eau-huile.svg" alt="Un petit bécher d’eau versé dans un grand récipient d’huile"
+    bonne="2"
+    expl=`Il y a bien plus d'huile, mais ce n'est pas la masse totale qui compte&nbsp;: à volume égal, l'eau est plus lourde que l'huile.` >}}
+
+{{%note%}}
+Conception visée : ce qui est léger flotte, ce qui est lourd coule, sans comparer à volume égal.
+{{%/note%}}
 
 ---
 
@@ -266,6 +296,21 @@ Rappel : la masse d'un électron est 2000 fois plus faible que celle d'un nuclé
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`Même volume, même température, même pression. Lequel de ces deux ballons contient la plus grande quantité de matière&nbsp;?`
+    a1=`le ballon d'hélium`
+    a2=`le ballon de dioxyde de carbone`
+    a3=`autant dans les deux`
+    img="/quantite/ballons.svg" alt="Deux ballons de même volume, l'un d'hélium, l'autre de dioxyde de carbone"
+    bonne="3"
+    expl=`Dans un gaz, les entités sont si éloignées que leur taille ne compte pas&nbsp;: dans les mêmes conditions, même volume, même nombre d'entités. Seules les masses diffèrent.` >}}
+
+{{%note%}}
+Conceptions visées : le gaz le plus lourd contient plus de matière ; des molécules plus grosses occupent plus de place, donc il y en a moins.
+{{%/note%}}
+
+---
+
 <p>Le <span class="imp">volume molaire</span> d'un gaz<br>est le volume occupé par une mole de ce gaz.</p>
 <p class="fragment fade-up" style="margin-top:1em">Unité de $V_m$&nbsp;: <span class="fragment"><b>litre par mole</b> &nbsp;<span class="unite">$\pu{L*mol-1}$</span></span></p>
 
@@ -318,6 +363,21 @@ Rappel : la masse d'un électron est 2000 fois plus faible que celle d'un nuclé
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`On verse la moitié d'une solution de concentration $C$ dans un second bécher. Quelle y est la concentration&nbsp;?`
+    a1=`$\dfrac{C}{2}$`
+    a2=`$C$`
+    a3=`$2\,C$`
+    img="/quantite/moitie.svg" alt="La moitié d'une solution colorée est versée dans un second bécher"
+    bonne="2"
+    expl=`On a moitié moins de soluté, mais aussi moitié moins de volume&nbsp;: le rapport $\dfrac{n}{V}$ ne change pas. La couleur non plus.` >}}
+
+{{%note%}}
+Conception visée : la concentration se partage comme une quantité.
+{{%/note%}}
+
+---
+
 <p>On peut définir la <span class="imp">concentration en quantité de matière $C$</span> d'un soluté sur le modèle de la concentration en masse $C_m$&nbsp;:</p>
 <div class="formule fragment fade-up">$\displaystyle C = \frac{n_{\text{soluté}}}{V_{\text{solution}}}$</div>
 <p class="fragment fade-up" style="margin-top:1em">Unité de $C$&nbsp;: <span class="fragment"><b>mole par litre</b> &nbsp;<span class="unite">$\pu{mol*L-1}$</span></span></p>
@@ -344,6 +404,21 @@ On dira seulement concentration la plupart du temps puisque l'unité permet de l
 </div>
 <img src="/quantite/fiole-cucl2.svg" alt="Fiole jaugée de 0,50 L contenant 1,2 mol de chlorure de cuivre" style="width:290px">
 </div>
+
+---
+
+{{< qcm-ciel tag="À votre avis"
+    q=`Le chlorure de cuivre(II) $\ce{CuCl2}$ s'est entièrement dissous. Que trouve-t-on dans l'eau&nbsp;?`
+    a1=`des molécules $\ce{CuCl2}$`
+    a2=`autant d'ions $\ce{Cu^2+}$ que d'ions $\ce{Cl-}$`
+    a3=`deux fois plus d'ions $\ce{Cl-}$ que d'ions $\ce{Cu^2+}$`
+    a4=`des atomes de cuivre et de chlore`
+    bonne="3"
+    expl=`Le solide est déjà formé d'ions&nbsp;: l'eau les sépare. Chaque motif $\ce{CuCl2}$ libère un ion $\ce{Cu^2+}$ et deux ions $\ce{Cl-}$.` >}}
+
+{{%note%}}
+Conceptions visées : le solide ionique reste sous forme de « molécules » dans l'eau ; tous les ions ont la même concentration.
+{{%/note%}}
 
 ---
 
@@ -499,17 +574,6 @@ On peut afficher la masse en cliquant sur les réglages en bas à droite. Masse 
 ---
 
 {{< qcm-ciel
-    q=`Lequel de ces deux ballons contient la plus grande quantité de matière de gaz&nbsp;?`
-    a1=`le ballon d'hélium`
-    a2=`le ballon de dioxyde de carbone`
-    a3=`autant dans les deux`
-    img="/quantite/ballons.svg" alt="Deux ballons de même volume, l'un d'hélium, l'autre de dioxyde de carbone"
-    bonne="3"
-    expl=`À température et pression données, le volume molaire est le même pour tous les gaz&nbsp;: même volume, donc même quantité de matière. Seules les masses diffèrent.` >}}
-
----
-
-{{< qcm-ciel
     q=`On chauffe un gaz enfermé sous un piston libre de coulisser (la pression reste constante). Son volume molaire&nbsp;:`
     a1=`augmente`
     a2=`diminue`
@@ -528,17 +592,6 @@ On peut afficher la masse en cliquant sur les réglages en bas à droite. Masse 
     img="/quantite/fiole.svg" alt="Fiole jaugée de 1,0 L contenant 0,10 mol de soluté solide"
     bonne="3"
     expl=`Dans $C = \dfrac{n}{V}$, $V$ est le volume de la <b>solution</b>, soluté compris, et non le volume d'eau ajouté.` >}}
-
----
-
-{{< qcm-ciel
-    q=`On verse la moitié d'une solution de concentration $C$ dans un second bécher. Quelle y est la concentration&nbsp;?`
-    a1=`$\dfrac{C}{2}$`
-    a2=`$C$`
-    a3=`$2\,C$`
-    img="/quantite/moitie.svg" alt="La moitié d'une solution colorée est versée dans un second bécher"
-    bonne="2"
-    expl=`On a moitié moins de soluté, mais aussi moitié moins de volume&nbsp;: le rapport $\dfrac{n}{V}$ ne change pas. La couleur non plus.` >}}
 
 ---
 

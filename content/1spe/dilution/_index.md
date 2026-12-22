@@ -51,6 +51,22 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`Dans quel récipient faut-il préparer une solution diluée de concentration <b>précise</b>&nbsp;?`
+    a1=`le bécher`
+    a2=`l'erlenmeyer`
+    a3=`l'éprouvette graduée`
+    a4=`la fiole jaugée`
+    img="/dilution/q-verrerie.svg" alt="Un bécher, un erlenmeyer, une éprouvette graduée et une fiole jaugée"
+    bonne="4"
+    expl=`Le trait est sur un col très étroit&nbsp;: se tromper d'un millimètre de hauteur n'ajoute presque rien au volume. Dans un bécher large, le même millimètre compte beaucoup plus.` >}}
+
+{{%note%}}
+Conception visée : toute verrerie graduée donne un volume précis.
+{{%/note%}}
+
+---
+
 <h3>Matériel</h3>
 <div class="etapes">
 <div class="fragment fade-up"><img src="/dilution/mat-pipette.svg" alt=""><b class="imp">pipette jaugée<br>+ propipette</b><br>(poire à pipeter)</div>
@@ -97,6 +113,21 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`On verse le contenu de la pipette dans la fiole, puis on complète avec de l'eau. Qu'est-ce qui n'a <b>pas</b> changé&nbsp;?`
+    a1=`la quantité de matière de soluté`
+    a2=`le volume de la solution`
+    a3=`la concentration en soluté`
+    a4=`la couleur de la solution`
+    bonne="1"
+    expl=`On n'a ajouté que de l'eau&nbsp;: tout le soluté versé est encore là. Il occupe plus de place, donc la concentration baisse et la couleur pâlit.` >}}
+
+{{%note%}}
+Conception visée : diluer, c'est enlever du soluté.
+{{%/note%}}
+
+---
+
 <p>Lors d'une dilution,<br><span class="imp fragment">la quantité de matière de soluté se conserve</span>.</p>
 <img class="dessin" style="height:440px" src="/dilution/conserve.svg" alt="Les huit billes de soluté de la pipette se retrouvent toutes dans la fiole">
 
@@ -109,6 +140,21 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <p>Et donc, en utilisant concentration et volume&nbsp;:</p>
 <div class="formule fragment fade-up">$C_{\text{fille}} \times V_{\text{fille}} = C_{\text{mère}} \times V_{\text{mère}}$</div>
+
+---
+
+{{< qcm-ciel tag="À votre avis"
+    q=`On mélange 1 volume de sirop et 7 volumes d'eau. Combien de fois le sirop est-il dilué&nbsp;?`
+    a1=`6 fois`
+    a2=`7 fois`
+    a3=`8 fois`
+    img="/dilution/q-sirop.svg" alt="Un verre de sirop et sept verres d'eau"
+    bonne="3"
+    expl=`Le sirop se répartit dans tout le volume final, qui le compte aussi&nbsp;: $1 + 7 = 8$ volumes. Il est donc 8 fois moins concentré.` >}}
+
+{{%note%}}
+Conception visée : le facteur de dilution est le nombre de volumes d'eau ajoutés.
+{{%/note%}}
 
 ---
 
@@ -175,17 +221,6 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 {{< qcm-ciel
-    q=`On verse le contenu de la pipette dans la fiole, puis on complète avec de l'eau. Qu'est-ce qui n'a <b>pas</b> changé&nbsp;?`
-    a1=`la quantité de matière de soluté`
-    a2=`le volume de la solution`
-    a3=`la concentration en soluté`
-    a4=`la couleur de la solution`
-    bonne="1"
-    expl=`On n'a ajouté que de l'eau&nbsp;: tout le soluté versé est encore là. Il occupe plus de place, donc la concentration baisse et la couleur pâlit.` >}}
-
----
-
-{{< qcm-ciel
     q=`On dilue 4 fois la solution mère, puis on reprend le <b>même volume</b> de solution. Qu'y trouve-t-on&nbsp;?`
     a1=`A`
     a2=`B`
@@ -206,29 +241,6 @@ highlight_theme = "atom-one-dark-reasonable"
     img="/dilution/q-facteur.svg" alt="Une pipette de 10 mL et une fiole jaugée de 100 mL"
     bonne="2"
     expl=`$F = \dfrac{V_{\text{fiole}}}{V_{\text{pipette}}} = \dfrac{100}{10} = 10$. Un facteur de dilution est toujours plus grand que 1.` >}}
-
----
-
-{{< qcm-ciel
-    q=`On mélange 1 volume de sirop et 7 volumes d'eau. Combien de fois le sirop est-il dilué&nbsp;?`
-    a1=`6 fois`
-    a2=`7 fois`
-    a3=`8 fois`
-    img="/dilution/q-sirop.svg" alt="Un verre de sirop et sept verres d'eau"
-    bonne="3"
-    expl=`Le volume final compte aussi le sirop&nbsp;: $1 + 7 = 8$ volumes, donc $F = \dfrac{8}{1} = 8$.` >}}
-
----
-
-{{< qcm-ciel
-    q=`Dans quel récipient faut-il préparer une solution diluée de concentration <b>précise</b>&nbsp;?`
-    a1=`le bécher`
-    a2=`l'erlenmeyer`
-    a3=`l'éprouvette graduée`
-    a4=`la fiole jaugée`
-    img="/dilution/q-verrerie.svg" alt="Un bécher, un erlenmeyer, une éprouvette graduée et une fiole jaugée"
-    bonne="4"
-    expl=`Le trait est sur un col très étroit&nbsp;: se tromper d'un millimètre de hauteur n'ajoute presque rien au volume. Dans un bécher large, le même millimètre compte beaucoup plus.` >}}
 
 ---
 

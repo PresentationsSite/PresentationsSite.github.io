@@ -12,10 +12,10 @@ highlight_theme = "atom-one-dark-reasonable"
 <!--
   Style de 1re spé (aplats, dessins naïfs) : static/css/premiere.css, où les briques sont décrites en tête de fichier.
   Couleur d'une partie : <i data-part="…" hidden></i> dans sa première diapo.
-  Dessins : static/spectro/ · Votes : shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse)
+  Dessins : static/spectro/ · Animations : static/js/premiere/spectro.js · Votes : shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse)
 -->
 
-{{< premiere-scripts >}}
+{{< premiere-scripts "spectro" >}}
 
 {{%section%}}
 
@@ -67,6 +67,22 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`Une cuve laisse passer la moitié de la lumière. Quelle part traverse deux cuves identiques à la suite&nbsp;?`
+    a1=`50&nbsp;%`
+    a2=`25&nbsp;%`
+    a3=`10&nbsp;%`
+    a4=`rien`
+    img="/spectro/q-deux.svg" alt="Un faisceau traverse une cuve, puis deux cuves à la suite"
+    bonne="2"
+    expl=`La deuxième cuve laisse passer la moitié de ce qui reste&nbsp;: la moitié de la moitié.` >}}
+
+{{%note%}}
+Conception visée : l'absorption s'additionne (50 % + 50 %, il ne reste rien). Chaque cuve retire une fraction de ce qu'elle reçoit, pas une quantité fixe.
+{{%/note%}}
+
+---
+
 <p>Plus l'absorbance est grande,<br>moins la lumière traverse.</p>
 <img class="dessin" style="width:880px" src="/spectro/echelle.svg" alt="Sur 100 grains de lumière envoyés, 100 traversent si A = 0, 50 si A = 0,3, 10 si A = 1 et 1 seul si A = 2">
 <p class="fragment fade-up">Quand $A$ augmente de 1, la lumière transmise est <span class="imp">divisée par 10</span>.</p>
@@ -93,6 +109,22 @@ L'absorbance n'est pas une proportion : elle n'a pas d'unité et peut dépasser 
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`Cette solution paraît jaune. Que <span class="nb">fait-elle</span> à la lumière blanche qui la traverse&nbsp;?`
+    a1=`elle y ajoute du jaune`
+    a2=`elle absorbe surtout le jaune`
+    a3=`elle absorbe surtout le bleu et le violet`
+    a4=`elle absorbe tout sauf le jaune`
+    img="/spectro/q-blanche.svg" alt="De la lumière blanche arrive sur une cuve de solution jaune ; un point d’interrogation à la sortie"
+    bonne="3"
+    expl=`Elle n'ajoute rien, elle retire. Le vert, le jaune et le rouge passent&nbsp;: leur mélange est perçu&nbsp;jaune.` >}}
+
+{{%note%}}
+Conceptions visées : une solution colorée teinte la lumière ; elle absorbe sa propre couleur ; elle ne laisse passer que sa couleur.
+{{%/note%}}
+
+---
+
 <div class="cote">
 <div>
 <p class="ask">Comment relier un spectre d'absorption à la couleur perçue de la solution&nbsp;?</p>
@@ -111,9 +143,12 @@ Deux couleurs opposées sont complémentaires. Exemple : la tartrazine absorbe v
 
 ---
 
-<iframe width="900" height="600" frameborder="0" scrolling="no" data-src="/spectres_colorants.html" title="Spectres interactifs de sept colorants"></iframe>
+<h3>Sept solutions, sept spectres</h3>
+<div class="sw" data-w="spectres"></div>
 
 {{%note%}}
+Un clic sur un nom isole son spectre et affiche λmax ; un clic sur un autre nom l'ajoute. La souris déplace un repère vertical. Le sulfate de cuivre absorbe surtout dans l'infrarouge : on ne le voit bleu que parce qu'il absorbe aussi un peu de rouge.
+
 Pas de colorant vert sur le graphe : ils ont surtout un pic très haut dans le rouge et un petit pic à peine visible dans le bleu, ce qui prête à confusion. La chlorophylle est un bien meilleur exemple.
 {{%/note%}}
 
@@ -156,6 +191,21 @@ Allure des spectres. Chlorophylle a : maximums vers 430 et 662 nm ; chlorophylle
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`Même solution, mais la cuve 2 est remplie à ras bord. Son absorbance est&nbsp;:`
+    a1=`plus grande`
+    a2=`la même`
+    a3=`plus petite`
+    img="/spectro/q-remplie.svg" alt="Le même faisceau traverse deux cuves de même largeur, l’une à moitié pleine, l’autre remplie à ras bord"
+    bonne="2"
+    expl=`Le faisceau traverse la même épaisseur de la même solution. Seul compte le soluté rencontré en chemin&nbsp;: il dépend de la largeur de la cuve et de la concentration.` >}}
+
+{{%note%}}
+Conception visée : l'absorbance dépend de la quantité totale de soluté ou du volume de solution.
+{{%/note%}}
+
+---
+
 <div class="retiens">
 <p>Pour une longueur d'onde $\lambda$ donnée et une largeur de cuve fixée, <span class="imp">l'absorbance $A_\lambda$</span> d'une espèce chimique en solution diluée est <span class="imp">proportionnelle à sa concentration $C$</span>.</p>
 </div>
@@ -187,6 +237,21 @@ Souvent demandé aux évaluations. Si une autre espèce absorbe aussi à λmax, 
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`Pour la cuve de droite, l'appareil affichera&nbsp;:`
+    a1=`$25 \times 0{,}52 = 13$`
+    a2=`nettement moins que 13`
+    a3=`nettement plus que 13`
+    img="/spectro/q-loin.svg" alt="Une solution à 4,0 µmol/L a une absorbance de 0,52 ; une autre, à 100 µmol/L, a une absorbance inconnue"
+    bonne="2"
+    expl=`$A = 13$ voudrait dire qu'un grain de lumière sur dix mille milliards traverse. L'appareil ne le distingue pas de l'obscurité&nbsp;: il sature bien avant.` >}}
+
+{{%note%}}
+Conception visée : une loi de proportionnalité est valable quelle que soit la valeur. La diapo des mesures réelles montre où chaque appareil sature.
+{{%/note%}}
+
+---
+
 <div class="cote">
 <div>
 <h3>Domaine de validité</h3>
@@ -202,11 +267,11 @@ Souvent demandé aux évaluations. Si une autre espèce absorbe aussi à λmax, 
 
 ---
 
-<p>Vérifions que l'absorbance<br>est proportionnelle à la concentration.</p>
-<p><a class="bouton" href="https://phet.colorado.edu/sims/html/beers-law-lab/latest/beers-law-lab_fr.html">Simulation</a></p>
+<h3>$A$ est-elle proportionnelle à $C$&nbsp;?</h3>
+<div class="sw" data-w="loi"></div>
 
 {{%note%}}
-mol/L est parfois abrégé en M. On peut aussi vérifier que l'absorbance augmente avec la largeur de la cuve.
+Bleu brillant (E133). On relève une série de points en changeant seulement C : ils sont alignés avec l'origine et le quotient A ÷ C ne change pas. Puis on change la cuve ou la longueur d'onde : la droite change, pas la proportionnalité.
 {{%/note%}}
 
 ---
@@ -284,6 +349,22 @@ Un seul étalon suffit pour ce calcul, mais on en utilise plusieurs pour vérifi
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`Une espèce n'absorbe que dans l'ultraviolet. Sa solution est&nbsp;:`
+    a1=`violette`
+    a2=`noire`
+    a3=`incolore`
+    a4=`jaune`
+    img="/spectro/q-uv.svg" alt="Spectre d’absorption avec un seul pic, dans l’ultraviolet"
+    bonne="3"
+    expl=`Toutes les radiations visibles traversent la solution. L'œil reçoit de la lumière blanche.` >}}
+
+{{%note%}}
+Conception visée : une solution qui absorbe est forcément colorée. On peut pourtant la doser, en se plaçant dans l'ultraviolet.
+{{%/note%}}
+
+---
+
 <ul>
 <li>L'espèce doit <b class="imp">absorber dans le domaine UV-visible</b>.<br><span class="petit">Si c'est dans le visible, elle colore la solution.</span></li>
 <li class="fragment fade-up">Elle doit être <b class="imp">la seule à absorber</b> à la longueur d'onde choisie.</li>
@@ -319,18 +400,6 @@ Un seul étalon suffit pour ce calcul, mais on en utilise plusieurs pour vérifi
 ---
 
 {{< qcm-ciel
-    q=`Une cuve laisse passer la moitié de la lumière. Quelle part traverse deux cuves identiques à la suite&nbsp;?`
-    a1=`50&nbsp;%`
-    a2=`25&nbsp;%`
-    a3=`10&nbsp;%`
-    a4=`rien`
-    img="/spectro/q-deux.svg" alt="Un faisceau traverse une cuve, puis deux cuves à la suite"
-    bonne="2"
-    expl=`La deuxième cuve laisse passer la moitié de ce qui reste&nbsp;: la moitié de la moitié.` >}}
-
----
-
-{{< qcm-ciel
     q=`Quelle est la couleur de cette solution&nbsp;?`
     a1=`verte`
     a2=`bleue`
@@ -339,30 +408,6 @@ Un seul étalon suffit pour ce calcul, mais on en utilise plusieurs pour vérifi
     img="/spectro/q-535.svg" alt="Spectre d’absorption avec un maximum à 535 nm, et cercle chromatique"
     bonne="3"
     expl=`Elle absorbe vers 535&nbsp;nm, dans le vert. On voit la couleur opposée sur le cercle&nbsp;: le magenta. C'est le cas du permanganate de potassium.` >}}
-
----
-
-{{< qcm-ciel
-    q=`Une solution de tartrazine est jaune. Quelle couleur absorbe-t-elle&nbsp;?`
-    a1=`le bleu-violet`
-    a2=`le jaune`
-    a3=`le rouge`
-    a4=`le vert`
-    img="/spectro/q-jaune.svg" alt="Une cuve de solution jaune et le cercle chromatique"
-    bonne="1"
-    expl=`Le bleu-violet, complémentaire du jaune&nbsp;: son maximum d'absorption est vers 420&nbsp;nm.` >}}
-
----
-
-{{< qcm-ciel
-    q=`Une espèce n'absorbe que dans l'ultraviolet. Sa solution est&nbsp;:`
-    a1=`violette`
-    a2=`noire`
-    a3=`incolore`
-    a4=`jaune`
-    img="/spectro/q-uv.svg" alt="Spectre d’absorption avec un seul pic, dans l’ultraviolet"
-    bonne="3"
-    expl=`Toutes les radiations visibles traversent la solution. L'œil reçoit de la lumière blanche.` >}}
 
 ---
 

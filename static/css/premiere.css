@@ -165,6 +165,32 @@ html, body { overscroll-behavior: none; }
 .reveal .slides { touch-action: none; }
 .reveal .slides button, .reveal .slides iframe { touch-action: manipulation; }
 
+/* ------------------------------------------------------------ animations (js/premiere/) */
+.reveal .sw svg text { font-family: 'Nunito', sans-serif; }
+.reveal .sw button { border: 0; cursor: pointer; font: 800 .5em/1.2 'Nunito', sans-serif; color: var(--encre); }
+.reveal .w-spectres { display: grid; grid-template-columns: minmax(0, 1fr) 246px; gap: 18px; align-items: center; }
+.reveal .w-spectres > svg { display: block; width: 100%; touch-action: none; cursor: crosshair; }
+.reveal .w-noms { display: grid; gap: 7px; }
+.reveal .w-noms button { display: flex; align-items: center; gap: 11px; padding: 6px 12px 6px 10px; border-radius: 16px; border-left: 9px solid var(--k); background: var(--fond2); color: var(--txt); text-align: left; transition: opacity .2s; }
+.reveal .w-noms button svg { flex: none; width: 27px; height: 36px; }
+.reveal .w-noms button small { display: block; font-size: .8em; vertical-align: baseline; color: var(--mut); }
+.reveal .w-noms button.off { opacity: .38; }
+.reveal .w-noms button span { white-space: nowrap; }
+.reveal .w-noms .tous { justify-content: center; border: 0; background: var(--acc); color: var(--encre); }
+.reveal .w-noms .tous.off { visibility: hidden; }
+.reveal .w-loi > svg { display: block; width: 1040px; margin: 0 auto; }
+.reveal .w-rang { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 14px; font-size: .64em; white-space: nowrap; }
+.reveal .w-rang label { display: flex; align-items: center; gap: 16px; }
+.reveal .w-rang .w-et { min-width: 8.6em; text-align: right; }
+.reveal .w-rang input[type="range"] { width: 230px; height: 32px; margin: 0; accent-color: var(--acc); cursor: pointer; }
+.reveal .sw .w-seg { display: flex; padding: 5px; border-radius: 999px; background: var(--fond2); }
+.reveal .sw .w-seg button { padding: 7px 17px; border-radius: 999px; background: none; color: var(--txt); font-size: .86em; }
+.reveal .sw .w-seg button.on { background: var(--txt); color: var(--encre); }
+.reveal .sw .w-go { padding: 9px 24px; border-radius: 999px; background: var(--acc); font-size: .9em; box-shadow: 0 5px 0 color-mix(in srgb, var(--acc) 55%, var(--fond)); }
+.reveal .sw .w-go:active { transform: translateY(4px); box-shadow: 0 1px 0 color-mix(in srgb, var(--acc) 55%, var(--fond)); }
+.reveal .sw .w-ann { padding: 9px 20px; border-radius: 999px; background: var(--fond2); color: var(--txt); font-size: .9em; }
+.reveal .w-dit { min-width: 13.5em; text-align: left; }
+
 /* ================================================================ QCM (shortcode qcm-ciel, js/qcm-ciel.js)
    Avec une image (paramètre img), les propositions passent en colonne et l'image se place à droite. */
 .reveal .qc {
