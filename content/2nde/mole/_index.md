@@ -179,6 +179,7 @@ Plus précisément, il y en a pile-poil :
 
 <div class="img">
 <img class="photo libre" style="max-height:610px" src="/mole/eaudistillee.webp" alt="Bouteille d'un litre d'eau distillée, étiquetée « ne pas injecter »">
+</div>
 
 {{% note %}}
 Pourquoi ne pas injecter ?
