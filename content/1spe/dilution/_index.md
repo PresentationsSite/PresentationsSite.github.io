@@ -12,7 +12,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <!--
   Style de 1re spé (aplats, dessins naïfs) : static/css/premiere.css, où les briques sont décrites en tête de fichier.
   Couleur d'une partie : <i data-part="…" hidden></i> dans sa première diapo.
-  Dessins : static/dilution/
+  Dessins : static/dilution/ · Votes : shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse)
 -->
 
 {{< premiere-scripts >}}
@@ -162,6 +162,149 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<i data-part="intro" hidden></i>
+{{%section%}}
+
+<div class="part-title">
+<i data-part="bilan" hidden></i>
+<img src="/quantite/p-bilan.svg" alt="Trois mains levées qui montrent un, deux et trois doigts">
+<span class="num">★</span>
+<h2>Bilan</h2>
+<p>On vote avec les doigts !</p>
+</div>
+
+---
+
+{{< qcm-ciel
+    q=`On verse le contenu de la pipette dans la fiole, puis on complète avec de l'eau. Qu'est-ce qui n'a <b>pas</b> changé&nbsp;?`
+    a1=`la quantité de matière de soluté`
+    a2=`le volume de la solution`
+    a3=`la concentration en soluté`
+    a4=`la couleur de la solution`
+    bonne="1"
+    expl=`On n'a ajouté que de l'eau&nbsp;: tout le soluté versé est encore là. Il occupe plus de place, donc la concentration baisse et la couleur pâlit.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`On dilue 4 fois la solution mère, puis on reprend le <b>même volume</b> de solution. Qu'y trouve-t-on&nbsp;?`
+    a1=`A`
+    a2=`B`
+    a3=`C`
+    a4=`D`
+    img="/dilution/q-billes.svg" alt="Un bécher de solution mère contient 8 billes. Quatre propositions pour le même volume de solution diluée : A, 8 billes ; B, 4 billes ; C, 2 billes ; D, 1 bille"
+    bonne="3"
+    expl=`Le soluté de 1 bécher s'est réparti dans un volume 4 fois plus grand. Un seul bécher n'en contient plus que le quart&nbsp;: $8 \div 4 = 2$ billes.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Quel est le facteur de dilution&nbsp;?`
+    a1=`9`
+    a2=`10`
+    a3=`90`
+    a4=`100`
+    img="/dilution/q-facteur.svg" alt="Une pipette de 10 mL et une fiole jaugée de 100 mL"
+    bonne="2"
+    expl=`$F = \dfrac{V_{\text{fiole}}}{V_{\text{pipette}}} = \dfrac{100}{10} = 10$. Un facteur de dilution est toujours plus grand que 1.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`On mélange 1 volume de sirop et 7 volumes d'eau. Combien de fois le sirop est-il dilué&nbsp;?`
+    a1=`6 fois`
+    a2=`7 fois`
+    a3=`8 fois`
+    img="/dilution/q-sirop.svg" alt="Un verre de sirop et sept verres d'eau"
+    bonne="3"
+    expl=`Le volume final compte aussi le sirop&nbsp;: $1 + 7 = 8$ volumes, donc $F = \dfrac{8}{1} = 8$.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Dans quel récipient faut-il préparer une solution diluée de concentration <b>précise</b>&nbsp;?`
+    a1=`le bécher`
+    a2=`l'erlenmeyer`
+    a3=`l'éprouvette graduée`
+    a4=`la fiole jaugée`
+    img="/dilution/q-verrerie.svg" alt="Un bécher, un erlenmeyer, une éprouvette graduée et une fiole jaugée"
+    bonne="4"
+    expl=`Le trait est sur un col très étroit&nbsp;: se tromper d'un millimètre de hauteur n'ajoute presque rien au volume. Dans un bécher large, le même millimètre compte beaucoup plus.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Quel dessin montre une fiole correctement remplie&nbsp;?`
+    a1=`A`
+    a2=`B`
+    a3=`C`
+    img="/dilution/q-menisque.svg" alt="Trois cols de fiole : en A, le ménisque est sous le trait ; en B, le bas du ménisque touche le trait ; en C, le bas du ménisque est au-dessus du trait"
+    bonne="2"
+    expl=`Le <b>bas</b> du ménisque doit toucher le trait de jauge, avec l'œil à la même hauteur que le trait.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`On a dépassé le trait de jauge. Que faire&nbsp;?`
+    a1=`retirer le surplus avec une pipette`
+    a2=`tout recommencer`
+    a3=`ajouter un peu de solution mère`
+    a4=`attendre que l'eau s'évapore`
+    img="/dilution/q-depasse.svg" alt="Une fiole jaugée dont le niveau dépasse le trait de jauge"
+    bonne="2"
+    expl=`La solution est déjà trop diluée. Retirer du liquide enlève de l'eau <b>et</b> du soluté&nbsp;: la concentration reste trop faible.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`La solution mère a une concentration $C = \pu{0,50 mol*L-1}$. Quelle est celle de la solution fille&nbsp;?`
+    a1=`$\pu{0,10 mol*L-1}$`
+    a2=`$\pu{0,40 mol*L-1}$`
+    a3=`$\pu{2,5 mol*L-1}$`
+    a4=`$\pu{10 mol*L-1}$`
+    img="/dilution/q-fille.svg" alt="On verse 20 mL de solution mère dans une fiole jaugée de 100 mL"
+    bonne="1"
+    expl=`$F = \dfrac{100}{20} = 5$, donc $C_{\text{fille}} = \dfrac{0{,}50}{5} = \pu{0,10 mol*L-1}$. Les valeurs 2,5 et 10 sont impossibles&nbsp;: une dilution ne peut pas augmenter la concentration.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`On veut $\pu{200 mL}$ d'une solution diluée 10 fois. Quelle pipette jaugée choisir&nbsp;?`
+    a1=`$\pu{10 mL}$`
+    a2=`$\pu{20 mL}$`
+    a3=`$\pu{25 mL}$`
+    a4=`$\pu{50 mL}$`
+    img="/dilution/q-choix.svg" alt="Quatre pipettes jaugées de 10, 20, 25 et 50 mL et une fiole jaugée de 200 mL"
+    bonne="2"
+    expl=`$V_{\text{mère}} = \dfrac{V_{\text{fille}}}{F} = \dfrac{200}{10} = \pu{20 mL}$.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Quel volume de solution mère faut-il prélever&nbsp;?`
+    a1=`$\pu{25 mL}$`
+    a2=`$\pu{40 mL}$`
+    a3=`$\pu{50 mL}$`
+    a4=`$\pu{75 mL}$`
+    img="/dilution/q-mere.svg" alt="Solution mère à 2,0 mol/L ; on veut 100 mL de solution fille à 0,50 mol/L"
+    bonne="1"
+    expl=`$F = \dfrac{2{,}0}{0{,}50} = 4{,}0$, donc $V_{\text{mère}} = \dfrac{100}{4{,}0} = \pu{25 mL}$. On complète avec environ $\pu{75 mL}$ d'eau.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`On dilue une solution 10 fois, puis on dilue 5 fois la solution obtenue. Au total, elle est diluée&nbsp;:`
+    a1=`2 fois`
+    a2=`5 fois`
+    a3=`15 fois`
+    a4=`50 fois`
+    img="/dilution/q-suite.svg" alt="Une solution mère, puis une première solution fille diluée 10 fois, puis une deuxième diluée 5 fois"
+    bonne="4"
+    expl=`La concentration est divisée par 10, puis encore par 5&nbsp;: $10 \times 5 = 50$. Les facteurs de dilution se multiplient.` >}}
+
+{{%/section%}}
+
+---
+
+<i data-part="bilan" hidden></i>
 
 <a class="bouton" href="https://coursphychi.github.io/1spe/moles/">Retour au site</a>
