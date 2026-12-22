@@ -38,12 +38,15 @@ html[data-part="vert"]      { --fond: #20562f; --fond2: #2e6f3f; --acc: #aeea8e;
 html[data-part="violet"]    { --fond: #4a2f72; --fond2: #5f418d; --acc: #d3b8ff; }
 html[data-part="bilan"]     { --fond: #2d2a5c; --fond2: #3f3b7a; --acc: #ffd84d; }
 
-/* ------------------------------------------------------------------ fond : un aplat et deux collines découpées */
-html { background: var(--fond); }
+/* ------------------------------------------------------------------ fond : un aplat et deux vagues découpées
+   Chaque vague est un motif périodique répété deux fois (largeur 200 %) : elle glisse d'une période puis recommence, sans raccord visible.
+   Vitesse : --vague (durée d'une période, vague du fond) ; la vague de devant, plus lente, va dans l'autre sens. */
+html { background: var(--fond); --vague: 150s; }
 body, .reveal-viewport { background: transparent !important; }
-body::before, body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; z-index: -2; pointer-events: none; background: var(--fond2); }
-body::before { height: 24vh; opacity: .5; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='none'%3E%3Cpath d='M0 150C220 20 420 30 640 120S1060 230 1280 110 1530 60 1600 90V240H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='none'%3E%3Cpath d='M0 150C220 20 420 30 640 120S1060 230 1280 110 1530 60 1600 90V240H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
-body::after { height: 13vh; opacity: .75; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='none'%3E%3Cpath d='M0 90C200 180 420 210 700 130S1200 0 1600 150V240H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='none'%3E%3Cpath d='M0 90C200 180 420 210 700 130S1200 0 1600 150V240H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; }
+body::before, body::after { content: ""; position: fixed; left: 0; bottom: 0; width: 200%; z-index: -2; pointer-events: none; background: var(--fond2); will-change: transform; animation: vague var(--vague) linear infinite; }
+body::before { height: 24vh; opacity: .5; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='none'%3E%3Cpath d='M0 110C160 20 320 20 480 90S800 230 1040 150 1440 200 1600 110V240H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='none'%3E%3Cpath d='M0 110C160 20 320 20 480 90S800 230 1040 150 1440 200 1600 110V240H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x; }
+body::after { height: 13vh; opacity: .75; animation-duration: calc(var(--vague) * 1.4); animation-direction: reverse; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='none'%3E%3Cpath d='M0 100C180 190 400 200 680 130S1420 10 1600 100V240H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 240' preserveAspectRatio='none'%3E%3Cpath d='M0 100C180 190 400 200 680 130S1420 10 1600 100V240H0Z'/%3E%3C/svg%3E") 0 0 / 50% 100% repeat-x; }
+@keyframes vague { to { transform: translateX(-50%); } }
 
 /* ----------------------------------------------------------------- texte */
 .reveal { font-weight: 600; color: var(--txt); }
@@ -150,7 +153,7 @@ body::after { height: 13vh; opacity: .75; -webkit-mask: url("data:image/svg+xml,
 body.laser-on #son-laser { display: block; }
 body.laser-on, body.laser-on .reveal, body.laser-on .reveal * { cursor: none !important; }
 @media print { #son-dock, #son-pop, #son-laser, body::before, body::after { display: none !important; } }
-@media (prefers-reduced-motion: reduce) { :root { transition: none; } }
+@media (prefers-reduced-motion: reduce) { :root { transition: none; } body::before, body::after { animation: none; } }
 
 /* ------------------------------------------------------------ téléphone : reveal.js interprète tous les glissements */
 html, body { overscroll-behavior: none; }
