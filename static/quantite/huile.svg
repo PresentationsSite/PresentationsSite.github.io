@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 390" width="330" height="390" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+<defs></defs>
+<path d="M95 40V340Q95 352 107 352H213Q225 352 225 340V40" fill="none" stroke="#dff1fa" stroke-width="5"/><path d="M98 210H222V338Q222 349 211 349H109Q98 349 98 338Z" fill="#4fb3f0" fill-opacity=".55"/><path d="M98 100H222V210H98Z" fill="#e6c229" fill-opacity=".85"/><path d="M60 372L95 350H225L260 372Z" fill="#dff1fa" fill-opacity=".5"/><text x="248" y="162" font-size="26" fill="#FFD932" text-anchor="start" font-weight="400" >huile</text><text x="248" y="285" font-size="26" fill="#4fb3f0" text-anchor="start" font-weight="400" >eau</text>
+</svg>
