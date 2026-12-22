@@ -38,7 +38,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <h3>Deux façons de garder un son</h3>
 <div class="encadre or fragment fade-up"><b>Analogique</b> : une grandeur physique varie <b>continûment</b>, à l’image du son.<span class="pt">Toutes les valeurs sont possibles, à tout instant.</span></div>
-<div class="encadre menthe fragment fade-up"><b>Numérique</b> : le son est décrit par une <b>suite de nombres</b>.<span class="pt">Un nombre fini de mesures, écrites avec des 0 et des 1.</span></div>
+<div class="encadre menthe fragment fade-up"><b>Numérique</b> : le son est décrit<br>par une <b>suite de nombres</b>.<span class="pt">Un nombre fini de mesures, écrites avec des 0 et des 1.</span></div>
 <p class="petit fragment fade-up">Presque tous les enregistrements étaient analogiques jusqu’aux années 1980. L’arrivée du CD (1982) fait basculer la musique dans le numérique.</p>
 
 ---
