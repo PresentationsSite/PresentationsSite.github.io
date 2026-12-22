@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 420" width="390" height="420" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+<defs></defs>
+<path d="M136 30V205Q136 222 118 240Q50 290 50 345Q50 400 110 400H210Q270 400 270 345Q270 290 202 240Q184 222 184 205V30" fill="#dff1fa" fill-opacity=".1" stroke="#dff1fa" stroke-width="5" stroke-linejoin="round"/><path d="M88 396Q120 350 160 356Q205 350 232 396Z" fill="#FFD932"/><path d="M128 110H192" stroke="#FF968D" stroke-width="4"/><text x="206" y="117" font-size="22" fill="#FF968D" text-anchor="start" font-weight="400" >trait de jauge</text><text x="160" y="318" font-size="28" fill="#dff1fa" text-anchor="middle" font-weight="400" >1,0 L</text><text x="286" y="380" font-size="22" fill="#FFD932" text-anchor="start" font-weight="400" >0,10 mol</text><text x="286" y="405" font-size="22" fill="#FFD932" text-anchor="start" font-weight="400" >de soluté</text>
+</svg>
