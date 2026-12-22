@@ -354,8 +354,10 @@
   SonW.def('herolewis', {
     build: function (el, I) { var s = I.s; s.cv = canvas(el, 520, 260); s.t0 = null; },
     tick: function (el, I, t) {
-      var s = I.s, ctx = s.cv.ctx; if (s.t0 == null) s.t0 = t; var T = (t - s.t0) / 7, m = PETITES[Math.floor(T) % 4], u = T - Math.floor(T), v = Math.min(lisse(u / .1), lisse((1 - u) / .1)), b = lisse((u - .42) / .14) * (1 - lisse((u - .9) / .08)), cx = 260 - (m.c === 'F' ? 45 : 0), cy = m.H.length === 2 ? 108 : 130, D = 98;
-      ctx.clearRect(0, 0, 520, 260); ctx.globalAlpha = v;
+      var s = I.s, ctx = s.cv.ctx; if (s.t0 == null) s.t0 = t; var T = (t - s.t0) / 7, m = PETITES[Math.floor(T) % 4], u = T - Math.floor(T), v = Math.min(lisse(u / .1), lisse((1 - u) / .1)), b = lisse((u - .42) / .14) * (1 - lisse((u - .9) / .08)), D = 98, K = .88, cx = 0, cy = 0;
+      // la molécule entière (cercles compris) est centrée dans le cadre
+      var bx = [-68, 68], by = [-68, 68]; m.H.forEach(function (a) { var x = D * Math.cos(a * Math.PI / 180), y = D * Math.sin(a * Math.PI / 180); bx = [Math.min(bx[0], x - 42), Math.max(bx[1], x + 42)]; by = [Math.min(by[0], y - 42), Math.max(by[1], y + 42)]; });
+      ctx.clearRect(0, 0, 520, 260); ctx.save(); ctx.translate(260, 130); ctx.scale(K, K); ctx.translate(-(bx[0] + bx[1]) / 2, -(by[0] + by[1]) / 2); ctx.globalAlpha = v;
       function cercle(x, y, r, col) { var g = ctx.createRadialGradient(x, y, r * .1, x, y, r); g.addColorStop(0, 'rgba(255,255,255,.03)'); g.addColorStop(1, col); ctx.globalAlpha = v * .24; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill(); ctx.globalAlpha = v * .5; ctx.strokeStyle = col; ctx.lineWidth = 1.6; ctx.stroke(); ctx.globalAlpha = v; }
       cercle(cx, cy, 68, '#6fb2ff');
       m.H.forEach(function (a) { a *= Math.PI / 180; cercle(cx + D * Math.cos(a), cy + D * Math.sin(a), 42, '#ff9fd2'); });
@@ -365,7 +367,7 @@
       }
       m.H.forEach(function (a, i) { a *= Math.PI / 180; var c = Math.cos(a), k = Math.sin(a); doublet(cx + mix(62, 53, b) * c, cy + mix(62, 53, b) * k, mix(-k, c, b > .02 ? 1 : 0), mix(c, k, b > .02 ? 1 : 0), JAUNE, 19, i); });
       m.n.forEach(function (a, i) { a *= Math.PI / 180; var c = Math.cos(a), k = Math.sin(a), r = mix(66, 32, b); doublet(cx + r * c, cy + r * k, -k, c, BLEU, 13, i + 4); });
-      ctx.globalAlpha = v; texte(ctx, m.c, cx, cy + 2, '#fff', 42, 'center', 800); m.H.forEach(function (a) { a *= Math.PI / 180; texte(ctx, 'H', cx + D * Math.cos(a), cy + D * Math.sin(a) + 1, '#fff', 32, 'center', 700); }); ctx.globalAlpha = 1;
+      ctx.globalAlpha = v; texte(ctx, m.c, cx, cy + 2, '#fff', 42, 'center', 800); m.H.forEach(function (a) { a *= Math.PI / 180; texte(ctx, 'H', cx + D * Math.cos(a), cy + D * Math.sin(a) + 1, '#fff', 32, 'center', 700); }); ctx.globalAlpha = 1; ctx.restore();
     }
   });
 })();
