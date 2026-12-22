@@ -191,6 +191,44 @@ html, body { overscroll-behavior: none; }
 .reveal .sw .w-ann { padding: 9px 20px; border-radius: 999px; background: var(--fond2); color: var(--txt); font-size: .9em; }
 .reveal .w-dit { min-width: 13.5em; text-align: left; }
 
+/* ------------------------------------------------------------ tableau d'avancement (.tav)
+   <table class="tav"> : ligne .eq (équation, avec <i class="op">+</i> ou → en tête de cellule), puis une ligne par état ; .nul : réactif épuisé */
+.reveal table.tav { width: auto; margin: .5em auto; border-collapse: separate; border-spacing: 5px; font-size: .66em; line-height: 1.2; }
+.reveal .tav :is(th, td) { position: relative; padding: .46em .75em; white-space: nowrap; border: 0 !important; border-radius: 12px; text-align: center !important; vertical-align: middle; font-weight: 800; }
+.reveal .tav th { background: color-mix(in srgb, var(--acc) 26%, var(--fond)); color: var(--txt); }
+.reveal .tav td { min-width: 5.4em; box-sizing: border-box; background: var(--txt); color: var(--encre); white-space: nowrap; }
+.reveal .tav .eq th { padding-inline: 1.1em; font-size: 1.06em; }
+.reveal .tav .op { position: absolute; left: -.05em; top: 50%; transform: translate(-50%, -54%); z-index: 1; font-style: normal; font-size: 1.25em; line-height: 1; color: var(--txt); }
+.reveal .tav .nul { background: #ffd84d; }
+.reveal .tav td mjx-container { color: var(--encre); }
+/* grandeurs en italique dans le texte courant (reveal.js redresse les <i>) */
+.reveal i:not([data-part]):not(.op) { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+/* symboles des espèces, dans le texte */
+.reveal .fm { display: inline-block; width: .82em; height: .82em; vertical-align: -.08em; margin: 0 .06em; }
+.reveal .ind { font-size: .62em; vertical-align: -.35em; }
+/* programmes */
+.reveal .slides pre { width: 100%; box-shadow: none; font-size: .56em; line-height: 1.42; margin: .4em auto; border-radius: 22px; overflow: hidden; }
+.reveal .slides pre code { padding: .8em 1.2em; max-height: none; }
+
+.reveal .w-pas > svg, .reveal .w-iode > svg, .reveal .w-outil > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
+.reveal .w-pas .w-bilan { font-size: .74em; min-height: 1.4em; margin: .6em 0 0; }
+.reveal .w-part { animation: w-part .5s ease-in both; }
+.reveal .w-neuf { animation: w-neuf .5s ease-out both; }
+@keyframes w-part { 35% { transform: scale(1.25); } to { transform: scale(0); opacity: 0; } }
+@keyframes w-neuf { from { transform: scale(0); } 70% { transform: scale(1.25); } }
+.reveal .w-iode .w-rang { gap: 18px; }
+.reveal .w-iode .w-rang input[type="range"] { width: 170px; }
+.reveal .w-iode .w-go { min-width: 6.4em; }
+.reveal .w-iode .w-et { min-width: 7em; }
+.reveal .w-iode .w-seg { align-items: center; }
+.reveal .w-iode .w-seg em { margin: 0 8px 0 12px; font-style: normal; font-size: .86em; }
+.reveal .w-outil .tav { margin: 0 auto 6px; font-size: .66em; }
+.reveal .w-outil .tav :is(th, td) { padding: .36em .8em; }
+.reveal .w-outil :is(select, input) { font: inherit; color: var(--encre); background: #fff8e8; border: 0; border-radius: 8px; padding: .05em .2em; text-align: center; }
+.reveal .w-outil td input { width: 4.6em; background: #ffe9a3; }
+.reveal .w-outil input.faux { background: #ffb3a7; }
+@media (prefers-reduced-motion: reduce) { .reveal .w-part, .reveal .w-neuf { animation: none; } }
+
 /* ================================================================ QCM (shortcode qcm-ciel, js/qcm-ciel.js)
    Avec une image (paramètre img), les propositions passent en colonne et l'image se place à droite. */
 .reveal .qc {
