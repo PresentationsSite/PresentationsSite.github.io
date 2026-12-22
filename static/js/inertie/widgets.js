@@ -1093,11 +1093,13 @@ function indice(i) { return String(i).split('').map(function (c) { return String
       if ((cote === 'haut' && ny > 0) || (cote === 'bas' && ny < 0) || (cote === 'droite' && nx < 0) || (cote === 'gauche' && nx > 0)) { nx = -nx; ny = -ny; }
       var ec = moins ? 31 : 24, cx = (x1 + x2) / 2 + nx * ec, cy = (y1 + y2) / 2 + ny * ec;
       ctx.save(); ctx.font = 'italic 600 17px Georgia, serif'; var wn = ctx.measureText(nom).width, wi = ind ? 13 : 0, wm = moins ? 13 : 0, w = wm + wn + wi;
-      ctx.fillStyle = 'rgba(8,12,34,.78)'; rr(ctx, cx - w / 2 - 6, cy - 18, w + 12, 27, 6); ctx.fill(); ctx.restore();
+      ctx.restore(); ctx.save(); ctx.shadowColor = 'rgba(6,8,22,.95)'; ctx.shadowBlur = 6;
       var xn = cx - w / 2 + wm + wn / 2; if (moins) txt(ctx, '\u2212', cx - w / 2 + 5, cy - 1, { size: 17, serif: true, col: col }); nomVec(ctx, nom, xn, cy + 4, col, 17);
       if (ind) { txt(ctx, ind, xn + wn / 2 + 1, cy + 7, { size: 11, serif: true, col: col, align: 'left' }); }
+      ctx.restore();
     }
     function draw(o) {
+      var ET = []; function plusTard(f) { ET.push([f, Array.prototype.slice.call(arguments, 1), o.ctx.globalAlpha]); }   /* étiquettes au premier plan : aucune flèche ne les recouvre, et aucune ne cache une flèche */
       var ctx = o.ctx, W = o.W, H = o.H, L = P(o), M = L[IM], Mp = L[IM + 1], Mpp = L[IM + 2], e = a * a * (3 - 2 * a), SV = mode === 'chute' ? 1.35 : 1.75;
       var v1 = [(Mp[0] - M[0]) * SV, (Mp[1] - M[1]) * SV], v2 = [(Mpp[0] - Mp[0]) * SV, (Mpp[1] - Mp[1]) * SV];
       ctx.clearRect(0, 0, W, H); quadrille(ctx, W, H, 24);
@@ -1105,18 +1107,19 @@ function indice(i) { return String(i).split('').map(function (c) { return String
       else { ctx.save(); ctx.strokeStyle = TRAJ; ctx.globalAlpha = 0.5; ctx.setLineDash([4, 5]); ctx.beginPath(); for (var q = 0; q <= 80; q++) { var qi = q / 20; ctx.lineTo(W * 0.12 + W * 0.16 * qi, H * 0.88 - H * 0.36 * qi + H * 0.085 * qi * qi); } ctx.stroke(); ctx.restore(); }
       L.forEach(function (p, i) { croix(ctx, p[0], p[1], i === IM || i === IM + 1 ? '#fff' : '#ff7d7d', 5); });
       txt(ctx, 'M', M[0] - 12, M[1] + 16, { size: 17, serif: true, col: NAVY }); txt(ctx, 'M\u2032', Mp[0] - 17, Mp[1] + 20, { size: 17, serif: true, col: NAVY });
-      if (k >= 1) { var g1 = k === 1 ? e : 1; ctx.save(); ctx.globalAlpha = k >= 4 ? .5 : 1; vec(ctx, M[0], M[1], M[0] + v1[0] * g1, M[1] + v1[1] * g1, ORANGE, 2.8, 12); if (g1 > 0.95) { etiq(ctx, 'v', 'M', M[0], M[1], M[0] + v1[0] * (k >= 2 ? .5 : 1), M[1] + v1[1] * (k >= 2 ? .5 : 1), ORANGE_T, 'haut'); } ctx.restore(); }
-      if (k >= 2) { var g2 = k === 2 ? e : 1; vec(ctx, Mp[0], Mp[1], Mp[0] + v2[0] * g2, Mp[1] + v2[1] * g2, ORANGE, 2.8, 12); if (g2 > 0.95) { etiq(ctx, 'v', 'M\u2032', Mp[0] + v2[0] * .4, Mp[1] + v2[1] * .4, Mp[0] + v2[0], Mp[1] + v2[1], ORANGE_T, 'haut'); } }
+      if (k >= 1) { var g1 = k === 1 ? e : 1; ctx.save(); ctx.globalAlpha = k >= 4 ? .5 : 1; vec(ctx, M[0], M[1], M[0] + v1[0] * g1, M[1] + v1[1] * g1, ORANGE, 2.8, 12); if (g1 > 0.95) { plusTard(etiq, ctx, 'v', 'M', M[0], M[1], M[0] + v1[0] * .5, M[1] + v1[1] * .5, ORANGE_T, 'haut'); } ctx.restore(); }
+      if (k >= 2) { var g2 = k === 2 ? e : 1; vec(ctx, Mp[0], Mp[1], Mp[0] + v2[0] * g2, Mp[1] + v2[1] * g2, ORANGE, 2.8, 12); if (g2 > 0.95) { plusTard(etiq, ctx, 'v', 'M\u2032', Mp[0] + v2[0] * .4, Mp[1] + v2[1] * .4, Mp[0] + v2[0], Mp[1] + v2[1], ORANGE_T, 'haut'); } }
       /* soustraire v_M, c'est ajouter son opposé : on le retourne, puis on le place au bout de v_M' */
       var fin = [Mp[0] + v2[0] - v1[0], Mp[1] + v2[1] - v1[1]];
-      if (k >= 6) { var g6 = k === 6 ? e : 1, fx = mode === 'chute' ? 0 : (W / 2 - Mp[0]) * .8, fy = mode === 'chute' ? 126 : (CY * H - Mp[1]) * .8; vec(ctx, Mp[0], Mp[1], Mp[0] + fx * g6, Mp[1] + fy * g6, FORCE, 7, 19); if (g6 > .95) nomVec(ctx, mode === 'chute' ? 'P' : 'F', Mp[0] + fx + (mode === 'chute' ? 20 : 24), Mp[1] + fy - (mode === 'chute' ? 6 : 8), FORCE_T, 19); }
+      if (k >= 6) { var g6 = k === 6 ? e : 1, fx = mode === 'chute' ? 0 : (W / 2 - Mp[0]) * .8, fy = mode === 'chute' ? 126 : (CY * H - Mp[1]) * .8; vec(ctx, Mp[0], Mp[1], Mp[0] + fx * g6, Mp[1] + fy * g6, FORCE, 7, 19); if (g6 > .95) plusTard(nomVec, ctx, mode === 'chute' ? 'P' : 'F', Mp[0] + fx + (mode === 'chute' ? 20 : -25), Mp[1] + fy - (mode === 'chute' ? 6 : 1), FORCE_T, 19);   /* côté Lune : à gauche, loin de l'étiquette de −v_M */ }
       if (k >= 3) {
         var lon = Math.hypot(v1[0], v1[1]), an = Math.atan2(v1[1], v1[0]), nx = v1[1] / lon, ny = -v1[0] / lon, c0 = [M[0] + v1[0] / 2, M[1] + v1[1] / 2], c1 = [c0[0] + nx * 58, c0[1] + ny * 58], c2 = [Mp[0] + v2[0] - v1[0] / 2, Mp[1] + v2[1] - v1[1] / 2];
         var ec = k === 3 ? lisse(a / .4) : 1, tour = k === 3 ? lisse((a - .4) / .6) : 1, va = k === 3 ? 0 : k === 4 ? e : 1, cc = [c0[0] + (c1[0] - c0[0]) * ec, c0[1] + (c1[1] - c0[1]) * ec]; cc = [cc[0] + (c2[0] - cc[0]) * va, cc[1] + (c2[1] - cc[1]) * va];
         var ar = an - Math.PI * tour, ux = Math.cos(ar) * lon / 2, uy = Math.sin(ar) * lon / 2; vec(ctx, cc[0] - ux, cc[1] - uy, cc[0] + ux, cc[1] + uy, OPP, 2.8, 12);
-        if (tour > .97) etiq(ctx, 'v', 'M', cc[0] - ux, cc[1] - uy, cc[0] + ux, cc[1] + uy, OPP, va > .5 ? 'bas' : 'haut', true);
+        if (tour > .97) plusTard(etiq, ctx, 'v', 'M', cc[0] - ux, cc[1] - uy, cc[0] + ux, cc[1] + uy, OPP, va > .5 ? 'bas' : 'haut', true);
       }
-      if (k >= 5) { var g5 = k === 5 ? e : 1; vec(ctx, Mp[0], Mp[1], Mp[0] + (fin[0] - Mp[0]) * g5, Mp[1] + (fin[1] - Mp[1]) * g5, DV, 3.4, 13); if (g5 > 0.95) { etiq(ctx, '\u0394v', '', Mp[0] + (fin[0] - Mp[0]) * .5, Mp[1] + (fin[1] - Mp[1]) * .5, Mp[0] + (fin[0] - Mp[0]) * 1.3, Mp[1] + (fin[1] - Mp[1]) * 1.3, DV_T, 'gauche');   /* sous le nom M' */ } }
+      if (k >= 5) { var g5 = k === 5 ? e : 1; vec(ctx, Mp[0], Mp[1], Mp[0] + (fin[0] - Mp[0]) * g5, Mp[1] + (fin[1] - Mp[1]) * g5, DV, 3.4, 13); if (g5 > 0.95) { plusTard(etiq, ctx, '\u0394v', '', Mp[0] + (fin[0] - Mp[0]) * .5, Mp[1] + (fin[1] - Mp[1]) * .5, Mp[0] + (fin[0] - Mp[0]) * 1.3, Mp[1] + (fin[1] - Mp[1]) * 1.3, DV_T, 'gauche');   /* sous le nom M' */ } }
+      ET.forEach(function (q) { ctx.save(); ctx.globalAlpha = q[2]; q[0].apply(null, q[1]); ctx.restore(); });
       /* la soustraction, écrite dans un coin */
       function ligne(x, y, T) { T.forEach(function (q) { if (q[0] === 'v' || q[0] === '\u0394v') { ctx.save(); ctx.font = 'italic 600 17px Georgia, serif'; var w = ctx.measureText(q[0]).width; ctx.restore(); nomVec(ctx, q[0], x + w / 2, y, q[2], 17); x += w + 1; if (q[1]) { txt(ctx, q[1], x, y + 3, { size: 11, serif: true, col: q[2], align: 'left' }); x += q[1].length > 1 ? 15 : 11; } } else { txt(ctx, q[0], x, y - 5, { size: 17, serif: true, col: q[2] || '#fff', align: 'left' }); x += q[1] || 18; } }); }
       ctx.fillStyle = 'rgba(8,12,34,.62)'; rr(ctx, W - 186, 14, 172, 76, 10); ctx.fill(); ligne(W - 172, 41, [['\u0394v', '', DV_T], [' =', 21], ['v', 'M\u2032', ORANGE_T], ['\u2212', 15], ['v', 'M', ORANGE_T]]);
