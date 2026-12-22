@@ -816,7 +816,6 @@ $$
 <span class="rb">La <span class="act">somme des forces</span> a même <span class="imp">direction</span><br>et même <span class="imp">sens</span> que <span class="dv">$\overrightarrow{\smash{\Delta v}\vphantom{v}}$</span>.</span>
 </div>
 
-<p class="fragment fade-up mut">C'est ce qu'on a vu dans le cas d'une chute libre (activité Python).</p>
 
 ---
 
