@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 470" width="270" height="470" font-family="Lato, 'Helvetica Neue', Arial, sans-serif">
+<defs></defs>
+<g transform="rotate(14 130 230)"><rect x="96" y="14" width="68" height="46" rx="10" fill="#dff1fa" fill-opacity=".35" stroke="#dff1fa" stroke-width="4"/>
+<path d="M118 60V92Q70 116 70 160V400Q70 424 94 424H166Q190 424 190 400V160Q190 116 142 92V60Z" fill="#dff1fa" fill-opacity=".16" stroke="#dff1fa" stroke-width="4"/>
+<path d="M76 172Q130 160 184 172V398Q184 418 164 418H96Q76 418 76 398Z" fill="#8fd3f5" fill-opacity=".5"/>
+<rect x="76" y="226" width="108" height="116" fill="#f7fbfd"/><rect x="76" y="226" width="108" height="26" fill="#268bd2"/><text x="130" y="283" font-size="22" fill="#12384a" text-anchor="middle" font-weight="700" >Sérum</text><text x="130" y="309" font-size="22" fill="#12384a" text-anchor="middle" font-weight="400" >physio-</text><text x="130" y="331" font-size="22" fill="#12384a" text-anchor="middle" font-weight="400" >logique</text></g>
+</svg>

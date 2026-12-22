@@ -5,6 +5,8 @@
   s'ajoute au décompte : une barre de progression proportionnelle et un compteur s'affichent sur la proposition.
   Maj ou Alt + clic (ou Maj + touche) retire un vote ; le bouton « ↺ votes » remet le décompte à zéro.
   Une pression sur → (ou le bouton « Voir la réponse ») révèle la bonne réponse et l'explication.
+  Image facultative : img="/dossier/image.svg" (et alt="description") ; img_clair="true" la pose sur un fond clair.
+  Sa place est réglée par la feuille de style (dans css/qcm-lune.css : à droite, propositions en colonne).
   Sans paramètre « bonne », c'est un simple vote : on compte, rien n'est révélé.
   Le comportement est dans static/js/qcm-ciel.js (à charger une fois dans la présentation).
 
@@ -15,7 +17,10 @@
         expl=`Explication affichée avec la réponse` >}}
 */ -}}
 {{- $b := int (.Get "bonne") -}}
-<div class="qc" data-bonne="{{ $b }}">
+<div class="qc{{ with .Get "img" }} avec-img{{ end }}" data-bonne="{{ $b }}">
+{{- with .Get "img" }}
+<img class="qc-img{{ if $.Get "img_clair" }} clair{{ end }}" src="{{ . }}" alt="{{ $.Get "alt" }}">
+{{- end }}
 <div class="qc-tag"><span class="qc-hand">☝</span> {{ if gt $b 0 }}QCM{{ else }}Vote{{ end }}</div>
 <div class="qc-q">{{ .Get "q" | safeHTML }}</div>
 <div class="qc-grid">
