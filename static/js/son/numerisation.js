@@ -111,7 +111,6 @@
     ['cd', 'CD', 1982, 'n', 'Une piste de <b>creux et de plats</b> lue par un laser. Elle code des <b>0 et des 1</b> : 44 100 nombres par seconde et par voie.'],
     ['cassette', 'Cassette audio', 1963, 'a', 'L’<b>aimantation</b> de la bande varie <b>continûment</b>, comme la tension électrique délivrée par le micro.'],
     ['disquette', 'Disquette', 1971, 'n', 'Le même principe magnétique que la cassette ! Mais l’aimantation n’y code que <b>deux états, 0 ou 1</b>. Le matériau ne dit donc rien : c’est le <b>codage</b> qui compte.'],
-    ['cinema', 'Pellicule de cinéma', 1895, 'a', 'Les <b>teintes varient continûment</b> sur le film. Le son aussi y est analogique : à gauche des images, la <b>largeur de la piste claire</b> suit la vibration (fin des années 1920).'],
     ['disquedur', 'Disque dur', 1956, 'n', 'Des milliards de <b>petites zones aimantées</b> dans un sens ou dans l’autre : 0 ou 1.'],
     ['microfilm', 'Microfilm', 1859, 'a', 'Une <b>photographie très réduite</b> du document, que l’on lit avec une simple loupe : aucun code à déchiffrer. En 1870, des pigeons en transportaient vers Paris assiégé.'],
     ['microsd', 'Carte microSD', 2005, 'n', '<b>Mémoire flash</b> : les bits sont des charges électriques piégées dans des cellules microscopiques. (Ici, la carte se glisse dans son adaptateur.)'],
