@@ -247,12 +247,8 @@ function indice(i) { return String(i).split('').map(function (c) { return String
     tr('#1E293B', function () { ctx.rect(-6.3, 0.4, 13.7, 2.6); }); tr('#E2B34A', function () { ctx.rect(4.4, 0.7, 2.2, 2); });   /* ceinture */
     tr('rgba(255,255,255,0.92)', function () { ctx.moveTo(-3.2, -33.4); ctx.lineTo(4.8, -33.2); ctx.lineTo(7.2, -29); ctx.lineTo(3.6, -30.4); ctx.lineTo(-2.6, -31); ctx.closePath(); });   /* col */
     tr('#F8FAFC', function () { ctx.arc(6.3, -23.6, 1.7, 0, 2 * Math.PI); }); tr('#2563EB', function () { ctx.arc(6.3, -23.6, 1.1, 0, 2 * Math.PI); });   /* écusson de mission */
-    /* tête, de trois quarts */
+    /* tête : une simple silhouette, sans traits */
     tr(PEAU, function () { ctx.moveTo(-6, -47); ctx.bezierCurveTo(-6.4, -57.5, 10.4, -57.5, 10.2, -47.5); ctx.bezierCurveTo(10.5, -46, 11.6, -44.8, 11.3, -44); ctx.bezierCurveTo(11, -43.4, 10.1, -43.5, 9.9, -43); ctx.bezierCurveTo(9.6, -39.6, 7.6, -36.6, 4.8, -36.5); ctx.bezierCurveTo(0, -36.5, -5.4, -40, -6, -47); });
-    tr('rgba(240,120,110,0.28)', function () { ctx.ellipse(3.2, -41.8, 1.9, 1.2, 0, 0, 2 * Math.PI); });
-    [[4, 1.05], [8.1, 0.9]].forEach(function (q) { tr('#FFFFFF', function () { ctx.ellipse(q[0], -46, q[1] + 0.35, 1.75, 0, 0, 2 * Math.PI); }); tr('#1E293B', function () { ctx.ellipse(q[0] + 0.3, -45.9, q[1] * 0.85, 1.35, 0, 0, 2 * Math.PI); }); tr('#FFFFFF', function () { ctx.arc(q[0] + 0.6, -46.5, 0.4, 0, 2 * Math.PI); }); });
-    trait(CH, 0.8, function () { ctx.moveTo(2.4, -49); ctx.quadraticCurveTo(4, -50, 5.4, -49.2); ctx.moveTo(7.3, -49.3); ctx.quadraticCurveTo(8.4, -49.9, 9.3, -49.2); }); if (o.femme) { trait('#1E293B', 0.55, function () { ctx.moveTo(2.8, -47.1); ctx.quadraticCurveTo(4, -48.4, 5.4, -47.3); ctx.moveTo(7.2, -47.3); ctx.quadraticCurveTo(8.2, -48.2, 9.2, -47.1); }); }
-    trait(o.femme ? '#C2414F' : '#A8553A', 0.85, function () { ctx.moveTo(4.4, -40.7); ctx.quadraticCurveTo(6.6, -38.7, 8.6, -41); });
     /* cheveux de devant, oreille */
     if (o.femme) {
       tr(CH, function () { ctx.moveTo(10.3, -48.4); ctx.bezierCurveTo(9.6, -52, 6.6, -53, 4.4, -52.8); ctx.bezierCurveTo(1.4, -52.4, -1, -49.6, -1.7, -45.2); ctx.lineTo(-3, -41.4); ctx.bezierCurveTo(-8, -44, -9, -53, -4.4, -56.6); ctx.bezierCurveTo(0.6, -60.4, 8.6, -59.4, 10.8, -54.4); ctx.bezierCurveTo(11.6, -52.4, 11.4, -50, 10.3, -48.4); });
@@ -1095,7 +1091,7 @@ function indice(i) { return String(i).split('').map(function (c) { return String
     function etiq(ctx, nom, ind, x1, y1, x2, y2, col, cote, moins) {   /* étiquette de vecteur placée à côté de la flèche, jamais dessus */
       var dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy) || 1, nx = -dy / d, ny = dx / d;
       if ((cote === 'haut' && ny > 0) || (cote === 'bas' && ny < 0) || (cote === 'droite' && nx < 0) || (cote === 'gauche' && nx > 0)) { nx = -nx; ny = -ny; }
-      var cx = (x1 + x2) / 2 + nx * 24, cy = (y1 + y2) / 2 + ny * 24;
+      var ec = moins ? 31 : 24, cx = (x1 + x2) / 2 + nx * ec, cy = (y1 + y2) / 2 + ny * ec;
       ctx.save(); ctx.font = 'italic 600 17px Georgia, serif'; var wn = ctx.measureText(nom).width, wi = ind ? 13 : 0, wm = moins ? 13 : 0, w = wm + wn + wi;
       ctx.fillStyle = 'rgba(8,12,34,.78)'; rr(ctx, cx - w / 2 - 6, cy - 18, w + 12, 27, 6); ctx.fill(); ctx.restore();
       var xn = cx - w / 2 + wm + wn / 2; if (moins) txt(ctx, '\u2212', cx - w / 2 + 5, cy - 1, { size: 17, serif: true, col: col }); nomVec(ctx, nom, xn, cy + 4, col, 17);
