@@ -732,7 +732,7 @@ Avec un masque de plongée, on aurait le même effet, pour la même raison.
 ---
 
 <div class="correction calcs">
-<p class="fragment">$n_1 \times \sin(i_1) = n_2 \times \sin(i_2)$</p>
+<p>$n_1 \times \sin(i_1) = n_2 \times \sin(i_2)$</p>
 <p class="fragment">$\sin(i_1) = \dfrac{n_2}{n_1} \times \sin(i_2)$</p>
 <p class="fragment">$i_1 = \sin^{-1}\left(\dfrac{n_2}{n_1} \times \sin(i_2)\right)$</p>
 <p class="fragment">$i_c = \sin^{-1}\left(\dfrac{n_2}{n_1} \times \sin(90°)\right)$ &nbsp;avec $\sin(90°) = 1$</p>
