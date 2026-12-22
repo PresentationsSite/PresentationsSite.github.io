@@ -531,3 +531,6 @@ body::after {
 .reveal .danger { display: block; font-size: 2.4em; line-height: 1; color: #ff7d6e; text-shadow: 0 0 30px rgba(255, 110, 90, .6); }
 .reveal .cote video.film { max-height: 600px; }
 .reveal .qcm .eq-s { font-size: .8em; }
+
+/* lecteur vidéo de Wikimedia Commons */
+.reveal iframe.commons { display: block; width: 960px; height: 540px; max-width: 100%; margin: 0 auto; border: 0; border-radius: 18px; background: #000; box-shadow: 0 16px 44px rgba(0, 0, 0, .55); }
