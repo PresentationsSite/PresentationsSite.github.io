@@ -87,14 +87,15 @@ body::before {
 .reveal sub, .reveal sup { font-size: .6em; }
 .reveal p { margin: .55em 0; }
 
-/* Moment de participation : cadre arrondi souligné (comme avant, mais explicite). */
-.reveal .ask {
-  display: inline; padding: .05em .4em; border-radius: .34em;
-  background: rgba(123, 97, 255, .3);
-  box-shadow: inset 0 -3px 0 rgba(165, 148, 255, .95);
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  line-height: 1.45;
+/* Question posée à la classe : pastille « ? » et texte teinté à la couleur de la partie */
+.reveal .ask { font-weight: 600; color: color-mix(in srgb, var(--acc) 38%, #fff); }
+/* pastille « ? » aux couleurs de la partie ; \2060 la garde collée au premier mot */
+.reveal .ask::before {
+  content: "?\2060"; position: relative; top: -.1em; margin-right: .5em; padding: 0 .4em; border-radius: 999px;
+  font-size: .74em; font-weight: 800; color: #0b0d22; background: linear-gradient(135deg, var(--acc2), var(--acc)); box-shadow: 0 0 14px -2px var(--acc);
 }
+/* dans un QCM, déjà signalé par la main : pas de pastille */
+.reveal .qcm .ask::before { content: none; }
 
 /* Cartes de verre pour les idées à retenir */
 .reveal .glass {

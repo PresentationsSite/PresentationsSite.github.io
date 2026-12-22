@@ -156,7 +156,7 @@ Il faut donc <span class="imp">diviser par 3,6</span><br>pour passer <span class
 <tr class="kmh"><th>vitesse du son (km/h)</th><td class="rv" data-v="1&#8239;224">?</td><td class="rv" data-v="5&#8239;400">?</td><td class="rv" data-v="20&#8239;880">?</td></tr>
 </table>
 
-<p class="mut"><span class="ask">À vous&nbsp;!</span> Convertissez, puis cliquez sur chaque «&nbsp;?&nbsp;» pour vérifier.</p>
+<p class="mut"><span class="imp">À vous&nbsp;!</span> Convertissez, puis cliquez sur chaque «&nbsp;?&nbsp;» pour vérifier.</p>
 
 ---
 
@@ -214,7 +214,7 @@ Réglage dans la balise ci-dessus : data-delay (secondes entre la fin de la vid�
 
 ---
 
-<p><span class="ask">Pourquoi doit-on compter approximativement 3 s<br>par km entre l'éclair et le tonnerre&nbsp;?</span></p>
+<p><span class="ask">Pourquoi doit-on compter approximativement<br>3 s par km entre l'éclair et le tonnerre&nbsp;?</span></p>
 
 <div class="sw" data-w="eclair"></div>
 
