@@ -327,9 +327,15 @@ V_m = \frac{M}{\rho}
 $$
 </p>
 
+---
+
+Pourquoi le résultat ne dépend-il pas du gaz ?
+
 <p class="fragment fade-up">À température et pression données, un gaz de masse molaire deux fois plus grande a une masse volumique deux fois plus grande : le rapport est le même pour tous les gaz.</p>
 
-<p class="fragment fade-up" style="font-size:0.85em">À 20 °C, pour l'hélium : $\displaystyle \frac{4{,}0}{0{,}166} \approx \pu{24 L*mol-1}$<br>
+<br>
+
+<p class="fragment fade-up">À 20 °C, pour l'hélium : $\displaystyle \frac{4{,}0}{0{,}166} \approx \pu{24 L*mol-1}$<br>
 et pour le dioxyde de carbone : $\displaystyle \frac{44{,}0}{1{,}83} \approx \pu{24 L*mol-1}$</p>
 
 {{%/section%}}

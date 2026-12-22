@@ -139,7 +139,7 @@ Exemple : une clé en laiton de $\pu{10,0 g}$ contient,<br>en masse, 62 % de cui
 
 ---
 
-Exemple : $\pu{100 mL}$ d'alcool à 70° contiennent $\pu{70 mL}$ d'éthanol pur ($\rho=\pu{0,79 g*mL-1}$ et $M=\pu{46,0 g*mol-1}$).
+Exemple : $\pu{100 mL}$ d'alcool à 70° contiennent $\pu{70 mL}$ d'éthanol pur ($\rho=\pu{0,79 g\*mL-1}$ et $M=\pu{46,0 g\*mol-1}$).
 
 <ul>
 <li class="fragment fade-up">$m=\rho\times V=0{,}79\times 70\approx\pu{55 g}$</li>
@@ -173,7 +173,6 @@ Et si on connait plutôt la concentration en masse $C_m$ ?
 
 <ul>
 <li>On détermine la masse $m$ de soluté :<span class="fragment imp" style="font-size:1.2em;">$$m=C_m \times V$$</span></li>
-<br>
 <li class="fragment fade-up">On détermine la quantité de matière $n$ comme précédemment :<span class="fragment imp" style="font-size:1.2em;">$$n=\frac{m}{M}=\frac{C_m \times V}{M}$$</span></li>
 </ul>
 
