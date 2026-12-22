@@ -126,14 +126,19 @@
     function huitre(ctx, i, x, y, l, a) { VAR = VAR || [11, 23, 37, 58].map(coquille); ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.drawImage(VAR[i % 4], -l / 2, -l * .375, l, l * .75); ctx.restore(); }
     (function () { var h = hasard(19); for (var i = 0; i < N; i++) { var c = i % 12, l = Math.floor(i / 12); PL.push({ tas: [421 + (i % 8) * 59 + (h() - .5) * 34, 44 + Math.floor(i / 8) * 54 + (h() - .5) * 26, h() * 6], rang: [421 + c * 38.5, 62 + l * 84, (h() - .5) * .5] }); } PL.sort(function (a, b) { return a.tas[1] - b.tas[1]; }); PL.forEach(function (p, i) { p.rang = [421 + (i % 12) * 38.5, 62 + Math.floor(i / 12) * 84, (h() - .5) * .5]; }); })();
     var TAS = (function () { var h = hasard(29), L = [], i; [[7, 4], [6, -9], [5, -21], [3, -32]].forEach(function (c, l) { for (i = 0; i < c[0]; i++) L.push([(i - (c[0] - 1) / 2) * 15.5 + (h() - .5) * 5, c[1] + (h() - .5) * 5, (h() - .5) * 1.5, Math.floor(h() * 4)]); }); return L; })();
-    function sac(ctx, x, y, f) {                                                      // sac de jute ; f : part des huîtres encore dedans
-      var h = 74 + 62 * f, l = 72 + 12 * f, a = l * .66, b = 12, yo = y - h, i;
+    function hautSac(f) { return 44 + 92 * f; }
+    function sac(ctx, x, y, f) {                                                      // sac de jute ; f : part des huîtres encore dedans ; vide, il s'affaisse
+      var m = 1 - f, h = hautSac(f), l = 72 + 12 * f, a = l * (.66 + .1 * m), yo = y - h, i, mou = m * m;
+      function bord(d, g, n) { for (var k = 0; k <= 30; k++) { var q = d + (g - d) * k / 30, px = x + a * Math.cos(q), py = yo + 12 * Math.sin(q) + mou * (4.5 * Math.sin(2 * q + .6) + 2.6 * Math.sin(5 * q)); if (k || n) ctx.lineTo(px, py); else ctx.moveTo(px, py); } }   /* bord de l'ouverture, ondulé quand la toile n'est plus tendue */
       ctx.fillStyle = grad(ctx, x - l, 0, x + l, 0, ['#7a5426', '#c0914f', '#a87a3c', '#6c4a20']);
-      ctx.beginPath(); ctx.moveTo(x - l * .74, y); ctx.quadraticCurveTo(x - l * 1.22, y - h * .5, x - a, yo); ctx.lineTo(x + a, yo); ctx.quadraticCurveTo(x + l * 1.22, y - h * .5, x + l * .74, y); ctx.quadraticCurveTo(x, y + 9, x - l * .74, y); ctx.closePath(); ctx.save(); ctx.fill(); ctx.clip();
-      ctx.strokeStyle = 'rgba(60,36,10,.28)'; ctx.lineWidth = 1; for (i = -14; i < 30; i++) { ctx.beginPath(); ctx.moveTo(x - 130 + i * 9, y - 170); ctx.lineTo(x - 90 + i * 9, y + 8); ctx.moveTo(x + 130 - i * 9, y - 170); ctx.lineTo(x + 90 - i * 9, y + 8); ctx.stroke(); } ctx.restore();
-      ctx.fillStyle = '#3b2712'; ell(ctx, x, yo, a, b); ctx.fill(); ctx.strokeStyle = '#b98b4c'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, yo, a, b, 0, Math.PI, PI2); ctx.stroke();   /* intérieur et bord arrière */
-      if (f > 0) { ctx.save(); ctx.beginPath(); ctx.rect(x - 130, yo - 120, 260, 120); ctx.ellipse(x, yo, a, b, 0, 0, Math.PI); ctx.clip(); TAS.slice().reverse().forEach(function (q) { huitre(ctx, q[3], x + q[0] * a / 56, yo + q[1] - 2 + 52 * (1 - f), 46, q[2]); }); ctx.restore(); }   /* le tas dépasse de l'ouverture, puis s'y enfonce */
-      ctx.strokeStyle = '#d9b071'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(x, yo, a, b, 0, 0, Math.PI); ctx.stroke(); ctx.lineCap = 'butt';
+      ctx.beginPath(); ctx.moveTo(x - l * .74, y); ctx.quadraticCurveTo(x - l * (1.22 - .12 * m), y - h * (.5 - .2 * m), x - a, yo + mou * 2.5); bord(Math.PI, 0, 1); ctx.quadraticCurveTo(x + l * (1.22 - .08 * m), y - h * (.5 - .25 * m), x + l * .74, y); ctx.quadraticCurveTo(x, y + 9, x - l * .74, y); ctx.closePath(); ctx.save(); ctx.fill(); ctx.clip();
+      ctx.strokeStyle = 'rgba(60,36,10,.28)'; ctx.lineWidth = 1; for (i = -14; i < 30; i++) { ctx.beginPath(); ctx.moveTo(x - 130 + i * 9, y - 170); ctx.lineTo(x - 90 + i * 9, y + 8); ctx.moveTo(x + 130 - i * 9, y - 170); ctx.lineTo(x + 90 - i * 9, y + 8); ctx.stroke(); }
+      if (mou > .02) [[-46, .9, -14], [-20, .7, 10], [8, .95, -12], [30, .75, 14], [52, .85, -8]].forEach(function (p) { [['rgba(50,28,8,' + .5 * mou + ')', 0], ['rgba(255,222,165,' + .35 * mou + ')', 3]].forEach(function (c) { ctx.strokeStyle = c[0]; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x + p[0] + c[1], yo + 10); ctx.quadraticCurveTo(x + p[0] + p[2] + c[1], yo + 10 + h * .35, x + p[0] + p[2] * .3 + c[1], yo + 8 + h * p[1] * .8); ctx.stroke(); }); });   /* plis de la toile */
+      ctx.restore();
+      ctx.beginPath(); bord(0, PI2); ctx.closePath(); ctx.fillStyle = grad(ctx, 0, yo - 13, 0, yo + 12, ['#6b4a22', '#2e1c0b', '#160c04']); ctx.fill();   /* intérieur */
+      ctx.strokeStyle = '#b98b4c'; ctx.lineWidth = 5; ctx.beginPath(); bord(Math.PI, PI2); ctx.stroke();
+      if (f > .02) { ctx.save(); ctx.beginPath(); ctx.moveTo(x - a, yo - 120); ctx.lineTo(x - 130, yo - 120); ctx.lineTo(x - 130, yo); bord(Math.PI, 0, 1); ctx.lineTo(x + 130, yo); ctx.lineTo(x + 130, yo - 120); ctx.closePath(); ctx.clip(); TAS.slice().reverse().forEach(function (q) { huitre(ctx, q[3], x + q[0] * a / 56, yo + q[1] - 2 + 64 * mou, 46, q[2]); }); ctx.restore(); }   /* le tas dépasse de l'ouverture, puis s'y enfonce jusqu'à disparaître */
+      ctx.strokeStyle = '#d9b071'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); bord(Math.PI, 0); ctx.stroke(); ctx.lineCap = 'butt';
     }
     SonW.def('huitres', {
       build: function (el, I) { var s = I.s; el.innerHTML = corps([], { titre: 1, sansMsg: 1 }); s.o = toile($('.mw-cv', el), 880, 400, 880); s.k = 0; s.u = 9; },
@@ -143,14 +148,14 @@
         titre(el, s, ['<span class="n">1</span>Peser le <span class="mas">sac</span>, puis <span class="mas">une huître</span>', '<span class="n">2</span>Nombre d’huîtres : <span class="mas">3 600 g</span> ÷ <span class="mas">75 g</span> = <span class="corr">48</span>', '<span class="n">3</span>Nombre de douzaines : <span class="nbr">48</span> ÷ 12 = <span class="corr">4</span>'][k]);
         ctx.clearRect(0, 0, 880, 400);
         /* à gauche : le sac et une huître, chacun sur sa balance */
-        var parties = k === 0 ? 0 : k === 1 ? clamp(Math.ceil(u / PAS), 0, N) : N, reste = k === 1 ? clamp(1 - u / (N * PAS), 0, 1) : 1 - parties / N; s.f = Math.abs(reste - (s.f == null ? reste : s.f)) > .3 ? reste : (s.f == null ? reste : s.f) + (reste - (s.f == null ? reste : s.f)) * Math.min(1, dt * 9);
+        var parties = k === 0 ? 0 : k === 1 ? clamp(Math.ceil(u / PAS), 0, N) : N, reste = k === 1 ? clamp(1 - u / (N * PAS), 0, 1) : 1 - parties / N; s.f = reste;
         balance(ctx, 112, 280, 176, fmt(75 * (N - parties)) + ' g', MASSE); ombre(ctx, 112, 283, 66, 7); sac(ctx, 112, 282, s.f); txt(ctx, parties === 0 ? 'le sac plein' : parties === N ? 'le sac vide' : 'le sac se vide…', 112, 374, { size: 19, col: SLATE });
         balance(ctx, 288, 296, 126, '75 g', MASSE); ombre(ctx, 288, 299, 28, 4.5); ctx.save(); ctx.translate(288, 299); ctx.scale(1, .72); huitre(ctx, 1, 0, -14, 62, 0); ctx.restore(); txt(ctx, 'une huître', 288, 374, { size: 19, col: SLATE });
         ctx.strokeStyle = 'rgba(160,190,255,.2)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(376, 24); ctx.lineTo(376, 376); ctx.stroke();
         if (!k) { txt(ctx, 'Combien de douzaines ?', 628, 190, { size: 30, col: 'rgba(255,255,255,.75)' }); return; }
         if (k === 2) { var q = lisse((u - .2) / .6); ctx.globalAlpha = q; for (i = 0; i < 4; i++) { ctx.fillStyle = 'rgba(255,180,94,.10)'; ctx.strokeStyle = 'rgba(255,180,94,.55)'; ctx.lineWidth = 1.8; rr(ctx, 396, 28 + i * 84, 470, 68, 14); ctx.fill(); ctx.stroke(); } ctx.globalAlpha = 1; }
         PL.forEach(function (p, j) {
-          if (k === 1) { var a = lisse((u - j * PAS) / .7); if (u - j * PAS <= 0) return; huitre(ctx, j, 112 + (p.tas[0] - 112) * a, 148 + (p.tas[1] - 148) * a - 90 * Math.sin(Math.PI * a), 62 - 4 * a, p.tas[2] * a); }
+          if (k === 1) { var a = lisse((u - j * PAS) / .7); if (u - j * PAS <= 0) return; var yd = 278 - hautSac(1 - j / N); huitre(ctx, j, 112 + (p.tas[0] - 112) * a, yd + (p.tas[1] - yd) * a - 90 * Math.sin(Math.PI * a), 62 - 4 * a, p.tas[2] * a); }
           else { var b = lisse((u - .3 - j * .03) / .7); huitre(ctx, j, p.tas[0] + (p.rang[0] - p.tas[0]) * b, p.tas[1] + (p.rang[1] - p.tas[1]) * b, 58 - 18 * b, p.tas[2] + (p.rang[2] - p.tas[2]) * b); }
         });
         if (k === 1) txt(ctx, Math.min(N, Math.max(0, Math.floor((u - .55) / PAS))) + ' huîtres', 628, 366, { size: 24, col: NOMBRE });
