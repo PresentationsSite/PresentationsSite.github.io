@@ -2,27 +2,40 @@
 @import url('terre.css');
 
 /* Quiz « analogique ou numérique ? » : un support à la fois */
-.sup { display: grid; grid-template-columns: 330px 1fr; gap: 26px; align-items: center; max-width: 900px; margin: 0 auto; text-align: left; font-size: 22px; }
+.sup { display: grid; grid-template-columns: 330px 1fr; gap: 26px; align-items: center; height: 376px; max-width: 900px; margin: 0 auto; text-align: left; font-size: 22px; } /* hauteur fixe : rien ne bouge quand la réponse s'affiche */
+.sup-txt { display: flex; flex-direction: column; height: 100%; }
 .sup-img { width: 330px; height: 330px; border-radius: 22px; background: #fff; overflow: hidden; box-shadow: 0 0 44px -8px var(--acc); }
 .reveal .sup-img img { display: block; width: 100% !important; height: 100% !important; max-width: none; max-height: none; margin: 0 !important; object-fit: contain; }
 .sup h4 { margin: 0 0 .1em !important; font-size: 1.5em; color: #fff; }
 .sup-q { color: var(--mut); margin: 0 0 .6em; }
 .sup-b { display: flex; gap: 14px; }
-.sup-b button { flex: 1; padding: .6em .4em; font: 700 1.05em Outfit, sans-serif; color: #fff; border-radius: 16px; cursor: pointer; background: rgba(255, 255, 255, .07); border: 2px solid rgba(255, 255, 255, .22); }
-.sup-b button:hover:not(:disabled) { border-color: var(--acc); }
-.sup-b button.ok { background: rgba(56, 240, 196, .22); border-color: #38f0c4; }
+.sup-ico { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.75em; height: 1.75em; border-radius: 50%; vertical-align: middle; font-style: normal; box-shadow: 0 2px 10px rgba(0, 0, 0, .35), inset 0 1px 1px rgba(255, 255, 255, .6); }
+.sup-ico svg { width: 78%; height: 78%; } .sup-ico path { fill: none; stroke: #3a1700; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; } .sup-ico text { font: 800 18px Outfit, sans-serif; fill: #032a22; }
+.sup-ico.a { background: linear-gradient(135deg, #ffd9a0, #ff9a3d); } .sup-ico.n { background: linear-gradient(135deg, #a8ffe6, #22d3ab); }
+.sup-tag { display: inline-flex; align-items: center; gap: .45em; padding: .16em .8em .16em .2em; border-radius: 99px; font-weight: 700; font-size: .95em; margin-bottom: .35em; }
+.sup-tag .sup-ico { width: 1.5em; height: 1.5em; }
+.sup-tag.a { color: #ffcf9a; background: rgba(255, 154, 61, .2); } .sup-tag.n { color: #8ff5dc; background: rgba(56, 240, 196, .17); }
+.sup-an { margin-left: .7em; color: var(--mut); font-weight: 600; }
+.sup-b button { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; gap: .55em; padding: .4em .5em; font: 700 1.05em Outfit, sans-serif; color: #fff; border-radius: 16px; cursor: pointer; background: rgba(255, 255, 255, .07); border: 2px solid rgba(255, 255, 255, .22); }
+.sup-b button.a { border-color: rgba(255, 154, 61, .55); } .sup-b button.n { border-color: rgba(56, 240, 196, .5); }
+.sup-b button:hover:not(:disabled) { background: rgba(255, 255, 255, .15); }
+.sup-b button:disabled { cursor: default; opacity: .45; } .sup-b button.ok, .sup-b button.ko { opacity: 1; }
+.sup-b button.ok::after, .sup-b button.ko::after { content: '✓'; position: absolute; top: -.55em; right: -.45em; width: 1.35em; height: 1.35em; line-height: 1.35em; text-align: center; border-radius: 50%; font-size: .9em; color: #04231b; background: #5df08a; }
+.sup-b button.ko::after { content: '✗'; color: #fff; background: #f0485c; }
+.sup-b button.ok { background: rgba(93, 240, 138, .2); border-color: #5df08a; }
 .sup-b button.ko { background: rgba(255, 90, 110, .2); border-color: #ff6f7f; }
-.sup-e { min-height: 6.6em; margin: .7em 0 .3em; line-height: 1.35; font-size: .95em; }
-.sup-f { display: flex; justify-content: space-between; align-items: center; }
+.sup-e { flex: 1; margin: .65em 0 .2em; line-height: 1.35; font-size: .95em; }
+.sup-f { display: flex; justify-content: space-between; align-items: center; min-height: 2em; }
 .sup-f button { padding: .4em 1.1em; font: 700 .95em Outfit, sans-serif; color: #0a0c20; border: 0; border-radius: 99px; cursor: pointer; background: linear-gradient(90deg, var(--acc), var(--acc2)); }
 .sup-f button[hidden] { display: none; }
 .sup-pts { display: flex; gap: 7px; }
 .sup-pts i { width: 13px; height: 13px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
-.sup-pts i.ok { background: #38f0c4; } .sup-pts i.ko { background: #ff6f7f; } .sup-pts i.cur { box-shadow: 0 0 0 3px rgba(255, 255, 255, .55); }
-.sup-bilan { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin: 0 auto; font-size: 18px; }
+.sup-pts i.ok { background: #5df08a; } .sup-pts i.ko { background: #ff6f7f; } .sup-pts i.cur { box-shadow: 0 0 0 3px rgba(255, 255, 255, .55); }
+.sup-bilan { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin: 0 auto; font-size: 17px; }
 .sup-bilan > div { padding: .6em; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); }
-.sup-bilan h4 { margin: 0 0 .5em !important; font-size: 1.3em; }
-.sup-bilan .v { display: grid; grid-template-columns: repeat(auto-fill, 118px); justify-content: center; gap: 10px; }
+.sup-bilan .sup-q { margin: .5em 0 .2em !important; }
+.sup-bilan h4 { display: flex; align-items: center; justify-content: center; gap: .45em; margin: 0 0 .5em !important; font-size: 1.4em; }
+.sup-bilan .v { display: grid; grid-template-columns: repeat(4, 92px); justify-content: center; gap: 8px 10px; }
 .sup-bilan figure { margin: 0; } .reveal .sup-bilan img { width: 100% !important; margin: 0 !important; border-radius: 12px; display: block; }
 .sup-bilan figcaption { font-size: .85em; color: var(--mut); line-height: 1.2; margin-top: .25em; }
 

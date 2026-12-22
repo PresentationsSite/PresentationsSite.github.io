@@ -111,29 +111,37 @@
     ['cd', 'CD', 1982, 'n', 'Une piste de <b>creux et de plats</b> lue par un laser. Elle code des <b>0 et des 1</b> : 44 100 nombres par seconde et par voie.'],
     ['cassette', 'Cassette audio', 1963, 'a', 'L’<b>aimantation</b> de la bande varie <b>continûment</b>, comme la tension électrique délivrée par le micro.'],
     ['disquette', 'Disquette', 1971, 'n', 'Le même principe magnétique que la cassette ! Mais l’aimantation n’y code que <b>deux états, 0 ou 1</b>. Le matériau ne dit donc rien : c’est le <b>codage</b> qui compte.'],
-    ['vhs', 'Cassette vidéo VHS', 1976, 'a', 'Image et son sont enregistrés sous forme de <b>signaux magnétiques continus</b>. À chaque copie, l’image se dégrade.'],
     ['disquedur', 'Disque dur', 1956, 'n', 'Des milliards de <b>petites zones aimantées</b> dans un sens ou dans l’autre : 0 ou 1.'],
+    ['microfilm', 'Microfilm', 1859, 'a', 'Une <b>photographie très réduite</b> du document, que l’on lit avec une simple loupe : aucun code à déchiffrer. En 1870, des pigeons en transportaient vers Paris assiégé.'],
     ['microsd', 'Carte microSD', 2005, 'n', '<b>Mémoire flash</b> : les bits sont des charges électriques piégées dans des cellules microscopiques. (Ici, la carte se glisse dans son adaptateur.)'],
-    ['usb', 'Clé USB', 2000, 'n', 'De la <b>mémoire flash</b> également. 4 Go, c’est 32 milliards de bits, soit environ 6 h de musique de qualité CD.']
+    ['pellicule', 'Pellicule photo', 1889, 'a', 'La <b>quantité de lumière</b> reçue en chaque point fixe la teinte du film, avec toutes les nuances possibles. Ici un négatif : le clair et le sombre sont inversés.'],
+    ['vhs', 'Cassette vidéo VHS', 1976, 'a', 'Image et son sont enregistrés sous forme de <b>signaux magnétiques continus</b>. À chaque copie, l’image se dégrade.'],
+    ['usb', 'Clé USB', 2000, 'n', 'De la <b>mémoire flash</b> également. 4 Go, c’est 32 milliards de bits, soit environ 6 h de musique de qualité CD.'],
+    ['cylindre', 'Cylindre de phonographe', 1877, 'a', 'L’ancêtre du disque, inventé par Edison : une aiguille y grave un <b>sillon dont la profondeur suit la vibration</b> de la voix (sur étain, puis sur cire).']
   ];
+  /* pastilles : onde pour l'analogique, 01 pour le numérique */
+  var ICO = {
+    a: '<i class="sup-ico a"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16 C6 5 10 5 13 16 S20 27 23 16 S28 8 30 12"/></svg></i>',
+    n: '<i class="sup-ico n"><svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="22" text-anchor="middle">01</text></svg></i>'
+  }, NOM = { a: 'Analogique', n: 'Numérique' };
   S.register('supports', function (root) {
     var i = 0, rep = [], box = document.createElement('div'); root.appendChild(box);
     SUP.forEach(function (s) { var im = new Image(); im.src = '/numerisation/' + s[0] + '.jpg'; });
     function el(t, c, h) { var e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
     function question() {
-      var s = SUP[i]; box.innerHTML = ''; var d = el('div', 'sup'), im = el('div', 'sup-img', '<img alt="' + s[1] + '" src="/numerisation/' + s[0] + '.jpg">'), r = el('div');
+      var s = SUP[i]; box.innerHTML = ''; var d = el('div', 'sup'), im = el('div', 'sup-img', '<img alt="' + s[1] + '" src="/numerisation/' + s[0] + '.jpg">'), r = el('div', 'sup-txt');
       r.appendChild(el('h4', '', s[1])); r.appendChild(el('p', 'sup-q', 'Analogique ou numérique ?'));
-      var b = el('div', 'sup-b'), ba = el('button', '', '∿ Analogique'), bn = el('button', '', '01 Numérique'), ex = el('div', 'sup-e'), f = el('div', 'sup-f'), pts = el('div', 'sup-pts'), nx = el('button', '', i === SUP.length - 1 ? 'Bilan ▸' : 'Suivant ▸');
+      var b = el('div', 'sup-b'), ba = el('button', 'a', ICO.a + '<span>' + NOM.a + '</span>'), bn = el('button', 'n', ICO.n + '<span>' + NOM.n + '</span>'), ex = el('div', 'sup-e'), f = el('div', 'sup-f'), pts = el('div', 'sup-pts'), nx = el('button', '', i === SUP.length - 1 ? 'Bilan ▸' : 'Suivant ▸');
       nx.hidden = true; ba.type = bn.type = nx.type = 'button'; b.appendChild(ba); b.appendChild(bn); r.appendChild(b); r.appendChild(ex); f.appendChild(pts); f.appendChild(nx); r.appendChild(f); d.appendChild(im); d.appendChild(r); box.appendChild(d);
       function points() { pts.innerHTML = ''; SUP.forEach(function (_, k) { pts.appendChild(el('i', (rep[k] === undefined ? '' : rep[k] ? 'ok' : 'ko') + (k === i ? ' cur' : ''))); }); }
-      function choix(c, btn) { if (!nx.hidden) return; rep[i] = c === s[3]; btn.classList.add(rep[i] ? 'ok' : 'ko'); (s[3] === 'a' ? ba : bn).classList.add('ok'); ba.disabled = bn.disabled = true; ex.innerHTML = '<b style="color:' + (s[3] === 'a' ? ORG : MINT) + '">' + (s[3] === 'a' ? 'Analogique' : 'Numérique') + '</b> (' + s[2] + '). ' + s[4]; nx.hidden = false; points(); }
+      function choix(c, btn) { if (!nx.hidden) return; rep[i] = c === s[3]; btn.classList.add(rep[i] ? 'ok' : 'ko'); (s[3] === 'a' ? ba : bn).classList.add('ok'); ba.disabled = bn.disabled = true; ex.innerHTML = '<span class="sup-tag ' + s[3] + '">' + ICO[s[3]] + NOM[s[3]] + '</span><span class="sup-an">' + s[2] + '</span><br>' + s[4]; nx.hidden = false; points(); }
       ba.onclick = function (e) { e.stopPropagation(); choix('a', ba); }; bn.onclick = function (e) { e.stopPropagation(); choix('n', bn); };
       nx.onclick = function (e) { e.stopPropagation(); i++; if (i < SUP.length) question(); else bilan(); }; points();
     }
     function bilan() {
       box.innerHTML = ''; var d = el('div', 'sup-bilan');
-      [['a', '∿ Analogique', ORG, 'une grandeur qui varie continûment, à l’image du son'], ['n', '01 Numérique', MINT, 'une suite de nombres, écrits avec des 0 et des 1']].forEach(function (c) {
-        var k = el('div', '', '<h4 style="color:' + c[2] + '">' + c[1] + '</h4>'), v = el('div', 'v'); SUP.filter(function (s) { return s[3] === c[0]; }).sort(function (a, b) { return a[2] - b[2]; }).forEach(function (s) { v.appendChild(el('figure', '', '<img alt="" src="/numerisation/' + s[0] + '.jpg"><figcaption>' + s[1] + '<br>' + s[2] + '</figcaption>')); });
+      [['a', NOM.a, ORG, 'une grandeur qui varie de façon continue'], ['n', NOM.n, MINT, 'une suite de nombres, écrits avec des 0 et des 1']].forEach(function (c) {
+        var k = el('div', '', '<h4 style="color:' + c[2] + '">' + ICO[c[0]] + c[1] + '</h4>'), v = el('div', 'v'); SUP.filter(function (s) { return s[3] === c[0]; }).sort(function (a, b) { return a[2] - b[2]; }).forEach(function (s) { v.appendChild(el('figure', '', '<img alt="" src="/numerisation/' + s[0] + '.jpg"><figcaption>' + s[1] + '<br>' + s[2] + '</figcaption>')); });
         k.appendChild(v); k.appendChild(el('p', 'sup-q', c[3])); d.appendChild(k);
       });
       box.appendChild(d); var f = el('div', 'sup-f'); f.style.cssText = 'max-width:900px;margin:12px auto 0;font-size:18px;color:#a9b2d6'; f.appendChild(el('span', '', rep.filter(Boolean).length + ' / ' + SUP.length + ' bonnes réponses')); var b = el('button', '', '↺ Recommencer'); b.type = 'button'; b.onclick = function (e) { e.stopPropagation(); i = 0; rep = []; question(); }; f.appendChild(b); box.appendChild(f);
