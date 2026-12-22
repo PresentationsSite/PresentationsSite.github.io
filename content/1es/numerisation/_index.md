@@ -84,7 +84,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>L’échantillonnage</h3>
 <div class="encadre">Mesurer le signal à <b>intervalles de temps réguliers</b>.</div>
 <div class="formule fragment fade-up">$$f_e=\frac{1}{T_e}$$</div>
-<p class="petit fragment fade-up">$f_e$ : <span class="imp">fréquence d’échantillonnage</span> (en Hz), c’est-à-dire le nombre de mesures par seconde. $T_e$ : <span class="imp">période d’échantillonnage</span> (en s).</p>
+<p class="petit fragment fade-up">$f_e$ : <span class="imp">fréquence d’échantillonnage</span> (en Hz),<br>c’est-à-dire le nombre de mesures par seconde.<br>$T_e$ : <span class="imp">période d’échantillonnage</span> (en s).</p>
 <p class="petit fragment fade-up">Exemple : sur un CD, $f_e=44\,100$ Hz. Une mesure toutes les $1/44\,100\approx 23$ µs !</p>
 
 ---
@@ -99,7 +99,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>Le critère de Shannon-Nyquist</h3>
 <div class="encadre">Pour restituer fidèlement un son, il faut l’échantillonner à une fréquence <b>supérieure au double</b> de la plus haute fréquence qu’il contient.</div>
 <div class="formule fragment fade-up">$$f_e>2\,f_{\max}$$</div>
-<p class="petit fragment fade-up"><span class="imp">L’intuition :</span> il faut au moins deux mesures par oscillation, une « en haut » et une « en bas ». Sinon l’oscillation passe inaperçue, ou se déguise en une autre plus lente : c’est le <span class="imp">repliement</span>.</p>
+<p class="petit fragment fade-up"><span class="imp">L’intuition :</span> il faut au moins deux mesures par oscillation, une « en haut » et une « en bas ». Sinon l’oscillation passe inaperçue, ou se déguise en une autre plus lente :<br>c’est le <span class="imp">repliement</span>.</p>
 
 ---
 
@@ -136,11 +136,11 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>À vous : lire un échantillonnage</h3>
+<h3>Lire un échantillonnage</h3>
 <img class="graphe" src="/numerisation/exo_ech.svg" alt="Échantillons d’un son pur en fonction du temps, en millisecondes">
 <p class="petit">Quelle est la fréquence $f$ de ce son pur ? Et la fréquence d’échantillonnage $f_e$ ?</p>
 <p class="petit fragment fade-up"><span class="imp">Le son :</span> $T=4$ ms entre deux maximums, donc $f=1/T=250$ Hz.</p>
-<p class="petit fragment fade-up"><span class="imp">L’échantillonnage :</span> quatre mesures par milliseconde, $T_e=0{,}25$ ms, donc $f_e=4\,000$ Hz.</p>
+<p class="petit fragment fade-up"><span class="imp">L’échantillonnage :</span> quatre mesures par milliseconde, $T_e=0{,}25$ ms,<br>donc $f_e=4\,000$ Hz.</p>
 
 {{% /section %}}
 
@@ -156,19 +156,12 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>Compter autrement, avec les Shadoks</h3>
-{{< youtube-slide id="lP9PaDs2xgQ" ratio="4x3" >}}
-
-{{%note%}}Les Shadoks comptent en base 4 (Ga, Bu, Zo, Meu). L'ordinateur, lui, n'a que deux « mots » : 0 et 1.{{%/note%}}
-
----
-
 <h3>Compter avec deux chiffres : le binaire</h3>
 <div class="sw" data-w="binaire" data-prevent-swipe></div>
 
 ---
 
-<h3>Combien de valeurs avec $p$ bits ?</h3>
+<h3>Combien de valeurs avec p bits ?</h3>
 <p class="petit">Chaque bit ajouté <span class="imp">double</span> le nombre de valeurs possibles.</p>
 <div class="formule">$$N=2^{\,p}$$</div>
 <table class="tab fragment fade-up">
@@ -197,16 +190,16 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>À vous : retrouver le nombre de bits</h3>
+<h3>Retrouver le nombre de bits</h3>
 <img class="graphe" src="/numerisation/exo_num.svg" alt="Signal numérisé en marches d’escalier">
-<p class="petit">Le signal précédent a été quantifié. Sur combien de bits, au minimum, ses valeurs sont-elles codées ?</p>
+<p class="petit">Le signal précédent a été quantifié. Sur combien de bits, au minimum,<br>ses valeurs sont-elles codées ?</p>
 <p class="petit fragment fade-up"><span class="imp">Le pas</span> est le plus petit écart entre deux niveaux : de 1,25 à 1,75, il vaut $0{,}5$.</p>
 <p class="petit fragment fade-up">De $-3{,}75$ à $3{,}75$ par pas de $0{,}5$ : $7{,}5/0{,}5+1=16=2^4$ niveaux, donc <span class="imp">4 bits</span>.</p>
 
 ---
 
 <h3>Plus loin : les nombres négatifs</h3>
-<div class="encadre"><b>Complément à deux</b> : le premier bit compte <b>négativement</b>.<span class="pt">Sur 3 bits, les poids sont −4, 2 et 1.</span></div>
+<div class="encadre"><b>Complément à deux</b> : le premier bit<br>compte <b>négativement</b>.<span class="pt">Sur 3 bits, les poids sont −4, 2 et 1.</span></div>
 <table class="tab">
 <tr><th>Code</th><td>100</td><td>101</td><td>110</td><td>111</td><td>000</td><td>001</td><td>010</td><td>011</td></tr>
 <tr><th>Valeur</th><td>−4</td><td>−3</td><td><span class="fragment">−2</span></td><td><span class="fragment">−1</span></td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
@@ -279,9 +272,9 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <h3>Le débit binaire</h3>
-<div class="encadre">Nombre de <b>bits par seconde</b> nécessaires pour décrire le son.</div>
+<div class="encadre">Nombre de <b>bits par seconde</b><br>nécessaires pour décrire le son.</div>
 <div class="formule fragment fade-up">$$D=f_e\times p\times n$$</div>
-<p class="petit fragment fade-up">$D$ en bit/s ; $f_e$ : fréquence d’échantillonnage (Hz) ; $p$ : nombre de bits par échantillon ; $n$ : nombre de voies (1 en mono, 2 en stéréo).</p>
+<p class="petit fragment fade-up">$D$ en bit/s ; $f_e$ : fréquence d’échantillonnage (Hz) ; $p$ : nombre de bits par échantillon<br>$n$ : nombre de voies (1 en mono, 2 en stéréo).</p>
 <p class="petit fragment fade-up">Taille du fichier, en octets, pour une durée $\Delta t$ : $\;\dfrac{D\times \Delta t}{8}$</p>
 
 ---
@@ -305,13 +298,13 @@ highlight_theme = "atom-one-dark-reasonable"
 ---
 
 <h3>Compresser sans rien perdre</h3>
-<p class="petit">Un son varie peu d’un échantillon au suivant : on peut coder les <span class="imp">écarts</span> plutôt que les valeurs.</p>
+<p class="petit">Un son varie peu d’un échantillon au suivant : on peut coder les <span class="imp">écarts</span><br>plutôt que les valeurs.</p>
 <table class="tab">
 <tr><th>Échantillons (8 bits)</th><td>100</td><td>102</td><td>105</td><td>107</td><td>108</td><td>108</td><td>107</td><td>105</td></tr>
 <tr class="fragment"><th>Écarts (3 bits)</th><td>100</td><td>+2</td><td>+3</td><td>+2</td><td>+1</td><td>0</td><td>−1</td><td>−2</td></tr>
 </table>
-<p class="petit fragment fade-up">Avant : $8\times 8=64$ bits. Après : $8+7\times 3=$ <span class="imp">29 bits</span>, et on retrouve exactement les valeurs de départ.</p>
-<p class="petit fragment fade-up">C’est l’idée (simplifiée) du format <span class="imp">FLAC</span> : le fichier pèse en général de 50 à 70 % de l’original.</p>
+<p class="petit fragment fade-up">Avant : $8\times 8=64$ bits. Après : $8+7\times 3=$ <span class="imp">29 bits</span>,<br>et on retrouve exactement les valeurs de départ.</p>
+<p class="petit fragment fade-up">C’est l’idée (simplifiée) du format <span class="imp">FLAC</span> :<br>le fichier pèse en général de 50 à 70 % de l’original.</p>
 
 ---
 
