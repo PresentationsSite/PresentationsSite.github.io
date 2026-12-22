@@ -161,8 +161,8 @@
         var per = mode === 'harm', act = []; for (i = 0; i < N; i++) if (amps[i]) act.push(i + 1);
         card(g, X, 118, w, 104, per ? MINT : ROSE);
         txt(g, per ? 'Signal périodique' : 'Pas de motif qui se répète', X + 16, 142, per ? MINT : ROSE, 18, 'left', 800);
-        txt(g, per ? 'même forme toutes les ' + fr(T * 1000, 2) + ' ms : c’est un son musical,' : 'les partiels ne sont pas multiples de f₁ :', X + 16, 166, INK, 13, 'left', 500);
-        txt(g, per ? 'on lui attribue la hauteur de f₁.' : 'le son est « sourd » ou métallique, sans hauteur nette.', X + 16, 186, INK, 13, 'left', 500);
+        txt(g, per ? 'même forme toutes les ' + fr(T * 1000, 2) + ' ms :' : 'partiels non multiples de f₁ : le son est', X + 16, 166, INK, 13, 'left', 500);
+        txt(g, per ? 'c’est un son musical, sa hauteur est celle de f₁.' : '« sourd » ou métallique, sans hauteur nette.', X + 16, 186, INK, 13, 'left', 500);
         txt(g, act.length === 1 && per ? 'Son pur : une seule sinusoïde.' : act.length + ' sinusoïde' + (act.length > 1 ? 's' : '') + ' dans le signal.', X + 16, 208, MUT, 12, 'left', 500);
         card(g, X, 234, w, 100, GOLD); txt(g, 'Fourier (1822)', X + 16, 256, GOLD, 15, 'left', 800);
         txt(g, 'tout signal périodique est une somme', X + 16, 278, INK, 13, 'left', 500); txt(g, 'de sinusoïdes de fréquences f₁, 2f₁, 3f₁…', X + 16, 296, INK, 13, 'left', 500); txt(g, '(multiples entiers de la fréquence fondamentale).', X + 16, 314, INK, 13, 'left', 500);

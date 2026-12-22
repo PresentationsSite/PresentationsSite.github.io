@@ -432,4 +432,4 @@ Déroulé possible : 1) « Son pur f₁ puis sans fondamental » : les élèves 
 <p><a class="lien" href="https://coursphychi.github.io/1es/son/">↩ Retour au site</a></p>
 
 <script src="/js/soleil/core.js"></script>
-<script src="/js/son/son.js?v=20261222"></script>
+<script src="/js/son/son.js?v=20261222b"></script>
