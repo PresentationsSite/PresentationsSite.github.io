@@ -549,3 +549,6 @@ body::after {
 .reveal .slides section .cote.sch.g :is(p) { font-size: .92em; }
 /* les indices ne font pas grandir les lignes des messages */
 .reveal .mw-msg :is(sub, sup) { line-height: 0; }
+
+/* réglage fin de l'angle incident */
+.reveal .fin { display: inline-flex; align-items: center; gap: .6em; } .reveal .fin .mw-sl input[type=range].w-range { width: 380px; }

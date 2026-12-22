@@ -61,7 +61,8 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<img class="photo plein" src="https://s1.1zoom.me/big0/200/Forests_Rays_of_light_474821.jpg" alt="Rayons de lumière dans une forêt">
+<!-- licence CC0 : https://commons.wikimedia.org/wiki/File:Sun's_rays_in_a_dense_forest_(Unsplash).jpg -->
+<img class="photo plein" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sun's_rays_in_a_dense_forest_(Unsplash).jpg?width=1280" alt="Rayons de lumière dans une forêt">
 
 ---
 
@@ -685,7 +686,9 @@ Avec un masque de plongée, on aurait le même effet, pour la même raison.
 
 ---
 
-{{< geogebra-slide id="k2Sz34cH" width="545" height="545" maxheight="600" rounded="true" >}}
+<h3>De l'air à l'eau, de l'eau à l'air</h3>
+
+<div class="sw" data-w="disque"></div>
 
 ---
 
@@ -732,7 +735,7 @@ Avec un masque de plongée, on aurait le même effet, pour la même raison.
 ---
 
 <div class="correction calcs">
-<p class="fragment">$n_1 \times \sin(i_1) = n_2 \times \sin(i_2)$</p>
+<p>$n_1 \times \sin(i_1) = n_2 \times \sin(i_2)$</p>
 <p class="fragment">$\sin(i_1) = \dfrac{n_2}{n_1} \times \sin(i_2)$</p>
 <p class="fragment">$i_1 = \sin^{-1}\left(\dfrac{n_2}{n_1} \times \sin(i_2)\right)$</p>
 <p class="fragment">$i_c = \sin^{-1}\left(\dfrac{n_2}{n_1} \times \sin(90°)\right)$ &nbsp;avec $\sin(90°) = 1$</p>
@@ -961,7 +964,9 @@ onde radio jusqu'à l'antenne du relais le plus proche -> fibre optique jusqu'à
 
 ---
 
-<video class="film" style="width:820px;aspect-ratio:1284/918" data-src="/prisme.mp4" data-autoplay loop muted playsinline controls></video>
+<h3>Deux réfractions dans le prisme</h3>
+
+<div class="sw" data-w="prisme" data-m="double"></div>
 
 ---
 
@@ -969,29 +974,9 @@ onde radio jusqu'à l'antenne du relais le plus proche -> fibre optique jusqu'à
 
 ---
 
-<video class="film" style="width:660px;aspect-ratio:860/798" data-src="/refrgoutte.mp4" data-autoplay loop muted playsinline controls></video>
+<h3>Dans une goutte d'eau</h3>
 
-{{% /section %}}
-
----
-
-{{% section %}}
-
-<div class="part-title">
-<i data-part="simulations" hidden></i>
-<span class="num">10</span>
-<h2>Simulations</h2>
-<p>À manipuler</p>
-</div>
-
----
-
-{{< runpython lang="vpython" mode="output" width="800"  height="600" file="snell.py" >}}
-{{< /runpython >}}
-
----
-
-<p><a href="https://www.geogebra.org/m/wt6cpdwz" target="_blank" rel="noopener">Lien vers une appliquette GeoGebra</a></p>
+<div class="sw" data-w="goutte"></div>
 
 {{% /section %}}
 
