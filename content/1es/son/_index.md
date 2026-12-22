@@ -20,7 +20,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="sw hero-globe hero-son" data-w="hero-son"></div>
 <h1>Son et musique</h1>
 <p class="sub">Qu’est-ce qui rend un son musical ?</p>
-<p class="hint">→ avancer &nbsp;·&nbsp; ↓ sous-parties &nbsp;·&nbsp; 🔊 mettez le son</p>
+<p class="hint">→ avancer &nbsp;·&nbsp; ↓ sous-parties &nbsp;·&nbsp; 🔊 mettre le son</p>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="num-aristote" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feMorphology in="SourceAlpha" operator="erode" radius="1.6" result="e"/><feComposite in="d" in2="e" operator="out" result="ring"/><feFlood flood-color="#ffc766"/><feComposite in2="ring" operator="in"/></filter><filter id="num-horizon" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feMorphology in="SourceAlpha" operator="erode" radius="1.6" result="e"/><feComposite in="d" in2="e" operator="out" result="ring"/><feFlood flood-color="#5cc8ff"/><feComposite in2="ring" operator="in"/></filter><filter id="num-erato" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feMorphology in="SourceAlpha" operator="erode" radius="1.6" result="e"/><feComposite in="d" in2="e" operator="out" result="ring"/><feFlood flood-color="#ffb36b"/><feComposite in2="ring" operator="in"/></filter><filter id="num-reperage" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feMorphology in="SourceAlpha" operator="erode" radius="1.6" result="e"/><feComposite in="d" in2="e" operator="out" result="ring"/><feFlood flood-color="#6fe3a0"/><feComposite in2="ring" operator="in"/></filter><filter id="num-proj" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feMorphology in="SourceAlpha" operator="erode" radius="1.6" result="e"/><feComposite in="d" in2="e" operator="out" result="ring"/><feFlood flood-color="#b69cff"/><feComposite in2="ring" operator="in"/></filter></svg>
 <i data-part="intro" hidden></i>
@@ -96,7 +96,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<h3>À vous : analysez votre voix</h3>
+<h3>Analyser sa voix</h3>
 <div class="sw" data-w="micro" data-prevent-swipe></div>
 
 ---
@@ -313,7 +313,7 @@ Histoire à raconter sur la vidéo :
 
 ---
 
-<h3>Vos notes et la consonance</h3>
+<h3>Les notes choisies et la consonance</h3>
 <div class="sw" data-w="consonance" data-prevent-swipe></div>
 
 ---
@@ -360,7 +360,7 @@ Histoire à raconter sur la vidéo :
 <div data-beat="30"><b>🔊 Δf ≈ 20-40 Hz</b><span>rugosité : le plus inconfortable (ex. 30 Hz)</span></div>
 <div data-beat="100"><b>🔊 Δf grand</b><span>deux sons distincts (ex. 100 Hz)</span></div>
 </div>
-<p class="petit">Cliquez sur chaque case pour entendre un exemple (La à 220 Hz + un second son).</p>
+<p class="petit">Cliquer sur chaque case pour entendre un exemple (La à 220 Hz + un second son).</p>
 <p class="petit fragment fade-up">Deux notes dissonantes ont des <span class="imp">harmoniques voisins sans être confondus</span> :<br>ils battent rapidement, d’où la sensation de rugosité.<br>Les notes consonantes ont des harmoniques soit <span class="imp">confondus</span>, soit <span class="imp">éloignés</span>.</p>
 
 {{% /section %}}
@@ -432,4 +432,4 @@ Déroulé possible : 1) « Son pur f₁ puis sans fondamental » : les élèves 
 <p><a class="lien" href="https://coursphychi.github.io/1es/son/">↩ Retour au site</a></p>
 
 <script src="/js/soleil/core.js"></script>
-<script src="/js/son/son.js?v=20261209c"></script>
+<script src="/js/son/son.js?v=20261222"></script>
