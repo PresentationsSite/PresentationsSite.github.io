@@ -66,7 +66,7 @@ Un élève dessine les quatre rangées au tableau, puis les met à jour à chaqu
     a4=`aucun des deux`
     img="/avancement/q-99.svg" alt="L’équation, neuf ronds et neuf carrés"
     bonne="2"
-    expl=`À chaque fois, 3&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg> disparaissent, contre 2&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> seulement. À quantités égales, les <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg> s'épuisent plus vite.` >}}
+    expl=`À chaque fois, 3&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg> disparaissent, contre 2&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> seulement.<br>À quantités égales, les <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg> s'épuisent plus vite.` >}}
 
 {{%note%}}
 Conception visée : à quantités égales, les réactifs s'épuisent ensemble. Les coefficients de l'équation ne servent pas qu'à l'ajuster : ils disent dans quelles proportions les espèces réagissent.
