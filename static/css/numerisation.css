@@ -1,0 +1,37 @@
+/* Présentation « Numérisation du son » : thème Terre + quelques éléments propres aux animations de static/js/son/numerisation.js */
+@import url('terre.css');
+
+/* Quiz « analogique ou numérique ? » : un support à la fois */
+.sup { display: grid; grid-template-columns: 330px 1fr; gap: 26px; align-items: center; max-width: 900px; margin: 0 auto; text-align: left; font-size: 22px; }
+.sup-img { width: 330px; height: 330px; border-radius: 22px; background: #fff; overflow: hidden; box-shadow: 0 0 44px -8px var(--acc); }
+.reveal .sup-img img { display: block; width: 100% !important; height: 100% !important; max-width: none; max-height: none; margin: 0 !important; object-fit: contain; }
+.sup h4 { margin: 0 0 .1em !important; font-size: 1.5em; color: #fff; }
+.sup-q { color: var(--mut); margin: 0 0 .6em; }
+.sup-b { display: flex; gap: 14px; }
+.sup-b button { flex: 1; padding: .6em .4em; font: 700 1.05em Outfit, sans-serif; color: #fff; border-radius: 16px; cursor: pointer; background: rgba(255, 255, 255, .07); border: 2px solid rgba(255, 255, 255, .22); }
+.sup-b button:hover:not(:disabled) { border-color: var(--acc); }
+.sup-b button.ok { background: rgba(56, 240, 196, .22); border-color: #38f0c4; }
+.sup-b button.ko { background: rgba(255, 90, 110, .2); border-color: #ff6f7f; }
+.sup-e { min-height: 6.6em; margin: .7em 0 .3em; line-height: 1.35; font-size: .95em; }
+.sup-f { display: flex; justify-content: space-between; align-items: center; }
+.sup-f button { padding: .4em 1.1em; font: 700 .95em Outfit, sans-serif; color: #0a0c20; border: 0; border-radius: 99px; cursor: pointer; background: linear-gradient(90deg, var(--acc), var(--acc2)); }
+.sup-f button[hidden] { display: none; }
+.sup-pts { display: flex; gap: 7px; }
+.sup-pts i { width: 13px; height: 13px; border-radius: 50%; background: rgba(255, 255, 255, .18); }
+.sup-pts i.ok { background: #38f0c4; } .sup-pts i.ko { background: #ff6f7f; } .sup-pts i.cur { box-shadow: 0 0 0 3px rgba(255, 255, 255, .55); }
+.sup-bilan { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; margin: 0 auto; font-size: 18px; }
+.sup-bilan > div { padding: .6em; border-radius: 18px; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); }
+.sup-bilan h4 { margin: 0 0 .5em !important; font-size: 1.3em; }
+.sup-bilan .v { display: grid; grid-template-columns: repeat(auto-fill, 118px); justify-content: center; gap: 10px; }
+.sup-bilan figure { margin: 0; } .reveal .sup-bilan img { width: 100% !important; margin: 0 !important; border-radius: 12px; display: block; }
+.sup-bilan figcaption { font-size: .85em; color: var(--mut); line-height: 1.2; margin-top: .25em; }
+
+/* Graphiques d'exercice */
+.reveal .graphe { display: block; margin: 0 auto !important; width: 900px !important; border-radius: 18px; border: 0 !important; box-shadow: 0 0 40px -10px var(--acc); }
+
+/* Tableaux */
+.reveal table.tab { margin: .3em auto; font-size: .6em; border-collapse: separate; border-spacing: 5px; }
+.reveal table.tab th, .reveal table.tab td { padding: .4em .7em; border: 0 !important; border-radius: 9px; text-align: center; background: rgba(255, 255, 255, .07); }
+.reveal table.tab th { color: #0a0c20; background: linear-gradient(135deg, var(--acc), var(--acc2)); }
+.reveal table.tab td b { color: var(--acc); }
+

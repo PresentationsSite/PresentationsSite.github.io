@@ -13,7 +13,7 @@ highlight_theme = "atom-one-dark-reasonable"
   Chaque animation se place avec :  <div class="sw" data-w="nom" data-prevent-swipe></div>
   Plan : 01 sons purs et composés · 02 d'où viennent les harmoniques (vibrations 1D et 2D) · 03 produire des notes (cordes, tuyaux, taille)
          04 consonance et battements (fil rouge : le recouvrement des harmoniques) · 05 quand la perception s'en mêle (illusion du triton).
-  La numérisation du son fera l'objet d'une autre présentation.
+  La numérisation du son fait l'objet d'une autre présentation : content/1es/numerisation/.
 -->
 
 <div class="hero hero-terre">
