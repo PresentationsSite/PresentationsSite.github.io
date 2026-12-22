@@ -229,6 +229,49 @@ html, body { overscroll-behavior: none; }
 .reveal .w-outil input.faux { background: #ffb3a7; }
 @media (prefers-reduced-motion: reduce) { .reveal .w-part, .reveal .w-neuf { animation: none; } }
 
+/* ------------------------------------------------------------ oxydo-réduction : oxydants en rouge, réducteurs en bleu, électrons en jaune */
+.reveal .t-ox, .reveal .ox-ox { color: #ff9b8a; } .reveal .t-red, .reveal .ox-red { color: #8fcdff; } .reveal .t-el, .reveal .ox-el { color: #ffe27a; }
+.reveal .grand { font-size: 1.22em; }
+.reveal .emo { margin: 0; font-size: 2.2em; line-height: 1.1; }
+.reveal .cases.roles { display: grid; grid-template-columns: 1fr 1fr; font-size: .86em; }
+/* deux demi-équations multipliées, puis leur somme */
+.reveal table.somme { width: auto; margin: .5em auto; border-collapse: separate; border-spacing: 0 8px; font-size: .92em; }
+.reveal table.somme.serre { font-size: .7em; }
+.reveal .somme td { padding: .3em .8em; border: 0 !important; text-align: center !important; vertical-align: middle; white-space: nowrap; }
+.reveal .somme td + td { min-width: 2.6em; font-weight: 800; color: var(--acc); }
+.reveal .somme .tot td { padding: .3em .9em; border-radius: 20px; background: var(--acc); color: var(--encre); }
+.reveal .somme .tot mjx-container * { color: var(--encre) !important; }
+/* animations (js/premiere/oxydo.js) */
+.reveal .ox-w { font-size: .62em; }
+.reveal .ox-w :is(sub, sup) { font-size: .68em; line-height: 0; }
+.reveal .ox-w .nb { white-space: nowrap; }
+.reveal .ox-w button { font-size: 1em; } .reveal .ox-w button:disabled { opacity: .4; }
+.reveal .ox-svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
+.reveal .ox-w .ox-m { min-height: 1.4em; margin: .6em 0 0; }
+.reveal .ox-rang { display: flex; justify-content: center; gap: 18px; margin-top: 18px; }
+.reveal .ox-cpt { display: flex; justify-content: center; gap: 50px; margin: 16px 0 0; }
+.reveal .ox-seg { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 22px; }
+.reveal .ox-seg button { padding: 7px 18px; border-radius: 999px; background: var(--fond2); color: var(--txt); font-size: .9em; }
+.reveal .ox-seg button.on { background: var(--txt); color: var(--encre); }
+.reveal .ox-tubes { display: grid; grid-template-columns: 420px auto; gap: 50px; align-items: center; justify-content: center; }
+.reveal .ox-tubes .ox-svg { width: 420px; }
+.reveal table.ox-tab, .reveal table.ox-bal { width: auto; margin: 0; border-collapse: separate; border-spacing: 8px; font-size: 1em; }
+.reveal .ox-w table :is(th, td) { padding: 0; border: 0 !important; text-align: center !important; vertical-align: middle; font-weight: 800; white-space: nowrap; }
+.reveal .ox-tab tbody th { padding-right: 14px; text-align: right !important; }
+.reveal .ox-tab button { display: block; width: 84px; height: 58px; border-radius: 14px; background: var(--fond2); color: var(--txt); }
+.reveal .ox-tab button.oui { background: #d9f7b8; color: #1d3a10; } .reveal .ox-tab button.non { background: color-mix(in srgb, var(--fond) 70%, #000); } .reveal .ox-tab button.cur { box-shadow: 0 0 0 4px var(--acc); }
+.reveal .ox-pas { display: inline-flex; align-items: center; border-radius: 12px; background: var(--txt); color: var(--encre); overflow: hidden; vertical-align: middle; }
+.reveal .ox-pas button { width: 38px; height: 46px; padding: 0; background: var(--acc); } .reveal .ox-pas b { min-width: 42px; text-align: center; }
+.reveal .ox-eq { display: flex; align-items: center; justify-content: center; gap: 12px; white-space: nowrap; }
+.reveal .ox-eq i, .reveal .ox-grp i { font-style: normal; }
+.reveal :is(.ox-dr, .ox-cote, .ox-t) { display: inline-flex; align-items: center; gap: 10px; } .reveal .ox-cote { padding: 16px 14px; border-radius: 22px; background: var(--fond2); } .reveal .ox-t { gap: 7px; } .reveal .ox-t.zero > b:last-child { opacity: .35; }
+.reveal table.ox-bal { margin: 26px auto 10px; } .reveal .ox-bal tr > th:first-child { padding-right: 16px; text-align: right !important; } .reveal .ox-bal td { min-width: 100px; height: 54px; border-radius: 12px; color: var(--encre); } .reveal .ox-bal td.ok { background: #d9f7b8; } .reveal .ox-bal td.ko { background: #ffb3a7; }
+.reveal .ox-l { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 20px; align-items: center; margin: 0 0 14px; padding: 14px 22px; border-radius: 22px; background: var(--fond2); text-align: left; }
+.reveal .ox-ne { grid-column: 1 / -1; display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 18px; align-items: center; } .reveal .ox-bande { display: flex; }
+.reveal .ox-grp { display: flex; justify-content: space-around; box-sizing: border-box; padding: 8px 0; border: 2px solid var(--fond2); border-radius: 14px; background: #ff7a66; } .reveal .ox-l:last-child .ox-grp { background: #62baff; }
+.reveal .ox-grp i { flex: none; width: 20px; height: 20px; border-radius: 50%; background: #ffd84d; }
+.reveal .ox-res { width: fit-content; min-height: 1.5em; margin: 18px auto 0; padding: .2em 1em; border-radius: 20px; font-size: 1.2em; } .reveal .juste .ox-res, .reveal .ox-w.juste .ox-res { background: var(--txt); color: var(--encre); } .reveal .ox-w.juste .ox-res .ox-ox { color: #c73c30; } .reveal .ox-w.juste .ox-res .ox-red { color: #1b6db6; }
+
 /* ================================================================ QCM (shortcode qcm-ciel, js/qcm-ciel.js)
    Avec une image (paramètre img), les propositions passent en colonne et l'image se place à droite. */
 .reveal .qc {
