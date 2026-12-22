@@ -483,7 +483,11 @@ body::after {
 .reveal .exo-l { font-size: .85em; }
 .reveal .ns { white-space: nowrap; }
 
-/* puce centrée verticalement (éléments plus hauts à cause des formules) */
+/* listes avec formules hautes : les flèches et les fractions ne comptent pas dans la hauteur de ligne,
+   le texte reste donc au milieu du cadre et la puce à sa hauteur */
+.reveal .slides section ul.mil > li { line-height: 2.7; padding-top: 0; padding-bottom: 0; }
+.reveal .slides section ul.mil > li mjx-container { line-height: 0; }
+.reveal .slides section ul.mil > li mjx-container > :is(svg, mjx-math) { margin-top: -1em; }
 .reveal .slides section ul.mil > li::before { top: 50%; }
 
 /* les trois caractéristiques d'un vecteur */
