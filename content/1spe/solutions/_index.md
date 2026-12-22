@@ -331,7 +331,7 @@ $$
 
 Pourquoi le résultat ne dépend-il pas du gaz ?
 
-<p class="fragment fade-up">À température et pression données, un gaz de masse molaire deux fois plus grande a une masse volumique deux fois plus grande : le rapport est le même pour tous les gaz.</p>
+<p class="fragment fade-up">À température et pression données, un gaz de masse molaire deux fois plus grande a une masse volumique deux fois plus grande : le rapport est le même<br>pour tous les gaz.</p>
 
 <br>
 
@@ -386,7 +386,7 @@ $\displaystyle \phantom{C_{\ce{CuCl2}}}=\pu{2,4 mol*L-1}$
 
 ---
 
-<p class="fragment fade-up">Supposons que le sel se dissolve complètement<br>
+<p>Supposons que le sel se dissolve complètement<br>
 $\ce{CuCl2 (s) -> Cu^2+ (aq) + 2 Cl- (aq)}$</p>
 
 <p class="fragment fade-up">Les concentrations en quantité de matière<br>des ions en solution s'écriront alors :</p>
