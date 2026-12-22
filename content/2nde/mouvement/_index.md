@@ -1,132 +1,137 @@
 +++
 title = "Mouvement"
 outputs = ["Reveal"]
+deck_css = "css/mouvement.css"
 [reveal_hugo]
 theme = "black"
-custom_css = "css/noir-moderne.css"
 highlight_theme = "atom-one-dark-reasonable"
-
 +++
 
+<!--
+  Présentation « Décrire un mouvement » (2nde), modernisée sur le modèle de « Atome », « Solutions » et « Lewis ».
+  Style    : static/css/mouvement.css (feuille propre : fond de positions successives, ambiance par partie, cartes, votes, widgets)
+  Scripts  : static/js/son/core.js (votes aux doigts, boîte à outils, ambiance par partie)
+             static/js/mouvement/widgets.js (widgets, dont beaucoup viennent de la page de cours 2nde/cours/mouvement)
+             chargés par le shortcode mouvement-scripts
+  Widgets  : <div class="sw" data-w="heromvt|vitre|trains|parach|radeau|types|lancer|nounours|tracer|chrono|tramp|pickup"></div>
+             <div class="sw" data-w="vecteur" data-mode="depl|question|instant"></div> ; trains accepte data-ref="1" (choix du référentiel)
+             parach et tracer avancent avec les fragments .cpt de la diapo
+  Votes    : shortcode qcm (touches 1-4 ou clic = un vote ; → = correction)
+  Couleurs : <span class="tra">trajectoire</span> · <span class="dep">déplacement</span> · <span class="vit">vitesse</span>
+  Réponses : <span class="fragment"><span class="arr">→</span> <span class="corr">…</span></span> (toujours en vert)
+-->
 
-<style>
-img {border: none !important}
-
-.imp {font-weight:bold;color:#00A2FF;}
-
-span {font-weight:normal;color:white;}
-
-ul {
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-}
-
-td {
-text-align: center !important;
-}
-
-th:not(:last-child), td:not(:last-child) { border-right: 1px solid #00A2FF; }
-</style>
-
-
-
-
-
-{{%section%}}
-
-# Relativité du mouvement
-
-## Systèmes et référentiels
-
+<div class="hero">
+<div class="sw" data-w="heromvt"></div>
+<h1>Décrire un mouvement</h1>
+<p class="sub">Qu'est-ce qui bouge, par rapport à quoi, et comment ?</p>
+<p class="topics">système · référentiel · trajectoire · translation, rotation · vecteur déplacement · vecteur vitesse</p>
+<p class="hint">→ parties &nbsp;&nbsp;·&nbsp;&nbsp; ↓ sous-parties</p>
+</div>
 
 ---
 
+{{% section %}}
 
-En physique, un <span class="imp">système</span> est l'objet<br>ou l'ensemble d'objets étudiés.
-
-<p class="fragment fade-up">Définir un système correspond donc à tracer<br>une frontière entre ce qui nous intéresse<br>et son environnement.</p>
-
-<p class="fragment fade-up">Exemples : une balle, un marteau,<br>une voiture, la Lune, le système solaire...</p>
-
-
----
-
-Une fois qu'on a défini le système, il manque encore quelque chose d'important pour pouvoir<br>décrire son mouvement...
-
-<p class="fragment fade-up imp">Le référentiel !</p>
-
+<div class="part-title">
+<i data-part="relatif" hidden></i>
+<span class="num">01</span>
+<h2>Relativité du mouvement</h2>
+<p>Systèmes et référentiels</p>
+</div>
 
 ---
 
-{{< slide  background-image="/trainref.gif" background-size="contain" background-transition="concave">}}
+<div class="carte savoir">
+<span class="ct">Système</span>
+<p>En physique, un <span class="imp">système</span> est l'objet ou l'ensemble d'objets étudiés.</p>
+<p class="fragment fade-up">Définir un système correspond donc à tracer une frontière entre ce qui nous intéresse et son environnement.</p>
+</div>
 
-{{%note%}}
-Analyse peut-être la plus simple : on avance vers la droite puis on recule, l'autre train restant immobile.<br>
+<p class="fragment fade-up">Exemples : une balle, un marteau, une voiture, la Lune, le système solaire…</p>
 
-Mais on peut aussi bien dire que c'est l'autre train qui bouge : il avance vers la gauche, puis il recule.<br>
+---
+
+<div class="glass">
+<p>Une fois qu'on a défini le système, il manque encore quelque chose d'important pour pouvoir décrire son mouvement…</p>
+</div>
+
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">le référentiel !</span></span></p>
+
+---
+
+<h3>Assis dans un train</h3>
+
+<div class="sw" data-w="vitre"></div>
+
+{{% note %}}
+Analyse peut-être la plus simple : on avance vers la droite puis on recule, l'autre train restant immobile.
+
+Mais on peut aussi bien dire que c'est l'autre train qui bouge : il avance vers la gauche, puis il recule.
 
 Mais c'est pas tout ! Si je vous dis que les deux vont dans la même direction...
-{{%/note%}}
+{{% /note %}}
 
 ---
 
-Qui bouge ?
+<p><span class="ask">Qui bouge ?</span></p>
 
-Par rapport à qui ?
-
----
-
-{{< slide  background-image="/trainref1.gif" background-size="contain" background-transition="concave">}}
+<p class="fragment fade-up"><span class="ask">Par rapport à qui ?</span></p>
 
 ---
 
-{{< slide  background-image="/trainref2.gif" background-size="contain" background-transition="concave">}}
+<h3>Que s'est-il passé dehors ?</h3>
 
+<div class="sw" data-w="trains"></div>
 
----
-
-Pour décrire un mouvement de manière non ambigüe,<br>il faut se placer dans un <span class="imp">référentiel</span>.
-
----
-
-
-Le référentiel, c'est l'observateur du mouvement.<br>On le munit d'un <span class="imp">repère spatial</span> qui se déplace avec l'observateur et d'un <span class="imp">repère temporel</span> (une horloge).
-
+{{% note %}}
+Trois situations très différentes vues du sol, qui donnent exactement la même image par la fenêtre du train bleu : sans voir le sol, impossible de savoir qui bouge.
+{{% /note %}}
 
 ---
 
-Exemples de référentiels :
+<div class="glass">
+<p>Pour décrire un mouvement de manière non ambiguë, il faut se placer dans un <span class="imp">référentiel</span>.</p>
+</div>
 
-<ul>
-<li class="fragment fade-up"> le <span class="imp">référentiel terrestre</span>, lié au sol (dans notre exemple de trains, on peut imaginer un arbre).</li>
-<li class="fragment fade-up"> le référentiel du train où se trouve la croix verte<br>(ce que voit un passager immobile de ce train).</li>
-<li class="fragment fade-up"> le référentiel de l'autre train (ce que voit un passager immobile dans l'autre train).</li>
-<li class="fragment fade-up"> le référentiel géocentrique<br>(pour étudier le mouvement<br>d'un satellite par exemple).</li>
+<p class="fragment fade-up">Le référentiel, c'est l'<b>observateur</b> du mouvement.</p>
+
+<p class="fragment fade-up">On le munit d'un <span class="imp">repère spatial</span> qui se déplace avec l'observateur et d'un <span class="imp">repère temporel</span> (une horloge).</p>
+
+---
+
+<h3>Exemples de référentiels</h3>
+
+<ul class="exo-l">
+<li class="fragment fade-up">le <span class="imp">référentiel terrestre</span>, lié au sol (dans l'exemple des trains, celui des arbres)</li>
+<li class="fragment fade-up">le référentiel du train bleu (ce que voit un passager immobile dans ce train)</li>
+<li class="fragment fade-up">le référentiel du train rouge (ce que voit un passager immobile dans l'autre train)</li>
+<li class="fragment fade-up">le <span class="imp">référentiel géocentrique</span> (pour étudier le mouvement d'un satellite par exemple)</li>
 </ul>
 
 ---
 
-Un passager est assis dans un train qui roule.<br>Est-il en mouvement ?
+<h3>Changer de référentiel</h3>
 
-<ol class="vote">
-<li class="fragment">Oui</li>
-<li class="fragment">Non</li>
-<li class="fragment juste">Ça dépend du référentiel</li>
-</ol>
-<div class="fragment revele"></div>
+<div class="sw" data-w="trains" data-ref="1"></div>
 
 ---
 
+{{< qcm
+    q=`Un passager est assis dans un train qui roule. Est-il en mouvement&nbsp;?`
+    a1=`Oui`
+    a2=`Non`
+    a3=`Ça dépend du référentiel`
+    bonne="3"
+    expl=`Il est immobile par rapport au train, mais il avance par rapport au sol.` >}}
 
-<p><u>Remarque</u> : un passager immobile par rapport au train n'est pas immobile dans le référentiel terrestre si le train avance... <span class="imp">Le mouvement est relatif</span> !</p>
+---
+
+<div class="carte methode">
+<span class="ct">Remarque</span>
+<p>Un passager immobile par rapport au train n'est pas immobile dans le référentiel terrestre si le train avance…</p>
+<p class="fragment fade-up"><span class="imp">Le mouvement est relatif !</span></p>
+</div>
 
 ---
 
@@ -134,361 +139,348 @@ Un passager est assis dans un train qui roule.<br>Est-il en mouvement ?
 
 ---
 
-Est-ce que le parachutiste remonte<br>lorsqu'il ouvre son parachute ?
+<p><span class="ask">Est-ce que le parachutiste remonte lorsqu'il ouvre son parachute ?</span></p>
 
-<p class="fragment fade-up">La question est mal posée<br>(car ambigüe : par rapport à qui<br>est-il censé remonter ?).</p>
+<p class="fragment fade-up">La question est mal posée, car ambiguë :<br>par rapport à qui est-il censé remonter ?</p>
 
----
-
-Meilleure question :
-
-<p class="fragment fade-up">Dans quel référentiel le parachutiste remonte-il ?</p>
+<p class="fragment fade-up">Meilleure question :<br><span class="ask">Dans quel référentiel le parachutiste <span class="ns">remonte-t-il ?</span></span></p>
 
 ---
 
-{{< slide  background-image="/parach.gif" background-size="contain" background-transition="concave">}}
+<h3>Un saut, deux observateurs</h3>
 
+<div class="sw" data-w="parach"></div>
 
-{{%note%}}
-Nommer les deux référentiels.
-{{%/note%}}
+<span class="fragment cpt"></span>
+
+{{% note %}}
+Nommer les deux référentiels (leurs noms s'affichent avec →).
+{{% /note %}}
 
 ---
 
-Petite énigme :
+<h3>Petite énigme</h3>
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;">
-<img src="/enigmeradeau.png" style="box-shadow:none;background:none;border-radius:10px;">
+<img class="photo" style="max-height:540px" src="/enigmeradeau.png" alt="Aquarelle : un bateau à moteur dépasse un radeau sur une rivière">
+
+---
+
+<div class="carte methode">
+<span class="ct">Le bateau et le radeau</span>
+<p>Une demi-heure après avoir dépassé le radeau, le bateau fait demi-tour.</p>
+<p class="fragment fade-up">Il recroise le radeau 3 km en aval du premier croisement.</p>
+<p class="fragment fade-up">On suppose que le bateau avance à vitesse constante par rapport à la rivière.</p>
 </div>
 
 ---
 
-
-
-Une demi-heure après avoir dépassé le radeau,<br>le bateau fait demi-tour.
-
-<p class="fragment fade-up">Il recroise le radeau 3 km en aval<br>du premier croisement.</p>
-
-
-<p class="fragment fade-up">On suppose que le bateau avance à vitesse<br>constante par rapport à la rivière.</p>
-
----
-
-Quelle est la vitesse du courant ?
-
-<ol class="vote">
-<li class="fragment">1,5 km/h</li>
-<li class="fragment juste">3 km/h</li>
-<li class="fragment">6 km/h</li>
-<li class="fragment">Impossible sans la vitesse du bateau</li>
-</ol>
-<div class="fragment revele"></div>
-
+{{< qcm
+    q=`Quelle est la vitesse du courant&nbsp;?`
+    a1=`1,5 km/h`
+    a2=`3 km/h`
+    a3=`6 km/h`
+    a4=`Impossible sans la vitesse du bateau`
+    bonne="2"
+    expl=`Explication sur la diapo suivante, en changeant de référentiel…` >}}
 
 ---
 
-Plaçons-nous dans le <span class="imp">référentiel de l'eau</span> :<br>le radeau y est immobile et le bateau<br>s'éloigne puis revient à la même vitesse.
+<h3>Se placer dans le référentiel de l'eau</h3>
 
-<p class="fragment fade-up">30 min aller, donc 30 min retour :<br>le bateau recroise le radeau <span class="imp">1 h</span> après l'avoir dépassé.</p>
-
-<p class="fragment fade-up">Pendant cette heure, le radeau a dérivé de 3 km<br>avec le courant : <span class="imp">$v = \pu{3 km/h}$</span>.</p>
-
-{{%/section%}}
+<div class="sw" data-w="radeau"></div>
 
 ---
 
-{{%section%}}
-
-## Description d'un mouvement
-
----
-
-Une fois qu'on a choisi le système et le référentiel,<br>il nous reste à décrire le mouvement.
-
-
-<p class="fragment fade-up">
-Pour ça, on a besoin de :</p>
-<ul class="imp">
-<li class="fragment fade-up"> sa trajectoire </li>
-<li class="fragment fade-up" style="color:#FFD932"> sa vitesse </li>
-</ul>
-
-
----
-
-
-La <span class="imp">trajectoire</span> d’un point, dans un référentiel d’étude donné, correspond à la courbe formée par l’ensemble des positions successivement occupées par ce point au cours de son mouvement.
-
-<img src="/avionvoltige.png" width="50%" style="border-radius:20px">
-
----
-
-Deux types de mouvements :
-
-<ul style="color:#fff">
-<li class="fragment fade-up"><span class="imp">mouvement de translation</span> :<br>
-tous les points du système ont une trajectoire identique (superposable)</li>
-<li class="fragment fade-up"><span class="imp">mouvement de rotation</span> autour d'un axe fixe :<br>
-tous les points du système (sauf ceux situés sur l'axe) ont pour trajectoire un cercle centré sur l'axe</li>
-</ul>
-
----
-
-{{< slide  background-image="/transrot.png" background-size="contain" background-transition="concave">}}
-
-
----
-
-La plupart des mouvements<br>sont une combinaison des deux :
-<p class="fragment fade-up">une translation d'ensemble<br>+ une rotation propre</p>
-
----
-
-<u>Rq</u> :
-
-<p class="fragment fade-up">La rotation d'un objet libre se fait toujours<br>autour du <span class="imp">centre de masse</span> du système.</p>
-
-
----
-
-  <iframe src="/programmes/marteau.html"
-          width="90%" height="500" frameborder="0" tabindex="0"></iframe>
-
-
----
-
-{{< slide  background-video="/marteauvrai.mp4" background-size="contain" background-transition="concave">}}
-
-
-{{%note%}}
-On récupère une image sur 10
-{{%/note%}}
-
----
-
-
-{{< slide  background-image="/chronophmarteau.png" background-size="contain" background-transition="concave">}}
-
----
-
-
-Le centre de masse est ainsi le point du système<br>qui a la trajectoire la plus simple puisque sa trajectoire est celle que tous les autres points auraient<br>si le mouvement était une pure translation.
-
-----
-
-Pour simplifier, on réduit souvent<br>le système étudié à son centre de masse.<br>
-Mais on perd alors l'information sur sa rotation<br>(c'est le prix à payer pour la simplicité).
-
----
-
-Dorénavant, on étudiera surtout<br>des systèmes réduits à un point.
-
----
-
-Certaines trajectoires pour ce point<br>portent un nom particulier :
-
-<ul style="color:#fff">
-<li class="fragment fade-up"><span class="imp">rectiligne</span> si la trajectoire forme une droite,</li>
-<li class="fragment fade-up"><span class="imp">circulaire</span> si la trajectoire forme un cercle,</li>
-<li class="fragment fade-up"><span class="imp">curviligne</span> ou quelconque dans les autres cas.</li>
-</ul>
-
-
----
-
-{{< slide  background-image="/trajnounours.png" background-size="contain" background-transition="concave">}}
-
-
-{{%/section%}}
-
-
----
-
-
-{{%section%}}
-
-
-## Déplacement et vitesse
-
----
-
-La vitesse est un élément essentiel<br>de la description d'un mouvement.
-
-
-<p class="fragment fade-up">Mais plutôt que de se contenter de sa seule valeur,<br>ne pourrait-on pas aussi avoir accès<br>à sa direction et son sens ?</p>
-
----
-
-<script>
-(function () {
-  const drum = new Audio("/audio/drumroll.mp3");
-  drum.preload = "auto";
-
-  function play() {
-    try {
-      drum.pause();
-      drum.currentTime = 0;
-      const p = drum.play();
-      if (p && typeof p.catch === "function") p.catch(() => {});
-    } catch (_) {}
-  }
-
-  function handler(e) {
-    const el = e.target.closest(".play-drum");
-    if (!el) return;
-    e.preventDefault();
-    play();
-  }
-
-  // clic
-  document.addEventListener("click", handler);
-
-  // clavier (Entrée / Espace quand l'emoji a le focus)
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
-    const el = document.activeElement;
-    if (el && el.classList && el.classList.contains("play-drum")) {
-      e.preventDefault();
-      play();
-    }
-  });
-})();
-</script>
-
-On introduit alors
-
-<span class="play-drum" role="button" tabindex="0" style="cursor:pointer; user-select:none;">
-  🥁
-</span> 
-
-<p class="fragment fade-up">le <span style="font-weight:bold;color:#FFD932">vecteur vitesse</span>.</p>
-
-
----
-
-{{< slide  background-image="/vecdepl.png" background-size="contain" background-transition="concave">}}
-
-
-Pour définir le vecteur vitesse, on va avoir besoin<br>du <span class="imp" style="color:#00AB8E">vecteur déplacement $\textstyle \overrightarrow{\mathrm{MM'}}$</span>.
-
-<br><br><br><br><br><br><br>
-
----
-
-
-<div style="position:relative;margin:auto;width:fit-content;color:#FFD932;border:solid 5px #FFD932;padding:0px 50px 20px 50px;border-radius:10px">
-$$\overrightarrow{v_\mathrm{moy}} = \frac{\color{#00AB8E}\overrightarrow{\mathrm{MM'}}}{\Delta t}$$
+<div class="correction">
+<p class="don">Dans le référentiel de l'eau, le radeau est immobile et le bateau s'éloigne puis revient à la même vitesse.</p>
+<p class="fragment fade-up">30 min aller, donc 30 min retour : le bateau recroise le radeau <b>1 h</b> après l'avoir dépassé.</p>
+<p class="fragment fade-up">Pendant cette heure, le radeau a dérivé de 3 km avec le courant :</p>
+<p class="fragment fade-up phrase">$v = \pu{3 km/h}$</p>
 </div>
 
-<br>
-
-<p class="fragment fade-up">où $\Delta t$ est la durée pour aller de $\mathrm M$ à $ \mathrm M'$</p>
-
+{{% /section %}}
 
 ---
 
-Le <span class="imp" style="color:#FFD932">vecteur vitesse moyenne $\vec{v}_\mathrm{moy}$</span><br>est donc défini comme le vecteur : 
+{{% section %}}
+
+<div class="part-title">
+<i data-part="decrire" hidden></i>
+<span class="num">02</span>
+<h2>Décrire un mouvement</h2>
+<p>Trajectoires, translations et rotations</p>
+</div>
+
+---
+
+<div class="glass">
+<p>Une fois qu'on a choisi le système et le référentiel, il reste à décrire le mouvement.</p>
+</div>
+
+<p class="fragment fade-up">Pour ça, on a besoin de :</p>
 
 <ul>
-<li class="fragment fade-up" style="color:#fff;">de même direction que $\textstyle \color{#00AB8E}\overrightarrow{\mathrm{MM'}}$,</li>
-<li class="fragment fade-up" style="color:#fff;">de même sens que $\textstyle \color{#00AB8E}\overrightarrow{\mathrm{MM'}}$,</li>
-	<li class="fragment fade-up" style="color:#fff;">et de norme <span style="color:#FFD932;">$v_\mathrm{moy}$</span> donnée par : $\color{#FFD932} v_\mathrm{moy}=\frac{\mathrm{MM'}}{\Delta t}$</li>
-</ul>
-
-
----
-
-Dans le <span class="imp">Système international d'unités (SI)</span> :
-<ul style="color:#fff">
-<li> $\mathrm{MM'}$ est mesuré en <span class="imp fragment">$\text{m}$</span></li>
-<li>$\Delta t$ est mesuré en <span class="imp fragment">$\text{s}$</span></li>
-<li>et donc $v_\mathrm{moy}$ est donnée en <span class="imp fragment">$\pu{m*s-1}$</span></li>
+<li class="fragment fade-up">sa <span class="tra">trajectoire</span></li>
+<li class="fragment fade-up">sa <span class="vit">vitesse</span></li>
 </ul>
 
 ---
 
-Une coureuse boucle un tour de piste de 400 m<br>en 80 s et revient à son point de départ.<br>Que vaut la norme de son vecteur vitesse moyenne ?
-
-<ol class="vote">
-<li class="fragment">$\pu{5 m/s}$</li>
-<li class="fragment juste">$\pu{0 m/s}$</li>
-<li class="fragment">$\pu{80 m/s}$</li>
-<li class="fragment">$\pu{400 m/s}$</li>
-</ol>
-<div class="fragment revele"></div>
-
-<p class="fragment fade-up">Son vecteur déplacement $\overrightarrow{\mathrm{MM'}}$ est nul :<br>elle est revenue à son point de départ !</p>
-
-<p class="fragment fade-up">(Sa vitesse moyenne « le long du parcours »,<br>elle, vaut bien 400 / 80 = 5 m/s.)</p>
+<div class="cote">
+<div class="carte savoir">
+<span class="ct">Trajectoire</span>
+<p class="exo-l">La <span class="tra">trajectoire</span> d'un point, dans un référentiel d'étude donné, correspond à la courbe formée par l'<b>ensemble des positions successivement occupées</b> par ce point au cours de son mouvement.</p>
+</div>
+<img class="photo" src="/avionvoltige.png" alt="Avion de voltige : la fumée matérialise sa trajectoire dans le ciel">
+</div>
 
 ---
 
-Comment tracer un vecteur vitesse ?
+<h3>Deux types de mouvements</h3>
+
+<ul>
+<li class="fragment fade-up"><span class="imp">translation</span> : tous les points du système ont une trajectoire identique (superposable)</li>
+<li class="fragment fade-up"><span class="imp">rotation</span> autour d'un axe fixe : tous les points (sauf ceux situés sur l'axe) ont pour trajectoire un cercle centré sur l'axe</li>
+</ul>
 
 ---
 
-{{< slide  background-video="/dessinvitesse.mp4" background-size="contain" background-transition="concave">}}
+<h3>Translation ou rotation ?</h3>
 
+<div class="sw" data-w="types"></div>
 
 ---
 
+<div class="glass">
+<p>La plupart des mouvements sont une combinaison des deux :</p>
+</div>
 
-{{< slide  background-image="/quvitinst.png" background-size="contain" background-transition="concave">}}
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">une translation d'ensemble + une rotation propre</span></span></p>
 
+<p class="fragment fade-up">La rotation d'un objet libre se fait toujours autour du <span class="imp">centre de masse</span> du système.</p>
 
-Problème :
+---
 
-Cette définition ne dit pas grand chose<br>de la vitesse au point $M$ à l'instant $t$.
+<h3>Lancer un marteau</h3>
 
+<div class="sw" data-w="lancer"></div>
 
+---
 
-<br><br><br><br><br><br>
+<video class="film" data-src="/marteauvrai.mp4" data-autoplay loop muted playsinline controls></video>
 
-{{%note%}}
+{{% note %}}
+On récupère une image sur 10
+{{% /note %}}
+
+---
+
+<img class="photo" style="max-height:640px" src="/chronophmarteau.png" alt="Chronophotographie du marteau : trajectoire du centre de masse en rouge, du bout du manche en bleu">
+
+---
+
+<div class="carte savoir">
+<span class="ct">Centre de masse</span>
+<p>C'est le point du système qui a la trajectoire la plus simple : celle que tous les autres points auraient si le mouvement était une pure translation.</p>
+</div>
+
+<p class="fragment fade-up">Pour simplifier, on réduit souvent le système étudié à son centre de masse.</p>
+
+<p class="fragment fade-up">Mais on perd alors l'information sur sa rotation<br>(c'est le prix à payer pour la simplicité).</p>
+
+---
+
+<div class="rcard b">
+<p>Dorénavant, on étudiera surtout<br>des systèmes réduits à <b>un point</b>.</p>
+</div>
+
+---
+
+<h3>Trajectoires particulières</h3>
+
+<ul>
+<li class="fragment fade-up"><span class="imp">rectiligne</span> si la trajectoire forme une droite</li>
+<li class="fragment fade-up"><span class="imp">circulaire</span> si la trajectoire forme un cercle</li>
+<li class="fragment fade-up"><span class="imp">curviligne</span> ou quelconque dans les autres cas</li>
+</ul>
+
+---
+
+<h3>Nounours en mouvement</h3>
+
+<div class="sw" data-w="nounours"></div>
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<i data-part="vitesse" hidden></i>
+<span class="num">03</span>
+<h2>Déplacement et vitesse</h2>
+<p>Une valeur, une direction et un sens</p>
+</div>
+
+---
+
+<div class="glass">
+<p>La vitesse est un élément essentiel de la description d'un mouvement.</p>
+</div>
+
+<p class="fragment fade-up"><span class="ask">Plutôt que de se contenter de sa seule valeur, ne pourrait-on pas aussi avoir accès à sa direction et son sens ?</span></p>
+
+---
+
+<p>On introduit alors</p>
+
+<p><span class="play-drum" role="button" tabindex="0" aria-label="roulement de tambour">🥁</span></p>
+
+<p class="fragment fade-up" style="font-size:1.3em">le <span class="vit">vecteur vitesse</span>.</p>
+
+---
+
+<h3>Le vecteur déplacement</h3>
+
+<p class="exo-l">Pour définir le vecteur vitesse, on a besoin du <span class="dep">vecteur déplacement $\overrightarrow{\mathrm{MM'}}$</span>.</p>
+
+<div class="sw" data-w="vecteur" data-mode="depl"></div>
+
+---
+
+<h3>Le vecteur vitesse moyenne</h3>
+
+<div><span class="formule">$\color{#ffd932}\overrightarrow{v_\mathrm{moy}} \color{white}= \dfrac{\color{#3ee0b5}\overrightarrow{\mathrm{MM'}}}{\Delta t}$</span></div>
+
+<p class="fragment fade-up">où $\Delta t$ est la durée pour aller de $\mathrm M$ à $\mathrm M'$</p>
+
+---
+
+<div class="glass">
+<p>Le <span class="vit">vecteur vitesse moyenne $\vec{v}_\mathrm{moy}$</span> est donc le vecteur :</p>
+</div>
+
+<ul>
+<li class="fragment fade-up">de même <b>direction</b> que $\color{#3ee0b5}\overrightarrow{\mathrm{MM'}}$</li>
+<li class="fragment fade-up">de même <b>sens</b> que $\color{#3ee0b5}\overrightarrow{\mathrm{MM'}}$</li>
+<li class="fragment fade-up">et de <b>norme</b> $\color{#ffd932} v_\mathrm{moy}=\dfrac{\mathrm{MM'}}{\Delta t}$</li>
+</ul>
+
+---
+
+<h3>Les unités du Système international</h3>
+
+<ul>
+<li>$\mathrm{MM'}$ est mesuré en <span class="fragment"><span class="arr">→</span> <span class="corr">$\pu{m}$</span></span></li>
+<li class="fragment fade-up">$\Delta t$ est mesuré en <span class="fragment"><span class="arr">→</span> <span class="corr">$\pu{s}$</span></span></li>
+<li class="fragment fade-up">et donc $v_\mathrm{moy}$ est donnée en <span class="fragment"><span class="arr">→</span> <span class="corr">$\pu{m*s-1}$</span></span></li>
+</ul>
+
+---
+
+{{< qcm
+    q=`Une coureuse boucle un tour de piste de 400&nbsp;m en 80&nbsp;s et revient à son point de départ. Que vaut la norme de son <b>vecteur vitesse moyenne</b>&nbsp;?`
+    a1=`$\pu{5 m/s}$`
+    a2=`$\pu{0 m/s}$`
+    a3=`$\pu{80 m/s}$`
+    a4=`$\pu{400 m/s}$`
+    bonne="2"
+    expl=`Son vecteur déplacement $\overrightarrow{\mathrm{MM'}}$ est nul : elle est revenue au départ ! (Le long du parcours, sa vitesse moyenne vaut bien 400 / 80 = 5 m/s.)` >}}
+
+---
+
+<h3>Tracer un vecteur vitesse</h3>
+
+<div class="sw" data-w="tracer"></div>
+
+<span class="fragment cpt"></span>
+<span class="fragment cpt"></span>
+<span class="fragment cpt"></span>
+<span class="fragment cpt"></span>
+<span class="fragment cpt"></span>
+<span class="fragment cpt"></span>
+
+{{% note %}}
+Chaque appui sur → passe à l'étape suivante ; les numéros sous l'animation permettent d'aller directement à une étape, « Revoir l'étape » la rejoue.
+{{% /note %}}
+
+---
+
+<h3>Un problème…</h3>
+
+<p>Cette définition ne dit pas grand-chose<br>de la vitesse au point $\mathrm M$ à l'instant $t$.</p>
+
+<div class="sw" data-w="vecteur" data-mode="question"></div>
+
+{{% note %}}
 Comment améliorer la définition pour avoir accès à la vitesse instantanée en M ?
-{{%/note%}}
+{{% /note %}}
 
 ---
 
-{{< geogebra-slide id="wefyydbs" width="620" height="463" maxheight="600" rounded="true" shadow="true" >}}
+<h3>Rapprocher M' de M</h3>
 
-
----
-
-Pour passer du vecteur vitesse moyenne entre $\mathrm M$ et $\mathrm M'$ au <span class="imp" style="color:#FFD932">vecteur vitesse en $\mathrm M$</span>, <span class="imp" style="color:#FFD932">$\vec{v}$</span>, on rapproche le plus possible $\mathrm M'$ de $\mathrm M$ le long de la trajectoire.
+<div class="sw" data-w="vecteur" data-mode="instant"></div>
 
 ---
 
-Si la <span class="imp" style="color:#FFD932">vitesse $v$ est constante</span><br>le long de la trajectoire,<br>le mouvement est dit <span class="imp" style="color:#FFD932">uniforme</span>.
+<div class="carte savoir">
+<span class="ct">Vecteur vitesse en M</span>
+<p>Pour passer du vecteur vitesse moyenne entre $\mathrm M$ et $\mathrm M'$ au <span class="vit">vecteur vitesse $\vec{v}$ en $\mathrm M$</span>, on rapproche le plus possible $\mathrm M'$ de $\mathrm M$ le long de la trajectoire.</p>
+</div>
 
 ---
 
-Si le mouvement est <span class="imp">rectiligne</span>,<br>$\vec{v}$ reste colinéaire à $\vec{v}\_\mathrm{moy}$,<br>et s'il est en plus <span class="imp" style="color:#FFD932">uniforme</span>,<br>on a <span class="fragment" style="color:#FFD932;font-weight:bold">$\vec{v} = \vec{v}_\mathrm{moy}$</span> à tout instant<br>(le vecteur vitesse est constant).
+<div class="carte savoir">
+<span class="ct">Mouvement uniforme</span>
+<p>Si la <span class="vit">vitesse $v$ est constante</span> le long de la trajectoire, le mouvement est dit <span class="vit">uniforme</span>.</p>
+</div>
 
+<p class="fragment fade-up">Si le mouvement est <span class="imp">rectiligne</span>, $\vec{v}$ reste colinéaire à $\vec{v}_\mathrm{moy}$.</p>
 
-{{%/section%}}
-
----
-
-{{%section%}}
-
-#### Vitesse et trajectoire<br>dépendent du référentiel
+<p class="fragment fade-up">S'il est en plus <span class="vit">uniforme</span>, on a à tout instant <span class="fragment corr">$\vec{v} = \vec{v}_\mathrm{moy}$ (le vecteur vitesse est constant)</span></p>
 
 ---
 
-{{< slide  background-video="/inertietramp.mp4" background-size="contain" background-transition="concave">}}
+<h3>Uniforme ou pas ?</h3>
 
-{{%note%}}
+<div class="sw" data-w="chrono"></div>
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<i data-part="refs" hidden></i>
+<span class="num">04</span>
+<h2>Tout dépend du référentiel</h2>
+<p>La trajectoire comme la vitesse</p>
+</div>
+
+---
+
+<video class="film" style="height:600px" data-src="/inertietramp.mp4" data-autoplay loop muted playsinline controls></video>
+
+{{% note %}}
 Ce sont des acrobates professionnels slovènes, les "Dunking Devils". La vidéo date de 2019.
-{{%/note%}}
+{{% /note %}}
 
 ---
 
-Quelle est la trajectoire du "rebondeur"<br>dans le référentiel du tracteur ?
+<p><span class="ask">Quelle est la trajectoire du «&nbsp;rebondeur&nbsp;» dans le référentiel du tracteur ?</span></p>
 
-<p class="fragment fade-up">Et dans le référentiel terrestre ?</p>
+<p class="fragment fade-up"><span class="ask">Et dans le référentiel terrestre ?</span></p>
 
-<p class="fragment fade-up">Et que peut-on dire de la composante horizontale<br>de sa vitesse (la vitesse de son ombre sur le sol)<br>dans ces deux référentiels ?</p>
+<p class="fragment fade-up"><span class="ask">Que peut-on dire de la composante horizontale de sa vitesse (la vitesse de son ombre sur le sol) dans ces deux référentiels ?</span></p>
+
+---
+
+<h3>Rebondir sur une remorque</h3>
+
+<div class="sw" data-w="tramp"></div>
 
 ---
 
@@ -496,14 +488,108 @@ Quelle est la trajectoire du "rebondeur"<br>dans le référentiel du tracteur ?
 
 ---
 
-Quelle est la trajectoire du boulet<br>dans le référentiel du pick-up ?
+<p><span class="ask">Quelle est la trajectoire du ballon dans le référentiel du pick-up ?</span></p>
 
-<p class="fragment fade-up">Et dans le référentiel terrestre ?</p>
+<p class="fragment fade-up"><span class="ask">Et dans le référentiel terrestre ?</span></p>
 
-<p class="fragment fade-up">Et que peut-on dire de la composante horizontale<br>de sa vitesse (la vitesse de son ombre sur le sol)<br>dans ces deux référentiels ?</p>
-
-{{%/section%}}
+<p class="fragment fade-up"><span class="ask">Que peut-on dire de la composante horizontale de sa vitesse (la vitesse de son ombre sur le sol) dans ces deux référentiels ?</span></p>
 
 ---
 
-[Retour site](https://coursphychi.github.io/2nde/mouvement/)
+<h3>Tirer vers l'arrière d'un pick-up</h3>
+
+<div class="sw" data-w="pickup"></div>
+
+---
+
+<div class="rcard g">
+<p>La <span class="tra">trajectoire</span> et la <span class="vit">vitesse</span><br>dépendent du <b>référentiel</b>.</p>
+</div>
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<i data-part="bilan" hidden></i>
+<span class="num">★</span>
+<h2>Bilan</h2>
+<p>6 questions pour vérifier ce que l'on a retenu</p>
+</div>
+
+---
+
+{{< qcm
+    q=`Pour décrire un mouvement sans ambiguïté, il faut d'abord préciser&nbsp;:`
+    a1=`la masse du système`
+    a2=`le référentiel`
+    a3=`la forme du système`
+    a4=`l'heure de départ`
+    bonne="2"
+    expl=`Le mouvement est relatif : sa description dépend de l'observateur.` >}}
+
+---
+
+{{< qcm
+    q=`La nacelle d'une grande roue reste toujours horizontale. Son mouvement est&nbsp;:`
+    a1=`une rotation`
+    a2=`une translation rectiligne`
+    a3=`une translation circulaire`
+    a4=`ni l'un ni l'autre`
+    bonne="3"
+    expl=`Tous ses points décrivent des cercles identiques, simplement décalés : elle ne tourne pas sur elle-même.` >}}
+
+---
+
+{{< qcm
+    q=`Sur une chronophotographie, les positions sont alignées et de plus en plus espacées. Ce mouvement rectiligne est&nbsp;:`
+    a1=`uniforme`
+    a2=`accéléré`
+    a3=`ralenti`
+    bonne="2"
+    expl=`Pendant des durées égales, le système parcourt des distances de plus en plus grandes.` >}}
+
+---
+
+{{< qcm
+    q=`Entre M et M', distants de $\pu{6,0 m}$, il s'écoule $\Delta t = \pu{0,50 s}$. La norme de $\vec{v}_\mathrm{moy}$ vaut&nbsp;:`
+    a1=`$\pu{3,0 m*s-1}$`
+    a2=`$\pu{6,5 m*s-1}$`
+    a3=`$\pu{12 m*s-1}$`
+    a4=`$\pu{0,083 m*s-1}$`
+    bonne="3"
+    expl=`$v_\mathrm{moy} = \dfrac{\mathrm{MM'}}{\Delta t} = \dfrac{\pu{6,0 m}}{\pu{0,50 s}} = \pu{12 m*s-1}$` >}}
+
+---
+
+{{< qcm
+    q=`Dans un mouvement circulaire uniforme, le vecteur vitesse&nbsp;:`
+    a1=`est constant`
+    a2=`change de norme`
+    a3=`change de direction`
+    a4=`est nul`
+    bonne="3"
+    expl=`Sa norme est constante, mais il reste tangent au cercle : sa direction change sans cesse.` >}}
+
+---
+
+{{< qcm
+    q=`Un passager lâche une balle dans un train qui roule à vitesse constante. Vue du quai, sa trajectoire est&nbsp;:`
+    a1=`une droite verticale`
+    a2=`une courbe`
+    a3=`un cercle`
+    a4=`un point`
+    bonne="2"
+    expl=`Dans le train, elle tombe à la verticale ; vue du quai, elle avance en même temps qu'elle tombe.` >}}
+
+{{% /section %}}
+
+---
+
+<i data-part="bilan" hidden></i>
+
+<a href="https://coursphychi.github.io/2nde/mouvement/">Retour au site</a>
+
+{{< mouvement-scripts >}}
