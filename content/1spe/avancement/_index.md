@@ -50,7 +50,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <p>Les quantités initiales sont&nbsp;:</p>
 <img class="dessin" style="width:920px" src="/avancement/initial.svg" alt="Neuf ronds, neuf carrés, deux triangles et un losange">
-<p class="ask fragment fade-up">Que deviennent ces quantités si la réaction a lieu une fois&nbsp;?</p>
+
 
 {{%note%}}
 Un élève dessine les quatre rangées au tableau, puis les met à jour à chaque fois que la réaction a lieu : 7, 6, 3, 3, puis 5, 3, 4, 5, puis 3, 0, 5, 7. L'animation de la diapo d'après suivante sert de vérification.
@@ -112,7 +112,7 @@ Conceptions visées : des réactifs « bien dosés » sont en quantités égales
 
 ---
 
-<p>Pour une réaction $\ce{a A + b B -> ...}$, quelle relation lie<br>les quantités initiales $n_\text{A}$ et $n_\text{B}$ d'un mélange stœchiométrique&nbsp;?</p>
+<p>Pour une réaction $\ce{a A + b B -> ...}$, quelle relation<br>lie les quantités initiales $n_\text{A}$ et $n_\text{B}$ d'un mélange stœchiométrique&nbsp;?</p>
 <div class="formule fragment fade-up">$\dfrac{n_\text{A}}{a} = \dfrac{n_\text{B}}{b}$</div>
 <p class="petit fragment fade-up">$\dfrac{n_\text{A}}{a}$ est le nombre de fois que la réaction peut avoir lieu avec le réactif $\text{A}$.<br>Dans l'exemple&nbsp;: $\dfrac{6}{2} = \dfrac{9}{3} = 3$ fois.</p>
 
