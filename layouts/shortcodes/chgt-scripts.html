@@ -1,0 +1,8 @@
+{{- /*
+  Shortcode : chgt-scripts  (présentation « Les changements d'état »)
+  Charge le noyau commun (votes, boîte à outils, mise en page stable) puis les widgets de la présentation,
+  avec un numéro de version qui change à chaque construction du site (pas de vieux fichiers en cache).
+    {{< chgt-scripts >}}
+*/ -}}
+<script src="{{ "js/son/core.js" | relURL }}?v={{ now.Unix }}"></script>
+<script src="{{ "js/chgt/widgets.js" | relURL }}?v={{ now.Unix }}"></script>
