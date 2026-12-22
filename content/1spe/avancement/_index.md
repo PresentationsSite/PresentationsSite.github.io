@@ -1,264 +1,120 @@
 +++
 title = "Avancement"
 outputs = ["Reveal"]
+deck_css = "css/premiere.css"
 [reveal_hugo]
-theme = "moon"
+theme = "black"
+width = 1120
+height = 700
 highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!--
+  Style de 1re spé (aplats, dessins naïfs) : static/css/premiere.css, où les briques sont décrites en tête de fichier (.tav : tableau d'avancement).
+  Couleur d'une partie : <i data-part="…" hidden></i> dans sa première diapo.
+  Dessins : static/avancement/ · Animations : static/js/premiere/avancement.js · Votes : shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse)
+-->
 
-<style>
-img {border: none !important}
+{{< premiere-scripts "avancement" >}}
 
-.imp {font-weight:bold;color:#FF968D;}
+{{%section%}}
 
-span {font-weight:normal;color:#93a1a1;}
+<div class="hero">
+<i data-part="intro" hidden></i>
+<img src="/avancement/titre.svg" alt="Un boulier dont les billes sont des ronds rouges, des carrés bleus, des triangles jaunes et des losanges verts">
+<h1>Avancement</h1>
+<p class="sub">Tenir les comptes d'une transformation chimique</p>
+</div>
 
-ul {
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-color:#93a1a1;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-}
-
-</style>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<style>
-.shape {
-    display: inline-block;
-    margin: 5px;
-    margin-bottom: -1px;
-}
-.circle {
-    width: 30px;
-    height: 30px;
-    background-color: #FF644E;
-    border-radius: 50%;
-}
-.square {
-    width: 30px;
-    height: 30px;
-    background-color: #0076BA;
-}
-.triangle {
-    width: 0;
-    height: 0;
-    border-left: 15px solid transparent;
-    border-right: 15px solid transparent;
-    border-bottom: 30px solid #FFD932;
-}
-.circlevert {
-    width: 30px;
-    height: 30px;
-    background-color: #1DB100;
-    border-radius: 50%;
-}
-
-</style>
-
-
-# Avancement
+{{%/section%}}
 
 ---
 
 {{%section%}}
 
-Supposons qu'une transformation chimique est modélisée par la réaction suivante :
-
-<div>2<div class="shape circle"></div> + 3 <div class="shape square"></div> $\longrightarrow$ 1<div class="shape triangle"></div> + 2<div class="shape circlevert"></div></div>
+<div class="part-title">
+<i data-part="turquoise" hidden></i>
+<img src="/avancement/p-compter.svg" alt="Un boulier">
+<span class="num">1</span>
+<h2>Une réaction,<br>encore une, encore une…</h2>
+</div>
 
 ---
 
-Et supposons que les quantités initiales soient :
+<p>Supposons qu'une transformation chimique est modélisée par la réaction&nbsp;:</p>
+<p style="font-size:1.35em">2&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> + 3&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg> ⟶ 1&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ffd84d" role="img" aria-label="triangle jaune"><path d="M15 2L29 27H1Z"/></svg> + 2&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#9be86a" role="img" aria-label="losange vert"><path d="M15 0L29 15L15 30L1 15Z"/></svg></p>
+<div class="fragment fade-up"><p class="petit">Chaque fois que la réaction a lieu&nbsp;:</p>
+<img class="dessin" style="width:560px" src="/avancement/unefois.svg" alt="Deux ronds et trois carrés disparaissent ; un triangle et deux losanges apparaissent"></div>
 
-<div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div>
+---
 
-<br>
-
-<div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div>
-
-<br>
-
-<div class="shape triangle"></div><div class="shape triangle"></div>
-
-<br>
-
-<div class="shape circlevert"></div>
+<p>Les quantités initiales sont&nbsp;:</p>
+<img class="dessin" style="width:920px" src="/avancement/initial.svg" alt="Neuf ronds, neuf carrés, deux triangles et un losange">
+<p class="ask fragment fade-up">Que deviennent ces quantités si la réaction a lieu une fois&nbsp;?</p>
 
 {{%note%}}
-Un élève dessine tout ça au tableau
+Un élève dessine les quatre rangées au tableau, puis les met à jour à chaque fois que la réaction a lieu : 7, 6, 3, 3, puis 5, 3, 4, 5, puis 3, 0, 5, 7. L'animation de la diapo d'après suivante sert de vérification.
 {{%/note%}}
 
 ---
 
-Que deviennent ces quantités<br>si la réaction a lieu une fois ?
+{{< qcm-ciel tag="À votre avis"
+    q=`On part de 9&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> et de <span class="nb">9&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>.</span> Lequel s'épuisera en premier&nbsp;?`
+    a1=`<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg>`
+    a2=`<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>`
+    a3=`les deux en même temps`
+    a4=`aucun des deux`
+    img="/avancement/q-99.svg" alt="L’équation, neuf ronds et neuf carrés"
+    bonne="2"
+    expl=`À chaque fois, 3&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg> disparaissent, contre 2&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> seulement. À quantités égales, les <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg> s'épuisent plus vite.` >}}
+
+{{%note%}}
+Conception visée : à quantités égales, les réactifs s'épuisent ensemble. Les coefficients de l'équation ne servent pas qu'à l'ajuster : ils disent dans quelles proportions les espèces réagissent.
+{{%/note%}}
 
 ---
 
-<div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div>
+<div class="sw" data-w="pas" data-n="9,9"></div>
 
-<br>
-
-<div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div>
-
-<br>
-
-<div class="shape triangle"></div><div class="shape triangle"></div><div class="shape triangle"></div>
-
-<br>
-
-<div class="shape circlevert"></div><div class="shape circlevert"></div><div class="shape circlevert"></div>
+{{%note%}}
+« 6 ● et 9 ■ » lance le second mélange : à garder pour la question sur le mélange stœchiométrique.
+{{%/note%}}
 
 ---
 
-Si elle a lieu une deuxième fois ?
+<p class="ask">La réaction peut-elle continuer&nbsp;?</p>
+<p class="corr fragment fade-up">Non&nbsp;: il n'y a plus de <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>.</p>
+<p class="ask fragment fade-up">Comment qualifie-t-on l'espèce <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>&nbsp;?</p>
+<p class="corr fragment fade-up">C'est le <b>réactif limitant</b>.</p>
+<p class="petit fragment fade-up">Les <svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg>, dont il reste une partie, sont en <span class="imp">excès</span>.</p>
 
 ---
 
-<div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div>
+{{< qcm-ciel tag="À votre avis"
+    q=`Avec quelles quantités les deux réactifs s'épuisent-ils <span class="nb">en même temps</span>&nbsp;?`
+    a1=`6&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> et 6&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>`
+    a2=`5&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> et 5&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>`
+    a3=`9&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> et 6&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>`
+    a4=`6&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> et 9&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>`
+    img="/avancement/q-melange.svg" alt="L’équation"
+    bonne="4"
+    expl=`6&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg>, c'est 3 fois 2&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg>&nbsp;; 9&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>, c'est 3 fois 3&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>. La réaction a lieu exactement 3 fois.` >}}
 
-<br>
-
-<div class="shape square"></div><div class="shape square"></div><div class="shape square"></div>
-
-<br>
-
-<div class="shape triangle"></div><div class="shape triangle"></div><div class="shape triangle"></div><div class="shape triangle"></div>
-
-<br>
-
-<div class="shape circlevert"></div><div class="shape circlevert"></div><div class="shape circlevert"></div><div class="shape circlevert"></div><div class="shape circlevert"></div>
-
----
-
-Et une troisième fois ?
+{{%note%}}
+Conceptions visées : des réactifs « bien dosés » sont en quantités égales ; ou proportions inversées (9 et 6).
+{{%/note%}}
 
 ---
 
-<div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div>
-
-<br>
-
-
-<br>
-
-<div class="shape triangle"></div><div class="shape triangle"></div><div class="shape triangle"></div><div class="shape triangle"></div><div class="shape triangle"></div>
-
-<br>
-
-<div class="shape circlevert"></div><div class="shape circlevert"></div><div class="shape circlevert"></div><div class="shape circlevert"></div><div class="shape circlevert"></div><div class="shape circlevert"></div><div class="shape circlevert"></div>
+<img class="dessin" style="width:620px" src="/avancement/lots.svg" alt="Six ronds et neuf carrés se répartissent en trois lots complets de deux ronds et trois carrés">
+<p>Que dit-on alors du mélange&nbsp;?</p>
+<p class="fragment fade-up">Il est en <span class="imp">proportions stœchiométriques</span>.<br>Plus simplement&nbsp;: <span class="imp">le mélange est stœchiométrique</span>.</p>
 
 ---
 
-La réaction peut-elle continuer ?
-
-<p class="imp fragment fade-up">Non</p>
-
-<br>
-
-<div class="fragment fade-up"> Comment qualifie-t-on l'espèce chimique <div class="shape square"></div> ?</div>
-
-<p class="imp fragment fade-up">C'est un réactif limitant</p>
-
----
-
-Que se serait-il passé avec les quantités suivantes ?
-
-<div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div><div class="shape circle"></div>
-
-<br>
-
-<div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div><div class="shape square"></div>
-
----
-
-Que dit-on alors du mélange ?
-
-<p class="fragment fade-up">Le mélange est<br><span class="imp">en proportion stœchiométrique</span>.<br>
-Ou plus simplement :<br>
-<span class="imp">le mélange est stœchiométrique</span>.</p>
-
----
-
-Si la réaction est $\ce{a A + b B -> ...}$,<br>
-quelle relation doit lier les quantités de matière initiales $n_{A}$ et $n_B$ pour que le mélange soit<br>en proportion stœchiométrique ?
-
-<p class="fragment fade-up imp">$\displaystyle \frac{n_A}{a}=\frac{n_B}{b}$</p>
-
-
----
-
-Retournons à notre réaction
-
-<div>2<div class="shape circle"></div> + 3 <div class="shape square"></div> $\longrightarrow$ 1<div class="shape triangle"></div> + 2<div class="shape circlevert"></div></div>
-
-Mais imaginons maintenant que les quantités initiales soient beaucoup, beaucoup plus grandes. Il faut trouver un moyen plus pratique de <span class="imp">tenir les comptes</span>.
-
-<p class="fragment fade-up">Désignons par $x$<br>le nombre de fois que la réaction a lieu.<br>
-On appelle <span class="imp">$x$ l'avancement de réaction</span>.</p>
-
----
-
-Comment évolue les quantités de matière<br>
-des réactifs et des produits en fonction de $x$ ?
-
-<p class="fragment fade-up">Comment se représenter<br>cette évolution graphiquement ?</p>
-
----
-
-<div>Pour <div class="shape circle"></div> :
-
-<br>
-
-<div class="fragment fade-up">$n$<sub><div class="shape circle"></div></sub> $=n$<sub><div class="shape circle"></div>,initial</sub> $-2x$</div>
-
-<br>
-
-<div class="fragment fade-up">Pour <div class="shape square"></div> :
-
-<br>
-
-<div class="fragment fade-up">$n$<sub><div class="shape square"></div></sub> $=n$<sub><div class="shape square"></div>,initial</sub> $-3x$</div>
-
-<br>
-
-<div class="fragment fade-up">Pour <div class="shape triangle"></div> :
-
-<br>
-
-<div class="fragment fade-up">$n$<sub><div class="shape triangle"></div></sub> $=n$<sub><div class="shape triangle"></div>,initial</sub> $+x$</div>
-
-<br>
-
-<div class="fragment fade-up">Pour <div class="shape circlevert"></div> :
-
-<br>
-
-<div class="fragment fade-up">$n$<sub><div class="shape circlevert"></div></sub> $=n$<sub><div class="shape circlevert"></div>,initial</sub> $+2x$</div>
-
----
-
-{{< slide  background-image="/grapheintroavancement.png" background-size="contain" background-transition="concave">}}
-
----
-
-Pour faire les comptes, on classe ces infos<br>dans un tableau : le <span class="imp">tableau d'avancement</span>.
-
-
-<div class="fragment fade-up" style="position:relative;margin:auto;">
-<div>
-<img src="/tabavancementintro.png" style="background:none; box-shadow: none;">
-</div>
-</div>
+<p>Pour une réaction $\ce{a A + b B -> ...}$, quelle relation lie<br>les quantités initiales $n_\text{A}$ et $n_\text{B}$ d'un mélange stœchiométrique&nbsp;?</p>
+<div class="formule fragment fade-up">$\dfrac{n_\text{A}}{a} = \dfrac{n_\text{B}}{b}$</div>
+<p class="petit fragment fade-up">$\dfrac{n_\text{A}}{a}$ est le nombre de fois que la réaction peut avoir lieu avec le réactif $\text{A}$.<br>Dans l'exemple&nbsp;: $\dfrac{6}{2} = \dfrac{9}{3} = 3$ fois.</p>
 
 {{%/section%}}
 
@@ -266,129 +122,82 @@ Pour faire les comptes, on classe ces infos<br>dans un tableau : le <span class=
 
 {{%section%}}
 
-## Détermination<br>de la composition finale
+<div class="part-title">
+<i data-part="violet" hidden></i>
+<img src="/avancement/p-avance.svg" alt="Une piste graduée de 0 à x max, et un repère x">
+<span class="num">2</span>
+<h2>L'avancement</h2>
+</div>
 
 ---
 
-L'avancement en fin de réaction<br>est appelé <span class="imp">avancement final $x_f$</span>.
+<p>Une goutte d'eau contient plus de 10<sup>21</sup> molécules&nbsp;:<br>impossible de dessiner. Il faut <span class="imp">tenir les comptes</span> autrement.</p>
+<div class="fragment fade-up"><img class="dessin" style="width:860px" src="/avancement/paquets.svg" alt="Une fois : 2 ronds et 3 carrés. Seize fois : 32 ronds et 48 carrés. 6,02 × 10²³ fois : 2 moles de ronds et 3 moles de carrés"></div>
+<p class="petit fragment fade-up">On compte les réactions comme les entités&nbsp;: par <b class="imp">moles</b>.</p>
 
 ---
 
-L'<span class="imp">avancement maximal $x_{max}$</span> est lui l'avancement correspondant à la disparition totale d'un réactif.<br>
-Ce réactif est le <span class="imp">réactif limitant</span>.
-
----
-
-Comme la disparition totale d'un réactif<br>n'est pas systématique, on a :
-
-<div class="fragment fade-up" style="position:relative; margin: auto; width: fit-content; border: solid 5px #FF968D; border-radius: 15px; padding: 20px 20px 30px 20px;">
+<div class="cote">
 <div>
-$x_f ≤ x_{max}$
-</div>
-</div>
-
----
-
-S'il y a effectivement disparition totale d'un réactif alors la <span class="imp">transformation</span> est dite <span class="imp">totale</span>. Et on a :
-
-<div class="fragment fade-up" style="position:relative; margin: auto; width: fit-content; border: solid 5px #FF968D; border-radius: 15px; padding: 20px 20px 30px 20px;">
-<div>
-$x_f = x_{max}$
-</div>
-</div>
-
----
-
-Si la transformation est <span class="imp">totale</span>, alors on peut déterminer $x_{max}$ en supposant tour à tour chacun<br>des réactifs comme limitant et en en déduisant l'avancement maximal $x_{max}$ correspondant. 
-
-<p class="fragment fade-up">L'avancement maximal réel est alors<br><span class="imp">le plus petit des $x_{max}$ trouvés</span>.</p>
-
----
-
-Exemple :
-
-
-<div style="position:relative;margin:auto;">
-<div>
-<img src="/tabavancementintro.png" style="background:none; box-shadow: none;">
-</div>
-</div>
-
-
----
-
-<ul>
-<li>Si <div class="shape circle"></div> est limitant, alors on a :
-
-<div class="fragment fade-up">$$9-2\, x_{max\color{#FF644E}\Large\bullet} = 0$$</div>
-
-<div class="fragment fade-up">
-$$
-\begin{aligned}
-\Rightarrow x_{max\color{#FF644E}\Large\bullet} &= \frac{\pu{9 mol}}{2}\\
-&= \pu{4,5 mol}
-\end{aligned}
-$$
-</div>
-
-</li>
-
+<p>On note $x$ le nombre de fois que la réaction a lieu, exprimé en <span class="imp">moles</span>.</p>
+<p class="fragment fade-up">$x$ est l'<span class="imp">avancement</span> de la réaction.</p>
+<ul class="petit">
+<li class="fragment fade-up">Au début, $x = 0$.</li>
+<li class="fragment fade-up">$x$ augmente tant que la transformation se poursuit.</li>
 </ul>
+</div>
+<img src="/avancement/p-avance.svg" alt="Une piste graduée de 0 à x max, et un repère x" style="width:430px">
+</div>
 
 ---
 
-<ul>
+{{< qcm-ciel tag="À votre avis"
+    q=`L'avancement vaut 2&nbsp;mol. Quelle quantité de&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> a disparu&nbsp;?`
+    a1=`1&nbsp;mol`
+    a2=`2&nbsp;mol`
+    a3=`4&nbsp;mol`
+    a4=`6&nbsp;mol`
+    img="/avancement/q-x2.svg" alt="L’équation, et x = 2 mol"
+    bonne="3"
+    expl=`La réaction a eu lieu 2&nbsp;mol de fois, et chaque fois consomme 2&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg>&nbsp;: 2&nbsp;×&nbsp;2&nbsp;mol. Il a aussi disparu 6&nbsp;mol de&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>.` >}}
 
-<li>Si <div class="shape square"></div> est limitant, alors on a :
+{{%note%}}
+Conception visée : l'avancement serait la quantité de matière consommée. C'est un compteur commun à toutes les espèces ; les coefficients font le reste.
+{{%/note%}}
 
-<div class="fragment fade-up">$$12-3\, x_{max\color{#00A2FF}\small\blacksquare} = 0$$</div>
+---
 
+<p>Comment évoluent les quantités de matière en fonction de <i>x</i>&nbsp;?</p>
+<div class="calcul">
+<p class="fragment fade-up"><i>n</i><span class="ind"><svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg></span> = <i>n</i><span class="ind"><svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg>, initial</span> − 2<i>x</i></p>
+<p class="fragment fade-up"><i>n</i><span class="ind"><svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg></span> = <i>n</i><span class="ind"><svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>, initial</span> − 3<i>x</i></p>
+<p class="fragment fade-up"><i>n</i><span class="ind"><svg class="fm" viewBox="0 0 30 30" fill="#ffd84d" role="img" aria-label="triangle jaune"><path d="M15 2L29 27H1Z"/></svg></span> = <i>n</i><span class="ind"><svg class="fm" viewBox="0 0 30 30" fill="#ffd84d" role="img" aria-label="triangle jaune"><path d="M15 2L29 27H1Z"/></svg>, initial</span> + <i>x</i></p>
+<p class="fragment fade-up"><i>n</i><span class="ind"><svg class="fm" viewBox="0 0 30 30" fill="#9be86a" role="img" aria-label="losange vert"><path d="M15 0L29 15L15 30L1 15Z"/></svg></span> = <i>n</i><span class="ind"><svg class="fm" viewBox="0 0 30 30" fill="#9be86a" role="img" aria-label="losange vert"><path d="M15 0L29 15L15 30L1 15Z"/></svg>, initial</span> + 2<i>x</i></p>
+</div>
+<p class="petit fragment fade-up">Signe <b class="imp">−</b> pour les réactifs, <b class="imp">+</b> pour les produits, et le coefficient devant <i>x</i>.</p>
+
+---
+
+<p>Comment se représenter cette évolution graphiquement&nbsp;?</p>
+<div class="fragment fade-up"><img class="dessin" style="width:740px" src="/avancement/graphe-x.svg" alt="Quantités en fonction de l’avancement : quatre segments de droite. Ronds et carrés décroissent depuis 9 et 12 mol ; triangles et losanges croissent depuis 5 et 3 mol"></div>
+<p class="petit fragment fade-up">Des droites, d'autant plus <b class="imp">inclinées</b> que le coefficient est grand.</p>
+
+{{%note%}}
+Quantités initiales : 9 mol, 12 mol, 5 mol et 3 mol. Le coefficient directeur est −2, −3, +1 et +2.
+{{%/note%}}
+
+---
+
+<p>Pour tenir les comptes, on classe tout<br>dans un <span class="imp">tableau d'avancement</span>.</p>
 <div class="fragment fade-up">
-$$
-\begin{aligned}
-\Rightarrow  x_{max\color{#00A2FF}\small\blacksquare} &= \frac{\pu{12 mol}}{3}\\
-&= \pu{4 mol}
-\end{aligned}
-$$
+<table class="tav">
+<tr class="eq"><th colspan="2">Équation</th><th>2 <svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg></th><th><i class="op">+</i>3 <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg></th><th><i class="op">⟶</i>1 <svg class="fm" viewBox="0 0 30 30" fill="#ffd84d" role="img" aria-label="triangle jaune"><path d="M15 2L29 27H1Z"/></svg></th><th><i class="op">+</i>2 <svg class="fm" viewBox="0 0 30 30" fill="#9be86a" role="img" aria-label="losange vert"><path d="M15 0L29 15L15 30L1 15Z"/></svg></th></tr>
+<tr><th>État</th><th>Avancement (mol)</th><th colspan="4">Quantités de matière (mol)</th></tr>
+<tr><th>initial</th><th><i>x</i> = 0</th><td>9</td><td>12</td><td>5</td><td>3</td></tr>
+<tr><th>en cours</th><th><i>x</i></th><td>9 − 2<i>x</i></td><td>12 − 3<i>x</i></td><td>5 + <i>x</i></td><td>3 + 2<i>x</i></td></tr>
+</table>
 </div>
-
-</li>
-</ul>
-
-
----
-
-$
-\begin{aligned}
- x_{max} &= \min(x_{max\color{#FF644E}\Large\bullet},x_{max\color{#00A2FF}\small\blacksquare})\\\\
-&= \pu{4 mol}
-\end{aligned}
-$
-
-<div class="fragment fade-up">Et par conséquent, c'est <div class="shape square"></div> le réactif limitant.</div>
-
----
-
-L'état final peut maintenant être ajouté<br>au tableau d'avancement :
-
-<div style="position:relative;margin:auto;">
-<div>
-<img src="/tabancementetatf.png" style="background:none; box-shadow: none;">
-</div>
-</div>
-
-
----
-
-On retrouve bien ce qu'on pouvait déduire<br>de la représentation graphique.
-
----
-
-
-{{< slide  background-image="/graphavancementfinal.png" background-size="contain" background-transition="concave">}}
-
-
-
+<p class="petit fragment fade-up">Une colonne par espèce, une ligne par état.</p>
 
 {{%/section%}}
 
@@ -396,333 +205,134 @@ On retrouve bien ce qu'on pouvait déduire<br>de la représentation graphique.
 
 {{%section%}}
 
-
-## Autre exemple
-
-Transformation entre le diiode et les ions thiosulfate
-
----
-
-Réaction modélisant la transformation étudiée :
-
-<div style="font-size:0.9em;">
-$$\ce{I2 (aq) + 2 S2O3^2- (aq) -> 2 I- (aq) + S4O6^2- (aq)}$$
+<div class="part-title">
+<i data-part="bleu" hidden></i>
+<img src="/avancement/p-final.svg" alt="Un drapeau à damier au bout de la piste graduée">
+<span class="num">3</span>
+<h2>L'état final</h2>
 </div>
 
+---
 
-Quantités initiales :
+{{< qcm-ciel tag="À votre avis"
+    q=`Une transformation est terminée&nbsp;: plus rien ne change. Que <span class="nb">reste-t-il</span> des réactifs&nbsp;?`
+    a1=`plus rien, ils ont tous disparu`
+    a2=`il en manque toujours au moins un`
+    a3=`cela dépend de la transformation`
+    a4=`autant que de produits`
+    bonne="3"
+    expl=`Souvent, un réactif au moins est épuisé. Mais certaines transformations s'arrêtent avant&nbsp;: tous les réactifs sont encore là.` >}}
 
-<ul style="font-size:0.9em;">
-<li>$n_{\ce{I2}\text{,initial}} = n_1 =  \pu{4,0E-3 mol}  = \pu{4,0 mmol}$</li>
-<li>$n_{\ce{S2O3^2-}\text{,initial}} = n_2 =  \pu{5,0E-3 mol}  = \pu{5,0 mmol}$</li>
-<li>$n_{\ce{I-}\text{,initial}} = n_3 = \pu{0 mol}$</li>
-<li>$n_{\ce{S4O6^2-}\text{,initial}} = n_4 = \pu{0 mol}$</li>
-</ul>
+{{%note%}}
+Conceptions visées : tous les réactifs disparaissent toujours ; une transformation va forcément au bout ; il se forme autant de produits qu'il disparaît de réactifs (en quantité de matière).
+{{%/note%}}
 
 ---
 
-<p style="color:#00AB8E">
-Dresser un tableau d'avancement.
-</p>
-
----
-
-<div style="position:relative;margin:auto;">
+<div class="cote">
 <div>
-<img src="/tabavex1.png" style="background:none; box-shadow: none;">
+<p>L'avancement en fin de transformation est l'<span class="imp">avancement final</span> $x_\text{f}$.</p>
+<p class="fragment fade-up">L'<span class="imp">avancement maximal</span> $x_\text{max}$ est celui qui correspond à la disparition totale du <b>réactif limitant</b>.</p>
 </div>
-</div>
-
----
-
-On supposera la transformation totale.
-
-<p class="fragment fade-up" style="color:#00AB8E">
-Déterminer le réactif limitant et l'avancement final.
-</p>
-
----
-
-<ul>
-
-<li>Si $\ce{I2}$ est limitant :<br>
-<span class="fragment">$n_1- x_{max1} = 0$</span>
-
-<div class="fragment fade-up">
-$$
-\Rightarrow  x_{max1} = n_1 = \pu{4,0 mmol}\\
-$$
+<img src="/avancement/p-final.svg" alt="Un drapeau à damier au bout de la piste graduée" style="width:400px">
 </div>
 
-</li>
-
-<li class="fragment fade-up">Si $\ce{S2O3^2-}$ est limitant :<br>
-<span class="fragment">$n_2-2\, x_{max2} = 0$</span>
-
-<div class="fragment fade-up">
-$$
-\begin{aligned}
-\Rightarrow  x_{max2} &= \frac{n_2}{2}\\
-&= \pu{2,5 mmol}
-\end{aligned}
-$$
-</div>
-
-</li>
-</ul>
-
 ---
 
-Comme $x_{max2}<x_{max1}$, $\ce{S2O3^2-}$ est le réactif limitant 
-
-et $x_f = x_{max} = \pu{2,5 mmol}$.
-
----
-
-<p style="color:#00AB8E">
-Déterminer l'état final.
-</p>
-
----
-
-<div style="position:relative;margin:auto;">
+<div class="cote">
 <div>
-<img src="/tabavex1f.png" style="background:none; box-shadow: none;">
-</div>
-</div>
-
----
-
-
-{{< slide  background-image="/avancement1.gif" background-size="contain" background-transition="concave">}}
-
-
----
-
-### Deuxième situtation
-
-<br>
-
-Quantités initiales :
-
-<ul>
-<li>$n_{\ce{I2}\text{,initial}} = n_1= \pu{2,0 mmol}$</li>
-<li>$n_{\ce{S2O3^2-}\text{,initial}} = n_2 =  \pu{5,0 mmol}$</li>
-<li>$n_{\ce{I-}\text{,initial}} = n_3 = \pu{0 mol}$</li>
-<li>$n_{\ce{S4O6^2-}\text{,initial}} = n_4 = \pu{0 mol}$</li>
+<p>La disparition totale d'un réactif n'est pas systématique&nbsp;:</p>
+<div class="formule fragment fade-up">$x_\text{f} \leqslant x_\text{max}$</div>
+<ul class="petit">
+<li class="fragment fade-up">Transformation <b class="imp">totale</b>&nbsp;: $x_\text{f} = x_\text{max}$</li>
+<li class="fragment fade-up">Transformation <b class="imp">non totale</b>&nbsp;: $x_\text{f} \lt x_\text{max}$</li>
 </ul>
+</div>
+<img src="/avancement/jauges.svg" alt="Transformation totale : la jauge est remplie jusqu’à x max. Non totale : elle s’arrête avant" style="width:420px">
+</div>
+
+{{%note%}}
+Une transformation peut être non totale parce qu'on l'interrompt, ou parce qu'elle s'arrête d'elle-même avant l'épuisement d'un réactif. L'équilibre chimique est au programme de terminale.
+{{%/note%}}
 
 ---
 
-<p style="color:#00AB8E">
-Dresser un tableau d'avancement.
-</p>
+{{< qcm-ciel tag="À votre avis"
+    q=`On mélange 9&nbsp;mol de&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> et 12&nbsp;mol de&nbsp;<span class="nb"><svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>.</span> Quel est le réactif limitant&nbsp;?`
+    a1=`<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg>, le moins abondant`
+    a2=`<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>`
+    a3=`les deux`
+    a4=`aucun&nbsp;: il y en a assez`
+    img="/avancement/q-limitant.svg" alt="L’équation, 9 mol de ronds et 12 mol de carrés"
+    bonne="2"
+    expl=`Les <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg> sont plus nombreux, mais ils partent plus vite&nbsp;: 3 par 3, contre 2 par 2.` >}}
+
+{{%note%}}
+Conception visée : le réactif limitant est celui dont la quantité est la plus petite. La diapo suivante explique pourquoi.
+{{%/note%}}
 
 ---
 
-<div style="position:relative;margin:auto;">
+<p>Combien de fois la réaction <span class="nb">peut-elle</span> avoir lieu&nbsp;?</p>
+<img class="dessin" style="width:960px" src="/avancement/portions.svg" alt="9 mol de ronds se partagent en 4,5 parts de 2 mol ; 12 mol de carrés se partagent en 4 parts de 3 mol">
+<p class="fragment fade-up">Le premier réactif épuisé arrête tout&nbsp;:<br><span class="imp">on garde le plus petit des deux</span>.</p>
+
+---
+
+<p>Si la transformation est <span class="imp">totale</span>&nbsp;:</p>
+<div class="calcul">
+<p class="fragment fade-up"><b class="imp">1.</b> on suppose tour à tour chaque réactif limitant&nbsp;;</p>
+<p class="fragment fade-up"><b class="imp">2.</b> on calcule à chaque fois l'avancement qui l'épuise&nbsp;;</p>
+<p class="fragment fade-up"><b class="imp">3.</b> $x_\text{max}$ est la <b>plus petite</b> des valeurs trouvées.</p>
+</div>
+
+---
+
+<p>Exemple</p>
+<table class="tav">
+<tr class="eq"><th>État</th><th>Avancement<br>(mol)</th><th>2 <svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg></th><th><i class="op">+</i>3 <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg></th><th><i class="op">⟶</i>1 <svg class="fm" viewBox="0 0 30 30" fill="#ffd84d" role="img" aria-label="triangle jaune"><path d="M15 2L29 27H1Z"/></svg></th><th><i class="op">+</i>2 <svg class="fm" viewBox="0 0 30 30" fill="#9be86a" role="img" aria-label="losange vert"><path d="M15 0L29 15L15 30L1 15Z"/></svg></th></tr>
+<tr><th>initial</th><th><i>x</i> = 0</th><td>9</td><td>12</td><td>5</td><td>3</td></tr>
+<tr><th>en cours</th><th><i>x</i></th><td>9 − 2<i>x</i></td><td>12 − 3<i>x</i></td><td>5 + <i>x</i></td><td>3 + 2<i>x</i></td></tr>
+</table>
+<div class="cases">
+<div class="fragment fade-up">Si <svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> est limitant&nbsp;:<br>$9 - 2\,x = 0$<br>$x = \dfrac{9}{2} = \pu{4,5 mol}$</div>
+<div class="fragment fade-up">Si <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg> est limitant&nbsp;:<br>$12 - 3\,x = 0$<br>$x = \dfrac{12}{3} = \pu{4 mol}$</div>
+</div>
+
+---
+
+<div class="formule moy">$x_\text{max} = \min(\pu{4,5 mol}\,;\pu{4 mol}) = \pu{4 mol}$</div>
+<p class="fragment fade-up">Le réactif limitant est donc <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>.</p>
+<div class="fragment fade-up"><p>On ajoute l'état final au tableau&nbsp;:</p>
+<table class="tav">
+<tr class="eq"><th>État</th><th>Avancement<br>(mol)</th><th>2 <svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg></th><th><i class="op">+</i>3 <svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg></th><th><i class="op">⟶</i>1 <svg class="fm" viewBox="0 0 30 30" fill="#ffd84d" role="img" aria-label="triangle jaune"><path d="M15 2L29 27H1Z"/></svg></th><th><i class="op">+</i>2 <svg class="fm" viewBox="0 0 30 30" fill="#9be86a" role="img" aria-label="losange vert"><path d="M15 0L29 15L15 30L1 15Z"/></svg></th></tr>
+<tr><th>initial</th><th><i>x</i> = 0</th><td>9</td><td>12</td><td>5</td><td>3</td></tr>
+<tr><th>en cours</th><th><i>x</i></th><td>9 − 2<i>x</i></td><td>12 − 3<i>x</i></td><td>5 + <i>x</i></td><td>3 + 2<i>x</i></td></tr>
+<tr><th>final</th><th><i>x</i><sub>max</sub> = 4</th><td>1</td><td class="nul">0</td><td>9</td><td>11</td></tr>
+</table></div>
+
+---
+
+<p>On le retrouve sur le graphe.</p>
+<img class="dessin" style="width:800px" src="/avancement/graphe-final.svg" alt="Le graphe des quantités jusqu’à x max = 4 mol : la droite des carrés atteint zéro">
+
+---
+
+<div class="cote">
 <div>
-<img src="/tabavex2.png" style="background:none; box-shadow: none;">
+<p class="ask">On mesure à la fin 8&nbsp;mol de&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ffd84d" role="img" aria-label="triangle jaune"><path d="M15 2L29 27H1Z"/></svg>, au lieu des 9&nbsp;mol attendues. La transformation <span class="nb">est-elle</span> totale&nbsp;?</p>
+<div class="calcul">
+<p class="fragment fade-up">$5 + x_\text{f} = 8$, donc $x_\text{f} = \pu{3 mol}$</p>
+<p class="fragment fade-up">$\pu{3 mol} \lt \pu{4 mol}$&nbsp;: <span class="imp">non totale</span></p>
 </div>
+<p class="petit fragment fade-up">Il reste alors 3&nbsp;mol de&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#ff7a66" role="img" aria-label="rond rouge"><circle cx="15" cy="15" r="14"/></svg> et 3&nbsp;mol de&nbsp;<svg class="fm" viewBox="0 0 30 30" fill="#62baff" role="img" aria-label="carré bleu"><rect x="1.5" y="1.5" width="27" height="27" rx="3"/></svg>.</p>
 </div>
-
----
-
-On supposera la transformation totale.
-
-<p class="fragment fade-up" style="color:#00AB8E">
-Déterminer le réactif limitant et l'avancement final.
-</p>
-
----
-
-<ul>
-
-<li>Si $\ce{I2}$ est limitant :<br>
-<span class="fragment">$n_1- x_{max1} = 0$</span>
-
-<div class="fragment fade-up">
-$$
-\Rightarrow  x_{max1} = n_1 = \pu{2,0 mmol}\\
-$$
+<img src="/avancement/jauges.svg" alt="Transformation totale : la jauge est remplie jusqu’à x max. Non totale : elle s’arrête avant" style="width:380px">
 </div>
 
-</li>
-
-<li class="fragment fade-up">Si $\ce{S2O3^2-}$ est limitant :<br>
-<span class="fragment">$n_2-2\, x_{max2} = 0$</span>
-
-<div class="fragment fade-up">
-$$
-\begin{aligned}
-\Rightarrow  x_{max2} &= \frac{n_2}{2}\\
-&= \pu{2,5 mmol}
-\end{aligned}
-$$
-</div>
-
-</li>
-</ul>
-
----
-
-Comme $x_{max1}<x_{max2}$, $\ce{I2}$ est le réactif limitant 
-
-et $x_f = x_{max} = \pu{2,0 mmol}$.
-
----
-
-<p style="color:#00AB8E">
-Déterminer l'état final.
-</p>
-
----
-
-<div style="position:relative;margin:auto;">
-<div>
-<img src="/tabavex2f.png" style="background:none; box-shadow: none;">
-</div>
-</div>
-
----
-
-
-{{< slide  background-image="/avancement2.gif" background-size="contain" background-transition="concave">}}
-
-
-
----
-
-### Troisième situtation
-
-<br>
-
-Quantités initiales :
-
-<ul>
-<li>$n_{\ce{I2}\text{,initial}} = n_1= \pu{2,5 mmol}$</li>
-<li>$n_{\ce{S2O3^2-}\text{,initial}} = n_2 =  \pu{5,0 mmol}$</li>
-<li>$n_{\ce{I-}\text{,initial}} = n_3 = \pu{0 mol}$</li>
-<li>$n_{\ce{S4O6^2-}\text{,initial}} = n_4 = \pu{0 mol}$</li>
-</ul>
-
----
-
-<p style="color:#00AB8E">
-Dresser un tableau d'avancement.
-</p>
-
----
-
-<div style="position:relative;margin:auto;">
-<div>
-<img src="/tabavex3.png" style="background:none; box-shadow: none;">
-</div>
-</div>
-
----
-
-On supposera la transformation totale.
-
-<p class="fragment fade-up" style="color:#00AB8E">
-Déterminer le réactif limitant et l'avancement final.
-</p>
-
----
-
-<ul>
-
-<li>Si $\ce{I2}$ est limitant :<br>
-<span class="fragment">$n_1- x_{max1} = 0$</span>
-
-<div class="fragment fade-up">
-$$
-\Rightarrow  x_{max1} = n_1 = \pu{2,5 mmol}\\
-$$
-</div>
-
-</li>
-
-<li class="fragment fade-up">Si $\ce{S2O3^2-}$ est limitant :<br>
-<span class="fragment">$n_2-2\, x_{max2} = 0$</span>
-
-<div class="fragment fade-up">
-$$
-\begin{aligned}
-\Rightarrow  x_{max2} &= \frac{n_2}{2}\\
-&= \pu{2,5 mmol}
-\end{aligned}
-$$
-</div>
-
-</li>
-</ul>
-
----
-
-Comme $x_{max1}=x_{max2}$,<br>
-les deux réactifs sont limitants en même temps.
-
-Le mélange est stœchiométrique.
-
-Et $x_f = x_{max} = \pu{2,5 mmol}$.
-
----
-
-<p style="color:#00AB8E">
-Déterminer l'état final.
-</p>
-
----
-
-<div style="position:relative;margin:auto;">
-<div>
-<img src="/tabavex3f.png" style="background:none; box-shadow: none;">
-</div>
-</div>
-
----
-
-
-{{< slide  background-image="/avancement3.gif" background-size="contain" background-transition="concave">}}
-
-
----
-
-### Quatrième situation
-
-<br>
-
-Quantités initiales :
-
-<ul>
-<li>$n_{\ce{I2}\text{,initial}} = n_1= \pu{2,5 mmol}$</li>
-<li>$n_{\ce{S2O3^2-}\text{,initial}} = n_2 =  \pu{5,0 mmol}$</li>
-<li>$n_{\ce{I-}\text{,initial}} = n_3 = \pu{0 mol}$</li>
-<li>$n_{\ce{S4O6^2-}\text{,initial}} = n_4 = \pu{2,0 mol}$</li>
-</ul>
-
----
-
-<p style="color:#00AB8E">
-Qu'est-ce qui change ?<br>
-Quel est le nouvel état final ?
-</p>
-
----
-
-<div style="position:relative;margin:auto;">
-<div>
-<img src="/tabavex4f.png" style="background:none; box-shadow: none;">
-</div>
-</div>
-
-
----
-
-
-{{< slide  background-image="/avancement4.gif" background-size="contain" background-transition="concave">}}
-
+{{%note%}}
+On remonte à l'avancement final à partir d'une seule quantité mesurée dans l'état final, puis on le compare à l'avancement maximal.
+{{%/note%}}
 
 {{%/section%}}
 
@@ -730,350 +340,247 @@ Quel est le nouvel état final ?
 
 {{%section%}}
 
-## Outil informatique
-
----
-
-<style>
-select, input {
-  font-size: 1em;
-  padding: 5px;
-  margin: 0 5px;
-  vertical-align: middle;
-}
-.equation {
-  font-weight: bold;
-}
-.quantities {
-  font-size: 0.8em;
-  margin-top: 20px;
-}
-</style>
-
-<div class="equation">
-  <select id="coefA" onchange="updateEquation()">
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-  </select> A + 
-  <select id="coefB" onchange="updateEquation()">
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-  </select> B $\rightarrow$
-  <select id="coefC" onchange="updateEquation()">
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-  </select> C + 
-  <select id="coefD" onchange="updateEquation()">
-    <option value="1">1</option>
-    <option value="2">2</option>
-    <option value="3">3</option>
-    <option value="4">4</option>
-  </select> D
+<div class="part-title">
+<i data-part="jaune" hidden></i>
+<img src="/avancement/p-iode.svg" alt="Quatre béchers de solution de diiode, de la plus foncée à une solution incolore">
+<span class="num">4</span>
+<h2>Le diiode et les ions thiosulfate</h2>
 </div>
 
-<div class="quantities">
-  Quantités initiales (en mol) :
-  <br>
-  A&nbsp;: <input type="text" id="qtyA" style="width:10%;margin:10px;" value="0" onchange="updateQuantities()"> mol
-  <br>
-  B&nbsp;: <input type="text" id="qtyB" style="width:10%;margin:10px;" value="0" onchange="updateQuantities()"> mol
-  <br>
-  C&nbsp;: <input type="text" id="qtyC" style="width:10%;margin:10px;" value="0" onchange="updateQuantities()"> mol
-  <br>
-  D&nbsp;: <input type="text" id="qtyD" style="width:10%;margin:10px;" value="0" onchange="updateQuantities()"> mol
+---
+
+<p>Le diiode colore la solution en brun ou en jaune.<br>Les autres espèces sont incolores.</p>
+<img class="dessin" style="width:470px" src="/avancement/iode-reaction.svg" alt="Une solution brune devient incolore">
+<p>$\ce{I2(aq) + 2 S2O3^2-(aq) -> 2 I-(aq) + S4O6^2-(aq)}$</p>
+
+{{%note%}}
+Ions thiosulfate, iodure et tétrathionate. La couleur renseigne directement sur le réactif limitant : c'est l'idée des titrages colorimétriques.
+{{%/note%}}
+
+---
+
+<h3>Situation 1</h3>
+<div class="cases">
+<div><b style="color:#ffab40">I₂</b><br>4,0&nbsp;mmol</div>
+<div><b style="color:#62baff">S₂O₃²⁻</b><br>5,0&nbsp;mmol</div>
+<div><b style="color:#9be86a">I⁻</b><br>0</div>
+<div><b style="color:#ff9ed2">S₄O₆²⁻</b><br>0</div>
+</div>
+<p class="ask">Dresser le tableau d'avancement.</p>
+<div class="fragment fade-up">
+<table class="tav">
+<tr class="eq"><th>État</th><th>Avancement<br>(mmol)</th><th><span style="color:#ffab40">I₂</span></th><th><i class="op">+</i>2 <span style="color:#62baff">S₂O₃²⁻</span></th><th><i class="op">⟶</i>2 <span style="color:#9be86a">I⁻</span></th><th><i class="op">+</i><span style="color:#ff9ed2">S₄O₆²⁻</span></th></tr>
+<tr><th>initial</th><th><i>x</i> = 0</th><td>4,0</td><td>5,0</td><td>0</td><td>0</td></tr>
+<tr><th>en cours</th><th><i>x</i></th><td>4,0 − <i>x</i></td><td>5,0 − 2<i>x</i></td><td>2<i>x</i></td><td><i>x</i></td></tr>
+</table>
 </div>
 
-<script>
-function updateEquation() {
-  var coefA = document.getElementById('coefA').value;
-  var coefB = document.getElementById('coefB').value;
-  var coefC = document.getElementById('coefC').value;
-  var coefD = document.getElementById('coefD').value;
+---
 
-  var equation = coefA + " A + " + coefB + " B -> " + coefC + " C + " + coefD + " D";
-  console.log(equation); // Pour afficher l'équation dans la console
-}
-
-function updateQuantities() {
-  var qtyA = document.getElementById('qtyA').value;
-  var qtyB = document.getElementById('qtyB').value;
-  var qtyC = document.getElementById('qtyC').value;
-  var qtyD = document.getElementById('qtyD').value;
-
-  console.log("Quantités initiales: A = " + qtyA + " mol, B = " + qtyB + " mol, C = " + qtyC + " mol, D = " + qtyD + " mol");
-}
-
-// Initial call to display the default equation and quantities in console
-updateEquation();
-updateQuantities();
-</script>
+<p>On suppose la transformation <span class="imp">totale</span>. Quel est le réactif limitant&nbsp;?</p>
+<div class="cases">
+<div class="fragment fade-up">Si $\ce{I2}$ est limitant&nbsp;:<br>$4{,}0 - x = 0$<br>$x = \pu{4,0 mmol}$</div>
+<div class="fragment fade-up">Si $\ce{S2O3^2-}$ est limitant&nbsp;:<br>$5{,}0 - 2\,x = 0$<br>$x = \pu{2,5 mmol}$</div>
+</div>
+<p class="fragment fade-up">La plus petite valeur&nbsp;: $x_\text{max} = \pu{2,5 mmol}$.<br>Les ions $\ce{S2O3^2-}$ sont <span class="imp">limitants</span>.</p>
 
 ---
 
-<div style="position:relative;margin:auto;">
-  <canvas id="reactionChart"></canvas>
+<p class="ask">Déterminer l'état final.</p>
+<div class="fragment fade-up">
+<table class="tav">
+<tr class="eq"><th>État</th><th>Avancement<br>(mmol)</th><th><span style="color:#ffab40">I₂</span></th><th><i class="op">+</i>2 <span style="color:#62baff">S₂O₃²⁻</span></th><th><i class="op">⟶</i>2 <span style="color:#9be86a">I⁻</span></th><th><i class="op">+</i><span style="color:#ff9ed2">S₄O₆²⁻</span></th></tr>
+<tr><th>initial</th><th><i>x</i> = 0</th><td>4,0</td><td>5,0</td><td>0</td><td>0</td></tr>
+<tr><th>en cours</th><th><i>x</i></th><td>4,0 − <i>x</i></td><td>5,0 − 2<i>x</i></td><td>2<i>x</i></td><td><i>x</i></td></tr>
+<tr><th>final</th><th><i>x</i><sub>max</sub> = 2,5</th><td>1,5</td><td class="nul">0</td><td>5,0</td><td>2,5</td></tr>
+</table>
+</div>
+<p class="fragment fade-up">Il reste $\pu{1,5 mmol}$ de diiode&nbsp;: la solution est encore <span class="imp">colorée</span>.</p>
+
+---
+
+<div class="sw" data-w="iode" data-sit="0"></div>
+
+---
+
+{{< qcm-ciel tag="À votre avis"
+    q=`Au départ, il n'y a plus que $\pu{2,0 mmol}$ de diiode. De quelle couleur sera la solution à la fin&nbsp;?`
+    a1=`aussi foncée qu'au début`
+    a2=`colorée, mais plus claire`
+    a3=`incolore`
+    a4=`impossible à prévoir`
+    img="/avancement/q-iode2.svg" alt="2,0 mmol de diiode et 5,0 mmol d’ions thiosulfate"
+    bonne="3"
+    expl=`2,0&nbsp;mmol de diiode réagissent avec 4,0&nbsp;mmol de thiosulfate&nbsp;: il y en a assez. Tout le diiode disparaît.` >}}
+
+{{%note%}}
+Conception visée : il reste toujours un peu de chaque réactif. Ici, le diiode devient limitant.
+{{%/note%}}
+
+---
+
+<h3>Situation 2</h3>
+<p>On suppose la transformation <span class="imp">totale</span>. Quel est le réactif limitant&nbsp;?</p>
+<div class="cases">
+<div class="fragment fade-up">Si $\ce{I2}$ est limitant&nbsp;:<br>$2{,}0 - x = 0$<br>$x = \pu{2,0 mmol}$</div>
+<div class="fragment fade-up">Si $\ce{S2O3^2-}$ est limitant&nbsp;:<br>$5{,}0 - 2\,x = 0$<br>$x = \pu{2,5 mmol}$</div>
+</div>
+<p class="fragment fade-up">$x_\text{max} = \pu{2,0 mmol}$&nbsp;: le <span class="imp">diiode</span> est limitant.</p>
+
+---
+
+<p class="ask">Déterminer l'état final.</p>
+<div class="fragment fade-up">
+<table class="tav">
+<tr class="eq"><th>État</th><th>Avancement<br>(mmol)</th><th><span style="color:#ffab40">I₂</span></th><th><i class="op">+</i>2 <span style="color:#62baff">S₂O₃²⁻</span></th><th><i class="op">⟶</i>2 <span style="color:#9be86a">I⁻</span></th><th><i class="op">+</i><span style="color:#ff9ed2">S₄O₆²⁻</span></th></tr>
+<tr><th>initial</th><th><i>x</i> = 0</th><td>2,0</td><td>5,0</td><td>0</td><td>0</td></tr>
+<tr><th>en cours</th><th><i>x</i></th><td>2,0 − <i>x</i></td><td>5,0 − 2<i>x</i></td><td>2<i>x</i></td><td><i>x</i></td></tr>
+<tr><th>final</th><th><i>x</i><sub>max</sub> = 2,0</th><td class="nul">0</td><td>1,0</td><td>4,0</td><td>2,0</td></tr>
+</table>
+</div>
+<p class="fragment fade-up">Il reste des ions thiosulfate, mais plus de diiode&nbsp;: la solution est <span class="imp">incolore</span>.</p>
+
+---
+
+<div class="sw" data-w="iode" data-sit="1"></div>
+
+---
+
+<h3>Situation 3</h3>
+<p>On suppose la transformation <span class="imp">totale</span>. Quel est le réactif limitant&nbsp;?</p>
+<div class="cases">
+<div class="fragment fade-up">Si $\ce{I2}$ est limitant&nbsp;:<br>$2{,}5 - x = 0$<br>$x = \pu{2,5 mmol}$</div>
+<div class="fragment fade-up">Si $\ce{S2O3^2-}$ est limitant&nbsp;:<br>$5{,}0 - 2\,x = 0$<br>$x = \pu{2,5 mmol}$</div>
+</div>
+<p class="fragment fade-up">Les deux valeurs sont égales&nbsp;: $x_\text{max} = \pu{2,5 mmol}$.<br>Les deux réactifs sont limitants&nbsp;: <span class="imp">le mélange est stœchiométrique</span>.</p>
+
+---
+
+<p class="ask">Déterminer l'état final.</p>
+<div class="fragment fade-up">
+<table class="tav">
+<tr class="eq"><th>État</th><th>Avancement<br>(mmol)</th><th><span style="color:#ffab40">I₂</span></th><th><i class="op">+</i>2 <span style="color:#62baff">S₂O₃²⁻</span></th><th><i class="op">⟶</i>2 <span style="color:#9be86a">I⁻</span></th><th><i class="op">+</i><span style="color:#ff9ed2">S₄O₆²⁻</span></th></tr>
+<tr><th>initial</th><th><i>x</i> = 0</th><td>2,5</td><td>5,0</td><td>0</td><td>0</td></tr>
+<tr><th>en cours</th><th><i>x</i></th><td>2,5 − <i>x</i></td><td>5,0 − 2<i>x</i></td><td>2<i>x</i></td><td><i>x</i></td></tr>
+<tr><th>final</th><th><i>x</i><sub>max</sub> = 2,5</th><td class="nul">0</td><td class="nul">0</td><td>5,0</td><td>2,5</td></tr>
+</table>
+</div>
+<p class="fragment fade-up">Il ne reste <span class="imp">que des produits</span>.</p>
+
+---
+
+<div class="sw" data-w="iode" data-sit="2"></div>
+
+---
+
+{{< qcm-ciel tag="À votre avis"
+    q=`Même mélange, mais il y a déjà $\pu{2,0 mmol}$ d'ions $\ce{S4O6^2-}$ au départ. L'avancement maximal est alors…`
+    a1=`plus grand`
+    a2=`plus petit`
+    a3=`le même`
+    a4=`nul`
+    img="/avancement/q-iode4.svg" alt="2,5 mmol de diiode, 5,0 mmol d’ions thiosulfate et 2,0 mmol d’ions tétrathionate"
+    bonne="3"
+    expl=`Ce sont les <b>réactifs</b> qui fixent l'avancement maximal. Un produit déjà présent n'y change rien.` >}}
+
+{{%note%}}
+Conception visée : le produit déjà présent « compte » dans l'avancement, ou freine la transformation.
+{{%/note%}}
+
+---
+
+<h3>Situation 4</h3>
+<p class="ask">Quel est le nouvel état final&nbsp;?</p>
+<div class="fragment fade-up">
+<table class="tav">
+<tr class="eq"><th>État</th><th>Avancement<br>(mmol)</th><th><span style="color:#ffab40">I₂</span></th><th><i class="op">+</i>2 <span style="color:#62baff">S₂O₃²⁻</span></th><th><i class="op">⟶</i>2 <span style="color:#9be86a">I⁻</span></th><th><i class="op">+</i><span style="color:#ff9ed2">S₄O₆²⁻</span></th></tr>
+<tr><th>initial</th><th><i>x</i> = 0</th><td>2,5</td><td>5,0</td><td>0</td><td>2,0</td></tr>
+<tr><th>en cours</th><th><i>x</i></th><td>2,5 − <i>x</i></td><td>5,0 − 2<i>x</i></td><td>2<i>x</i></td><td>2,0 + <i>x</i></td></tr>
+<tr><th>final</th><th><i>x</i><sub>max</sub> = 2,5</th><td class="nul">0</td><td class="nul">0</td><td>5,0</td><td>4,5</td></tr>
+</table>
+</div>
+<p class="fragment fade-up">Seule la quantité de $\ce{S4O6^2-}$ change&nbsp;: $2{,}0 + 2{,}5 = \pu{4,5 mmol}$.</p>
+
+---
+
+<div class="sw" data-w="iode" data-sit="3"></div>
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+<div class="part-title">
+<i data-part="vert" hidden></i>
+<img src="/avancement/p-outil.svg" alt="Un ordinateur affiche le graphe des quantités en fonction de l’avancement">
+<span class="num">5</span>
+<h2>Laisser l'ordinateur calculer</h2>
 </div>
 
-<script>
-var reactionChart;
+---
 
-function calculateQuantities() {
-  var coefA = parseFloat(document.getElementById('coefA').value);
-  var coefB = parseFloat(document.getElementById('coefB').value);
-  var coefC = parseFloat(document.getElementById('coefC').value);
-  var coefD = parseFloat(document.getElementById('coefD').value);
-  var qtyA = parseFloat(document.getElementById('qtyA').value);
-  var qtyB = parseFloat(document.getElementById('qtyB').value);
-  var qtyC = parseFloat(document.getElementById('qtyC').value);
-  var qtyD = parseFloat(document.getElementById('qtyD').value);
+<div class="sw" data-w="outil"></div>
 
-  var limitingReagent = Math.min(qtyA / coefA, qtyB / coefB);
-  var steps = 5;  // Number of steps for the avancement
-  var avancementStep = limitingReagent / steps;
-
-  var quantities = {
-    A: [],
-    B: [],
-    C: [],
-    D: [],
-    steps: []
-  };
-
-  for (var i = 0; i <= steps; i++) {
-    var avancement = i * avancementStep;
-    quantities.steps.push(avancement.toPrecision(3));
-    quantities.A.push((qtyA - avancement * coefA).toPrecision(3));
-    quantities.B.push((qtyB - avancement * coefB).toPrecision(3));
-    quantities.C.push((qtyC + avancement * coefC).toPrecision(3));
-    quantities.D.push((qtyD + avancement * coefD).toPrecision(3));
-  }
-
-  return quantities;
-}
-
-function renderChart() {
-  var quantities = calculateQuantities();
-  var ctx = document.getElementById('reactionChart').getContext('2d');
-
-  if (reactionChart) {
-    reactionChart.destroy();
-  }
-
-  reactionChart = new Chart(ctx, {
-    type: 'line',
-    data: {
-      labels: quantities.steps,
-      datasets: [{
-        label: 'A',
-        data: quantities.A,
-        borderColor: '#FF644E',
-        fill: false
-      },
-      {
-        label: 'B',
-        data: quantities.B,
-        borderColor: '#00A2FF',
-        fill: false
-      },
-      {
-        label: 'C',
-        data: quantities.C,
-        borderColor: '#FFD932',
-        fill: false
-      },
-      {
-        label: 'D',
-        data: quantities.D,
-        borderColor: '#1DB100',
-        fill: false
-      }]
-    },
-    options: {
-      scales: {
-        y: {
-          beginAtZero: true,
-          title: {
-            display: true,
-            text: 'Quantité (mol)',
-            color: 'white'
-          },
-          ticks: {
-            color: 'white'
-          },
-          grid: {
-            color: 'rgba(255, 255, 255, 0.2)'
-          }
-        },
-        x: {
-          title: {
-            display: true,
-            text: 'Avancement (mol)',
-            color: 'white'
-          },
-          ticks: {
-            color: 'white'
-          },
-          grid: {
-            color: 'rgba(255, 255, 255, 0.2)'
-          }
-        }
-      }
-    }
-  });
-}
-
-// Call the function to render the chart on page load
-renderChart();
-
-// Re-render the chart when quantities change
-document.getElementById('qtyA').addEventListener('change', renderChart);
-document.getElementById('qtyB').addEventListener('change', renderChart);
-document.getElementById('qtyC').addEventListener('change', renderChart);
-document.getElementById('qtyD').addEventListener('change', renderChart);
-document.getElementById('coefA').addEventListener('change', renderChart);
-document.getElementById('coefB').addEventListener('change', renderChart);
-document.getElementById('coefC').addEventListener('change', renderChart);
-document.getElementById('coefD').addEventListener('change', renderChart);
-</script>
+{{%note%}}
+Coefficients et quantités initiales se modifient directement dans le tableau (point ou virgule). La transformation est supposée totale.
+{{%/note%}}
 
 ---
 
-
-<style>
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    font-size: 0.7em;
-  }
-  th, td {
-    border: 1px solid white;
-    padding: 10px;
-    text-align: center;
-    color: white;
-  }
-  th {
-    background-color: #006C65;
-  }
-  .equation-cell {
-    text-align: center;
-  }
-  .equation-container {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-  }
-  .equation-part {
-    flex: 1;
-    text-align: center;
-  }
-</style>
-
-Tableau d'avancement de la réaction :<br><br>
-<div id="avancementTable"></div>
-
-<script>
-  function renderTable() {
-    var quantities = calculateQuantities();
-    var coefA = parseFloat(document.getElementById('coefA').value);
-    var coefB = parseFloat(document.getElementById('coefB').value);
-    var coefC = parseFloat(document.getElementById('coefC').value);
-    var coefD = parseFloat(document.getElementById('coefD').value);
-
-    var equation = "<div class='equation-container'>" +
-                   "<span class='equation-part'>&nbsp;&nbsp;&nbsp;&nbsp;" + coefA + " A" + "</span>" +
-                   "<span class='equation-part'> &nbsp;&nbsp;&nbsp;&nbsp;+ </span>" +
-                   "<span class='equation-part'>" + coefB + " B" + "</span>" +
-                   "<span class='equation-part'> → &nbsp;&nbsp;</span>" +
-                   "<span class='equation-part'>" + coefC + " C&nbsp;&nbsp;&nbsp;" + "</span>" +
-                   "<span class='equation-part'> +&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span>" +
-                   "<span class='equation-part'>" + coefD + " D&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;" + "</span>" +
-                   "</div>";
-
-    var table = "<table><thead><tr><th>Avancement (mol)</th><th colspan='4' class='equation-cell'>" + equation + "</th></tr></thead><tbody>";
-    
-    table += "<tr><td>0</td><td>" + quantities.A[0] + "</td><td>" + quantities.B[0] + "</td><td>" + quantities.C[0] + "</td><td>" + quantities.D[0] + "</td></tr>";
-    table += "<tr><td>x</td><td>" + quantities.A[0] + " - " + coefA + "x</td><td>" + quantities.B[0] + " - " + coefB + "x</td><td>" + quantities.C[0] + " + " + coefC + "x</td><td>" + quantities.D[0] + " + " + coefD + "x</td></tr>";
-    table += "<tr><td>x<sub>max</sub></td><td>" + quantities.A[quantities.A.length - 1] + "</td><td>" + quantities.B[quantities.B.length - 1] + "</td><td>" + quantities.C[quantities.C.length - 1] + "</td><td>" + quantities.D[quantities.D.length - 1] + "</td><tr>";
-
-    table += "</tbody></table>";
-    document.getElementById('avancementTable').innerHTML = table;
-  }
-
-  // Render the table on page load
-  renderTable();
-
-  // Re-render the table when quantities change
-  document.getElementById('qtyA').addEventListener('change', renderTable);
-  document.getElementById('qtyB').addEventListener('change', renderTable);
-  document.getElementById('qtyC').addEventListener('change', renderTable);
-  document.getElementById('qtyD').addEventListener('change', renderTable);
-  document.getElementById('coefA').addEventListener('change', renderTable);
-  document.getElementById('coefB').addEventListener('change', renderTable);
-  document.getElementById('coefC').addEventListener('change', renderTable);
-  document.getElementById('coefD').addEventListener('change', renderTable);
-</script>
-
-
----
-
-Petit programme Python réalisant la même chose :
-
----
-
-Initialisation des variables
+<h3>Le même calcul en Python&nbsp;: les données</h3>
 
 ```python
 import matplotlib.pyplot as plt
 
-# coefficients stœchiométrique
-# aA A + aB B -> aC C + aD D
+# coefficients stœchiométriques : aA A + aB B -> aC C + aD D
 aA = 2
 aB = 3
 aC = 1
 aD = 2
-# quantités initiales
+
+# quantités initiales (mol)
 nA = 0.02
 nB = 0.04
 nC = 0.01
 nD = 0
-x = 0           # Initialisation de l'avancement
-dx = 0.001      # Incrément d'avancement
-X = [x]         # Liste stockant les valeurs successives d'avancement
-NA = [nA]       # Liste stockant les quantités des matières du réactif A
-NB = [nB]       # Idem pour le réactif B
-NC = [nC]       # Idem pour le produit C
-ND = [nD]       # Idem pour le produit D
 ```
 
+<p class="ask fragment fade-up">Quelle ligne de code donne l'avancement maximal&nbsp;?</p>
+
 ---
-cœur du programme :
+
+<h3>L'état final</h3>
 
 ```python
-while NA[-1] > 0 and NB[-1] > 0:
-    x = x + dx
-    X.append(x)
-    NA.append(nA - aA * x)
-    NB.append(nB - aB * x)
-    NC.append(nC + aC * x)
-    ND.append(nD + aD * x)
+# avancement maximal : le plus petit des deux quotients
+xmax = min(nA / aA, nB / aB)
+
+# composition finale
+print("xmax =", xmax, "mol")
+print("A :", nA - aA * xmax, "mol")
+print("B :", nB - aB * xmax, "mol")
+print("C :", nC + aC * xmax, "mol")
+print("D :", nD + aD * xmax, "mol")
 ```
+
+<p class="petit fragment fade-up">Avec un tableur, la formule serait la même&nbsp;: <b class="imp">MIN</b>.</p>
+
+{{%note%}}
+Les réels sont arrondis par la machine : on peut lire 0.009999999999999998 au lieu de 0,01. On arrondit à l'affichage avec round(…, 4).
+{{%/note%}}
+
 ---
 
-tracés
+<h3>Le graphe</h3>
 
 ```python
-plt.figure(figsize=(15,10),dpi=150)
-plt.plot(X, NA, 'r-', lw=1, label='nA')
-plt.plot(X, NB, 'g-', lw=1, label='nB')
-plt.plot(X, NC, 'b-', lw=1, label='nC')
-plt.plot(X, ND, 'y-', lw=1, label='nD')
+X = [0, xmax]      # deux points suffisent pour une droite
+
+plt.plot(X, [nA, nA - aA * xmax], 'r-', label='nA')
+plt.plot(X, [nB, nB - aB * xmax], 'b-', label='nB')
+plt.plot(X, [nC, nC + aC * xmax], 'y-', label='nC')
+plt.plot(X, [nD, nD + aD * xmax], 'g-', label='nD')
 plt.grid(True)
 plt.xlabel('x (mol)')
 plt.ylabel('n (mol)')
@@ -1083,17 +590,157 @@ plt.show()
 
 ---
 
-{{< slide  background-image="/pythonavancement.png" background-size="contain" background-transition="concave">}}
+<p class="ask">Établir le tableau d'avancement qui correspond à ce graphe.</p>
+<img class="dessin" style="width:800px" src="/avancement/graphe-python.svg" alt="Quantités en fonction de x : A de 0,02 à 0 ; B de 0,04 à 0,01 ; C de 0,01 à 0,02 ; D de 0 à 0,02, pour x allant de 0 à 0,01 mol">
 
 ---
 
-Question subsidiaire :
+<table class="tav">
+<tr class="eq"><th>État</th><th>Avancement<br>(mol)</th><th>2 <span style="color:#ff7a66">A</span></th><th><i class="op">+</i>3 <span style="color:#62baff">B</span></th><th><i class="op">⟶</i>1 <span style="color:#ffd84d">C</span></th><th><i class="op">+</i>2 <span style="color:#9be86a">D</span></th></tr>
+<tr><th>initial</th><th><i>x</i> = 0</th><td>0,02</td><td>0,04</td><td>0,01</td><td>0</td></tr>
+<tr><th>en cours</th><th><i>x</i></th><td>0,02 − 2<i>x</i></td><td>0,04 − 3<i>x</i></td><td>0,01 + <i>x</i></td><td>2<i>x</i></td></tr>
+<tr><th>final</th><th><i>x</i><sub>max</sub> = 0,01</th><td class="nul">0</td><td>0,01</td><td>0,02</td><td>0,02</td></tr>
+</table>
+<p class="fragment fade-up">Les quantités initiales se lisent sur l'axe vertical.<br>Les coefficients sont donnés par les <span class="imp">pentes</span>.</p>
 
-Établir le tableau d'avancement<br>auquel correspond ce graphe.
+{{%note%}}
+Pente de A : (0 − 0,02)/0,010 = −2. Les pentes donnent les coefficients à un signe près.
+{{%/note%}}
 
 {{%/section%}}
 
+---
+
+{{%section%}}
+
+<div class="part-title">
+<i data-part="bilan" hidden></i>
+<img src="/quantite/p-bilan.svg" alt="Trois mains levées qui montrent un, deux et trois doigts">
+<span class="num">★</span>
+<h2>Bilan</h2>
+<p>On vote avec les doigts&nbsp;!</p>
+</div>
 
 ---
 
-[Retour site](https://coursphychi.github.io/1spe/avancement/)
+{{< qcm-ciel
+    q=`L'avancement s'exprime en…`
+    a1=`mol`
+    a2=`mol·L<sup>−1</sup>`
+    a3=`%`
+    a4=`il n'a pas d'unité`
+    bonne="1"
+    expl=`C'est un nombre de fois, compté en moles&nbsp;: il se combine aux quantités de matière dans les calculs.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`$\ce{N2 + 3 H2 -> 2 NH3}$<br>L'avancement vaut $\pu{2 mol}$. Quelle quantité de $\ce{H2}$ a été consommée&nbsp;?`
+    a1=`$\pu{2 mol}$`
+    a2=`$\pu{3 mol}$`
+    a3=`$\pu{5 mol}$`
+    a4=`$\pu{6 mol}$`
+    bonne="4"
+    expl=`$3\,x = 3 \times \pu{2 mol} = \pu{6 mol}$. Il s'est formé $2\,x = \pu{4 mol}$ de $\ce{NH3}$.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`$\ce{CH4 + 2 O2 -> CO2 + 2 H2O}$<br>On part de $\pu{5 mol}$ de $\ce{O2}$. Sa quantité au cours de la combustion s'écrit…`
+    a1=`$5 - x$`
+    a2=`$5 - 2\,x$`
+    a3=`$5 + 2\,x$`
+    a4=`$2\,x$`
+    bonne="2"
+    expl=`$\ce{O2}$ est un réactif&nbsp;: signe $-$. Son coefficient est 2.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`$\ce{4 Al + 3 O2 -> 2 Al2O3}$<br>Quelle quantité de $\ce{O2}$ rend le mélange stœchiométrique&nbsp;?`
+    a1=`$\pu{3 mol}$`
+    a2=`$\pu{6 mol}$`
+    a3=`$\pu{8 mol}$`
+    a4=`$\pu{10,7 mol}$`
+    img="/avancement/q-al.svg" alt="8 mol d’aluminium et une quantité inconnue de dioxygène"
+    bonne="2"
+    expl=`$\dfrac{8}{4} = \dfrac{n}{3}$, donc $n = \pu{6 mol}$. Des quantités égales ne conviennent pas.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`$\ce{2 CO + O2 -> 2 CO2}$<br>Que vaut l'avancement maximal&nbsp;?`
+    a1=`$\pu{1,0 mol}$`
+    a2=`$\pu{1,5 mol}$`
+    a3=`$\pu{2,0 mol}$`
+    a4=`$\pu{3,0 mol}$`
+    img="/avancement/q-co.svg" alt="3,0 mol de CO et 2,0 mol de dioxygène"
+    bonne="2"
+    expl=`$\dfrac{3{,}0}{2} = 1{,}5$ et $\dfrac{2{,}0}{1} = 2{,}0$&nbsp;: on garde la plus petite valeur. $\ce{CO}$ est limitant, bien qu'il soit le plus abondant.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Même transformation, supposée totale. Que <span class="nb">contient</span> l'état final&nbsp;?`
+    a1=`3,0&nbsp;mol de $\ce{CO2}$`
+    a2=`3,0&nbsp;mol de $\ce{CO2}$ et 0,5&nbsp;mol de $\ce{O2}$`
+    a3=`1,5&nbsp;mol de $\ce{CO2}$ et 0,5&nbsp;mol de $\ce{O2}$`
+    a4=`5,0&nbsp;mol de $\ce{CO2}$`
+    img="/avancement/q-co.svg" alt="3,0 mol de CO et 2,0 mol de dioxygène"
+    bonne="2"
+    expl=`$n(\ce{CO2}) = 2 \times 1{,}5 = \pu{3,0 mol}$ et $n(\ce{O2}) = 2{,}0 - 1{,}5 = \pu{0,5 mol}$.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Quel est le réactif limitant&nbsp;?`
+    a1=`A`
+    a2=`B`
+    a3=`C`
+    a4=`D`
+    img="/avancement/q-graphe.svg" alt="Quantités en fonction de l’avancement : A passe de 8 à 2 mol, B de 6 à 0 mol, C de 0 à 3 mol, D de 0 à 9 mol"
+    bonne="2"
+    expl=`C'est le réactif dont la quantité s'annule. C et D sont des produits&nbsp;: leurs quantités augmentent.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Dans l'équation, quel est le coefficient de D&nbsp;?`
+    a1=`1`
+    a2=`2`
+    a3=`3`
+    a4=`9`
+    img="/avancement/q-graphe.svg" alt="Quantités en fonction de l’avancement : A passe de 8 à 2 mol, B de 6 à 0 mol, C de 0 à 3 mol, D de 0 à 9 mol"
+    bonne="3"
+    expl=`D passe de 0 à 9&nbsp;mol quand $x$ passe de 0 à 3&nbsp;mol&nbsp;: la pente vaut 3.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Tous les coefficients valent 1. Que dire de cette transformation&nbsp;?`
+    a1=`elle est totale`
+    a2=`elle n'est pas totale`
+    a3=`elle est impossible`
+    a4=`il manque des données`
+    img="/avancement/q-ester.svg" alt="Au début, 1,0 mol de chaque réactif ; à la fin, 0,67 mol de produit"
+    bonne="2"
+    expl=`$x_\text{f} = \pu{0,67 mol}$, alors que $x_\text{max} = \pu{1,0 mol}$. Il reste 0,33&nbsp;mol de chaque réactif.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Dans quel cas a-t-on $x_\text{f} \gt x_\text{max}$&nbsp;?`
+    a1=`quand un produit est déjà présent`
+    a2=`quand un réactif est en excès`
+    a3=`quand le mélange est stœchiométrique`
+    a4=`jamais`
+    bonne="4"
+    expl=`Au-delà de $x_\text{max}$, il faudrait une quantité négative de réactif limitant.` >}}
+
+{{%/section%}}
+
+---
+
+<i data-part="bilan" hidden></i>
+
+<a class="bouton" href="https://coursphychi.github.io/1spe/avancement/">Retour au site</a>
