@@ -72,7 +72,7 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>Principe d'inertie</h3>
 
 <div class="regle">
-<span class="rb">Tout système persévère dans son état de <span class="vit">repos</span><br>ou de <span class="vit">mouvement rectiligne uniforme</span>,<br>à moins qu'il ne soit contraint, par des <span class="act">actions</span><br>s'exerçant sur lui, à changer cet état.</span>
+<span class="rb">Tout système persévère dans son état<br>de <span class="vit">repos</span> ou de <span class="vit">mouvement rectiligne uniforme</span>, à moins qu'il ne soit contraint, par des <span class="act">actions</span> s'exerçant sur lui,<br>à changer cet état.</span>
 </div>
 
 ---
@@ -202,7 +202,7 @@ La <span class="imp">contraposée du principe d'inertie</span> est tout aussi ut
 ---
 
 <div class="regle">
-<span class="rb">Une <span class="act">action</span> est donc ce qui permet à un système de modifier le mouvement d'un autre système.</span>
+<span class="rb">Une <span class="act">action</span> est ce qui permet à un système de modifier le mouvement<br>d'un autre système.</span>
 </div>
 
 <p class="fragment fade-up dense">On modélise une action par une <span class="act">force</span> représentée par un <span class="act">vecteur</span> ayant la direction et le sens de la modification du mouvement qu'aurait le système si la force était seule à agir sur lui.</p>
@@ -598,15 +598,15 @@ La force d'attraction gravitationnelle d'un système A de masse $m_\mathrm{A}$ s
 <p><span class="formule haute act">$\displaystyle \overrightarrow{F}_{\mathrm{A}\rightarrow \mathrm{B}} = {\color{#73FDEA}{-}}\,G\,\frac{m_\mathrm{A}\times m_\mathrm{B}}{\mathrm{AB}^2}\; {\color{#73FDEA}{\overrightarrow{u}_{\mathrm{AB}}}}$</span></p>
 
 <ul class="exo-l">
-<li>$G=\pu{6,67E-11 N*m2*kg-2}$ est la <span class="imp">constante de gravitation universelle</span></li>
-<li>$m_\mathrm{A}$ et $m_\mathrm{B}$ en <span class="vit">kg</span></li>
-<li>$\mathrm{AB}$ en <span class="vit">m</span></li>
-<li>$\overrightarrow{u}_{\mathrm{AB}}$ est le <span class="uni">vecteur unitaire</span> <span class="ns">($\lVert\overrightarrow{u}_{\mathrm{AB}}\rVert=1$)</span> de direction (AB) et orienté de A vers B</li>
+<li class="fragment fade-up">$G=\pu{6,67E-11 N*m2*kg-2}$ est la <span class="imp">constante de gravitation universelle</span></li>
+<li class="fragment fade-up">$m_\mathrm{A}$ et $m_\mathrm{B}$ en <span class="vit fragment">kg</span></li>
+<li class="fragment fade-up">$\mathrm{AB}$ en <span class="vit fragment">m</span></li>
+<li class="fragment fade-up">$\overrightarrow{u}_{\mathrm{AB}}$ est le <span class="uni">vecteur unitaire</span> <span class="ns">($\lVert\overrightarrow{u}_{\mathrm{AB}}\rVert=1$)</span> de direction (AB) et orienté de A vers B</li>
 </ul>
 
 ---
 
-<p class="fl">Pour faire les calculs, donc lorsqu'on cherche la <span class="imp">norme</span> de la force, on abandonne le ${\color{#73FDEA}{-}}$ et le vecteur unitaire ${\color{#73FDEA}{\overrightarrow{u}_{\mathrm{AB}}}}$ :</p>
+<p class="fl">Pour faire les calculs, donc lorsqu'on cherche la <span class="imp">norme</span> de la force,<br>on abandonne le ${\color{#73FDEA}{-}}$<br>et le vecteur unitaire ${\color{#73FDEA}{\overrightarrow{u}_{\mathrm{AB}}}}$ :</p>
 
 <p class="fragment fade-up"><span class="formule haute act">$\displaystyle F_{\mathrm{A}\rightarrow \mathrm{B}} = F_{\mathrm{B}\rightarrow \mathrm{A}} = G\,\frac{m_\mathrm{A}\times m_\mathrm{B}}{\mathrm{AB}^2}$</span></p>
 
