@@ -532,5 +532,6 @@ body::after {
 .reveal .cote video.film { max-height: 600px; }
 .reveal .qcm .eq-s { font-size: .8em; }
 
-/* lecteur vidéo de Wikimedia Commons */
-.reveal iframe.commons { display: block; width: 960px; height: 540px; max-width: 100%; margin: 0 auto; border: 0; border-radius: 18px; background: #000; box-shadow: 0 16px 44px rgba(0, 0, 0, .55); }
+/* source d'une vidéo */
+.reveal .credit { font-size: .5em; margin: .7em 0 0; opacity: .7; }
+.reveal .credit a { color: inherit; }

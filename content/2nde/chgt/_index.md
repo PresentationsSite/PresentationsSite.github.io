@@ -324,7 +324,8 @@ Pour « recharger » la bouillotte, on la plonge dans l'eau bouillante, ce qui f
 
 ---
 
-<iframe class="commons" data-src="https://commons.wikimedia.org/wiki/File:Heating_pad_in_action.ogv?embedplayer=yes" width="960" height="540" title="Une bouillotte magique en action (vidéo Wikimedia Commons)" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+<video class="film" style="width:960px;aspect-ratio:16/9" data-src="/chgt/bouillotte.mp4" data-autoplay loop muted playsinline controls></video>
+<p class="credit">Vidéo : <a href="https://commons.wikimedia.org/wiki/File:Heating_pad_in_action.ogv">Amada44, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/3.0/deed.fr">CC BY 3.0</a>, convertie en MP4</p>
 
 ---
 
