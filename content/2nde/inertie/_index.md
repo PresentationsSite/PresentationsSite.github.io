@@ -13,7 +13,7 @@ highlight_theme = "atom-one-dark-reasonable"
   Scripts  : static/js/son/core.js (votes aux doigts, boîte à outils, ambiance par partie)
              static/js/inertie/widgets.js (widgets, dont beaucoup viennent de la page de cours 2nde/cours/inertie)
              chargés par le shortcode inertie-scripts
-  Widgets  : <div class="sw" data-w="heroinertie|iss|boost|palet|velo|ourson|pousse|terrelune|uab|grav|poidsterre|alt|canon|chute|premier"></div>
+  Widgets  : <div class="sw" data-w="heroinertie|iss|boost|palet|velo|ourson|pousse|terrelune|uab|grav|poidsterre|verticale|mesures|alt|canon|chute|premier"></div>
              <div class="sw" data-w="doi" data-ex="para|seau|balle|moto" data-vue="doi|forces|tout"></div>
              <div class="sw" data-w="saut" data-choix="1"></div> ; <div class="sw" data-w="dv" data-mode="chute|cercle"></div>
              doi, ourson, terrelune et dv avancent avec les fragments .cpt de la diapo
@@ -291,17 +291,65 @@ Le vecteur vitesse est constant (mouvement <span class="vit">rectiligne uniforme
 
 <span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
 
+{{% /section %}}
+
 ---
 
-<h3>Le poids</h3>
+{{% section %}}
 
-Le poids (force de la Terre sur le système) est <span class="imp">vertical</span>, orienté <span class="imp">vers le bas</span> et sa valeur est donnée par :
+<div class="part-title">
+<i data-part="poids" hidden></i>
+<span class="num">03</span>
+<h2>Le poids</h2>
+<p>L'action de la Terre sur ce qui l'entoure</p>
+</div>
 
-<p class="fragment fade-up"><span class="formule">$P=m\times g$</span></p>
+---
+
+<div class="regle">
+<span class="rb">On appelle <span class="act">poids</span> l'action de la Terre<br>sur un système pas trop éloigné<br>de sa surface.</span>
+</div>
+
+<p class="fragment fade-up">C'est une action <span class="imp">à distance</span> : la Terre attire le système même sans le toucher.</p>
+
+<p class="fragment fade-up">Comme toute action, on la modélise par une <span class="act">force</span>, notée <span class="act">$\overrightarrow{P}$</span>.</p>
+
+---
+
+<h3>Un vecteur : direction, sens et norme</h3>
+
+<div class="sw" data-w="verticale"></div>
+
+<ul class="exo-l">
+<li>direction : <span class="fragment cpt"><span class="arr">→</span> <span class="corr">la verticale</span></span></li>
+<li>sens : <span class="fragment cpt"><span class="arr">→</span> <span class="corr">vers le bas, donc vers le centre de la Terre</span></span></li>
+<li>norme : <span class="fragment cpt"><span class="arr">→</span> <span class="corr">la valeur $P$ du poids, en newton (N)</span></span></li>
+</ul>
+
+---
+
+<p>Un objet lourd a une grande <span class="vit">masse</span>… et un grand <span class="act">poids</span>.</p>
+
+<p class="ask fragment fade-up">Quel est le lien entre ces deux grandeurs ?</p>
+
+<p class="fragment fade-up">Pour le savoir : mesurer les deux, pour plusieurs objets !</p>
+
+---
+
+<h3>Mesurer la masse et le poids</h3>
+
+<div class="sw" data-w="mesures"></div>
+
+---
+
+<p>Le poids d'un système est <span class="imp">proportionnel</span> à sa masse :</p>
+
+<p class="fragment fade-up"><span class="formule">${\color{#ff9a8f}{P}}=m\times g$</span></p>
 
 <ul>
-<li class="fragment fade-up">$m$ : masse du système, en <span class="fragment"><span class="arr">→</span> <span class="corr">kg</span></span></li>
-<li class="fragment fade-up">$g = \pu{9,8 m*s-2}$ : pesanteur terrestre</li>
+<li class="fragment fade-up">$P$ : poids du système, en <span class="fragment"><span class="arr">→</span> <span class="corr">newton (N)</span></span></li>
+<li class="fragment fade-up">$m$ : masse du système, en <span class="fragment"><span class="arr">→</span> <span class="corr">kilogramme (kg)</span></span></li>
+<li class="fragment fade-up">$g = \pu{9,8 N*kg-1}$ : pesanteur terrestre</li>
 </ul>
 
 {{% /section %}}
@@ -312,7 +360,7 @@ Le poids (force de la Terre sur le système) est <span class="imp">vertical</spa
 
 <div class="part-title">
 <i data-part="quotidien" hidden></i>
-<span class="num">03</span>
+<span class="num">04</span>
 <h2>L'inertie au quotidien</h2>
 <p>Le principe d'inertie dans la vie de tous les jours</p>
 </div>
@@ -381,7 +429,7 @@ Le palet avance… sans qu'aucune force ne le pousse vers la droite !
 
 ---
 
-<video class="film" style="width:960px;aspect-ratio:1280/720" data-src="/airhockey.mp4" data-autoplay playsinline controls></video>
+<video class="film" style="width:960px;aspect-ratio:1280/720" data-src="/airhockey.mp4" onloadedmetadata="if(!this.regle){this.regle=1;this.volume=.5}" data-autoplay playsinline controls></video>
 
 ---
 
@@ -409,7 +457,7 @@ On voit que ce n'est pas parfait (freine un peu) sur un petit laps de temps/d'es
 
 ---
 
-<video class="film" style="width:960px;aspect-ratio:1280/720" data-src="/vraihockey.mp4" data-autoplay playsinline controls></video>
+<video class="film" style="width:960px;aspect-ratio:1280/720" data-src="/vraihockey.mp4" data-autoplay muted playsinline controls></video>
 
 ---
 
@@ -451,7 +499,7 @@ Le principe d'inertie peut aussi se limiter à une <span class="imp">direction p
 
 <div class="part-title">
 <i data-part="reciproque" hidden></i>
-<span class="num">04</span>
+<span class="num">05</span>
 <h2>Actions réciproques</h2>
 <p>ou 3<sup>e</sup> loi de Newton</p>
 </div>
@@ -564,7 +612,7 @@ Et $\pu{0,5 m}\times\frac{\pu{6E11 kg}}{\pu{6E24 kg}} = \pu{0,5 m}\times \pu{1E-
 
 <div class="part-title">
 <i data-part="gravitation" hidden></i>
-<span class="num">05</span>
+<span class="num">06</span>
 <h2>Gravitation et poids</h2>
 <p>Force d'interaction gravitationnelle, chute libre</p>
 </div>
@@ -618,14 +666,11 @@ Appliquons cette définition à un système de masse $m$ posé sur la surface te
 
 ---
 
-<div>
-$$
-\begin{aligned}
-F_{\text{Terre}\rightarrow \text{nounours}} &= G\,\frac{m\times M_\mathrm{T}}{R_\mathrm{T}^2} \\[.4em]
-& = m\times {\color{#FFD932}{G\,\frac{M_\mathrm{T}}{R_\mathrm{T}^2}}} \\[.4em]
-& = m\times {\color{#FFD932}{g}}
-\end{aligned}
-$$
+<div class="calc">
+<span class="g">$\displaystyle F_{\text{Terre}\rightarrow \text{nounours}}$</span>
+<span class="fragment">$\displaystyle {}= G\,\frac{m\times M_\mathrm{T}}{R_\mathrm{T}^2}$</span>
+<span class="fragment d">$\displaystyle {}= m\times {\color{#FFD932}{G\,\frac{M_\mathrm{T}}{R_\mathrm{T}^2}}}$</span>
+<span class="fragment d">$\displaystyle {}= m\times {\color{#FFD932}{g}}$</span>
 </div>
 
 <p><span class="fragment"><span class="arr">→</span> <span class="corr">C'est la formule du poids !</span></span></p>
@@ -663,13 +708,11 @@ $$
 
 ---
 
-<div>
-$$
-\begin{aligned}
-g_{\text{ISS}} = G\,\frac{M_\mathrm{T}}{(R_\mathrm{T}+h)^2} &= 6{,}67\times10^{-11}\times\frac{5{,}97\times10^{24}}{\left(6{,}77\times10^{6}\right)^2} \\[.3em]
-&\approx \pu{8,7 N*kg-1}
-\end{aligned}
-$$
+<div class="calc">
+<span class="g">$\displaystyle g_{\text{ISS}}$</span>
+<span>$\displaystyle {}= G\,\frac{M_\mathrm{T}}{(R_\mathrm{T}+h)^2}$</span>
+<span class="fragment d">$\displaystyle {}= 6{,}67\times10^{-11}\times\frac{5{,}97\times10^{24}}{\left(6{,}77\times10^{6}\right)^2}$</span>
+<span class="fragment d">$\displaystyle {}\approx \pu{8,7 N*kg-1}$</span>
 </div>
 
 <p class="fragment fade-up">Le poids des astronautes n'a presque pas changé (environ 11 % de moins qu'au sol) !</p>
@@ -719,7 +762,8 @@ $$
 
 ---
 
-<img class="photo" style="height:600px;max-height:600px" src="https://media.tenor.com/kZh2R5EyEFQAAAAC/trampoline-fall.gif" alt="Un trampoline couvert de feuilles se dérobe : les feuilles semblent un instant immobiles en l'air">
+<!-- image utile du gif : 256 × 244 px à partir de (120 ; 8), le reste est noir -->
+<div class="recadre" style="width:630px;height:600px"><img style="width:1224.6px;height:649.2px;left:-295.1px;top:-19.7px" src="https://media.tenor.com/kZh2R5EyEFQAAAAC/trampoline-fall.gif" alt="Un trampoline couvert de feuilles se dérobe : les feuilles semblent un instant immobiles en l'air"></div>
 
 ---
 
@@ -733,7 +777,7 @@ $$
 
 ---
 
-<img class="photo" style="height:600px;max-height:600px" src="https://gifdb.com/images/thumbnail/wile-e-coyote-oops-falling-off-cliff-edge-sliu9qrfcz7qlo84.gif" alt="Vil Coyote reste un instant suspendu au-dessus du vide avant de tomber">
+<img class="photo" style="height:600px;max-height:600px;aspect-ratio:250/193" src="https://gifdb.com/images/thumbnail/wile-e-coyote-oops-falling-off-cliff-edge-sliu9qrfcz7qlo84.gif" alt="Vil Coyote reste un instant suspendu au-dessus du vide avant de tomber">
 
 {{% /section %}}
 
@@ -743,7 +787,7 @@ $$
 
 <div class="part-title">
 <i data-part="variation" hidden></i>
-<span class="num">06</span>
+<span class="num">07</span>
 <h2>Force et variation de vitesse</h2>
 <p>Le vecteur variation de vitesse</p>
 </div>
@@ -751,10 +795,10 @@ $$
 ---
 
 <div class="carte savoir">
-<p>Définissons le <span class="dv">vecteur variation de vitesse $\overrightarrow{\Delta v}$</span> comme la variation de vitesse entre deux instants voisins.</p>
+<p>Définissons le <span class="dv">vecteur variation de vitesse $\overrightarrow{\smash{\Delta v}\vphantom{v}}$</span> comme la variation de vitesse entre deux instants voisins.</p>
 </div>
 
-<p class="fragment fade-up"><span class="formule">${\color{#c3a6ff}{\overrightarrow{\Delta v}}} = {\color{#FFD932}{\overrightarrow{v}_{\mathrm{M'}} - \overrightarrow{v}_\mathrm{M}}}$</span></p>
+<p class="fragment fade-up"><span class="formule">${\color{#c3a6ff}{\overrightarrow{\smash{\Delta v}\vphantom{v}}}} = {\color{#FFD932}{\overrightarrow{v}_{\mathrm{M'}} - \overrightarrow{v}_\mathrm{M}}}$</span></p>
 
 <p class="fragment fade-up">avec M' proche de M.</p>
 
@@ -762,14 +806,14 @@ $$
 
 <div class="sw" data-w="dv" data-mode="chute"></div>
 
-<span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
+<span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
 
 ---
 
-<p>Comme le stipule la contraposée du principe d'inertie, si <span class="dv">$\overrightarrow{\Delta v} \neq \vec{0}$</span>, alors la <span class="act">somme des forces</span> agissant sur le système est non nulle.</p>
+<p>Comme le stipule la contraposée du principe d'inertie, si <span class="dv">$\overrightarrow{\smash{\Delta v}\vphantom{v}} \neq \vec{0}$</span>, alors la <span class="act">somme des forces</span> agissant sur le système est non nulle.</p>
 
 <div class="regle fragment fade-up">
-<span class="rb">La <span class="act">somme des forces</span> a même <span class="imp">direction</span><br>et même <span class="imp">sens</span> que <span class="dv">$\overrightarrow{\Delta v}$</span>.</span>
+<span class="rb">La <span class="act">somme des forces</span> a même <span class="imp">direction</span><br>et même <span class="imp">sens</span> que <span class="dv">$\overrightarrow{\smash{\Delta v}\vphantom{v}}$</span>.</span>
 </div>
 
 <p class="fragment fade-up mut">C'est ce qu'on a vu dans le cas d'une chute libre (activité Python).</p>
@@ -789,13 +833,13 @@ $$
 
 <div class="sw" data-w="dv" data-mode="cercle"></div>
 
-<span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
+<span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span><span class="fragment cpt"></span>
 
 ---
 
-<p>La valeur de la vitesse ne change pas, mais sa <span class="imp">direction</span> change sans cesse : <span class="dv">$\overrightarrow{\Delta v} \neq \vec 0$</span>.</p>
+<p>La valeur de la vitesse ne change pas, mais sa <span class="imp">direction</span> change sans cesse : <span class="dv">$\overrightarrow{\smash{\Delta v}\vphantom{v}} \neq \vec 0$</span>.</p>
 
-<p class="fragment fade-up">Une action non compensée s'exerce donc : l'<span class="act">attraction gravitationnelle de la Terre</span>, dirigée vers le centre de la Terre… comme <span class="dv">$\overrightarrow{\Delta v}$</span> !</p>
+<p class="fragment fade-up">Une action non compensée s'exerce donc : l'<span class="act">attraction gravitationnelle de la Terre</span>, dirigée vers le centre de la Terre… comme <span class="dv">$\overrightarrow{\smash{\Delta v}\vphantom{v}}$</span> !</p>
 
 ---
 
@@ -870,7 +914,7 @@ $$
 ---
 
 {{< qcm
-    q=`Une balle lancée vers le haut est en chute libre. Pendant la montée, le vecteur $\overrightarrow{\Delta v}$ est&nbsp;:`
+    q=`Une balle lancée vers le haut est en chute libre. Pendant la montée, le vecteur $\overrightarrow{\smash{\Delta v}\vphantom{v}}$ est&nbsp;:`
     a1=`vertical, vers le haut`
     a2=`vertical, vers le bas`
     a3=`nul`
