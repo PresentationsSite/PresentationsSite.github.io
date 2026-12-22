@@ -22,7 +22,6 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="hero">
 <div class="sw" data-w="herosol"></div>
 <h1>Les solutions</h1>
-<p class="sub">Que devient ce que l'on dissout ?</p>
 <p class="topics">soluté, solvant · concentration en masse · saturation · dissolution · dilution · dosage par étalonnage</p>
 <p class="hint">→ parties &nbsp;&nbsp;·&nbsp;&nbsp; ↓ sous-parties</p>
 </div>

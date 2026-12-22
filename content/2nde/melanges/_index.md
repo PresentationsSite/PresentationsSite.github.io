@@ -21,7 +21,6 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="hero">
 <div class="sw" data-w="heromel"></div>
 <h1>Corps purs et mélanges</h1>
-<p class="sub">Une ou plusieurs espèces chimiques ?</p>
 <p class="topics">échelles de description · homogène, hétérogène · identification · changement d'état · masse volumique · chromatographie</p>
 <p class="hint">→ parties &nbsp;&nbsp;·&nbsp;&nbsp; ↓ sous-parties</p>
 </div>

@@ -25,7 +25,6 @@ highlight_theme = "atom-one-dark-reasonable"
 <div class="hero">
 <div class="sw" data-w="herolewis"></div>
 <h1>Cortège électronique<br>et stabilité</h1>
-<p class="sub">Pourquoi les atomes s'assemblent-ils ?</p>
 <p class="topics">couches et sous-couches · tableau périodique · ions monoatomiques · liaisons covalentes · schémas de Lewis</p>
 <p class="hint">→ parties &nbsp;&nbsp;·&nbsp;&nbsp; ↓ sous-parties</p>
 </div>
