@@ -101,9 +101,18 @@
   /* Schémas de Lewis en SVG                                               */
   /* ================================================================= */
   /* m : { A: [[symbole, x, y]…], L: [[i, j, ordre]…], N: [[i, angle en degrés]…] } ; k : taille ; num : doublets numérotés */
+  /* symbole centré en (x, y), taille T. Pour le chlore, le « ℓ » est tracé : un peu plus bas que le C, et identique sur tous
+     les ordinateurs (la police Outfit n'a pas ce caractère). Le dessin est centré sur x (de −0,51 T à +0,51 T). */
+  var ELL = [[.02, -.2], [.16, -.28, .29, -.42, .29, -.54], [.29, -.65, .19, -.67, .155, -.56], [.11, -.43, .1, -.24, .12, -.1], [.135, .02, .24, .02, .31, -.08]];
+  function symbole(sy, x, y, T) {
+    function t(q, cx) { return '<text x="' + cx + '" y="' + (y + T * .355) + '" font-size="' + T + '" font-weight="700" fill="#fff" text-anchor="middle">' + q + '</text>'; }
+    if (sy !== 'Cℓ') return t(sy, x);
+    var X = function (u) { return (x + T * (.2 + u)).toFixed(1); }, Y = function (v) { return (y + T * (.355 + v)).toFixed(1); };
+    return t('C', x - T * .16) + '<path class="ell" d="' + ELL.map(function (p, i) { var q = []; for (var k = 0; k < p.length; k += 2) q.push(X(p[k]) + ' ' + Y(p[k + 1])); return (i ? 'C' : 'M') + q.join(' '); }).join(' ') + '" fill="none" stroke="#fff" stroke-width="' + (T * .082).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
   function lewis(m, o) {
     o = o || {}; var T = o.t || 40, G = o.g || 5, h = '', n1 = 0, n2 = 0;
-    function r(i) { return T * (m.A[i][0].length > 1 ? .72 : .56); }
+    function r(i) { return T * (m.A[i][0] === 'Cℓ' ? .78 : m.A[i][0].length > 1 ? .72 : .56); }
     m.L.forEach(function (l) {
       var a = m.A[l[0]], b = m.A[l[1]], dx = b[1] - a[1], dy = b[2] - a[2], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, ra = Math.abs(ux) > .5 ? r(l[0]) : T * .56, rb = Math.abs(ux) > .5 ? r(l[1]) : T * .56;
       for (var q = 0; q < l[2]; q++) {
@@ -113,11 +122,11 @@
       }
     });
     m.N.forEach(function (l) {
-      var a = m.A[l[0]], an = l[1] * Math.PI / 180, large = m.A[l[0]][0].length > 1, cx = Math.cos(an), cy = Math.sin(an), D = Math.abs(cx) > .8 && large ? T * .86 : T * .62, x = a[1] + D * cx, y = a[2] + D * cy, w = T * .33; n2++;
+      var a = m.A[l[0]], an = l[1] * Math.PI / 180, cl = a[0] === 'Cℓ', cx = Math.cos(an), cy = Math.sin(an), lat = Math.abs(cx) > .8, D = T * (cl && lat ? .78 : .62), x = a[1] + D * cx, y = a[2] + D * cy, w = T * (cl && !lat ? .4 : .33); n2++;
       h += '<line class="non" x1="' + (x - w * cy) + '" y1="' + (y + w * cx) + '" x2="' + (x + w * cy) + '" y2="' + (y - w * cx) + '" stroke="' + BLEU + '" stroke-width="' + G + '" stroke-linecap="round"/>';
       if (o.num) { var u = T * .42; h += '<g class="n-non"><circle cx="' + (x + u * cx) + '" cy="' + (y + u * cy) + '" r="' + T * .3 + '" fill="' + BLEU + '"/><text x="' + (x + u * cx) + '" y="' + (y + u * cy + T * .15) + '" font-size="' + T * .42 + '" font-weight="800" fill="#041726" text-anchor="middle">' + n2 + '</text></g>'; }
     });
-    m.A.forEach(function (a) { h += '<text x="' + a[1] + '" y="' + (a[2] + T * .355) + '" font-size="' + T + '" font-weight="700" fill="#fff" text-anchor="middle">' + a[0] + '</text>'; });
+    m.A.forEach(function (a) { h += symbole(a[0], a[1], a[2], T); });
     return h;
   }
   function chaine(X, Y, Z) { return { A: [[X, 60, 160], [Y, 190, 160], [Z, 320, 160], ['H', 440, 160], ['H', 190, 40], ['H', 190, 280]], L: [[0, 1, 1], [1, 2, 1], [2, 3, 1], [1, 4, 1], [1, 5, 1]], N: [[0, 180], [0, -90], [0, 90], [2, -90], [2, 90]] }; }
@@ -170,7 +179,11 @@
     if (seule) return (nmax > 1 ? '[' + (nmax === 2 ? 'He' : 'Ne') + '] ' : '') + (T.length > 1 ? '<br>' : '') + T.filter(Boolean).join(' ');
     return T.length > 3 ? T.slice(0, 3).join(' ') + '<br>' + T.slice(3).join(' ') : T.join(' ');
   }
-  function centre(sy, lia, non) { return '<svg viewBox="0 0 110 110" font-family="Outfit, sans-serif">' + lia.map(function (a) { return trait(a, 21, 40, JAUNE, false); }).join('') + non.map(function (a) { return trait(a, sy.length > 1 && Math.abs(Math.cos(a * Math.PI / 180)) > .8 ? 26 : 20, 10, BLEU, true); }).join('') + '<text x="55" y="66" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">' + sy + '</text></svg>'; }
+  function centre(sy, lia, non) {
+    var cl = sy === 'Cℓ';
+    return '<svg viewBox="0 0 110 110" font-family="Outfit, sans-serif">' + lia.map(function (a) { return trait(a, cl ? 24 : 21, 40, JAUNE, false); }).join('') +
+      non.map(function (a) { var lat = Math.abs(Math.cos(a * Math.PI / 180)) > .8; return trait(a, cl && lat ? 24 : 20, cl && !lat ? 12 : 10, BLEU, true); }).join('') + symbole(sy, 55, 55, 30) + '</svg>';
+  }
   function trait(a, r0, r1, col, perp) { a *= Math.PI / 180; var c = Math.cos(a), s = Math.sin(a), P = perp ? [55 + r0 * c - r1 * s, 55 + r0 * s + r1 * c, 55 + r0 * c + r1 * s, 55 + r0 * s - r1 * c] : [55 + r0 * c, 55 + r0 * s, 55 + r1 * c, 55 + r1 * s]; return '<line x1="' + P[0] + '" y1="' + P[1] + '" x2="' + P[2] + '" y2="' + P[3] + '" stroke="' + col + '" stroke-width="4" stroke-linecap="round"/>'; }
   var LIENS = { 1: [[0], []], 14: [[0, 90, 180, 270], []], 15: [[0, 90, 180], [270]], 16: [[45, 135], [225, 315]], 17: [[0], [90, 180, 270]] };
   var IONS = { 1: '+', 2: '2+', 16: '2−', 17: '−' };
@@ -318,6 +331,10 @@
   /* atome : [symbole, électrons de valence, rayon de la couche de valence, gaz noble imité, électrons obtenus] */
   var AT = { H: ['H', 1, 58, 'l’hélium', 2], F: ['F', 7, 84, 'le néon', 8], Cl: ['Cℓ', 7, 96, 'l’argon', 8] };
   var PAIRES = [['H₂', 'H', 'H'], ['HF', 'H', 'F'], ['Cℓ₂', 'Cl', 'Cl']];
+  function chlore(ctx, x, y, T) {
+    texte(ctx, 'C', x - T * .16, y + 2, '#fff', T, 'center', 800); ctx.save(); ctx.translate(x + T * .2, y + T * .37); ctx.scale(T, T); ctx.strokeStyle = '#fff'; ctx.lineWidth = .088; ctx.lineCap = ctx.lineJoin = 'round'; ctx.beginPath();
+    ELL.forEach(function (p, i) { if (i) ctx.bezierCurveTo.apply(ctx, p); else ctx.moveTo(p[0], p[1]); }); ctx.stroke(); ctx.restore();
+  }
   SonW.def('liaison', {
     build: function (el, I) {
       var s = I.s; s.i = 1; s.a = 0; s.b = 0;
@@ -329,14 +346,14 @@
     tick: function (el, I, t) {
       var s = I.s, ctx = s.cv.ctx, dt = horloge(s, t), n = etape(el), P = PAIRES[s.i], G = AT[P[1]], D = AT[P[2]];
       s.a = n >= 1 ? Math.min(1, s.a + dt / 1.6) : Math.max(0, s.a - dt / .6); s.b = n >= 2 && s.a >= 1 ? Math.min(1, s.b + dt / 1.1) : Math.max(0, s.b - dt / .5);
-      var LG = P[1] === 'Cl' ? 48 : 34, LD = P[2] === 'Cl' ? 48 : 34;                 // demi-largeur des symboles
+      var LG = P[1] === 'Cl' ? 42 : 34, LD = P[2] === 'Cl' ? 42 : 34;                 // demi-largeur des symboles
       var a = lisse(s.a), b = lisse(s.b), cy = 150, d0 = G[2] + D[2] + 90, d1 = G[2] + D[2] - 34, d = mix(mix(d0, d1, a), LG + LD + 88, b), mx = 430 + (G[2] - D[2]) / 2 * .6, xg = mx - d / 2, xd = mx + d / 2;
       ctx.clearRect(0, 0, 860, 330);
-      [[xg, G, '#ff9fd2'], [xd, D, '#8cb4ff']].forEach(function (q) { var g = ctx.createRadialGradient(q[0], cy, 6, q[0], cy, q[1][2]); g.addColorStop(0, 'rgba(255,255,255,.05)'); g.addColorStop(1, q[2]); ctx.globalAlpha = .26 * (1 - b); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], cy, q[1][2], 0, 6.2832); ctx.fill(); ctx.globalAlpha = .9 * (1 - b); ctx.strokeStyle = q[2]; ctx.lineWidth = 2.4; ctx.stroke(); ctx.globalAlpha = 1; texte(ctx, q[1][0], q[0], cy + 2, '#fff', 56, 'center', 800); });
+      [[xg, G, '#ff9fd2'], [xd, D, '#8cb4ff']].forEach(function (q) { var g = ctx.createRadialGradient(q[0], cy, 6, q[0], cy, q[1][2]); g.addColorStop(0, 'rgba(255,255,255,.05)'); g.addColorStop(1, q[2]); ctx.globalAlpha = .26 * (1 - b); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(q[0], cy, q[1][2], 0, 6.2832); ctx.fill(); ctx.globalAlpha = .9 * (1 - b); ctx.strokeStyle = q[2]; ctx.lineWidth = 2.4; ctx.stroke(); ctx.globalAlpha = 1; if (q[1][0] === 'Cℓ') chlore(ctx, q[0], cy, 56); else texte(ctx, q[1][0], q[0], cy + 2, '#fff', 56, 'center', 800); });
       // l'électron de chacun, puis le doublet commun ; à l'étape 2, chaque doublet devient un trait
       var xm = mix((xg + G[2] + xd - D[2]) / 2, (xg + LG + xd - LD) / 2, b), w = 1.6 * (1 - b), ex1 = xg + G[2], ex2 = xd - D[2];
             function paire(x, y, ux, uy, col, L) { ctx.globalAlpha = b; ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - ux * L * b, y - uy * L * b); ctx.lineTo(x + ux * L * b, y + uy * L * b); ctx.stroke(); ctx.globalAlpha = 1; electron(ctx, x - ux * 10 + w * Math.sin(t * 2.4 + x), y - uy * 10 + w * Math.cos(t * 2 + y), 7, col, 1 - b); electron(ctx, x + ux * 10 + w * Math.cos(t * 2.2 + y), y + uy * 10 + w * Math.sin(t * 2.6 + x), 7, col, 1 - b); }
-      [[xg, G, 180, LG], [xd, D, 0, LD]].forEach(function (q) { if (q[1][1] < 7) return; [q[2], 90, 270].forEach(function (an) { var r = mix(q[1][2], an === q[2] ? q[3] + 6 : 42, b), c = Math.cos(an * Math.PI / 180), si = Math.sin(an * Math.PI / 180); paire(q[0] + r * c, cy + r * si, -si, c, BLEU, 20); }); });
+      [[xg, G, 180, LG], [xd, D, 0, LD]].forEach(function (q) { if (q[1][1] < 7) return; [q[2], 90, 270].forEach(function (an) { var r = mix(q[1][2], an === q[2] ? q[3] + 6 : 42, b), c = Math.cos(an * Math.PI / 180), si = Math.sin(an * Math.PI / 180); paire(q[0] + r * c, cy + r * si, -si, c, BLEU, q[1][0] === 'Cℓ' && an !== q[2] ? 24 : 20); }); });
       if (a < 1) { electron(ctx, mix(ex1, xm, a) + w * Math.sin(t * 2.2), cy - 10 * a, 7, '#ff9fd2'); electron(ctx, mix(ex2, xm, a) + w * Math.cos(t * 2.4), cy + 10 * a, 7, '#8cb4ff'); }
       else if (b <= 0) { electron(ctx, xm + w * Math.sin(t * 2.2), cy - 10, 7, JAUNE); electron(ctx, xm + w * Math.cos(t * 2.4), cy + 10, 7, JAUNE); }
       else { var l1 = xg + LG + 2, l2 = xd - LD - 2; ctx.globalAlpha = b; ctx.strokeStyle = JAUNE; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(mix(xm, l1, b), cy); ctx.lineTo(mix(xm, l2, b), cy); ctx.stroke(); ctx.globalAlpha = 1; electron(ctx, xm, cy - 10 * (1 - b), 7, JAUNE, 1 - b); electron(ctx, xm, cy + 10 * (1 - b), 7, JAUNE, 1 - b); }
