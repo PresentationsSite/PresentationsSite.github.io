@@ -13,9 +13,9 @@ highlight_theme = "atom-one-dark-reasonable"
   Scripts  : static/js/son/core.js (votes aux doigts, boîte à outils, ambiance par partie)
              static/js/mouvement/widgets.js (widgets, dont beaucoup viennent de la page de cours 2nde/cours/mouvement)
              chargés par le shortcode mouvement-scripts
-  Widgets  : <div class="sw" data-w="heromvt|vitre|trains|parach|radeau|types|lancer|nounours|tracer|chrono|tramp|pickup"></div>
-             <div class="sw" data-w="vecteur" data-mode="depl|question|instant"></div> ; trains accepte data-ref="1" (choix du référentiel)
-             parach et tracer avancent avec les fragments .cpt de la diapo
+  Widgets  : <div class="sw" data-w="heromvt|vitre|trains|parach|radeau|types|lancer|nounours|caracs|tracer|chrono|tramp|pickup"></div>
+             <div class="sw" data-w="vecteur" data-mode="depl|question|instant"></div> ; trains accepte data-ref="1" (situation 3, choix du référentiel)
+             parach, caracs et tracer avancent avec les fragments .cpt de la diapo
   Votes    : shortcode qcm (touches 1-4 ou clic = un vote ; → = correction)
   Couleurs : <span class="tra">trajectoire</span> · <span class="dep">déplacement</span> · <span class="vit">vitesse</span>
   Réponses : <span class="fragment"><span class="arr">→</span> <span class="corr">…</span></span> (toujours en vert)
@@ -349,9 +349,25 @@ On récupère une image sur 10
 
 ---
 
+<h3>Un vecteur, trois caractéristiques</h3>
+
+<p class="exo-l">Le <span class="dep">vecteur déplacement $\overrightarrow{\mathrm{MM'}}$</span> est la flèche<br>qui va de $\mathrm M$ (<b>départ</b>) à $\mathrm M'$ (<b>arrivée</b>).</p>
+
+<div class="sw" data-w="caracs"></div>
+
+<span class="fragment cpt"></span>
+<span class="fragment cpt"></span>
+<span class="fragment cpt"></span>
+
+{{% note %}}
+→ fait apparaître la direction, puis le sens, puis la norme. Les boutons « changer » modifient une seule caractéristique à la fois : le vecteur de départ reste visible en transparence. Pour que deux vecteurs soient égaux, il faut que les trois caractéristiques soient identiques.
+{{% /note %}}
+
+---
+
 <h3>Le vecteur vitesse moyenne</h3>
 
-<div><span class="formule">$\color{#ffd932}\overrightarrow{v_\mathrm{moy}} \color{white}= \dfrac{\color{#3ee0b5}\overrightarrow{\mathrm{MM'}}}{\Delta t}$</span></div>
+<div><span class="formule" style="padding-bottom:.5em">$\color{#ffd932}\overrightarrow{v_\mathrm{moy}} \color{white}= \dfrac{\color{#3ee0b5}\overrightarrow{\mathrm{MM'}}}{\Delta t}$</span></div>
 
 <p class="fragment fade-up">où $\Delta t$ est la durée pour aller de $\mathrm M$ à $\mathrm M'$</p>
 
@@ -361,7 +377,7 @@ On récupère une image sur 10
 <p>Le <span class="vit">vecteur vitesse moyenne $\vec{v}_\mathrm{moy}$</span> est donc le vecteur :</p>
 </div>
 
-<ul>
+<ul class="mil">
 <li class="fragment fade-up">de même <b>direction</b> que $\color{#3ee0b5}\overrightarrow{\mathrm{MM'}}$</li>
 <li class="fragment fade-up">de même <b>sens</b> que $\color{#3ee0b5}\overrightarrow{\mathrm{MM'}}$</li>
 <li class="fragment fade-up">et de <b>norme</b> $\color{#ffd932} v_\mathrm{moy}=\dfrac{\mathrm{MM'}}{\Delta t}$</li>
