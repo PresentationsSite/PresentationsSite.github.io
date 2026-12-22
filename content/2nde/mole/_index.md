@@ -177,10 +177,8 @@ Plus précisément, il y en a pile-poil :
 
 ---
 
-<div class="cote img-g">
+<div class="img">
 <img class="photo libre" style="max-height:610px" src="/mole/eaudistillee.webp" alt="Bouteille d'un litre d'eau distillée, étiquetée « ne pas injecter »">
-<p class="ask">Combien y a-t-il de moles de molécules d'eau dans un litre d'eau pure ?</p>
-</div>
 
 {{% note %}}
 Pourquoi ne pas injecter ?
@@ -322,7 +320,6 @@ Pourquoi la proportion massique de l'air n'est pas à 80%/20% ?
 
 ---
 
-<h3>Et dans notre salle ?</h3>
 
 <div class="sw" data-w="salle"></div>
 
