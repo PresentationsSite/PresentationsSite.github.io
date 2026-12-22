@@ -5,13 +5,14 @@
  *
  *   heromvt      page de titre : un marteau lancé, ses positions successives et son vecteur vitesse
  *   vitre        assis dans un train : par la fenêtre, on ne voit que le train d'à côté
- *   trains       les situations compatibles, vues de dessus ; data-ref="1" ajoute le choix du référentiel
+ *   trains       les situations compatibles, vues de dessus ; data-ref="1" : la situation 3 seule, vue du sol ou de chaque train
  *   parach       le saut vu dans deux référentiels (leurs noms apparaissent avec le fragment .cpt)
  *   radeau       le bateau et le radeau, depuis la berge ou depuis l'eau
  *   types        translations (rectiligne, curviligne, circulaire) et rotation d'un marteau
  *   lancer       marteau lancé : centre de masse et bout du manche ; référentiel du sol ou du centre de masse
  *   nounours     trajectoires rectiligne, circulaire et curviligne
  *   vecteur      data-mode = depl (vecteur déplacement) | question (que vaut v en M ?) | instant (rapprocher M' de M)
+ *   caracs       direction, sens et norme du vecteur déplacement (fragments .cpt) ; on peut changer chacune des trois
  *   tracer       tracer un vecteur vitesse, étape par étape (fragments .cpt)
  *   chrono       chronophotographies de mouvements uniformes, accélérés, ralentis
  *   tramp        rebonds sur une remorque : référentiel du tracteur ou terrestre
@@ -213,18 +214,18 @@ function indice(i) { return String(i).split('').map(function (c) { return String
     }
 
   /* ---- bateau et radeau ---- */
-    var U = 3, WB = 12, DTB = 0.05;
-    function xb(t) { return t <= 0.5 ? -(WB - U) * t : -(WB - U) * 0.5 + (WB + U) * (t - 0.5); }
+    var U = 3, WB = 12, DTB = 0.05, T0B = -0.1;   /* le bateau arrive de l'amont : 6 min avant le premier croisement */
+    function xb(t) { return t <= 0.5 ? (WB + U) * t : (WB + U) * 0.5 - (WB - U) * (t - 0.5); }   /* vers l'aval, puis demi-tour */
     function hm(t) { var m = Math.round(t * 60); return Math.floor(m / 60) + '\u00A0h\u00A0' + String(m % 60).padStart(2, '0'); }
     function bateau(t, o, X, ym, lane, ref) {   /* position à l'écran du bateau, avec un demi-tour en arc de cercle */
       var x = X(xb(t) - (ref === 'eau' ? U * t : 0)), y = ym - lane;
-      if (t > 0.5 - DTB && t < 0.5 + DTB) { var f = Math.PI * (t - 0.5 + DTB) / (2 * DTB); y = ym - lane * Math.cos(f); x -= lane * 1.1 * Math.sin(f); }
+      if (t > 0.5 - DTB && t < 0.5 + DTB) { var f = Math.PI * (t - 0.5 + DTB) / (2 * DTB); y = ym - lane * Math.cos(f); x += lane * 1.1 * Math.sin(f); }
       else if (t >= 0.5 + DTB) { y = ym + lane; }
       return [x, y];
     }
     function drawR(o, q) {
       var t = q.t, run = q.run, ref = q.ref;
-      var ctx = o.ctx, W = o.W, H = o.H, off = ref === 'eau' ? U * t : 0, kx = (W - 40) / 11.5, X = function (x) { return 20 + (x - off + 7) * kx; };
+      var ctx = o.ctx, W = o.W, H = o.H, off = ref === 'eau' ? U * t : 0, ox = ref === 'eau' ? 3.7 : 2, kx = (W - 40) / 11.5, XB = function (x) { return 20 + (x + ox) * kx; }, X = function (x) { return 20 + (x - off + ox) * kx; };
       var y0 = H * 0.24, y1 = H * 0.8, ym = (y0 + y1) / 2 - 4, lane = (y1 - y0) * 0.16;
       ctx.clearRect(0, 0, W, H);
       var gr = ctx.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#1d5a40'); gr.addColorStop(1, '#174633'); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, H);
@@ -232,29 +233,29 @@ function indice(i) { return String(i).split('').map(function (c) { return String
       ctx.beginPath(); ctx.moveTo(0, y0); for (var xx = 0; xx <= W; xx += 10) { ctx.lineTo(xx, y0 + 2.5 * Math.sin((xx + off * kx) / 23)); } for (xx = W; xx >= 0; xx -= 10) { ctx.lineTo(xx, y1 + 2.5 * Math.sin((xx + off * kx) / 19 + 1)); } ctx.closePath(); ctx.fill();
       ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 1.3;
       for (var k = -20; k < 30; k++) { var xw = X(k * 0.55 + U * t * 1.0), yy = y0 + 14 + ((k * 7) % 6 + 6) % 6 * (y1 - y0 - 28) / 5; if (xw > -20 && xw < W + 20) { ctx.beginPath(); ctx.moveTo(xw, yy); ctx.quadraticCurveTo(xw + 7, yy - 3, xw + 14, yy); ctx.stroke(); } }
-      for (var a = -10; a <= 10; a += 0.8) {   /* arbres et roseaux sur les berges */
+      for (var a = -10; a <= 14; a += 0.8) {   /* arbres et roseaux sur les berges */
         var xa = X(a); if (xa < -20 || xa > W + 20) { continue; }
         var top = y0 - 16 - ((a * 10) % 3 + 3) % 3 * 3; ctx.fillStyle = '#2f9e57'; ctx.beginPath(); ctx.arc(xa, top, 9, 0, 2 * Math.PI); ctx.arc(xa + 7, top + 4, 7, 0, 2 * Math.PI); ctx.fill();
         ctx.fillStyle = '#2a8a4c'; ctx.beginPath(); ctx.arc(xa + 0.4 * kx, y1 + 13, 6, 0, 2 * Math.PI); ctx.fill();
       }
-      for (var km = -7; km <= 7; km++) { var xk = X(km); if (xk < 18 || xk > W - 18) { continue; } ctx.fillStyle = 'rgba(8,12,34,.75)'; rr(ctx, xk - 15, y1 + 25, 30, 15, 4); ctx.fill(); txt(ctx, km + '\u00A0km', xk, y1 + 32.5, { size: 10, col: SLATE }); }
+      for (var km = -3; km <= 13; km++) { var xk = X(km); if (xk < 18 || xk > W - 18) { continue; } ctx.fillStyle = 'rgba(8,12,34,.75)'; rr(ctx, xk - 15, y1 + 25, 30, 15, 4); ctx.fill(); txt(ctx, km + '\u00A0km', xk, y1 + 32.5, { size: 10, col: SLATE }); }
       [[0, '1er croisement'], [3, '2e croisement']].forEach(function (m) { var xm = X(m[0]); ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.moveTo(xm, y0 + 4); ctx.lineTo(xm, y1 - 4); ctx.stroke(); ctx.restore(); pill(ctx, m[1], xm, y0 + 12, { size: 10, col: SLATE, bg: 'rgba(8,12,34,.6)' }); });
-      if (t > 0) {   /* trajectoire du bateau dans le référentiel choisi */
+      if (t > T0B) {   /* trajectoire du bateau dans le référentiel choisi */
         ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 2.2; ctx.setLineDash([7, 5]); ctx.beginPath();
-        for (var i = 0; i <= 200; i++) { var ti = t * i / 200, p = bateau(ti, o, function (x) { return 20 + (x + 7) * kx; }, ym, lane, ref); if (i) { ctx.lineTo(p[0], p[1]); } else { ctx.moveTo(p[0], p[1]); } }
+        for (var i = 0; i <= 220; i++) { var ti = Math.min(t, T0B + i / 200), p = bateau(ti, o, XB, ym, lane, ref); if (i) { ctx.lineTo(p[0], p[1]); } else { ctx.moveTo(p[0], p[1]); } if (ti >= t) { break; } }
         ctx.stroke(); ctx.restore();
       }
       var xR = X(U * t), yR = ym + lane * 0.1;   /* radeau */
       ctx.fillStyle = '#A16207'; rr(ctx, xR - 13, yR - 9, 26, 18, 3); ctx.fill(); ctx.strokeStyle = '#713F12'; ctx.lineWidth = 1; for (var pl = -9; pl <= 9; pl += 4.5) { ctx.beginPath(); ctx.moveTo(xR + pl, yR - 9); ctx.lineTo(xR + pl, yR + 9); ctx.stroke(); }
       ctx.strokeStyle = '#1E293B'; ctx.beginPath(); ctx.moveTo(xR, yR); ctx.lineTo(xR, yR - 20); ctx.stroke(); ctx.fillStyle = '#E11D48'; ctx.beginPath(); ctx.moveTo(xR, yR - 20); ctx.lineTo(xR + 10, yR - 16); ctx.lineTo(xR, yR - 12); ctx.fill();
-      var pb = bateau(t, o, function (x) { return 20 + (x + 7) * kx; }, ym, lane, ref), pb2 = bateau(Math.min(1, t + 0.004), o, function (x) { return 20 + (x + 7) * kx; }, ym, lane, ref), pb0 = bateau(Math.max(0, t - 0.004), o, function (x) { return 20 + (x + 7) * kx; }, ym, lane, ref);
-      var ang = Math.atan2(pb2[1] - pb0[1], pb2[0] - pb0[0]); if (t === 0) { ang = Math.PI; }
+      var pb = bateau(t, o, XB, ym, lane, ref), pb2 = bateau(Math.min(1, t + 0.004), o, XB, ym, lane, ref), pb0 = bateau(Math.max(T0B, t - 0.004), o, XB, ym, lane, ref);
+      var ang = Math.atan2(pb2[1] - pb0[1], pb2[0] - pb0[0]); if (t <= T0B) { ang = 0; }
       ctx.save(); ctx.translate(pb[0], pb[1]); ctx.rotate(ang);
       if (run) { ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(-12, 0); ctx.lineTo(-34, -9); ctx.moveTo(-12, 0); ctx.lineTo(-34, 9); ctx.stroke(); }
       ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#1E3A8A'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(17, 0); ctx.quadraticCurveTo(8, -8, -12, -7); ctx.lineTo(-12, 7); ctx.quadraticCurveTo(8, 8, 17, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#1D4ED8'; rr(ctx, -6, -4, 9, 8, 2); ctx.fill(); ctx.restore();
       vec(ctx, W - 92, y1 - 12, W - 30, y1 - 12, '#cfeaff', 1.8, 8); txt(ctx, 'courant', W - 61, y1 - 22, { size: 10.5, col: '#cfeaff' });
-      pill(ctx, 't = ' + hm(t), 10, 14, { size: 12, col: NAVY, align: 'left', stroke: GRID2 });
+      pill(ctx, 't = ' + hm(Math.max(0, t)), 10, 14, { size: 12, col: NAVY, align: 'left', stroke: GRID2 });
       pill(ctx, ref === 'eau' ? 'référentiel de l\u2019eau (radeau immobile)' : 'référentiel terrestre (berges immobiles)', W - 10, 14, { size: W < 520 ? 10 : 11.5, col: NAVY, align: 'right', stroke: GRID2 });
     }
 
@@ -383,7 +384,7 @@ function indice(i) { return String(i).split('').map(function (c) { return String
       ctx.fillStyle = '#F8FAFC'; for (var r = Math.floor(cam / 4) * 4; r < cam + W / k + 4; r += 4) { ctx.fillRect(sx(r), sol + 7, 1.6 * k, 2); }
       if (t >= tir) {   /* trajectoire du ballon, en pointillés */
         ctx.save(); ctx.strokeStyle = TRAJ; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.setLineDash([0.1, 6]); ctx.beginPath();
-        for (var i = 0; i <= 160; i++) { var ti = tir + (t - tir) * i / 160, b = ballon(ti), x = ref === 'sol' ? sx(b[0]) : sx(b[0] - xp(ti) + xp(t)); if (i) { ctx.lineTo(x, sy(b[1])); } else { ctx.moveTo(x, sy(b[1])); } }
+        for (var i = 0; i <= 260; i++) { var ti = Math.min(t, tir + i / 100), b = ballon(ti), x = ref === 'sol' ? sx(b[0]) : sx(b[0] - xp(ti) + xp(t)); if (i) { ctx.lineTo(x, sy(b[1])); } else { ctx.moveTo(x, sy(b[1])); } if (ti >= t) { break; } }
         ctx.stroke(); ctx.restore();
       }
       var xf = sx(xp(t));   /* pick-up */
@@ -442,7 +443,7 @@ function indice(i) { return String(i).split('').map(function (c) { return String
   /* ================================================================= */
   SonW.def('vitre', {
     build: function (el, I) { var s = I.s; el.innerHTML = corps([btn('↺ Revoir', 'go', 'data-r="1"')]); s.o = toile($('.mw-cv', el), 800, 440, 620); s.t = 0; clics(el, function () { s.t = 0; }); },
-    enter: function (el, I) { I.s.t = 0; I.s.tp = null; },
+    enter: function (el, I) { I.s.t = -4.5; I.s.tp = null; },                       // on laisse le temps de lire la première phrase
     tick: function (el, I, t) {
       var s = I.s, ctx = s.o.ctx; s.t = Math.min(TF, s.t + horloge(s, t)); ctx.save(); rr(ctx, 0, 0, s.o.W, s.o.H, 16); ctx.clip(); drawF(s.o, s.t); ctx.restore();
       var q = s.t; message(el, s, q < 1 ? 'Assis dans un train, on regarde par la fenêtre : le train d’à côté est immobile…' : q < 5 ? 'Il glisse vers la gauche…' : q < 6.5 ? '… il s’arrête…' : q < TF ? '… et repart vers la droite.' : 'Le train d’à côté a glissé vers la gauche, s’est arrêté, puis est reparti vers la droite.');
@@ -457,23 +458,25 @@ function indice(i) { return String(i).split('').map(function (c) { return String
   var REFT = { sol: 'le sol', bleu: 'le train bleu', rouge: 'le train rouge' };
   SonW.def('trains', {
     build: function (el, I) {
-      var s = I.s, avec = !!el.getAttribute('data-ref'); s.k = 0; s.t = 0; s.ref = 'sol';
-      el.innerHTML = corps(['<span class="w-lab">situation</span>' + SITU.map(function (_, i) { return btn(i + 1, '', 'data-k="' + i + '"'); }).join('') + btn('↺ Revoir', 'go', 'data-r="1"')].concat(avec ? ['<span class="w-lab">observer depuis</span>' + Object.keys(REFT).map(function (k) { return btn(REFT[k], '', 'data-f="' + k + '"'); }).join('')] : []));
-      s.o = toile($('.mw-cv', el), 860, 360, 640); choisir(el, 'data-k', 0); choisir(el, 'data-f', 'sol');
-      clics(el, function (b, a) { if (a('data-k')) { s.k = +a('data-k'); choisir(el, 'data-k', s.k); s.t = 0; } else if (a('data-f')) { s.ref = a('data-f'); choisir(el, 'data-f', s.ref); } else s.t = 0; });
+      var s = I.s, avec = s.avec = !!el.getAttribute('data-ref'); s.k = avec ? 2 : 0; s.t = 0; s.ref = 'sol';
+      el.innerHTML = corps([avec ? '<span class="w-lab">observer depuis</span>' + Object.keys(REFT).map(function (k) { return btn(REFT[k], '', 'data-f="' + k + '"'); }).join('') + btn('↺ Revoir', 'go', 'data-r="1"') : '<span class="w-lab">situation</span>' + SITU.map(function (_, i) { return btn(i + 1, '', 'data-k="' + i + '"'); }).join('') + btn('↺ Revoir', 'go', 'data-r="1"')]);
+      s.o = avec ? toile($('.mw-cv', el), 880, 330, 560) : toile($('.mw-cv', el), 860, 360, 640); choisir(el, 'data-k', 0); choisir(el, 'data-f', 'sol');
+      clics(el, function (b, a) { if (a('data-k')) { s.k = +a('data-k'); choisir(el, 'data-k', s.k); s.t = 0; } else if (a('data-f')) { s.ref = a('data-f'); choisir(el, 'data-f', s.ref); s.t = 0; } else s.t = 0; });
     },
     enter: function (el, I) { I.s.t = 0; I.s.tp = null; },
     tick: function (el, I, t) {
-      var s = I.s, o = s.o, ctx = o.ctx, W = o.W, H = o.H, S = SITU[s.k]; s.t = Math.min(TF, s.t + horloge(s, t));
+      var s = I.s, avec = s.avec, dy = avec ? 80 : 0, o = s.o, ctx = o.ctx, W = o.W, H = o.H, S = SITU[s.k]; s.t = Math.min(TF, s.t + horloge(s, t));
       var i = idx(s.t), p = S.pos(i), q = S.pos(Math.min(NS - 1, i + 10)), p2 = i > NS - 12 ? S.pos(NS - 11) : p, v = [(q[0] - p2[0]) / .1, (q[1] - p2[1]) / .1], c = s.ref === 'bleu' ? p[1] : s.ref === 'rouge' ? p[0] : 0, vc = s.ref === 'bleu' ? v[1] : s.ref === 'rouge' ? v[0] : 0;
-      ctx.clearRect(0, 0, W, H); ctx.save(); rr(ctx, 0, 0, W, H, 16); ctx.clip(); ctx.fillStyle = '#0f2a22'; ctx.fillRect(0, 86, W, H);
-      ctx.fillStyle = '#0a1024'; ctx.fillRect(0, 0, W, 86);
+      ctx.clearRect(0, 0, W, H); ctx.save(); rr(ctx, 0, 0, W, H, 16); ctx.clip(); ctx.fillStyle = '#0f2a22'; ctx.fillRect(0, 0, W, H);
       // en haut : ce que l'on voit par la fenêtre du train bleu
+      if (!avec) {
+      ctx.fillStyle = '#0a1024'; ctx.fillRect(0, 0, W, 86);
       var ww = 210, wh = 66, wx = W / 2 - ww / 2 + 60, wy = 10; ctx.fillStyle = '#7c88a8'; rr(ctx, wx - 5, wy - 5, ww + 10, wh + 10, 13); ctx.fill(); ctx.save(); rr(ctx, wx, wy, ww, wh, 9); ctx.clip(); autreTrain(ctx, wx, wy, ww, wh, R[i]); ctx.restore();
       txt(ctx, 'par la fenêtre du train bleu :', wx - 16, wy + wh / 2, { size: 14, col: '#a9c8ff', align: 'right' });
+      }
       // en bas : la scène vue de dessus
-      var y1 = 146, y2 = 204, k = (W - 16) / SPAN, x0 = (s.ref === 'sol' ? (S.a + S.b) / 2 : LT / 2) - SPAN / 2 + c, X = function (x) { return 8 + (x - x0) * k; };
-      for (var a = Math.floor(x0 / 12) * 12 - 12; a < x0 + SPAN + 24; a += 12) { [[a, 104], [a + 6, 254]].forEach(function (z) { ctx.fillStyle = '#2f9e57'; ctx.beginPath(); ctx.arc(X(z[0]), z[1], 7, 0, 6.3); ctx.arc(X(z[0]) + 6, z[1] + 3, 5, 0, 6.3); ctx.fill(); }); }
+      var y1 = 146 - dy, y2 = 204 - dy, SP = avec ? S.b - S.a + 8 : SPAN, k = (W - 16) / SP, x0 = (s.ref === 'sol' ? (S.a + S.b) / 2 : LT / 2) - SP / 2 + c, X = function (x) { return 8 + (x - x0) * k; };
+      for (var a = Math.floor(x0 / 12) * 12 - 12; a < x0 + SP + 24; a += 12) { [[a, 104 - dy], [a + 6, 254 - dy]].forEach(function (z) { ctx.fillStyle = '#2f9e57'; ctx.beginPath(); ctx.arc(X(z[0]), z[1], 7, 0, 6.3); ctx.arc(X(z[0]) + 6, z[1] + 3, 5, 0, 6.3); ctx.fill(); }); }
       [y1, y2].forEach(function (y) { ctx.fillStyle = '#2b2f3c'; ctx.fillRect(0, y - 12, W, 24); ctx.strokeStyle = '#6a7188'; ctx.lineWidth = 1; [-7, 7].forEach(function (d) { ctx.beginPath(); ctx.moveTo(0, y + d); ctx.lineTo(W, y + d); ctx.stroke(); }); });
       function tr(x, y, liv, moi) {
         for (var j = 0; j < 3; j++) { var xx = X(x + j * LW); ctx.fillStyle = '#F8FAFC'; rr(ctx, xx + .6, y - 9, LW * k - 1.2, 18, 4); ctx.fill(); ctx.fillStyle = liv.band; ctx.fillRect(xx + 2, y + 3, LW * k - 4, 4); ctx.fillStyle = liv.porte; ctx.fillRect(xx + k, y - 9, 1.6 * k, 18); ctx.fillRect(xx + 17.4 * k, y - 9, 1.6 * k, 18); }
@@ -481,8 +484,9 @@ function indice(i) { return String(i).split('').map(function (c) { return String
       }
       tr(p[0], y1, LIV.autre, false); tr(p[1], y2, LIV.moi, true); txt(ctx, 'passager', clamp(X(p[1] + LT / 2), 40, W - 40), y2 + 22, { size: 13, col: '#a9c8ff' });
       [[v[0] - vc, y1 - 20, p[0]], [v[1] - vc, y2 - 20, p[1]]].forEach(function (z) { var xc = X(z[2] + LT / 2); if (Math.abs(z[0]) > 1.2) vec(ctx, xc - z[0] * 4, z[1], xc + z[0] * 4, z[1], ORANGE, 3, 11); });
+      if (avec && s.ref !== 'sol') { var yi = s.ref === 'bleu' ? y2 : y1; txt(ctx, 'immobile', X(LT / 2 + c), yi - 20, { size: 14, col: '#4cf09a' }); }
       ctx.restore();
-      message(el, s, s.ref === 'sol' ? S.x + ' Par la fenêtre, <b>on voit toujours la même chose</b> !' : s.ref === 'bleu' ? 'Référentiel du <b style="color:#8fb8ff">train bleu</b> : le passager est immobile, ce sont les arbres et le train rouge qui bougent.' : 'Référentiel du <b style="color:#ff8596">train rouge</b> : c’est lui qui est immobile, les arbres et le train bleu bougent.');
+      message(el, s, s.ref === 'sol' ? (avec ? 'Référentiel <b>terrestre</b> : les arbres sont immobiles. Le train bleu part vers la droite, puis le train rouge le rattrape et le double.' : S.x + ' Par la fenêtre, <b>on voit toujours la même chose</b> !') : s.ref === 'bleu' ? 'Référentiel du <b style="color:#8fb8ff">train bleu</b> : le passager est immobile, ce sont les arbres et le train rouge qui bougent.' : 'Référentiel du <b style="color:#ff8596">train rouge</b> : c’est lui qui est immobile, les arbres et le train bleu bougent.');
     }
   });
 
@@ -508,15 +512,15 @@ function indice(i) { return String(i).split('').map(function (c) { return String
   /* ================================================================= */
   SonW.def('radeau', {
     build: function (el, I) {
-      var s = I.s; s.q = { t: 0, run: false, ref: 'eau' };
+      var s = I.s; s.q = { t: T0B, run: false, ref: 'eau' };
       el.innerHTML = corps(['<span class="w-lab">observer depuis</span>' + btn('la berge', '', 'data-f="terre"') + btn('le radeau (l’eau)', '', 'data-f="eau"') + btn('▶ Lancer', 'go', 'data-g="1"')]); s.o = toile($('.mw-cv', el), 880, 360, 640); choisir(el, 'data-f', 'eau');
-      clics(el, function (b, a) { if (a('data-f')) { s.q.ref = a('data-f'); choisir(el, 'data-f', s.q.ref); } else { s.q.t = 0; s.q.run = true; } });
+      clics(el, function (b, a) { if (a('data-f')) { s.q.ref = a('data-f'); choisir(el, 'data-f', s.q.ref); } else { s.q.t = T0B; s.q.run = true; } });
     },
-    enter: function (el, I) { I.s.q.t = 0; I.s.q.run = true; },
+    enter: function (el, I) { I.s.q.t = T0B; I.s.q.run = true; },
     tick: function (el, I, t) {
       var s = I.s, q = s.q, dt = horloge(s, t), eau = q.ref === 'eau', ctx = s.o.ctx; if (q.run) { q.t = Math.min(1, q.t + dt / 9); if (q.t >= 1) q.run = false; }
       ctx.save(); rr(ctx, 0, 0, s.o.W, s.o.H, 16); ctx.clip(); drawR(s.o, q); ctx.restore();
-      message(el, s, eau ? (q.t < .5 ? 'Vu du radeau, le bateau s’éloigne pendant 30 min…' : q.t < 1 ? '… puis revient, à la même vitesse : encore 30 min.' : 'Les deux croisements sont séparés d’<b>une heure</b>. Pendant ce temps, les berges ont défilé de <b>3 km</b>.') : (q.t < .5 ? 'Vu de la berge, le bateau remonte lentement le courant…' : q.t < 1 ? '… et redescend plus vite, aidé par le courant.' : 'Deuxième croisement, une heure après le premier : le radeau a dérivé de <b>3 km</b>.'));
+      message(el, s, q.t < 0 ? 'Le bateau rattrape le radeau et va le doubler…' : eau ? (q.t < .5 ? 'Vu du radeau, le bateau s’éloigne pendant 30 min…' : q.t < 1 ? '… puis revient, à la même vitesse : encore 30 min.' : 'Les deux croisements sont séparés d’<b>une heure</b>. Pendant ce temps, les berges ont défilé de <b>3 km</b>.') : (q.t < .5 ? 'Vu de la berge, le bateau descend vite la rivière, aidé par le courant…' : q.t < 1 ? '… puis remonte plus lentement, contre le courant.' : 'Deuxième croisement, une heure après le premier : le radeau a dérivé de <b>3 km</b>.'));
     }
   });
 
@@ -617,7 +621,7 @@ function indice(i) { return String(i).split('').map(function (c) { return String
       var s = I.s, o = s.c, ctx = s.o.ctx, inst = s.m === 'instant', dt = horloge(s, t), TM = .75, i, p; s.t += dt;
       if (s.anim) { var v = 100 * Math.max(0, 1 - s.t / 6); s.r.value = v; s.regle(v); if (v <= 0) s.anim = false; }
       ctx.clearRect(0, 0, s.o.W, s.o.H); var M = rM(TM, o), Mp = rM(TM + s.dt, o), w = s.m === 'depl' ? s.t : 99, u = lisse((w - .4) / 3), g = lisse((w - 3.7) / 1);
-      ctx.save(); ctx.strokeStyle = TRAJ; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); for (i = 0; i <= 300; i++) { p = rM(inst ? .45 + i / 300 * 4.2 : TM + i / 300 * 3.2 * u, o); ctx.lineTo(p[0], p[1]); } ctx.stroke(); ctx.restore();
+      ctx.save(); ctx.strokeStyle = TRAJ; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); for (i = 0; i <= 300; i++) { var ui = inst ? i / 300 : Math.min(u, i / 300); p = rM(inst ? .45 + ui * 4.2 : TM + 3.2 * ui, o); ctx.lineTo(p[0], p[1]); if (!inst && ui >= u) break; } ctx.stroke(); ctx.restore();
       if (s.tan) { var d = drM(TM, o), nv = Math.hypot(d[0], d[1]); ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(M[0] - d[0] / nv * 300, M[1] - d[1] / nv * 300); ctx.lineTo(M[0] + d[0] / nv * 300, M[1] + d[1] / nv * 300); ctx.stroke(); ctx.restore(); }
       if (g > 0) vec(ctx, M[0], M[1], M[0] + (Mp[0] - M[0]) * g, M[1] + (Mp[1] - M[1]) * g, VERT, inst ? 5 : 4, 15);
       croix(ctx, M[0], M[1], '#fff', 6); txt(ctx, 'M', M[0] - 18, M[1] + 16, { size: 21, serif: true });
@@ -632,6 +636,51 @@ function indice(i) { return String(i).split('').map(function (c) { return String
       }
     }
   });
+
+  /* ================================================================= */
+  /* Direction, sens et norme du vecteur déplacement                       */
+  /* ================================================================= */
+  var CDIR = '#8fc8ff', CSENS = '#ffb870', CNOR = '#ff9fd2';
+  var VARI = {
+    dir: { a: -.42, k: 1, c: 'une autre droite', m: 'On a changé la <b style="color:' + CDIR + '">direction</b> (même norme) : ce n’est plus le même vecteur.' },
+    sens: { a: Math.PI, k: 1, c: 'de M′ vers M', m: 'Même direction, même norme, mais <b style="color:' + CSENS + '">sens</b> opposé : ce n’est plus le même vecteur.' },
+    nor: { a: 0, k: .6, c: 'une longueur plus petite', m: 'Même direction et même sens, mais la <b style="color:' + CNOR + '">norme</b> est plus petite : ce n’est plus le même vecteur.' }
+  };
+  SonW.def('caracs', {
+    build: function (el, I) {
+      var s = I.s; s.e = [0, 0, 0]; s.v = ''; s.a = 0; s.t = 0;
+      el.innerHTML = '<div class="mw"><div class="car-gr"><div class="mw-cv"></div><div class="car-l"><div class="car dir"><b>direction</b><span>celle de la droite (MM′)</span></div><div class="car sens"><b>sens</b><span>de M vers M′</span></div><div class="car nor"><b>norme</b><span>la longueur MM′</span></div></div></div>' +
+        '<div class="w-row"><span class="w-lab">changer</span>' + btn('la direction', '', 'data-v="dir"') + btn('le sens', '', 'data-v="sens"') + btn('la norme', '', 'data-v="nor"') + btn('↺ Vecteur de départ', 'go', 'data-v=""') + '</div><div class="mw-msg"></div></div>';
+      s.o = toile($('.mw-cv', el), 540, 290, 540); clics(el, function (b, a) { s.v = a('data-v'); s.a = 0; $$('[data-v]', el).forEach(function (x) { x.classList.toggle('on', !!s.v && x === b); }); });
+    },
+    enter: function (el, I) { I.s.v = ''; I.s.last = null; choisir(el, 'data-v', '-'); },
+    tick: function (el, I, t) {
+      var s = I.s, ctx = s.o.ctx, dt = horloge(s, t), n = etape(el), i, U = 50, M = [140, 232], Mp = [M[0] + 4 * U, M[1] - 3 * U], V = VARI[s.v]; s.t += dt;
+      for (i = 0; i < 3; i++) s.e[i] = clamp(s.e[i] + (n > i ? dt / 1.1 : -dt / .3), 0, 1); s.a = Math.min(1, s.a + dt / 1.1);
+      ['dir', 'sens', 'nor'].forEach(function (k, j) { var c = $('.car.' + k, el); c.classList.toggle('vu', n > j); c.classList.toggle('fort', s.v === k); var sp = $('span', c); if (!s.car) s.car = {}; if (!s.car[k]) s.car[k] = sp.textContent; var tx = s.v === k ? VARI[k].c : s.car[k]; if (sp.textContent !== tx) sp.textContent = tx; });
+      ctx.clearRect(0, 0, 540, 290); ctx.strokeStyle = 'rgba(160,190,255,.13)'; ctx.lineWidth = 1; for (i = -3; i < 9; i++) { ctx.beginPath(); ctx.moveTo(M[0] + i * U, 0); ctx.lineTo(M[0] + i * U, 290); ctx.moveTo(0, M[1] - i * U); ctx.lineTo(540, M[1] - i * U); ctx.stroke(); }
+      ctx.strokeStyle = '#cfd6f5'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(420, 270); ctx.lineTo(420 + U, 270); ctx.moveTo(420, 265); ctx.lineTo(420, 275); ctx.moveTo(420 + U, 265); ctx.lineTo(420 + U, 275); ctx.stroke(); txt(ctx, '1,0 m', 420 + U + 10, 270, { size: 15, align: 'left', col: SLATE });
+      // chemin suivi, en pointillés : il ne compte pas
+      ctx.save(); ctx.strokeStyle = 'rgba(255,157,157,.55)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(M[0], M[1]); ctx.bezierCurveTo(M[0] - 70, 120, M[0] + 45, 10, M[0] + 105, 72); ctx.bezierCurveTo(M[0] + 140, 108, M[0] + 180, 12, Mp[0], Mp[1]); ctx.stroke(); ctx.restore();
+      var th = Math.atan2(Mp[1] - M[1], Mp[0] - M[0]), L = 5 * U, c = Math.cos(th), si = Math.sin(th), d = lisse(s.e[0]), se = lisse(s.e[1]), no = lisse(s.e[2]);
+      var a2 = V ? lisse(s.a) : 0;
+      if (d > 0) { var th1 = V && s.v === 'dir' ? th - V.a * a2 : th, c1 = Math.cos(th1), s1 = Math.sin(th1), l0 = 330 * d; ctx.save(); ctx.strokeStyle = CDIR; ctx.lineWidth = s.v === 'dir' ? 3 : 2.2; ctx.setLineDash([10, 7]); ctx.beginPath(); ctx.moveTo(M[0], M[1]); ctx.lineTo(M[0] - l0 * c1, M[1] - l0 * s1); ctx.moveTo(M[0], M[1]); ctx.lineTo(M[0] + (L + l0) * c1, M[1] + (L + l0) * s1); ctx.stroke(); ctx.restore(); }
+      function fl(A, B, al, w) { ctx.globalAlpha = al; vec(ctx, A[0], A[1], B[0], B[1], VERT, w, 20); ctx.globalAlpha = 1; }
+      var A = M, B = Mp;
+      if (V) {
+        fl(M, Mp, .28, 5); if (s.v === 'sens') { var mx = (M[0] + Mp[0]) / 2, my = (M[1] + Mp[1]) / 2, r = L / 2, q = 1 - 2 * a2; A = [mx - r * c * q, my - r * si * q]; B = [mx + r * c * q, my + r * si * q]; }
+        else { var an = th - (s.v === 'dir' ? V.a * a2 : 0), l = L * mix1(1, V.k, a2); B = [M[0] + l * Math.cos(an), M[1] + l * Math.sin(an)]; }
+      }
+      fl(A, B, 1, 6.5);
+      // sens : des chevrons parcourent la flèche
+      if (se > 0) { var lx = B[0] - A[0], ly = B[1] - A[1], ll = Math.hypot(lx, ly) || 1, ux = lx / ll, uy = ly / ll; ctx.save(); ctx.strokeStyle = CSENS; ctx.lineWidth = 4; ctx.lineCap = ctx.lineJoin = 'round'; for (i = 0; i < 3; i++) { var f = (s.t * .45 + i / 3) % 1, px = A[0] + lx * f * .86, py = A[1] + ly * f * .86; ctx.globalAlpha = se * Math.sin(Math.PI * f); ctx.beginPath(); ctx.moveTo(px - 9 * ux - 11 * uy, py - 9 * uy + 11 * ux); ctx.lineTo(px + 5 * ux, py + 5 * uy); ctx.lineTo(px - 9 * ux + 11 * uy, py - 9 * uy - 11 * ux); ctx.stroke(); } ctx.restore(); }
+      // norme : cote parallèle à la flèche
+      if (no > 0) { var P = A, Q = B; if (Q[0] < P[0]) { P = B; Q = A; } var vx = Q[0] - P[0], vy = Q[1] - P[1], vl = Math.hypot(vx, vy) || 1, nx = -vy / vl, ny = vx / vl, e = 32; ctx.globalAlpha = s.v === 'sens' && s.a < 1 ? 0 : no; ctx.strokeStyle = CNOR; ctx.lineWidth = 2; ctx.beginPath(); [P, Q].forEach(function (z) { ctx.moveTo(z[0] + nx * 10, z[1] + ny * 10); ctx.lineTo(z[0] + nx * (e + 8), z[1] + ny * (e + 8)); }); ctx.stroke(); var m1 = [(P[0] + Q[0]) / 2 + nx * e, (P[1] + Q[1]) / 2 + ny * e]; vec(ctx, m1[0], m1[1], P[0] + nx * e, P[1] + ny * e, CNOR, 2.2, 11); vec(ctx, m1[0], m1[1], Q[0] + nx * e, Q[1] + ny * e, CNOR, 2.2, 11); txt(ctx, fmt(vl / U, 1) + ' m', m1[0] + nx * 26 + 12, m1[1] + ny * 20 + 2, { size: 20, col: CNOR, poids: 800 }); ctx.globalAlpha = 1; }
+      croix(ctx, M[0], M[1], '#fff', 7); croix(ctx, Mp[0], Mp[1], '#fff', 7); txt(ctx, 'M', M[0] - 24, M[1] + 6, { size: 25, serif: true }); txt(ctx, 'M′', Mp[0] + 8, Mp[1] - 24, { size: 25, serif: true });
+      message(el, s, V ? V.m : n === 0 ? 'La flèche va <b>tout droit</b> de M à M′ : elle ne dit rien du chemin réellement suivi (en pointillés).' : n === 1 ? 'La <b style="color:' + CDIR + '">direction</b>, c’est l’inclinaison de la flèche : celle de la droite (MM′).' : n === 2 ? 'Sur cette droite, deux <b style="color:' + CSENS + '">sens</b> sont possibles : la pointe de la flèche indique le bon.' : 'La <b style="color:' + CNOR + '">norme</b>, c’est la longueur de la flèche : ici, à vol d’oiseau, M et M′ sont distants de 5,0 m.');
+    }
+  });
+  function mix1(a, b, t) { return a + (b - a) * t; }
 
   /* ================================================================= */
   /* Tracer un vecteur vitesse                                             */
@@ -700,7 +749,7 @@ function indice(i) { return String(i).split('').map(function (c) { return String
     },
     tick: function (el, I, t) {
       var s = I.s, S = s.S, dt = horloge(s, t), ctx = s.o.ctx, sol = s.ref === 'sol'; s.T += dt; S.X += S.V * dt; S.bx = S.X; S.vy -= GR * dt; S.by += S.vy * dt; if (S.vy < 0 && S.by <= HM) { S.by = 2 * HM - S.by; S.vy = V0; }
-      s.tr.push([S.bx, S.by, S.X, s.T]); while (s.tr.length && s.T - s.tr[0][3] > (sol ? 6 : 1.7)) s.tr.shift();
+      if (sol || !s.tr.length || s.T - s.tr[0][3] < 1.7) s.tr.push([S.bx, S.by, S.X, s.T]);   // les pointillés restent en place
       if (sol && (S.X - s.cam) * s.o.H / 9.5 > s.o.W * .98) { s.cam = S.X + .6; s.tr = []; }
       ctx.save(); rr(ctx, 0, 0, s.o.W, s.o.H, 16); ctx.clip(); drawT(s.o, S, s.tr, s.ref, s.cam); ctx.restore();
       message(el, s, sol ? 'Dans le référentiel <b>terrestre</b>, la trajectoire est une suite d’<b>arches</b>. La partie horizontale de la vitesse est constante, <b>égale à celle du tracteur</b>.' : 'Dans le référentiel du <b>tracteur</b>, la balle monte et descend <b>à la verticale</b> : la partie horizontale de sa vitesse est <b>nulle</b>.');

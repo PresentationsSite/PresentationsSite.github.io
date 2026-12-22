@@ -482,3 +482,16 @@ body::after {
 .reveal .play-drum:active { transform: scale(1.2); }
 .reveal .exo-l { font-size: .85em; }
 .reveal .ns { white-space: nowrap; }
+
+/* puce centrée verticalement (éléments plus hauts à cause des formules) */
+.reveal .slides section ul.mil > li::before { top: 50%; }
+
+/* les trois caractéristiques d'un vecteur */
+.reveal .car-gr { display: grid; grid-template-columns: 540px minmax(0, 1fr); gap: 22px; align-items: center; }
+.reveal .car-l { display: grid; gap: 10px; text-align: left; }
+.reveal .car { --k: #8fc8ff; padding: .25em .8em .35em; border-radius: 16px; font-size: .62em; line-height: 1.25; color: #fff; border: 1.5px solid color-mix(in srgb, var(--k) 55%, transparent); border-left-width: 6px; background: linear-gradient(160deg, color-mix(in srgb, var(--k) 18%, rgba(10, 14, 40, .94)), rgba(10, 14, 40, .92)); opacity: .22; transition: opacity .5s, box-shadow .4s; }
+.reveal .car.sens { --k: #ffb870; } .reveal .car.nor { --k: #ff9fd2; }
+.reveal .car b { display: block; font-size: 1.2em; font-weight: 800; color: var(--k); }
+.reveal .car span { visibility: hidden; }
+.reveal .car.vu { opacity: 1; } .reveal .car.vu span { visibility: visible; }
+.reveal .car.fort { box-shadow: 0 0 26px -2px var(--k); }
