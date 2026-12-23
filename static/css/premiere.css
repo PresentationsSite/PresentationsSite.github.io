@@ -301,6 +301,17 @@ html, body { overscroll-behavior: none; }
 .reveal .vv-palet .le-deuxch { display: flex; justify-content: center; gap: 1em; }
 .reveal .qc.avec-img:has(.qc-img[src^="/variationvitesse/"]) { grid-template-columns: minmax(0, 1fr) 380px; } .reveal .qc .qc-img[src^="/variationvitesse/"] { width: 100%; height: auto; }
 /* fin Variation de vitesse */
+/* Énergie électrique (js/premiere/elec.js) ; suppose le bloc Lewis (.le-…) */
+.reveal .el-debit .le-svg { width: 860px; } .reveal .el-pile .le-svg { width: 760px; } .reveal .el-bilan .le-svg { width: 840px; } .reveal .el-joule .le-svg { width: 820px; } .reveal .el-chaine .le-svg { width: 860px; }
+.reveal .el-large text { user-select: none; -webkit-user-select: none; } .reveal .el-debit .le-cur span, .reveal .el-pile .le-cur span, .reveal .el-joule .le-cur span { white-space: nowrap; min-width: 0; }
+.reveal .el-deux { display: flex; justify-content: center; gap: 1em; }
+.reveal .qc.avec-img:has(.qc-img[src^="/elec/"]) { grid-template-columns: minmax(0, 1fr) 380px; } .reveal .qc .qc-img[src^="/elec/"] { width: 100%; height: auto; }
+/* fin Énergie électrique */
+/* Énergie mécanique (js/premiere/egiemeca.js) ; suppose le bloc Lewis (.le-…) */
+.reveal .em-frein .le-svg { width: 860px; } .reveal .em-travail .le-svg { width: 800px; } .reveal .em-chemins .le-svg { width: 840px; } .reveal .em-pendule .le-svg { width: 860px; } .reveal .em-piste .le-svg { width: 860px; } .reveal .em-rebond .le-svg { width: 860px; }
+.reveal .em-large text { user-select: none; -webkit-user-select: none; } .reveal .em-frein .le-cur span, .reveal .em-travail .le-cur span, .reveal .em-pendule .le-cur span { white-space: nowrap; min-width: 0; }
+.reveal .qc.avec-img:has(.qc-img[src^="/egiemeca/"]) { grid-template-columns: minmax(0, 1fr) 380px; } .reveal .qc .qc-img[src^="/egiemeca/"] { width: 100%; height: auto; }
+/* fin Énergie mécanique */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
