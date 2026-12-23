@@ -2,656 +2,531 @@
 title = "Biais cognitifs"
 outputs = ["Reveal"]
 [reveal_hugo]
-theme = "moon"
-highlight_theme = "atom-one-dark-reasonable"
+theme = "white"
+custom_css = "css/oeil.css"
+highlight_theme = "atom-one-light"
 +++
 
+<!--
+  Présentation « Biais cognitifs » (terminale enseignement scientifique, thème « Une histoire du vivant », avant l'intelligence artificielle).
+  Style : static/css/oeil.css · Outils communs (œil, trame, sondages, rafales) : static/js/tes/oeil.js · Animations : static/js/tes/biais.js · socle : static/js/soleil/core.js
+  Expériences en deux moitiés de classe :  <div class="sw" data-w="moities" data-cas="onu|choco|baleine|produit|eco|visages|cadre" data-prevent-swipe></div>
+  Plan : 01 percevoir · 02 estimer (ancrage) · 03 choisir (leurre, cadrage) · 04 raisonner (Wason, 2-4-6, Linda).
+-->
 
-<style>
-
-img {border: none !important}
-
-.imp {font-weight:bold;color:#FF968D;}
-
-span {font-weight:normal;color:#93a1a1;}
-
-ul {
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-color:#93a1a1;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-}
-
-</style>
-
-
-
-{{%section%}}
-
-# Biais cognitifs
-
----
-
-<div style="position:relative;margin:auto;width:fit-content;background:#B51700;color:#FF968D;padding:20px 50px 20px 50px;border-radius:10px;font-size:1.2em;">
-Déviation dans le traitement<br>cognitif d'une information
+<div class="hero">
+<div class="sw hero-oeil" data-w="hero-oeil" data-mode="humain"></div>
+<h1>Biais cognitifs</h1>
+<p class="sub">Peut-on se fier à son cerveau ?</p>
+<p class="hint">→ avancer &nbsp;·&nbsp; ↓ sous-parties &nbsp;·&nbsp; 1 à 4 : voter</p>
 </div>
+<i data-part="corail" hidden></i>
 
 ---
 
-La découverte et l'étude des biais cognitifs a contribué à battre en brèche l'un des postulats premiers de la microéconomie voulant que l'acteur soit pleinement rationnel (théorie du choix rationnel).
-
-
+{{< qcm
+    q=`Une raquette et une balle coûtent <b>1,10 €</b> en tout. La raquette coûte <b>1 € de plus</b> que la balle. Combien coûte la balle ?`
+    a1=`10 centimes`
+    a2=`5 centimes`
+    a3=`1 centime`
+    a4=`on ne peut pas savoir`
+    bonne="2"
+    expl=`Avec une balle à 10 centimes, la raquette coûterait 1,10 €, et le tout 1,20 €. Plus de la moitié des étudiants de Harvard, du MIT et de Princeton ont répondu 10 centimes.` >}}
+<i data-part="corail" hidden></i>
 
 {{%note%}}
-microéconomie : branche de l'économie qui modélise le comportement des agents économiques (consommateurs, ménages, entreprises, etc.) et leurs interactions, notamment sur les marchés.
-{{%/note%}}
-
-
----
-
-Kahneman et Tverski sont les deux psychologues pionniers de ce champ de recherche.
-
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:600px;max-width:100%;">
-<img src="https://miro.medium.com/v2/resize:fit:1240/0*DxXi0sR7I6BuDdCz.jpg" style="box-shadow:none;background:none;border-radius:10px;">
-</div>
-
-
-
-<p class="fragment fade-up">Kahneman a reçu le prix Nobel d'économie en 2002,<br>6 ans après la mort de Tverski.</p>
-
----
-
-{{< slide  background-iframe="https://upload.wikimedia.org/wikipedia/commons/1/16/The_Cognitive_Bias_Codex_%28French%29_-_John_Manoogian_III_%28jm3%29.svg" background-size="contain" background-transition="concave" background-interactive="true" background-color="white">}}
-
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-## Effet de leurre
-
----
-
-Dans une étude un peu bizarre de 2017, 102 visages ont été jugés par 2513 personnes entre 17 et 90 ans.
-
-<p class="fragment fade-up">Parmi les 626 votants âgés de 17 à 20 ans, les deux plus hauts scores d'attractivité pour des visages masculins (3,9/7 chacun) ont été donnés à Richard et Louis.</p>
-
-{{%note%}}
-Lien vers les docs :
-https://figshare.com/articles/dataset/Face_Research_Lab_London_Set/5047666?utm_source=chatgpt.com
-Images are of 102 adult faces 1350x1350 pixels in full colour. Template files mark out 189 coordinates delineating face shape, for use with Psychomorph or WebMorph.org.
-
-Self-reported age, gender and ethnicity are included in the file london_faces_info.csv. Attractiveness ratings (on a 1-7 scale from "much less attractiveness than average" to "much more attractive than average") for the neutral front faces from 2513 people (ages 17-90) are included in the file london_faces_ratings.csv.
-
-All individuals gave signed consent for their images to be "used in lab-based and web-based studies in their original or altered forms and to illustrate research (e.g., in scientific journals, news media or presentations)." Images were taken in London, UK, in April 2012.
+Laisser cinq secondes, faire voter, puis laisser trente secondes de plus et refaire voter : le changement de réponses est le sujet du cours. Question de Shane Frederick (2005), reprise par Kahneman.
 {{%/note%}}
 
 ---
 
-{{< slide  background-image="/facelab_london.png" background-size="contain" background-transition="concave">}}
+<h3>Payer 1,10 €, ni plus ni moins</h3>
+<div class="sw" data-w="raquette" data-prevent-swipe></div>
+<i data-part="corail" hidden></i>
 
 ---
 
-Une IA a alors permis d'ajouter Charles, une version "moins attractive" soit de Richard, soit de Louis.
-
-<p class="fragment fade-up">Le faux Louis a été ajouté à la moitié des questionnaires et le faux Richard à l'autre moitié.</p>
-
----
-
-{{< slide  background-image="/biaisappat1.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-image="/biaisappat2.png" background-size="contain" background-transition="concave">}}
-
----
-
-Résultats :
-
----
-
-{{< slide  background-image="/leurrecharles.png" background-size="contain" background-transition="concave">}}
-
----
-
-L'idée est que Charles est sensé basculer<br>le choix vers son meilleur jumeau.<br>
-C'est l'<span class="imp">effet de leurre</span>.
-
-<p class="fragment fade-up">Sur notre expérience, deux problèmes<br>viennent entacher les résultats :</p>
-
-<ul>
-<li class="fragment fade-up">l'asymétrie entre l'attractivité de Richard<br>et Louis est grande sur notre échantillon,</li>
-<li class="fragment fade-up">c'est "faux Richard" et non Richard qui a<br>siphonné les voix de Louis dans la variante B.</li>
-</ul>
-
-
----
-
-Exemples d'utilisation dans l'industrie :
-
-<p class="fragment fade-up">dans une expérience conduite par Dan Ariely,<br>on montre à des étudiants deux vraies pubs pour<br>le journal The Economist présentant différentes options d'abonnement et on leur demande<br>de choisir leur option préférée.</p>
-
----
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:600px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/ecoappat1.png" style="box-shadow:none;background:none;border-radius:10px;">
+<h3>Deux façons de penser</h3>
+<div class="cartes deux">
+<div class="fragment fade-up" style="--c:#ff5c4d"><b class="t"><span class="n">1</span>Vite</b>Une réponse surgit, sans effort : « 10 centimes ! » C’est elle qui nous fait reconnaître un visage, attraper un ballon, finir une phrase.<br><span class="imp">Presque toujours utile.</span></div>
+<div class="fragment fade-up" style="--c:#3a5bff"><b class="t"><span class="n">2</span>Lentement</b>On pose l’opération, on vérifie. C’est fatigant, alors on s’en dispense dès que la première réponse paraît bonne.<br><span class="imp">Souvent paresseuse.</span></div>
 </div>
+<div class="encadre fragment fade-up"><b>Biais cognitif</b> : erreur <b>systématique</b> de jugement.<span class="pt">Pas une erreur au hasard : tout le monde dévie dans le même sens.</span></div>
+<i data-part="corail" hidden></i>
 
 ---
 
-Confrontés à cette première variante, 68% des étudiants sondés disent préférer l'option en ligne<br>et 32% l'option papier + web.
+<h3>Tversky et Kahneman</h3>
+<div class="photo" style="width:460px"><img src="https://miro.medium.com/v2/resize:fit:1240/0*DxXi0sR7I6BuDdCz.jpg" alt="Amos Tversky et Daniel Kahneman, trinquant dans un jardin"></div>
+<p class="petit" style="max-width:820px;margin:.8em auto 0">À partir de la fin des années 1960, ces deux psychologues montrent que nos décisions ne sont pas celles de l’acteur <span class="imp">parfaitement rationnel</span> des théories économiques.<br>Kahneman reçoit le prix Nobel d’économie en 2002, six ans après la mort de Tversky.</p>
+<i data-part="corail" hidden></i>
 
 ---
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/ecoappat2.png" style="box-shadow:none;background:none;border-radius:10px;">
+{{% section %}}
+
+<div class="part-title">
+<span class="num">01</span><h2>Percevoir</h2>
+<p>Voir et entendre, c’est déjà interpréter</p>
 </div>
+<i data-part="bleu" hidden></i>
 
 ---
 
+{{< qcm
+    q=`Voici un damier, avec un cylindre qui fait de l’ombre. Quelle case est la plus sombre, <b>A</b> ou <b>B</b> ? <span style="display:block;margin-top:.4em;font-size:.7em">(Regardez la diapo suivante, puis votez.)</span>`
+    a1=`la case A`
+    a2=`la case B`
+    a3=`elles ont le même gris`
+    verif="1" >}}
 
+---
 
-Maintenant, les étudiants ne sont plus que 16%<br>à choisir la version en ligne, 0% à choisir la version intermédiaire et 84% pour la version web+papier !
-
+<h3>A ou B ?</h3>
+<div class="sw" data-w="damier" data-prevent-swipe></div>
 
 {{%note%}}
-Given these choices, 16% of the students in the experiment conducted by Ariely chose the first option, 0% chose the middle option, and 84% chose the third option. Even though nobody picked the second option, when he removed that option the result was the inverse: 68% of the students picked the online-only option, and 32% chose the print and web option.
-https://en.wikipedia.org/wiki/Decoy_effect
+Faire voter sur l’image avant de toucher aux commandes. Puis masquer le décor, relier les deux cases, ou faire glisser un morceau de A sur B. D’après l’illusion d’Edward Adelson (1995).
 {{%/note%}}
 
 ---
 
-{{< slide  background-image="https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Decoy_pricing.svg/1280px-Decoy_pricing.svg.png?20240109134941" background-size="contain" background-transition="concave">}}
+{{< qcm
+    q=`Pourquoi notre cerveau s’obstine-t-il à voir B plus claire que A ?`
+    a1=`nos yeux mesurent mal la lumière`
+    a2=`il corrige l’effet de l’ombre`
+    a3=`l’écran triche`
+    a4=`il manque de concentration`
+    bonne="2"
+    expl=`Il se demande de quelle couleur est l’<b>objet</b>, pas combien de lumière arrive à l’œil. Dans l’ombre, une case qui renvoie autant de lumière doit être plus claire : dans la vraie vie, ce raisonnement est excellent. C’est pourquoi savoir ne suffit pas à ne plus voir.` >}}
 
 ---
 
-Recette :
-
-il faut que la 3<sup>e</sup> option introduite (le leurre)<br>soit <span class="imp">asymétriquement dominée</span>, c'est-à-dire complètement dominée par l'une des options<br>mais qu'en partie par l'autre.
-
-<p class="fragment fade-up">Le choix est alors tiré vers l'option<br>totalement dominante.</p>
+<h3>Tout est relatif</h3>
+<div class="sw" data-w="ebbinghaus" data-prevent-swipe></div>
+<p class="petit fragment fade-up">On juge par <span class="imp">comparaison avec le voisinage</span> : c’est l’effet de contraste. Il vaut pour les tailles, les gris… et les prix.</p>
 
 ---
 
-
-<u>Rq</u> :
-
-Dans notre expérience, faux Richard<br>n'est pas assez dominé par Richard.
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;">
-<img src="/fauxrichard.png" style="box-shadow:none;background:none;">
-</div>
-
----
-
-L'effet contredit l'axiome d'<span class="imp">indépendance des alternatives non pertinentes</span> utilisé dans les sciences sociales et dans le cadre de la théorie de la décision.
-
-<p class="fragment fade-up">Selon l'axiome, si un individu préfère A à B, alors l'ajout d'une 3<sup>e</sup> possibilité X ne doit pas changer<br>la préférence entre A et B.</p>
-
----
-
-Ce biais fait partie de la famille des effets de contraste :
-
-<br>
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/biaiscontraste.png" style="box-shadow:none;background:none;">
-</div>
-
-
----
-
-
-{{< slide  background-image="https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Checker_shadow_illusion.svg/3840px-Checker_shadow_illusion.svg.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-video="/illchecker.mp4" background-size="contain" background-transition="concave" background-video-loop="loop">}}
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-## Attention sélective
-
----
-
-<video controls width="800"  style="max-width:100%;border-radius:10px;">
-  <source src="/gorille.mp4" type="video/mp4" />
+<h3>Comptez les passes de l’équipe en blanc</h3>
+<div class="photo" style="width:600px"><video controls preload="metadata" src="/gorille.mp4"></video></div>
 
 {{%note%}}
-Récompense à celui qui trouve le bon nombre de passes entre membres de l'équipe habillée en blanc.
-{{%/note%}}
-
-
----
-
-C'est l'expérience du <span class="imp">gorille invisible</span>.
-
-<p class="fragment fade-up">Elle met en évidence la <span class="imp">cécité d'inattention</span> : échouer à remarquer un stimulus pourtant parfaitement visible.</p>
-
-<p class="fragment fade-up">Environ 50% des personnes ayant bien compté<br>15 passes ne voient pas le gorille.</p> 
-
-
-{{%/section%}}
-
----
-
-
-{{%section%}}
-
-## Effet d'ancrage
-
----
-
-{{< slide  background-image="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Flag_of_the_United_Nations.svg/3840px-Flag_of_the_United_Nations.svg.png" background-size="contain" background-transition="concave">}}
-
----
-
-Le nombre de pays africains<br>à l'ONU est-il supérieur à
-
-Variante 1 : 10 % ?
-
-Variante 2 : 65 % ?
-
-
-<p class="fragment fade-up">Quel est selon vous le pourcentage<br>de pays africains à l'ONU ?</p>
-
----
-
-{{< slide  background-image="/ancrageonu.png" background-size="contain" background-transition="concave">}}
-
----
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:100px;max-width:100%;">
-<img src="/tabchoco.png" style="box-shadow:none;background:none;">
-</div>
-
-Achèterais-tu cette tablette de chocolat pour 
-
-Variante 1 : 2,90 ?
-
-Variante 2 : 8,90€ ?
-
-<p class="fragment fade-up">Quel est le prix max que tu serais prêt(e)<br>à payer (en €) pour cette tablette ?</p>
-
----
-
-{{< slide  background-image="/ancragechoco.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-image="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Blue_Whale_001_body_bw.jpg/1920px-Blue_Whale_001_body_bw.jpg" background-size="contain" background-transition="concave">}}
-
----
-
-Variante 1 :<br>
-Selon toi, une baleine bleue adulte<br>mesure-t-elle plus ou moins de 49 m ?
-
-Variante 2 : estimation directe
-
----
-
-{{< slide  background-image="/ancragebaleine.png" background-size="contain" background-transition="concave">}}
-
----
-
-L'effet permet de manipuler une négociation : 
-
-<p class="fragment fade-up">On commence par communiquer un premier prix<br>très élevé, présenté comme normal.</p>
-
-<p class="fragment fade-up">Même si l'autre partie considère ce prix bien trop grand, il sert inconsciemment de cadre de référence (d'ancre) à la négociation. Et lorsqu'un prix plus normal est proposé, il fait office de bonne affaire.</p>
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-## Effet Stroop
-
----
-
-{{< slide  background-iframe="/stroop.html" background-size="contain" background-transition="concave" background-interactive="true">}}
-
----
-
-L'article de recherche original de John Ridley Stroop publié en 1935 est l'un des plus cités<br>en psychologie expérimentale. 
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-## Effet de cadrage
-
----
-
-600 personnes ont été contaminées par un nouveau virus. Un laboratoire met au point deux stratégies<br>de traitement différentes.
-
----
-
-### Cadrage positif :
-
-- Traitement A : 200 personnes seront sauvées.
-- Traitement B : il y a 1/3 de chances que les 600 personnes soient sauvées, et 2/3 de chances que personne ne soit sauvé.
-
-
----
-
-
-### Cadrage négatif :
-
-
-- Traitement A : 400 personnes mourront.
-- Traitement B : il y a 1/3 de chances que personne ne meure, et 2/3 de chances que les 600 personnes meurent.
-
---- 
-
-Dans l'étude originale de Kahneman et Tversy :
-
-- 72% choisissent le traitement A<br>dans le cadrage positif.
-- 78% choisissent le traitement B<br>dans le cadrage négatif.
-
----
-
-Lorsqu'il s'agit de vies sauvées, on choisit massivement l'option la moins incertaine alors que quand il s'agit de vies perdues, on préfère nettement garder<br>une chance de tuer personne.
-
----
-
-Depuis le début des années 1980, les chercheurs en psychologie cognitive ont montré que les humains sont davantage motivés par la peur d’une perte que par la perspective d’un gain, fussent-ils du même montant. 
-
-<p class="fragment fade-up">Nos comportements tendent donc à <span class="imp">réduire les pertes potentielles plutôt que de maximiser les gains</span>.</p>
-
----
-
-Les comportements humains cherchent aussi à réduire un maximum les risques, synonymes d’incertitudes. C’est ce que l’on appelle l’<span class="imp">aversion au risque</span>.
-
----
-
-L’effet de cadrage articule<br>le rapport à la perte et au risque. 
-
-<p class="fragment fade-up">La majorité des personnes préfère sécuriser un gain minime que de parier sur un gain incertain, tandis que lorsqu’on présente les choses sous la forme de pertes, les sujets vont majoritairement tolérer une prise de risque supérieure afin de réduire celles-ci.</p>
-
----
-
-Dans notre échantillon, ça n'a pas marché du tout...
-
-51% / 49% pour le cadrage positif
-
-52% / 48% pour le cadrage négatif
-
-<p class="fragment fade-up">Pourquoi ? <span class="fragment">Mystère...</span></p>
-
-
-<p class="fragment fade-up">L'effet est pourtant robuste<br>et marche dans différents contextes.</p>
-
----
-
-Exemples :
-
-<p class="fragment fade-up">La propension d'un accusé à accepter un "plea bargain" (reconnaître sa culpabilité contre une peine réduite) dépend fortement de s'il était placé en<br>détention provisoire ou non.</p>
-
-<p class="fragment fade-up">En détention provisoire, le deal est vu comme permettant de sortir plus tôt de prison (la prison est devenue la référence) alors que sinon, il revient<br>à accepter d'être privé de liberté.</p>
-
----
-
-Les consommateurs sont prêts à payer 8,2 ¢ de plus par livre quand l’étiquette dit « 80 % maigre »<br>plutôt que « 20 % gras ».
-
-<p class="fragment fade-up">Pour des produits identiques avec un surcoût carbone, la probabilité de choisir l’option plus chère passe,<br>chez les Républicains US, de 13 % si étiqueté comme "taxe carbone" à 53 % si étiqueté comme "compensation carbone".</p>
-
-{{%note%}}
-Plus impressionnants chez les républicains car ils partent de beaucoup plus bas pour la "taxe".
+Promettre une récompense à qui trouve le bon nombre de passes (15). Exiger le silence jusqu’à la fin. Vidéo de Simons et Chabris (1999).
 {{%/note%}}
 
 ---
 
-Taux effectif de consentement au don d'organes 
-
-<ul>
-<li class="fragment fade-up">en Allemagne : ≈ 12 %</li>
-<li class="fragment fade-up">en Autriche : ≈ 99–100 %</li>
-</ul><br>
-
-<p class="fragment fade-up">À votre avis, pourquoi ?</p>
-
-
-{{%/section%}}
+{{< sondage
+    q=`Le bon compte était 15. Et à part les passes, qu’avez-vous remarqué ?`
+    a1=`rien de spécial`
+    a2=`quelque chose de très étrange`
+    note=`Un <b>gorille</b> traverse la scène et se frappe la poitrine. Environ la moitié des personnes qui comptent les passes ne le voient pas : c’est la <b>cécité d’inattention</b>. Regarder n’est pas voir.` >}}
 
 ---
 
-{{%section%}}
-
-## Test de Wason
+{{< qcm
+    q=`On vous montre des mots écrits en couleur. Il faut dire à voix haute la <b>couleur de l’encre</b>, le plus vite possible. Dans la liste 1, « rouge » est écrit en rouge. Dans la liste 2, « rouge » est écrit en bleu, en vert… La liste 2 prendra…`
+    a1=`autant de temps`
+    a2=`un peu plus de temps (moins de 20 %)`
+    a3=`nettement plus de temps`
+    a4=`moins de temps`
+    verif="1" >}}
 
 ---
 
-Chaque carte a une lettre d’un côté<br>et un chiffre de l’autre.
+<h3>Dites la couleur de l’encre</h3>
+<div class="sw" data-w="stroop" data-prevent-swipe></div>
+<p class="petit fragment fade-up">On ne peut pas <span class="imp">s’empêcher de lire</span> : la réponse rapide gêne la réponse lente. (John Ridley Stroop, 1935) <a href="/stroop.html" target="_blank">Version individuelle</a></p>
 
-<p class="fragment fade-up">Règle :</p>
+---
 
-<div  class="fragment fade-up"style="position:relative;margin:auto;width:fit-content;background:#004D7F;color:#56C1FF;padding:20px 50px 20px 50px;border-radius:10px;border solid 3px #56C1FF">
-Si une carte a une voyelle d’un côté,<br>alors elle a un nombre pair de l’autre.
+{{< slide background-video="/mcgurk.mp4" background-size="contain" background-video-muted="true" background-video-loop="true" background-color="#17173a" >}}
+<div class="encadre" style="position:absolute;left:0;right:0;bottom:-330px;font-size:.7em">Sans le son : quelle syllabe lit-on sur ses lèvres ?</div>
+
+---
+
+<h3>Le son, yeux fermés</h3>
+<button type="button" class="son-btn" data-src="/mcgurk.mp3">♪ Écouter</button>
+<p>Quelle syllabe entendez-vous ?</p>
+
+---
+
+{{< slide background-video="/mcgurk.mp4" background-size="contain" background-color="#17173a" >}}
+<div class="encadre" style="position:absolute;left:0;right:0;bottom:-330px;font-size:.7em">Le son et l’image. Et maintenant ?</div>
+
+---
+
+{{< sondage
+    q=`Son et image ensemble, qu’avez-vous entendu ?`
+    a1=`la même syllabe que les yeux fermés`
+    a2=`la syllabe lue sur les lèvres`
+    a3=`une autre syllabe`
+    note=`Dans l’expérience de McGurk et MacDonald (1976), un son « ba » posé sur des lèvres qui disent « ga » fait entendre « <b>da</b> » à presque tous les adultes. Le cerveau <b>mélange</b> les deux indices et ne nous livre que le résultat.` >}}
+
+{{%note%}}
+Revenir à la vidéo et faire fermer puis ouvrir les yeux pendant la lecture : la syllabe change.
+{{%/note%}}
+
+---
+
+{{< qcm
+    q=`Écoutez bien. <button type="button" class="son-btn" data-src="/shepard.mp3" style="font-size:.6em;margin:0 0 0 .6em">♪ Écouter</button><br>Où sera la note dans une heure ?`
+    a1=`beaucoup trop aiguë pour être entendue`
+    a2=`exactement au même endroit`
+    a3=`redescendue au point de départ, d’un coup`
+    bonne="2"
+    expl=`C’est une <b>gamme de Shepard</b> : une boucle. L’oreille suit la montée et n’entend jamais le retour, comme l’œil suit les rayures d’une enseigne de barbier.` >}}
+
+---
+
+<h3>Monter sans jamais arriver</h3>
+<div style="display:grid;grid-template-columns:110px 1fr;gap:22px;align-items:center;max-width:930px;margin:0 auto">
+<div class="barbier"></div>
+<div class="sw" data-w="shepard" data-prevent-swipe></div>
 </div>
 
 ---
 
-{{< slide  background-image="/wason.png" background-size="contain" background-transition="concave">}}
-
-Quelle(s) carte(s) faut-il retourner, et seulement celle(s)-là, pour tester si la règle est vraie ?
-
-<br><br><br><br><br><br><br><br><br><br>
+{{< sondage
+    q=`Deux sons à la suite. <button type="button" class="son-btn" data-src="/triton.mp3" style="font-size:.6em;margin:0 0 0 .6em">♪ Écouter</button><br>Le deuxième est-il plus aigu ou plus grave ?`
+    a1=`ça monte`
+    a2=`ça descend`
+    note=`Les deux réponses sont bonnes ! C’est le <b>paradoxe du triton</b> de Diana Deutsch : les deux sons sont à une demi-octave l’un de l’autre, aussi loin par le haut que par le bas. Chaque cerveau tranche, et croit que l’autre entend mal.` >}}
 
 ---
 
-Ce test met en évidence deux biais :
+<h3>Un dessin, deux cubes</h3>
+<div class="sw" data-w="necker" data-prevent-swipe></div>
+<p class="petit fragment fade-up">Rien ne change dans le dessin, et pourtant le cube bascule. On ne voit jamais les deux à la fois : <span class="imp">percevoir, c’est choisir une interprétation</span>.</p>
 
-<ul>
-<li class="fragment fade-up"><span class="imp">biais de vérification</span> : on cherche d'avantage<br>à confirmer qu'à réfuter</li>
-<li class="fragment fade-up"><span class="imp">biais d'appariement</span> : on a tendance à se focaliser<br>sur les items cités dans l'énoncé</li>
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<span class="num">02</span><h2>Estimer</h2>
+<p>Le premier nombre entendu pèse sur le suivant</p>
+</div>
+<i data-part="orange" hidden></i>
+
+---
+
+<h3>Des drapeaux et un pourcentage</h3>
+<div class="sw" data-w="moities" data-cas="onu" data-prevent-swipe></div>
+
+{{%note%}}
+Une moitié de la classe ferme les yeux pendant que l’autre lit, puis on échange. Personne ne doit savoir que les deux questions diffèrent. Saisir ensuite les réponses des deux groupes, séparées par des espaces : les médianes s’affichent.
+Résultats enregistrés : 45 élèves par variante.
+{{%/note%}}
+
+---
+
+<h3>Une baleine</h3>
+<div class="sw" data-w="moities" data-cas="baleine" data-prevent-swipe></div>
+
+---
+
+<h3>Une tablette de chocolat</h3>
+<div class="sw" data-w="moities" data-cas="choco" data-prevent-swipe></div>
+
+{{%note%}}
+Une réponse à 50 € dans l’enquête : bonne occasion de montrer pourquoi on compare des médianes et non des moyennes.
+{{%/note%}}
+
+---
+
+{{< qcm
+    q=`Dans l’enquête sur le chocolat, un élève s’est dit prêt à payer 50 €. Qu’est-ce que cette réponse fait bouger ?`
+    a1=`surtout la moyenne`
+    a2=`surtout la médiane`
+    a3=`les deux autant`
+    a4=`ni l’une ni l’autre`
+    bonne="1"
+    expl=`Sur 45 réponses, elle ajoute à elle seule environ 1 € à la moyenne. La médiane, elle, ne regarde que le <b>rang</b> : 50 € ou 15 €, c’est toujours « la plus grande réponse ».` >}}
+
+---
+
+<h3>Cinq secondes pour estimer</h3>
+<div class="sw" data-w="moities" data-cas="produit" data-prevent-swipe></div>
+
+{{%note%}}
+Tversky et Kahneman, 1974 : médianes de 512 (en commençant par 1) et de 2 250 (en commençant par 8). La vraie valeur est 40 320. On calcule les premiers produits, puis on extrapole à partir de cette ancre.
+{{%/note%}}
+
+---
+
+<h3>L’effet d’ancrage</h3>
+<div class="encadre">Le premier nombre rencontré sert de point de départ.<br>On s’en écarte, <b>mais pas assez</b>.</div>
+<ul class="liste">
+<li class="fragment fade-up">Il agit même quand on sait que le nombre est absurde.</li>
+<li class="fragment fade-up">Il agit même quand il n’a rien à voir avec la question.</li>
 </ul>
 
 ---
 
-Une reformulation plus concrète du problème fait largement chuter le nombre d'erreurs.
+{{< qcm
+    q=`Vous vendez votre vélo. Vous en espérez 100 €. Quelle est la meilleure entrée en matière ?`
+    a1=`« Faites-moi une offre. »`
+    a2=`« J’en veux 100 €. »`
+    a3=`« Il vaut 160 €, mais on peut discuter. »`
+    a4=`« J’en veux 5 000 €. »`
+    bonne="3"
+    expl=`Le premier prix annoncé devient l’<b>ancre</b> de la négociation. L’acheteur qui obtient 110 € croit faire une affaire. À 5 000 €, il s’en va : l’ancre doit rester crédible. Et si vous laissez l’autre parler d’abord, c’est lui qui jette l’ancre.` >}}
+
+{{% /section %}}
 
 ---
 
-Quatre personnes sont en train de boire dans un bar<br>et vous disposez des informations suivantes :
+{{% section %}}
 
-<ul>
- <li class="fragment fade-up">la première boit une boisson alcoolisée,</li>
- <li class="fragment fade-up">la seconde a moins de 18 ans,</li>
- <li class="fragment fade-up">la troisième a plus de 18 ans,</li>
-  <li class="fragment fade-up">et la dernière boit une boisson sans alcool.</li>
- </ul> 
- 
- <p class="fragment fade-up">Quelle(s) personne(s) devez-vous interroger sur leur âge ou sur le contenu de leur verre pour vous assurer que tous respectent bien la règle suivante : "Si une personne boit de l'alcool, elle doit avoir plus de 18 ans".</p>
-
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-## Effet Mcgurk
-
----
-
-{{< slide  background-video="/mcgurk.mp4" background-size="contain" background-transition="concave" background-video-muted="true">}}
-
----
-
-<style>
-  /* Taille du bouton (change 160px si besoin) */
-  :root { --audio-btn-size: 160px; }
-
-  .reveal .audio-cta {
-    min-height: 60vh;            /* force un vrai centrage visuel */
-    display: grid;
-    place-items: center;
-  }
-
-  .reveal .audio-btn {
-    width: var(--audio-btn-size);
-    height: var(--audio-btn-size);
-    border: 0;
-    border-radius: 9999px;
-    background: rgba(0,0,0,.65);
-    color: #fff;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    box-shadow: 0 12px 30px rgba(0,0,0,.25);
-    transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
-  }
-  .reveal .audio-btn:hover  { transform: translateY(-1px) scale(1.02); }
-  .reveal .audio-btn:active { transform: translateY( 1px) scale(0.98); }
-  .reveal .audio-btn:focus-visible { outline: 3px solid #88c; outline-offset: 4px; }
-
-  .reveal .audio-btn .icon {
-    font-size: calc(var(--audio-btn-size) * 0.5);
-    line-height: 1;
-  }
-  .reveal .audio-btn.playing { background: rgba(0,128,0,.65); }
-
-  /* accessibilité */
-  .sr-only {
-    position: absolute; width: 1px; height: 1px;
-    padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0;
-  }
-</style>
-
-<div class="audio-cta">
-  <button class="audio-btn"
-          type="button"
-          aria-label="Lire/mettre en pause l’audio"
-          aria-pressed="false">
-    <span class="icon" aria-hidden="true">♪</span>
-    <span class="sr-only">Lire/mettre en pause</span>
-  </button>
-
-  <!-- Source -->
-  <audio class="audio-el" preload="none" src="/mcgurk.mp3"></audio>
+<div class="part-title">
+<span class="num">03</span><h2>Choisir</h2>
+<p>Nos préférences dépendent de ce qu’on pose à côté</p>
 </div>
-
-<script>
-(() => {
-  if (window.__audioBtnBoot) return; window.__audioBtnBoot = true;
-
-  function setPlaying(btn, on){ btn.classList.toggle('playing', on); btn.setAttribute('aria-pressed', on?'true':'false'); }
-  function getPair(btn){
-    const c = btn.closest('.audio-cta'); if(!c) return {};
-    return { btn, audio: c.querySelector('.audio-el') };
-  }
-  function toggleFromBtn(btn){
-    const { audio } = getPair(btn); if(!audio) return;
-    if (audio.paused){
-      audio.play().then(() => {
-        setPlaying(btn, true);
-        if (!audio.__wired){
-          audio.addEventListener('pause', () => setPlaying(btn, false));
-          audio.addEventListener('ended', () => setPlaying(btn, false));
-          audio.__wired = true;
-        }
-      }).catch(e => console.warn('Lecture bloquée:', e));
-    } else {
-      audio.pause();
-    }
-  }
-
-  // Délégation: un seul écouteur pour tous les boutons, existants et futurs
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.audio-btn');
-    if (btn) { e.preventDefault(); toggleFromBtn(btn); }
-  });
-  document.addEventListener('keydown', (e) => {
-    const btn = e.target.closest && e.target.closest('.audio-btn');
-    if (!btn) return;
-    if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggleFromBtn(btn); }
-  });
-
-  // Stoppe les audios des autres slides quand on change de slide
-  if (window.Reveal && Reveal.on){
-    Reveal.on('slidechanged', (evt) => {
-      document.querySelectorAll('.audio-el').forEach(a => {
-        if (!evt.currentSlide.contains(a)) { a.pause(); a.currentTime = 0; }
-      });
-    });
-  }
-})();
-</script>
+<i data-part="rose" hidden></i>
 
 ---
 
-{{< slide  background-video="/mcgurk.mp4" background-size="contain" background-transition="concave">}}
-
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-## Gamme de Shepard
-
----
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:300px;max-width:100%;">
-<img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Barber-pole-01.gif" style="box-shadow:none;background:none;border-radius:10px;">
-</div>
-
-<div class="audio-cta">
-  <button class="audio-btn"
-          type="button"
-          aria-label="Lire/mettre en pause l’audio"
-          aria-pressed="false">
-    <span class="icon" aria-hidden="true">♪</span>
-    <span class="sr-only">Lire/mettre en pause</span>
-  </button>
-
-  <audio class="audio-el" preload="none" src="/shepard.mp3"></audio>
-</div>
-
----
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:300px;max-width:100%;">
-<img src="/neckercube.png" style="box-shadow:none;background:none;">
-</div>
-
-<div class="audio-cta">
-  <button class="audio-btn"
-          type="button"
-          aria-label="Lire/mettre en pause l’audio"
-          aria-pressed="false">
-    <span class="icon" aria-hidden="true">♪</span>
-    <span class="sr-only">Lire/mettre en pause</span>
-  </button>
-
-  <audio class="audio-el" preload="none" src="/triton.mp3"></audio>
-</div>
+<h3>S’abonner à un journal</h3>
+<div class="sw" data-w="moities" data-cas="eco" data-prevent-swipe></div>
 
 {{%note%}}
-Paradoxe du triton
-https://en.wikipedia.org/wiki/Tritone_paradox
+D’après une vraie publicité du journal The Economist, étudiée par Dan Ariely. Avec deux offres : 68 % choisissent le web seul et 32 % le papier + web. Avec trois : 16 %, 0 % et 84 %.
 {{%/note%}}
-
-{{%/section%}}
 
 ---
 
-[Retour site](https://coursphychi.github.io/tes/vivant/ia/#algorithme-des-k-moyennes----exemple-dapprentissage-non-supervisé)
+{{< qcm
+    q=`Personne ne choisit l’offre « papier seul à 125 $ ». Si on la supprime de la publicité…`
+    a1=`rien ne change, puisque personne n’en voulait`
+    a2=`le journal gagne moins d’argent`
+    a3=`le journal gagne plus d’argent`
+    bonne="2"
+    expl=`Avec elle, 84 % des étudiants prennent l’offre à 125 $ ; sans elle, 32 %. Pour 100 clients : environ <b>11 400 $</b> avec, contre <b>8 000 $</b> sans. Une option que personne ne choisit peut tout changer.` >}}
+
+---
+
+<h3>L’effet de leurre</h3>
+<div class="sw" data-w="leurre" data-prevent-swipe></div>
+
+{{%note%}}
+Le bon leurre est « asymétriquement dominé » : moins bon en tout que l’option à promouvoir, mais seulement en partie moins bon que l’autre.
+{{%/note%}}
+
+---
+
+{{< qcm
+    q=`Un logiciel est vendu en deux versions : <b>Simple</b> (10 €, 5 fonctions) et <b>Pro</b> (30 €, 20 fonctions). Quelle troisième offre ferait vendre plus de versions <b>Pro</b> ?`
+    a1=`5 €, 2 fonctions`
+    a2=`12 €, 4 fonctions`
+    a3=`32 €, 15 fonctions`
+    a4=`60 €, 50 fonctions`
+    bonne="3"
+    expl=`Plus chère et moins complète que Pro : elle est battue par Pro sur tout. Mais face à Simple, elle garde un avantage (15 fonctions). La 2 est battue par Simple seul : elle ferait vendre des versions Simple.` >}}
+
+---
+
+<h3>Et avec des visages ?</h3>
+<ul class="liste">
+<li class="fragment fade-up">En 2017, des chercheurs publient les notes données à <span class="imp">102 visages</span> par 2 513 personnes.</li>
+<li class="fragment fade-up">Chez les votants de 17 à 20 ans, deux hommes arrivent en tête à égalité (3,9 sur 7) : appelons-les <span class="imp">Richard</span> et <span class="imp">Louis</span>.</li>
+<li class="fragment fade-up">Une IA fabrique <span class="imp">Charles</span>, copie un peu moins réussie de l’un ou de l’autre.</li>
+</ul>
+<p class="petit fragment fade-up">Selon l’effet de leurre, qui devrait profiter de la présence d’un faux Louis ?</p>
+
+{{%note%}}
+DeBruine et Jones, Face Research Lab London Set, https://doi.org/10.6084/m9.figshare.5047666 : 102 adultes volontaires, photographiés à Londres en 2012, qui ont consenti à l’usage de leurs images pour la recherche et son illustration.
+{{%/note%}}
+
+---
+
+<h3>Richard, Charles et Louis</h3>
+<div class="sw" data-w="moities" data-cas="visages" data-prevent-swipe></div>
+
+---
+
+{{< qcm
+    q=`Dans l’enquête, Louis chute de 13 à 3 voix quand on ajoute un faux Richard. Mais ces voix vont à Charles (15 voix), pas à Richard (27). Pourquoi le leurre a-t-il raté ?`
+    a1=`il y avait trop peu de votants`
+    a2=`Charles n’est pas nettement moins bien que Richard`
+    a3=`l’effet de leurre n’existe pas`
+    a4=`Louis n’était pas connu`
+    bonne="2"
+    expl=`Un leurre doit être <b>battu sans hésitation</b> par celui qu’il met en valeur. Ici, certains préfèrent le faux Richard au vrai : c’est un concurrent, pas un leurre.` >}}
+
+---
+
+<h3>Ce que cela contredit</h3>
+<div class="encadre">Si vous préférez <b>A</b> à <b>B</b>,<br>l’arrivée d’une option <b>X</b> ne devrait rien y changer.<span class="pt">C’est l’<b>indépendance des alternatives non pertinentes</b>, un axiome de la théorie de la décision.</span></div>
+<p class="petit fragment fade-up">« Je prends le poisson. — Il y a aussi du poulet. — Alors je prends le steak ! »<br>Au restaurant, on trouverait cela absurde. Devant trois abonnements, on le fait.</p>
+
+---
+
+<h3>Un virus, deux traitements</h3>
+<div class="sw" data-w="moities" data-cas="cadre" data-prevent-swipe></div>
+
+{{%note%}}
+Dans l’étude originale, 72 % choisissent A dans le cadrage positif et 78 % choisissent B dans le cadrage négatif. L’enquête menée auprès de nos élèves n’a rien montré de tel (51 / 49 et 52 / 48) : occasion de parler de la taille des échantillons et de la reproduction des expériences.
+{{%/note%}}
+
+---
+
+<h3>Les mêmes 600 personnes</h3>
+<div class="sw" data-w="vies" data-prevent-swipe></div>
+
+---
+
+{{< sondage
+    q=`On lance une pièce. Pile : vous gagnez <b>15 €</b>. Face : vous perdez <b>10 €</b>. Vous jouez ?`
+    a1=`oui`
+    a2=`non`
+    note=`En moyenne, on gagne 2,50 € par partie : il faudrait jouer. Beaucoup refusent pourtant, car perdre 10 € fait plus mal que gagner 15 € ne fait plaisir. En général, il faut proposer <b>environ le double</b> de la perte. C’est l’<b>aversion à la perte</b>.` >}}
+
+{{%note%}}
+Refaire voter avec 20 €, puis 30 € de gain, pour situer le seuil de la classe.
+{{%/note%}}
+
+---
+
+<h3>L’effet de cadrage</h3>
+<div class="cartes deux">
+<div class="fragment fade-up" style="--c:#00b48a"><b class="t"><span class="n">+</span>« 200 seront sauvées »</b>On regarde ce qu’on <b>gagne</b> : on préfère le tenir que le jouer.<br>On choisit le <span class="imp">certain</span>.</div>
+<div class="fragment fade-up" style="--c:#ff5c4d"><b class="t"><span class="n">−</span>« 400 mourront »</b>On regarde ce qu’on <b>perd</b> : on tente le tout pour le tout pour l’éviter.<br>On choisit le <span class="imp">pari</span>.</div>
+</div>
+<p class="petit fragment fade-up">La phrase fixe le point zéro. Tout ce qui est en dessous devient une perte.</p>
+
+---
+
+{{< qcm
+    q=`Part des habitants inscrits comme donneurs d’organes, selon une étude de 2003 : environ <b>12 %</b> en Allemagne, plus de <b>99 %</b> en Autriche. D’où vient l’écart ?`
+    a1=`les Autrichiens sont plus généreux`
+    a2=`de la religion`
+    a3=`de la case déjà cochée`
+    a4=`d’une grande campagne de publicité`
+    bonne="3"
+    expl=`En Autriche, on est donneur sauf si l’on s’y oppose. En Allemagne, il faut s’inscrire. Dans les deux pays, presque tout le monde garde le <b>choix par défaut</b>. En France aussi, on est donneur par défaut.` >}}
+
+---
+
+{{< qcm
+    q=`Un même surcoût sur un billet d’avion est appelé tantôt « <b>taxe</b> carbone », tantôt « <b>compensation</b> carbone ». Aux États-Unis, la part d’électeurs républicains prêts à le payer passe de…`
+    a1=`13 % à 15 %`
+    a2=`13 % à 53 %`
+    a3=`53 % à 13 %`
+    a4=`rien ne change`
+    bonne="2"
+    expl=`Même prix, même usage : seul le <b>mot</b> change. Pour ces électeurs, « taxe » évoque une perte. De même, une viande « 80 % maigre » se vend plus cher que la même, « 20 % de gras ».` >}}
+
+---
+
+{{< qcm
+    q=`Aux États-Unis, un accusé peut plaider coupable contre une peine réduite. Qui accepte le plus facilement ?`
+    a1=`l’accusé qui attend son procès chez lui`
+    a2=`l’accusé qui attend son procès en prison`
+    a3=`les deux autant`
+    bonne="2"
+    expl=`En détention, la prison est devenue le <b>point zéro</b> : accepter, c’est sortir plus tôt, donc gagner. Chez soi, le même accord fait perdre la liberté.` >}}
+
+{{% /section %}}
+
+---
+
+{{% section %}}
+
+<div class="part-title">
+<span class="num">04</span><h2>Raisonner</h2>
+<p>On cherche à avoir raison plutôt qu’à vérifier</p>
+</div>
+<i data-part="violet" hidden></i>
+
+---
+
+<h3>Quatre cartes</h3>
+<p style="font-size:.7em;margin:0 0 .4em">Chaque carte porte une lettre d’un côté et un chiffre de l’autre.</p>
+<div class="encadre" style="font-size:.76em;margin:.2em auto .5em">Règle : si une carte a une <b>voyelle</b> d’un côté, alors elle a un <b>nombre pair</b> de l’autre.</div>
+<div class="sw" data-w="cartes" data-jeu="wason" data-prevent-swipe></div>
+<p class="petit">Lesquelles faut-il retourner, et seulement celles-là, pour vérifier la règle ?</p>
+
+{{%note%}}
+Faire écrire les réponses avant d’en discuter. Moins de 10 % des personnes trouvent E et 7. La plupart répondent « E » ou « E et 4 ».
+{{%/note%}}
+
+---
+
+<h3>Et au bar ?</h3>
+<p style="font-size:.7em;margin:0 0 .4em">Quatre clients. Pour chacun, on connaît l’âge ou le contenu du verre.</p>
+<div class="encadre" style="font-size:.76em;margin:.2em auto .5em">Règle : si on boit de l’<b>alcool</b>, alors on a <b>plus de 18 ans</b>.</div>
+<div class="sw" data-w="cartes" data-jeu="bar" data-prevent-swipe></div>
+<p class="petit">Qui faut-il contrôler ?</p>
+
+---
+
+{{< qcm
+    q=`Au bar, presque tout le monde trouve. Avec les lettres, presque personne. Quelle est la différence de logique entre les deux problèmes ?`
+    a1=`la règle du bar est plus simple`
+    a2=`il n’y en a aucune`
+    a3=`le bar a une seule bonne réponse, les cartes plusieurs`
+    bonne="2"
+    expl=`Bière ↔ E, 16 ans ↔ 7, 25 ans ↔ 4, jus de fruit ↔ K. C’est le même problème : <b>si P, alors Q</b>. Seul un cas « P sans Q » le contredit. Au bar, on pense tout de suite au <b>tricheur</b> ; devant les cartes, on oublie de le chercher.` >}}
+
+---
+
+<h3>Deux pièges dans les cartes</h3>
+<div class="cartes deux">
+<div class="fragment fade-up" style="--c:#8a55f0"><b class="t"><span class="n">1</span>Biais d’appariement</b>L’énoncé parle de voyelles et de nombres pairs : on prend la voyelle et le nombre pair.</div>
+<div class="fragment fade-up" style="--c:#f5489a"><b class="t"><span class="n">2</span>Biais de confirmation</b>On retourne ce qui pourrait donner raison à la règle, pas ce qui pourrait lui donner <b>tort</b>.</div>
+</div>
+<div class="encadre fragment fade-up" style="font-size:.76em">Mille cygnes blancs ne prouvent pas que tous les cygnes sont blancs.<br><b>Un seul cygne noir</b> prouve le contraire.</div>
+
+---
+
+<h3>La règle secrète</h3>
+<div class="sw" data-w="triplets" data-prevent-swipe></div>
+
+{{%note%}}
+Prendre les propositions de la classe à tour de rôle, et exiger une règle écrite avant de la dévoiler. Presque tous proposent d’abord des triplets « de deux en deux ». Peter Wason, 1960.
+{{%/note%}}
+
+---
+
+{{< qcm
+    q=`Linda a 31 ans, elle est célibataire, franche et très brillante. Étudiante en philosophie, elle militait contre les discriminations. Quel est le plus probable ?`
+    a1=`Linda est guichetière dans une banque`
+    a2=`Linda est guichetière dans une banque et militante féministe`
+    bonne="1"
+    expl=`Toutes les guichetières féministes sont des guichetières : ajouter une condition ne peut que <b>réduire</b> la probabilité. Environ 85 % des personnes interrogées répondent pourtant 2, car l’histoire sonne plus vraie. Un récit détaillé convainc plus et a moins de chances d’être exact.` >}}
+
+{{% /section %}}
+
+---
+
+<h3>Quel biais est à l’œuvre ?</h3>
+<div class="sw" data-w="quelbiais" data-prevent-swipe></div>
+<i data-part="corail" hidden></i>
+
+---
+
+<h3>À retenir</h3>
+<div class="recap">
+<div style="--c:#ff5c4d"><b>Biais cognitif</b><p>Une erreur <b>systématique</b> : tout le monde se trompe dans le même sens.</p></div>
+<div style="--c:#3a5bff"><b>Percevoir</b><p>Le cerveau interprète et corrige. L’attention laisse passer un gorille.</p></div>
+<div style="--c:#ff8a1f"><b>Ancrage</b><p>Le premier nombre entendu tire les estimations vers lui.</p></div>
+<div style="--c:#f5489a"><b>Leurre et contraste</b><p>Une option que personne ne choisit peut changer le choix des autres.</p></div>
+<div style="--c:#00b48a"><b>Cadrage</b><p>Mêmes faits, autres mots, autre décision. Perdre pèse plus que gagner.</p></div>
+<div style="--c:#8a55f0"><b>Confirmation</b><p>Pour tester une idée, il faut chercher ce qui pourrait lui donner <b>tort</b>.</p></div>
+</div>
+<i data-part="corail" hidden></i>
+
+---
+
+<h3>Et une machine, a-t-elle des biais ?</h3>
+<p><a class="lien" href="https://presentationssite.github.io/tes/ia/">Intelligence artificielle ▸</a> <a class="lien" href="https://upload.wikimedia.org/wikipedia/commons/1/16/The_Cognitive_Bias_Codex_%28French%29_-_John_Manoogian_III_%28jm3%29.svg" target="_blank">Carte de tous les biais</a></p>
+<p><a class="lien" href="https://coursphychi.github.io/tes/vivant/ia/">↩ Retour au site</a></p>
+<i data-part="corail" hidden></i>
+
+<script src="/js/soleil/core.js"></script>
+<script src="/js/tes/oeil.js?v=20261223a"></script>
+<script src="/js/tes/biais.js?v=20261223a"></script>
