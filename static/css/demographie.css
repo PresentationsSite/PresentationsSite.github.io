@@ -29,3 +29,9 @@
 .reveal .sw .sw-chips + .sw-btn { margin-left: 0; }
 .sec { white-space: nowrap; } /* formule collée au signe qui la suit */
 .reveal .hero.hero-terre h1.deux { padding-bottom: .14em; }
+
+/* question ouverte : la question, un document, puis des éléments de réponse un par un */
+.ouverte { max-width: 920px; margin: 0 auto; text-align: left; }
+.ouverte .qcm-q { margin: .4em 0 .45em; font-size: .95em; }
+.ouverte .creux { display: block; width: 100%; max-width: 800px; height: auto; margin: 0 auto; font-family: inherit; }
+.ouverte .pas { margin: .4em auto 0; gap: 14px; } .ouverte .pas > div { padding: .5em .8em .6em; font-size: .56em; line-height: 1.35; }

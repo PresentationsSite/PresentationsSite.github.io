@@ -302,14 +302,20 @@ Ordres de grandeur d’après la FAO, de 1961 à 2020 environ, pour les céréal
 
 ---
 
-{{< qcm
-    q=`Comment expliquer la baisse entre 1940 et 1945 ?`
-    a1=`une famine`
-    a2=`la Seconde Guerre mondiale`
-    a3=`une épidémie de grippe`
-    a4=`une émigration massive`
-    bonne="2"
-    expl=`Environ 3 millions de morts, et des naissances perdues. Ensuite, le retour des soldats et des colons, puis le <b>baby-boom</b>, font bondir la courbe : + 11 millions en cinq ans.` >}}
+<div class="ouverte">
+<div class="qcm-tag"><span class="qcm-hand">💬</span> Question ouverte</div>
+<div class="qcm-q">Comment expliquer la baisse entre 1940 et 1945 ?</div>
+<svg class="creux" viewBox="0 0 860 326" font-size="21" role="img" aria-label="Population du Japon en millions d’habitants : 73,1 en 1940, 72,4 en 1945, 83,6 en 1950"><text x="90" y="22" font-size="19" fill="#aab2d8">millions d’habitants</text><line x1="90" x2="830" y1="284.0" y2="284.0" stroke="#fff" stroke-opacity=".14"/><text x="78" y="291.0" text-anchor="end" fill="#aab2d8">60</text><line x1="90" x2="830" y1="203.0" y2="203.0" stroke="#fff" stroke-opacity=".14"/><text x="78" y="210.0" text-anchor="end" fill="#aab2d8">70</text><line x1="90" x2="830" y1="122.0" y2="122.0" stroke="#fff" stroke-opacity=".14"/><text x="78" y="129.0" text-anchor="end" fill="#aab2d8">80</text><line x1="90" x2="830" y1="41.0" y2="41.0" stroke="#fff" stroke-opacity=".14"/><text x="78" y="48.0" text-anchor="end" fill="#aab2d8">90</text><text x="90" y="314" text-anchor="middle" fill="#aab2d8">1930</text><text x="232" y="314" text-anchor="middle" fill="#aab2d8">1935</text><text x="374" y="314" text-anchor="middle" fill="#aab2d8">1940</text><text x="516" y="314" text-anchor="middle" fill="#aab2d8">1945</text><text x="658" y="314" text-anchor="middle" fill="#aab2d8">1950</text><text x="800" y="314" text-anchor="middle" fill="#aab2d8">1955</text><rect x="374" y="41" width="142" height="243" fill="#ff7f8f" fill-opacity=".16"/><text x="445" y="122" text-anchor="middle" font-size="64" font-weight="800" fill="#ff7f8f">?</text><polyline points="90,247.6 232,208.7 374,177.9 516,183.6 658,92.8 800,58.0" fill="none" stroke="#ff8ac4" stroke-width="4" stroke-linejoin="round"/><circle cx="90" cy="247.6" r="8" fill="#ff8ac4"/><text x="90" y="231.6" text-anchor="middle" font-weight="700" fill="#fff">64,5</text><circle cx="232" cy="208.7" r="8" fill="#ff8ac4"/><text x="232" y="192.7" text-anchor="middle" font-weight="700" fill="#fff">69,3</text><circle cx="374" cy="177.9" r="8" fill="#ff8ac4"/><text x="374" y="211.9" text-anchor="middle" font-weight="700" fill="#ffd166">73,1</text><circle cx="516" cy="183.6" r="8" fill="#ff8ac4"/><text x="516" y="217.6" text-anchor="middle" font-weight="700" fill="#ffd166">72,4</text><circle cx="658" cy="92.8" r="8" fill="#ff8ac4"/><text x="658" y="76.8" text-anchor="middle" font-weight="700" fill="#fff">83,6</text><circle cx="800" cy="58.0" r="8" fill="#ff8ac4"/><text x="800" y="42.0" text-anchor="middle" font-weight="700" fill="#fff">87,9</text></svg>
+<div class="pas">
+<div class="fragment fade-up" style="--c:#ff7f8f"><b class="t">La guerre</b><p>Environ 3 millions de morts.</p></div>
+<div class="fragment fade-up" style="--c:#ffd166"><b class="t">Moins de naissances</b><p>Les couples sont séparés.</p></div>
+<div class="fragment fade-up" style="--c:#6fe3a0"><b class="t">Puis le rebond</b><p>Les soldats rentrent :<br>c’est le <b>baby-boom</b>.</p></div>
+</div>
+</div>
+
+{{%note%}}
+Relances possibles : que se passe-t-il dans le monde à ces dates ? Une population ne baisse-t-elle que parce qu’on meurt davantage ? Et pourquoi un tel bond juste après ? Entre 1945 et 1950 : + 11 millions en cinq ans, avec le retour des soldats et des colons, puis le baby-boom.
+{{%/note%}}
 
 ---
 
