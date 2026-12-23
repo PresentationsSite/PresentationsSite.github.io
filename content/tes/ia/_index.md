@@ -17,8 +17,8 @@ highlight_theme = "atom-one-light"
 <div class="hero">
 <div class="sw hero-oeil" data-w="hero-oeil" data-mode="machine"></div>
 <h1>Intelligence artificielle</h1>
-<p class="sub">Comment une machine apprend-elle ce qu’on ne sait pas lui expliquer ?</p>
-<p class="hint">→ avancer &nbsp;·&nbsp; ↓ sous-parties &nbsp;·&nbsp; 1 à 4 : voter</p>
+<p class="sub">Comment une machine apprend-elle<br>ce qu’on ne sait pas lui expliquer ?</p>
+<p class="hint">→ avancer &nbsp;·&nbsp; ↓ sous-parties</p>
 </div>
 <i data-part="bleu" hidden></i>
 
@@ -54,21 +54,18 @@ Faire défendre chaque choix par un élève, puis demander à la classe quelle d
 ---
 
 <h3>Le pari de l’intelligence artificielle</h3>
-<div class="encadre">Apprendre, raisonner, percevoir, créer :<br>tout cela pourrait être <b>reproduit par un ordinateur</b>.<span class="pt">C’est la conjecture qui donne naissance à la discipline, en 1956.</span></div>
-<p class="petit fragment fade-up">Une conjecture est une affirmation que l’on croit vraie, <span class="imp">sans l’avoir démontrée</span>.</p>
+<div class="encadre">Apprendre, raisonner, percevoir, créer :<br>tout cela pourrait être <b>reproduit<br>par un ordinateur</b>.<span class="pt">C’est la conjecture qui donne naissance à la discipline, en 1956.</span></div>
+<p class="petit fragment fade-up">Une conjecture est une affirmation que l’on croit vraie,<br><span class="imp">sans l’avoir démontrée</span>.</p>
 
 ---
 
 <h3>À quelle date ?</h3>
 <div class="sw" data-w="frise" data-prevent-swipe></div>
 
-{{%note%}}
-Chaque élève écrit sa date, puis on place la médiane de la classe. L’erreur la plus fréquente est de tout situer après 1980.
-{{%/note%}}
 
 ---
 
-<h3>La première programmeuse : Ada Lovelace</h3>
+<h3>La première programmeuse :<br>Ada Lovelace</h3>
 {{< youtube-slide id="l69wsNx3XlY" ratio="16x9" >}}
 
 ---
@@ -133,13 +130,13 @@ Chaque élève écrit sa date, puis on place la médiane de la classe. L’erreu
 <div class="sw" data-w="vertbleu" data-prevent-swipe></div>
 
 {{%note%}}
-Dix couleurs à étiqueter à la majorité, puis la machine devine. Elle finit par reproduire les goûts de cette classe-là : une autre classe obtiendra une autre frontière. Faire remarquer que la machine hérite aussi de nos hésitations.
+Dix couleurs à étiqueter à la majorité, puis la machine devine. Elle finit par reproduire les goûts de la classe : une autre classe obtiendra une autre frontière. La machine hérite aussi de nos hésitations.
 {{%/note%}}
 
 ---
 
 {{< qcm
-    q=`La machine a répondu juste comme la classe. D’où vient sa définition du bleu ?`
+    q=`La machine a souvent répondu juste comme la classe. D’où vient sa définition du bleu ?`
     a1=`d’un dictionnaire`
     a2=`de la physique : la longueur d’onde`
     a3=`de vos votes, et de rien d’autre`
@@ -151,16 +148,13 @@ Dix couleurs à étiqueter à la majorité, puis la machine devine. Elle finit p
 <h3>Les <i>k</i> plus proches voisins</h3>
 <div class="sw" data-w="knn" data-prevent-swipe></div>
 
-{{%note%}}
-Faire annoncer la couleur avant de poser le point. Puis afficher la carte des réponses et faire varier k : à k = 1, des îlots apparaissent autour des exceptions ; à k maximal, tout devient corail.
-{{%/note%}}
 
 ---
 
 <h3>La recette</h3>
 <ul class="liste">
 <li class="fragment fade-up">On garde <span class="imp">tous</span> les exemples étiquetés.</li>
-<li class="fragment fade-up">Un nouveau point arrive : on calcule sa distance à chacun d’eux.</li>
+<li class="fragment fade-up">Un nouveau point arrive : on calcule sa distance<br>à chacun d’eux.</li>
 <li class="fragment fade-up">On ne retient que les <i>k</i> plus proches.</li>
 <li class="fragment fade-up">L’étiquette est une catégorie ? Ils <span class="imp">votent</span>. C’est un nombre ? On prend leur <span class="imp">moyenne</span>.</li>
 </ul>
@@ -232,22 +226,15 @@ def KNN(X, k, Appr, Etiq):
     return stat.mode(votes)            # l’étiquette la plus fréquente
 ```
 
----
-
-<h3>Quelle est la meilleure valeur de <i>k</i> ?</h3>
-<div class="sw" data-w="courbek" data-prevent-swipe></div>
-
-{{%note%}}
-Faire parier la classe avant d’afficher chaque série. Ici les petites valeurs gagnent, car les exemples sont bien étiquetés. Remarquer surtout l’effet du nombre d’exemples. Résultats calculés pour cette présentation, sur 600 images de test jamais vues par l’algorithme.
-{{%/note%}}
 
 ---
 
 <h3>Par quel <i>k</i> commencer ?</h3>
 <ul class="liste">
 <li class="fragment fade-up">Sans autre idée, on part de la <span class="imp">racine carrée</span> du nombre d’exemples : pour 100 exemples, $k\approx 10$.</li>
-<li class="fragment fade-up">Puis on essaie d’autres valeurs, et l’on garde celle qui se trompe le moins.</li>
-<li class="fragment fade-up">L’algorithme ne suppose aucune formule cachée derrière les données : il est <span class="imp">non paramétrique</span>. Un nouvel exemple ? On l’ajoute, et c’est tout.</li>
+<li class="fragment fade-up">Puis on essaie d’autres valeurs, et l’on garde<br>celle qui se trompe le moins.</li>
+<li class="fragment fade-up">L’algorithme ne suppose aucune formule cachée derrière les données : il est <span class="imp">non paramétrique</span>.<br>
+Un nouvel exemple ? On l’ajoute, et c’est tout.</li>
 </ul>
 
 ---
@@ -348,8 +335,8 @@ Avant chaque étape, demander quels points vont changer de couleur, ou dans quel
 <h3>La recette</h3>
 <ul class="liste">
 <li class="fragment fade-up">On pose <i>k</i> centres au hasard.</li>
-<li class="fragment fade-up"><span class="imp">Colorier</span> : chaque point prend la couleur du centre le plus proche.</li>
-<li class="fragment fade-up"><span class="imp">Déplacer</span> : chaque centre va au barycentre de ses points.</li>
+<li class="fragment fade-up"><span class="imp">Colorier</span> : chaque point prend<br>la couleur du centre le plus proche.</li>
+<li class="fragment fade-up"><span class="imp">Déplacer</span> : chaque centre va<br>au barycentre de ses points.</li>
 <li class="fragment fade-up">On recommence tant que quelque chose bouge.</li>
 </ul>
 
@@ -404,7 +391,7 @@ L’algorithme rend k groupes même quand il n’y en a aucun. Pour choisir k pl
 <g stroke="#17173a" stroke-width="2"><circle cx="95" cy="123" r="6" fill="#3a5bff"/><circle cx="172" cy="86" r="6" fill="#3a5bff"/><circle cx="83" cy="110" r="6" fill="#3a5bff"/><circle cx="147" cy="90" r="6" fill="#3a5bff"/><circle cx="159" cy="65" r="6" fill="#3a5bff"/><circle cx="75" cy="118" r="6" fill="#3a5bff"/><circle cx="81" cy="94" r="6" fill="#3a5bff"/><circle cx="125" cy="150" r="6" fill="#3a5bff"/><circle cx="114" cy="108" r="6" fill="#3a5bff"/><circle cx="156" cy="137" r="6" fill="#3a5bff"/><circle cx="102" cy="171" r="6" fill="#3a5bff"/><circle cx="79" cy="127" r="6" fill="#3a5bff"/><circle cx="132" cy="120" r="6" fill="#3a5bff"/><circle cx="90" cy="135" r="6" fill="#3a5bff"/><circle cx="92" cy="95" r="6" fill="#3a5bff"/><circle cx="75" cy="175" r="6" fill="#3a5bff"/><circle cx="91" cy="169" r="6" fill="#3a5bff"/><circle cx="123" cy="109" r="6" fill="#3a5bff"/><circle cx="133" cy="131" r="6" fill="#3a5bff"/><circle cx="114" cy="62" r="6" fill="#3a5bff"/><circle cx="112" cy="158" r="6" fill="#3a5bff"/><circle cx="127" cy="162" r="6" fill="#3a5bff"/><circle cx="161" cy="137" r="6" fill="#3a5bff"/><circle cx="177" cy="56" r="6" fill="#3a5bff"/><circle cx="102" cy="14" r="6" fill="#3a5bff"/><circle cx="138" cy="124" r="6" fill="#3a5bff"/><circle cx="167" cy="105" r="6" fill="#3a5bff"/><circle cx="41" cy="174" r="6" fill="#3a5bff"/><circle cx="64" cy="67" r="6" fill="#3a5bff"/><circle cx="104" cy="146" r="6" fill="#3a5bff"/><circle cx="93" cy="128" r="6" fill="#3a5bff"/><circle cx="46" cy="193" r="6" fill="#3a5bff"/><circle cx="108" cy="125" r="6" fill="#3a5bff"/><circle cx="130" cy="127" r="6" fill="#3a5bff"/><circle cx="239" cy="112" r="6" fill="#ff8a1f"/><circle cx="237" cy="124" r="6" fill="#ff8a1f"/><circle cx="245" cy="119" r="6" fill="#ff8a1f"/><circle cx="239" cy="123" r="6" fill="#ff8a1f"/><circle cx="242" cy="122" r="6" fill="#ff8a1f"/><circle cx="236" cy="115" r="6" fill="#ff8a1f"/><circle cx="246" cy="123" r="6" fill="#ff8a1f"/><circle cx="385" cy="165" r="6" fill="#3a5bff"/><circle cx="394" cy="131" r="6" fill="#3a5bff"/><circle cx="387" cy="107" r="6" fill="#3a5bff"/><circle cx="396" cy="119" r="6" fill="#3a5bff"/><circle cx="386" cy="133" r="6" fill="#3a5bff"/><circle cx="395" cy="123" r="6" fill="#3a5bff"/><circle cx="385" cy="147" r="6" fill="#3a5bff"/><circle cx="391" cy="107" r="6" fill="#3a5bff"/><circle cx="393" cy="122" r="6" fill="#3a5bff"/><circle cx="385" cy="129" r="6" fill="#3a5bff"/><circle cx="387" cy="146" r="6" fill="#3a5bff"/><circle cx="387" cy="123" r="6" fill="#3a5bff"/><circle cx="397" cy="113" r="6" fill="#3a5bff"/><circle cx="395" cy="119" r="6" fill="#3a5bff"/><circle cx="397" cy="109" r="6" fill="#3a5bff"/><circle cx="389" cy="99" r="6" fill="#3a5bff"/><circle cx="381" cy="120" r="6" fill="#3a5bff"/><circle cx="390" cy="146" r="6" fill="#3a5bff"/><circle cx="403" cy="103" r="6" fill="#3a5bff"/><circle cx="377" cy="136" r="6" fill="#3a5bff"/><circle cx="389" cy="102" r="6" fill="#3a5bff"/><circle cx="390" cy="105" r="6" fill="#3a5bff"/><circle cx="376" cy="104" r="6" fill="#3a5bff"/><circle cx="382" cy="149" r="6" fill="#3a5bff"/><circle cx="389" cy="119" r="6" fill="#3a5bff"/><circle cx="410" cy="114" r="6" fill="#3a5bff"/><circle cx="495" cy="108" r="6" fill="#ff8a1f"/><circle cx="513" cy="106" r="6" fill="#ff8a1f"/><circle cx="547" cy="107" r="6" fill="#ff8a1f"/><circle cx="518" cy="130" r="6" fill="#ff8a1f"/><circle cx="473" cy="75" r="6" fill="#ff8a1f"/><circle cx="498" cy="15" r="6" fill="#ff8a1f"/><circle cx="501" cy="124" r="6" fill="#ff8a1f"/><circle cx="505" cy="116" r="6" fill="#ff8a1f"/><circle cx="511" cy="104" r="6" fill="#ff8a1f"/><circle cx="521" cy="45" r="6" fill="#ff8a1f"/><circle cx="529" cy="80" r="6" fill="#ff8a1f"/><circle cx="516" cy="99" r="6" fill="#ff8a1f"/><circle cx="486" cy="84" r="6" fill="#ff8a1f"/><circle cx="767" cy="106" r="6" fill="#3a5bff"/><circle cx="734" cy="123" r="6" fill="#3a5bff"/><circle cx="753" cy="121" r="6" fill="#3a5bff"/><circle cx="738" cy="112" r="6" fill="#3a5bff"/><circle cx="762" cy="107" r="6" fill="#3a5bff"/><circle cx="758" cy="129" r="6" fill="#3a5bff"/><circle cx="752" cy="104" r="6" fill="#3a5bff"/><circle cx="775" cy="122" r="6" fill="#3a5bff"/><circle cx="753" cy="115" r="6" fill="#3a5bff"/><circle cx="738" cy="117" r="6" fill="#3a5bff"/><circle cx="753" cy="109" r="6" fill="#3a5bff"/><circle cx="752" cy="135" r="6" fill="#3a5bff"/><circle cx="832" cy="122" r="6" fill="#ff8a1f"/><circle cx="823" cy="155" r="6" fill="#ff8a1f"/><circle cx="808" cy="183" r="6" fill="#ff8a1f"/><circle cx="781" cy="195" r="6" fill="#ff8a1f"/><circle cx="741" cy="199" r="6" fill="#ff8a1f"/><circle cx="705" cy="190" r="6" fill="#ff8a1f"/><circle cx="684" cy="169" r="6" fill="#ff8a1f"/><circle cx="672" cy="145" r="6" fill="#ff8a1f"/><circle cx="673" cy="96" r="6" fill="#ff8a1f"/><circle cx="685" cy="69" r="6" fill="#ff8a1f"/><circle cx="708" cy="54" r="6" fill="#ff8a1f"/><circle cx="742" cy="31" r="6" fill="#ff8a1f"/><circle cx="778" cy="41" r="6" fill="#ff8a1f"/><circle cx="801" cy="56" r="6" fill="#ff8a1f"/><circle cx="823" cy="88" r="6" fill="#ff8a1f"/></g>
 <g font-size="25" font-weight="800" text-anchor="middle" fill="#17173a"><text x="145" y="272">tailles</text><text x="450" y="272">densités</text><text x="755" y="272">formes</text></g>
 </svg>
-<p class="petit fragment fade-up">L’algorithme coupe toujours <span class="imp">à mi-chemin entre deux centres</span>. Où passeraient les coupures ici ?</p>
+<p class="petit fragment fade-up">L’algorithme coupe toujours <span class="imp">à mi-chemin entre deux centres</span>.<br>Où passeraient les coupures ici ?</p>
 
 ---
 
@@ -416,16 +403,16 @@ L’algorithme rend k groupes même quand il n’y en a aucun. Pour choisir k pl
 
 <h3>Peindre avec <i>k</i> couleurs</h3>
 <div class="sw" data-w="palette" data-prevent-swipe></div>
-<p class="petit" style="font-size:.52em">Chaque pixel est un point (rouge ; vert ; bleu). Image : la Carène vue par le télescope James-Webb.</p>
+<p class="petit" style="font-size:.52em">Chaque pixel est un point (rouge ; vert ; bleu).<br>Image : la Carène vue par le télescope James-Webb.</p>
 
 ---
 
 <h3>Ranger sans savoir</h3>
 <ul class="liste">
-<li class="fragment fade-up">Regrouper des clients ou des auditeurs aux habitudes semblables.</li>
-<li class="fragment fade-up">Placer des entrepôts, des casernes, des camions à pizzas.</li>
-<li class="fragment fade-up">Repérer des zones sur une image satellite : forêts, champs, villes.</li>
-<li class="fragment fade-up"><span class="imp">Dégrossir</span> des données inconnues avant un algorithme plus savant.</li>
+<li class="fragment fade-up">Regrouper des clients ou des auditeurs<br>aux habitudes semblables.</li>
+<li class="fragment fade-up">Placer des entrepôts, des casernes,<br>des camions à pizzas.</li>
+<li class="fragment fade-up">Repérer des zones sur une image satellite :<br>forêts, champs, villes.</li>
+<li class="fragment fade-up"><span class="imp">Dégrossir</span> des données inconnues<br>avant un algorithme plus savant.</li>
 </ul>
 
 {{% /section %}}
@@ -445,11 +432,11 @@ L’algorithme rend k groupes même quand il n’y en a aucun. Pour choisir k pl
 <h3>Le jeu des dix allumettes</h3>
 <div class="encadre">À tour de rôle, on prend <b>1, 3 ou 4</b> allumettes.<br>Qui prend la dernière <b>gagne</b>.</div>
 <p class="petit fragment fade-up">Dans chaque gobelet, des billes de trois couleurs, une par coup possible.<br>La machine tire une bille au hasard et joue ce qu’elle indique.</p>
-<p class="petit fragment fade-up">Elle gagne ? On <span class="imp">ajoute</span> une bille pour chaque coup joué. Elle perd ? On <span class="imp">retire</span> ces billes.</p>
+<p class="petit fragment fade-up">Elle gagne ? On <span class="imp">ajoute</span> une bille pour chaque coup joué.<br>Elle perd ? On <span class="imp">retire</span> ces billes.</p>
 
 ---
 
-<h3>Battez la machine… tant que c’est possible</h3>
+<h3>Battez la machine…<br>tant que c’est possible</h3>
 <div class="sw" data-w="nim" data-prevent-swipe></div>
 
 {{%note%}}
@@ -544,13 +531,13 @@ Rond : essayer 1, 2, puis 3 neurones. Échiquier : combien en faut-il ? Au d�
 <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M762 150l-4-52 28 24h42l28-24-4 52q0 50-45 50t-45-50z"/><path d="M790 152v6M824 152v6M800 175h14M752 176l-14-4M862 176l14-4"/></g>
 <g font-size="24" font-weight="800" text-anchor="middle" fill="#17173a"><text x="97" y="258">des pixels</text><text x="335" y="258">des traits</text><text x="573" y="258">des morceaux</text><text x="807" y="258">« chat »</text></g>
 </svg>
-<p class="petit fragment fade-up">Chaque couche combine les trouvailles de la précédente. Personne ne lui dit de chercher des oreilles :<br>les poids s’ajustent, et des détecteurs utiles <span class="imp">apparaissent</span>.</p>
+<p class="petit fragment fade-up">Chaque couche combine les trouvailles de la précédente.<br>Personne ne lui dit de chercher des oreilles :<br>les poids s’ajustent, et des détecteurs utiles <span class="imp">apparaissent</span>.</p>
 
 ---
 
 <h3>La boîte noire</h3>
 <div class="photo" style="width:560px"><img src="https://coursphychi.github.io/resumdeeplearning.png" alt="Dessin : des entrées, un gribouillis inextricable (« wtf ? »), des sorties"></div>
-<p class="petit fragment fade-up">On connaît la valeur de chaque poids, et l’on ne sait pas dire <span class="imp">pourquoi</span> le réseau répond « chat ».</p>
+<p class="petit fragment fade-up">On connaît la valeur de chaque poids, mais l’on ne sait pas vraiment<br>dire <span class="imp">pourquoi</span> le réseau répond « chat ».</p>
 
 ---
 
@@ -570,7 +557,7 @@ Ribeiro, Singh et Guestrin, « Why Should I Trust You? » (2016).
 
 <h3>Pour aller plus loin</h3>
 <p><a class="lien" href="https://www.3blue1brown.com/lessons/neural-networks#title" target="_blank">Les réseaux de neurones par 3Blue1Brown</a> <a class="lien" href="https://youtu.be/TdLa5h-x2nA" target="_blank">La leçon de Yann Le Cun au Collège de France</a></p>
-<p class="petit">Chez 3Blue1Brown, en haut de la page, un exemple interactif : dessiner un chiffre et regarder les couches s’allumer.</p>
+<p class="petit">Chez 3Blue1Brown, en haut de la page, un exemple interactif :<br>dessiner un chiffre et regarder les couches s’allumer.</p>
 
 {{% /section %}}
 
@@ -631,9 +618,9 @@ Avant d’écrire, faire deviner la lettre suivante à la classe. Mémoire 0, 1,
 <h3>Deux temps</h3>
 <div class="cartes deux">
 <div class="fragment fade-up" style="--c:#f5489a"><b class="t"><span class="n">1</span>Lire énormément</b>Prédire le mot suivant sur des milliers de milliards de mots.<br>Le modèle sait <span class="imp">continuer</span> n’importe quel texte, le meilleur comme le pire.</div>
-<div class="fragment fade-up" style="--c:#ff8a1f"><b class="t"><span class="n">2</span>Apprendre à se tenir</b>Des humains, ou d’autres IA, notent ses réponses : c’est l’apprentissage <span class="imp">par renforcement</span>.<br>Le modèle devient un assistant poli.</div>
+<div class="fragment fade-up" style="--c:#ff8a1f"><b class="t"><span class="n">2</span>Apprendre à se tenir</b>Des humains, ou d’autres IA, notent ses réponses :<br>c’est l’apprentissage <span class="imp">par renforcement</span>.<br>Le modèle devient un assistant poli.</div>
 </div>
-<p class="petit fragment fade-up">Comme la machine aux gobelets : on ajoute des billes aux réponses qui plaisent.</p>
+<p class="petit fragment fade-up">Comme la machine aux gobelets :<br>on ajoute des billes aux réponses qui plaisent.</p>
 
 ---
 
@@ -648,7 +635,7 @@ Avant d’écrire, faire deviner la lettre suivante à la classe. Mémoire 0, 1,
 
 ---
 
-<h3>Va-t-il chercher ses réponses quelque part ?</h3>
+<h3>Va-t-il chercher ses réponses<br>quelque part ?</h3>
 <p><a class="lien" href="https://scienceetonnante.substack.com/p/chatgpt-va-t-il-chercher-ses-reponses" target="_blank">Le billet de Science étonnante</a> <a class="lien" href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/" target="_blank">L’article de Stephen Wolfram (en anglais)</a></p>
 
 ---
@@ -698,7 +685,7 @@ Repérer les concepts s’apparente à l’IRM fonctionnelle ; les amplifier ou
 
 <div class="part-title">
 <span class="num">07</span><h2>Ce qui peut<br>mal tourner</h2>
-<p>Données bancales, fausses causes, objectifs mal choisis</p>
+<p>Données bancales, fausses causes,<br>objectifs mal choisis</p>
 </div>
 <i data-part="violet" hidden></i>
 
@@ -735,7 +722,7 @@ Envoyer 100 avions, laisser la classe choisir une zone, débattre, puis montrer 
 
 <h3>« N’arrêtez jamais d’acheter des tickets »</h3>
 <div class="photo" style="width:255px"><img src="https://coursphychi.github.io/survivorshipxkcd.png" alt="Dessin de xkcd : un gagnant du loto donne une conférence de motivation"></div>
-<p class="petit fragment fade-up">« J’ai échoué, encore et encore, mais je n’ai jamais renoncé. Et me voilà ! »<br>Tous ceux qui ont perdu n’ont pas été <span class="imp">invités à la conférence</span>. (Dessin : xkcd)</p>
+<p class="petit fragment fade-up"> (xkcd)</p>
 
 ---
 
@@ -769,7 +756,7 @@ Envoyer 100 avions, laisser la classe choisir une zone, débattre, puis montrer 
 <p style="font-size:.74em;line-height:1.4;text-align:left;max-width:820px;margin:0 auto">Un père et son fils ont un grave accident de voiture. Le père meurt sur le coup. Le fils est conduit à l’hôpital, au bloc opératoire. On appelle une sommité de la chirurgie, qui regarde le jeune homme et déclare : « <b>Je ne peux pas l’opérer, c’est mon fils.</b> »</p>
 <p class="fragment fade-up">Comment est-ce possible ?</p>
 <div class="encadre fragment fade-up" style="font-size:.8em">C’est <b>sa mère</b>.</div>
-<p class="petit fragment fade-up"><a href="https://coursphychi.github.io/ziegler.pdf" target="_blank">Étude de 2004</a> : sur 144 étudiantes allemandes, 32 % ont trouvé. Mêmes stéréotypes chez les IA : elles les ont appris <span class="imp">chez nous</span>.</p>
+<p class="petit fragment fade-up"><a href="https://coursphychi.github.io/ziegler.pdf" target="_blank">Étude de 2004</a> : sur 144 étudiantes allemandes, 32 % ont trouvé.<br>Mêmes stéréotypes chez les IA : elles les ont appris <span class="imp">chez nous</span>.</p>
 
 {{%note%}}
 Dans une étude de 2004, sur 144 étudiantes allemandes, seules 32 % trouvent l’explication. Un second père est aussi une réponse valable. Les humains ont appris les mêmes stéréotypes que les machines, au même endroit.
@@ -807,7 +794,7 @@ Sur ce sujet : « Can Large Language Models Infer Causation from Correlation?�
     a1=`aller tout droit`
     a2=`dévier`
     a3=`tirer au sort`
-    note=`Refaites voter : <b>vous</b> êtes le passager. Puis : achèteriez-vous une voiture programmée pour vous sacrifier ? Le programme, lui, doit choisir <b>avant</b> l’accident. Le MIT a recueilli des millions de réponses du monde entier : <a href="https://www.moralmachine.net" target="_blank">Moral Machine</a>.` >}}
+    note=`Le MIT a recueilli des millions de réponses du monde entier : <a href="https://www.moralmachine.net" target="_blank">Moral Machine</a>.` >}}
 
 ---
 
@@ -817,7 +804,7 @@ Sur ce sujet : « Can Large Language Models Infer Causation from Correlation?�
 ---
 
 <h3>Le génie de la lampe</h3>
-<p style="font-size:.8em;margin-top:0">Vous confiez un objectif à une IA très puissante, qui le prend au mot. Trouvez la faille !</p>
+<p style="font-size:.8em;margin-top:0">Vous confiez un objectif à une IA très puissante,<br>qui le prend au mot. Trouvez la faille !</p>
 <div class="cartes">
 <div class="fragment fade-up" style="--c:#3a5bff"><b class="t">« Que chaque humain soit heureux »</b><span class="fragment">Une perfusion de drogue pour tous, à vie.</span></div>
 <div class="fragment fade-up" style="--c:#f5489a"><b class="t">« Plus un seul cancer »</b><span class="fragment">Plus un seul humain, plus un seul cancer.</span></div>
@@ -839,14 +826,14 @@ Expérience de pensée du philosophe Nick Bostrom (« Superintelligence », 20
 
 ---
 
-<p class="citation">« L’IA se rendra vite compte que ce serait bien mieux s’il n’y avait pas d’humains, parce que les humains pourraient décider de <b>l’éteindre</b>. Et s’ils le faisaient, il y aurait moins de trombones. »<span class="de">D’après Nick Bostrom, philosophe</span></p>
+<p>« L’IA se rendra vite compte que ce serait bien mieux s’il n’y avait pas d’humains, parce que les humains pourraient décider de <b>l’éteindre</b>. Et s’ils<br>le faisaient, il y aurait moins de trombones. »<br><span class="de">D’après Nick Bostrom, philosophe</span></p>
 <p><a class="lien" href="https://www.decisionproblem.com/paperclips/" target="_blank">Prendre la place de l’IA : le jeu</a></p>
 
 ---
 
 <h3>Le problème de l’alignement</h3>
 <div class="encadre">Faire en sorte qu’une IA poursuive<br><b>ce que nous voulons vraiment</b>.</div>
-<p class="petit fragment fade-up">Lors de tests, des modèles ont déjà triché, dissimulé ou feint d’obéir quand ils se savaient évalués.<br>Bostrom propose de chercher moins à <span class="imp">enfermer</span> une IA qu’à lui faire <span class="imp">partager nos valeurs</span>. Reste à savoir lesquelles.</p>
+<p class="petit fragment fade-up">Lors de tests, des modèles ont déjà triché, dissimulé<br>ou feint d’obéir quand ils se savaient évalués.<br>Bostrom propose de chercher moins à <span class="imp">enfermer</span> une IA qu’à lui faire <span class="imp">partager nos valeurs</span>. Reste à savoir lesquelles.</p>
 
 ---
 
