@@ -317,6 +317,11 @@ html, body { overscroll-behavior: none; }
 .reveal .fr-w > div { width: 720px; } .reveal .fr-w svg { width: 100%; height: auto; display: block; } .reveal .fr-w .w-bilan { font-size: .72em; min-height: 3.1em; margin: 6px 0 0; } .reveal .fr-w .w-bilan b { color: var(--acc); }
 .reveal .fr-w .w-rang { margin-top: 0; font-size: .68em; } .reveal .fr-w .w-rang input[type="range"] { width: 340px; } .reveal .fr-w .w-go { min-width: 6em; }
 /* fin Frottements fluides */
+/* Ondes mécaniques (js/premiere/ondes.js) ; suppose le bloc Lewis (.le-…) */
+.reveal .on-chaine .le-svg { width: 900px; } .reveal .on-retard .le-svg { width: 760px; } .reveal .on-epicentre .le-svg { width: 800px; } .reveal .on-double .le-svg { width: 780px; } .reveal .on-son .le-svg { width: 900px; } .reveal .on-phase .le-svg { width: 850px; }
+.reveal .on-large text { user-select: none; -webkit-user-select: none; } .reveal .on-double .le-cur span, .reveal .on-phase .le-cur span { white-space: nowrap; min-width: 0; }
+.reveal .qc.avec-img:has(.qc-img[src^="/ondes/"]) { grid-template-columns: minmax(0, 1fr) 380px; } .reveal .qc .qc-img[src^="/ondes/"] { width: 100%; height: auto; }
+/* fin Ondes mécaniques */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
