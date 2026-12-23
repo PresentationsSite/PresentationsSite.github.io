@@ -1,80 +1,30 @@
 +++
 title = "Correction Bleu patenté"
 outputs = ["Reveal"]
+deck_css = "css/premiere.css"
+[reveal_hugo]
+theme = "black"
+width = 1120
+height = 700
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!--
+  Corrigé de l'évaluation « Colorant et DJA » (dsbeer1.pdf du site du cours)
+  Style de 1re spé (aplats, dessins naïfs) : static/css/premiere.css, où les briques sont décrites en tête de fichier (.tav : tableau d'avancement).
+  Couleur d'une partie : <i data-part="…" hidden></i> dans sa première diapo.
+  Dessins : static/corrections/ · Votes : shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse)
+-->
 
-<style>
-img {
-border: none !important;
-}
-
-.imp {
-font-weight:bold;color:#FF644E;
-}
-
-li {
-color: #5E5E5E;
-}
-</style>
-
+{{< premiere-scripts >}}
 
 {{%section%}}
 
-# Correction Bleu patenté
-
----
-
-
-
-On cherche le nombre de verres de sirop pouvant être bus sans dépasser la DJA journalière.
-
----
-
-Deux choses à déterminer :
-
-1. À quelle quantité de matière la DJA journalière d'un adulte correspond-elle ?
-
-2. Quelle quantité de matière en bleu patenté un verre de sirop contient-il ?
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-Le premier point est le plus facile :
-
-<p class="fragment fade-up">La DJA du bleu patenté est de 2,5 mg<br>par kg de masse corporelle.</p>
-
-<p class="fragment fade-up">Prenons un adulte de 60 kg. Sa consommation journalière ne devra pas dépasser :</p>
-
-<div class="fragment fade-up">
-
-$$
-\begin{aligned}
-m_{max} &= (\pu{60 kg})\times (\pu{2,5 mg/kg})\\\\
-&= \pu{1,5E2 mg} \\\\
-&= \pu{0,15 g} 
-\end{aligned}
-$$
-
-</div>
-
----
-
-Cherchons la quantité de matière $n_{max}$ correspondante :
-
-<div class="fragment fade-up">
-
-$$
-\begin{aligned}
-n_{max} &= \frac{m_{max}}{M}\\\\
-& = \frac{\pu{0,15 g}}{\pu{560,7 g*mol-1}}\\\\
-& = \pu{2,7E-4 mol}
-\end{aligned}
-$$
-
+<div class="hero">
+<i data-part="intro" hidden></i>
+<img src="/corrections/titre-sirop.svg" alt="Un flacon de sirop de menthe, six cuves bleues et un verre">
+<h1>Colorant et DJA</h1>
+<p class="sub">Correction</p>
 </div>
 
 {{%/section%}}
@@ -83,179 +33,202 @@ $$
 
 {{%section%}}
 
-Maintenant passons au 2<sup>e</sup> point :<br>
-la quantité de bleu patenté dans un verre.
-
-<p class="fragment fade-up">Plusieurs étapes pour y arriver :</p>
-
-<ol style="list-style-type: upper-alpha;">
-<li class="fragment fade-up">Concentration :</li>
-<ol style="list-style-type: lower-alpha;">
-<li class="fragment fade-up">Détermination de la concentration de la solution S</li>
-<li class="fragment fade-up">Détermination de la concentration du sirop</li>
-</ol>
-<li class="fragment fade-up">Estimation du volume de sirop dans un verre</li>
-<li class="fragment fade-up">Détermination de la quantité de matière en bleu patenté dans un verre de sirop</li>
-</ol>
-
+<div class="part-title">
+<i data-part="violet" hidden></i>
+<img src="/corrections/spectre-bleu.svg" alt="Spectre du bleu patenté, maximal à 640 nm">
+<span class="num">1</span>
+<h2>Le spectre du bleu patenté</h2>
+</div>
 
 ---
 
-A.a. <b>Détermination<br>de la concentration de la solution S</b>
+<h3>Question 1</h3>
+<p class="ask">Relier le spectre au nom du colorant.</p>
+<div class="cote">
+<div>
+<ul style="font-size:.86em">
+<li class="fragment fade-up">Un grand pic à <b>640&nbsp;nm</b>&nbsp;: l'<b>orange</b> et le <b>rouge</b> sont absorbés.</li>
+<li class="fragment fade-up">Un petit pic vers 410&nbsp;nm, dans le violet.</li>
+<li class="fragment fade-up">Le <b>bleu</b> et le <b>vert</b> traversent presque sans perte.</li>
+</ul>
+<p class="petit fragment fade-up">Sur le cercle, le bleu fait face à l'orange&nbsp;: la solution est <span class="imp">bleue</span>.</p>
+</div>
+<img src="/corrections/spectre-bleu.svg" alt="Spectre du bleu patenté" style="width:480px">
+</div>
 
-C'est le cœur de l'exercice !
+{{%note%}}
+640 nm est entre l'orange (620 nm) et le rouge (700 nm) : la couleur complémentaire est un bleu qui tire un peu vers le vert.
+{{%/note%}}
 
-<p class="fragment fade-up">Deux solutions pour l'obtenir : </p>
+{{%/section%}}
 
+---
+
+{{%section%}}
+
+<div class="part-title">
+<i data-part="vert" hidden></i>
+<img src="/corrections/dil-bleu.svg" alt="25,0 mL de S0 versés dans une fiole de 100,0 mL">
+<span class="num">2</span>
+<h2>Préparer S<sub>2</sub></h2>
+</div>
+
+---
+
+<h3>Question 2</h3>
+<p class="ask">Quel volume de S<sub>0</sub> prélever&nbsp;?</p>
+<div class="cote">
+<div>
+<div class="calcul" style="font-size:.86em">
+<p class="fragment fade-up">$F = \dfrac{C_0}{C_2} = \dfrac{\pu{10 µmol*L-1}}{\pu{2,5 µmol*L-1}} = 4$</p>
+<p class="fragment fade-up">$V_\text{mère} = \dfrac{V_\text{fille}}{F} = \dfrac{\pu{100,0 mL}}{4}$</p>
+<p class="fragment fade-up">$V_\text{mère} = \pu{25,0 mL}$</p>
+</div>
+</div>
+<img src="/corrections/dil-bleu.svg" alt="25,0 mL de S0 versés dans une fiole de 100,0 mL" style="width:430px">
+</div>
+
+---
+
+<h3>Question 2</h3>
+<div class="etapes">
+<div><img src="/corrections/bleu-etape1.svg" alt="" style="height:300px"><span class="no">1</span>verser S<sub>0</sub> dans un bécher et en prélever 25,0&nbsp;mL à la pipette jaugée</div>
+<div class="fragment fade-up"><img src="/corrections/bleu-etape2.svg" alt="" style="height:300px"><span class="no">2</span>verser dans une fiole jaugée de 100,0&nbsp;mL</div>
+<div class="fragment fade-up"><img src="/corrections/bleu-etape3.svg" alt="" style="height:300px"><span class="no">3</span>ajouter de l'eau distillée et agiter à mi-chemin</div>
+<div class="fragment fade-up"><img src="/corrections/bleu-etape4.svg" alt="" style="height:300px"><span class="no">4</span>compléter jusqu'au trait de jauge, boucher et agiter</div>
+</div>
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+<div class="part-title">
+<i data-part="bleu" hidden></i>
+<img src="/corrections/p-sirop.svg" alt="Le sirop, dilué 10 fois, donne la solution S dont on mesure l’absorbance">
+<span class="num">3</span>
+<h2>Combien de verres&nbsp;?</h2>
+</div>
+
+---
+
+{{< qcm-ciel tag="À votre avis"
+    q=`Combien de verres de sirop un adulte <span class="nb">peut-il</span> boire par jour sans dépasser la DJA du bleu patenté&nbsp;?`
+    a1=`environ 3`
+    a2=`environ 30`
+    a3=`environ 300`
+    a4=`environ 3&nbsp;000`
+    bonne="3"
+    expl=`C'est ce que donne le calcul qui suit.` >}}
+
+{{%note%}}
+Faire voter avant tout calcul, puis revenir au décompte à la fin.
+{{%/note%}}
+
+---
+
+<p>Il faut comparer deux quantités de matière&nbsp;:</p>
+<div class="cases">
+<div class="fragment fade-up"><b class="imp">A</b><br>celle qu'un adulte<br>peut ingérer par jour<br><small>masse de l'adulte et DJA</small></div>
+<div class="fragment fade-up"><b class="imp">B</b><br>celle que contient<br>un verre de sirop<br><small>concentration et volume</small></div>
+</div>
+<p class="fragment fade-up">Le nombre de verres est le quotient $\dfrac{\text{A}}{\text{B}}$.</p>
+
+---
+
+<h3>A. Ce qu'un adulte peut ingérer par jour</h3>
+<p>La DJA est de 2,5&nbsp;mg par kilogramme de masse corporelle.<br>Prenons un adulte de <span class="imp">60&nbsp;kg</span>&nbsp;:</p>
+<div class="calcul" style="font-size:.86em">
+<p class="fragment fade-up">$m_\text{max} = 60 \times \pu{2,5 mg} = \pu{150 mg} = \pu{0,15 g}$</p>
+<p class="fragment fade-up">$n_\text{max} = \dfrac{m_\text{max}}{M} = \dfrac{\pu{0,15 g}}{\pu{560,7 g*mol-1}} = \pu{2,7E-4 mol}$</p>
+</div>
+
+---
+
+<h3>B. Ce que contient un verre</h3>
+<div><img class="dessin" style="width:620px" src="/corrections/p-sirop.svg" alt="Le sirop, dilué 10 fois, donne la solution S dont l’absorbance vaut 0,75"></div>
+<div class="calcul" style="font-size:.9em">
+<p class="fragment fade-up"><b class="imp">1.</b> l'absorbance de S donne sa concentration&nbsp;;</p>
+<p class="fragment fade-up"><b class="imp">2.</b> le sirop est 10&nbsp;fois plus concentré que S&nbsp;;</p>
+<p class="fragment fade-up"><b class="imp">3.</b> le volume de sirop dans un verre donne la quantité de matière.</p>
+</div>
+
+---
+
+<h3>B.1. La concentration de S</h3>
+<div class="cote">
+<div>
+<p class="ask">A-t-on le droit d'utiliser la loi de Beer-Lambert&nbsp;?</p>
 <ul>
-<li class="fragment fade-up"> Par lecture graphique. La précision n'a pas besoin d'être extrême dans cet exercice puisqu'on est amené à faire des estimations.</li>
-<br>
-<li class="fragment fade-up"> Par le calcul.</li>
-
-{{%/section%}}
-
-----
-
-{{%section%}}
-
-Solution calculatoire :
-
-<p class="fragment fade-up">On commence déjà par dire que la courbe d'étalonnage obtenue confirme que <span class="imp">la loi de Beer-Lambert est respectée sur la gamme étalon</span>. 
-
-<p class="fragment fade-up">En effet, on voit sur le graphique que les points de mesure obtenus sont <span class="imp">alignés avec l'origine</span>. </p>
-
----
-
-L'absorbance $A$ des solutions étalons est donc proportionnelle à leur concentration $C$ : $A=k\times C$
-
-<p class="fragment fade-up">De plus, <span class="imp">l'absorbance de la solution S est dans la gamme</span> (puisqu'elle est inférieure à 1,6). <span class="imp">On peut donc lui appliquer la loi de Beer-Lambert !</span></p>
-
----
-
-Déterminons le coefficient de proportionnalité $k$ :
-
-<p class="fragment fade-up">plutôt que de calculer la moyenne des coefficients pour chaque mesure, on peut constater que le point correspondant à S<sub>5</sub> touche la droite. </p>
-
-<p class="fragment fade-up">Le rapport $A_5/C_5$ sera donc une bonne estimation du coefficient directeur de la droite (et d'autant meilleure que ce point est éloigné de l'origine).</p>
-
-
----
-
-On a donc :
-
-<div class="fragment fade-up">
-
-$$
-\begin{aligned}
-k&\approx\frac{A_5}{C_5}\\\\
-&=\frac{\pu{0,16}}{\pu{1,0E-6 mol\*L-1}}\\\\
-&=\pu{1,6E5 L*mol-1}
-\end{aligned}
-$$
-
+<li class="fragment fade-up">Les points sont alignés avec l'<b>origine</b>&nbsp;: $A$ et $C$ sont proportionnelles sur la gamme.</li>
+<li class="fragment fade-up">$0{,}75 \lt 1{,}6$&nbsp;: la solution S est <b>dans la gamme</b>.</li>
+</ul>
+</div>
+<img src="/corrections/etalon-bleu.svg" alt="Droite d’étalonnage : absorbance en fonction de la concentration" style="width:520px">
 </div>
 
 ---
 
-On peut maintenant déterminer la concentration $C$ de la solution S sachant que son absorbance mesurée vaut $A=0,75$ :
+<h3>B.1. La concentration de S, par lecture graphique</h3>
+<div><img class="dessin" style="width:700px" src="/corrections/etalon-lecture.svg" alt="On reporte 0,75 sur l’axe des absorbances et on lit 4,7 µmol/L"></div>
+<p class="fragment fade-up">$C_\text{S} = \pu{4,7 µmol*L-1}$</p>
 
-<div class="fragment fade-up">
+---
 
-$$
-\begin{aligned}
-A&=k\times C\\\\
-\Rightarrow C&=\frac{A}{k}\\\\
-&= \frac{\pu{}0,75}{\pu{1,6E5 L\*mol-1}}\\\\
-&= \pu{4,7E-6 mol*L-1}
-\end{aligned}
-$$
-
+<h3>B.1. La concentration de S, par le calcul</h3>
+<p>S<sub>0</sub> est sur la droite, et c'est le point le plus <b>éloigné de l'origine</b>&nbsp;:<br>il fixe au mieux le coefficient directeur.</p>
+<div class="calcul" style="font-size:.86em">
+<p class="fragment fade-up">$k = \dfrac{A_0}{C_0} = \dfrac{1{,}6}{\pu{10 µmol*L-1}} = \pu{0,16 L*µmol-1}$</p>
+<p class="fragment fade-up">$C_\text{S} = \dfrac{A}{k} = \dfrac{0{,}75}{\pu{0,16 L*µmol-1}} = \pu{4,7 µmol*L-1}$</p>
 </div>
+<p class="petit fragment fade-up">Le calcul et la lecture graphique concordent&nbsp;: une seule des deux méthodes suffit.</p>
 
 ---
 
-A.b. <b>Détermination<br>de la concentration du sirop</b>
+<h3>B.2. La concentration du sirop</h3>
+<p>S a été obtenue en diluant le sirop 10&nbsp;fois&nbsp;:</p>
+<div class="formule moy fragment fade-up">$C_\text{sirop} = 10 \times C_\text{S} = \pu{47 µmol*L-1}$</div>
+<p class="fragment fade-up">soit $\pu{4,7E-5 mol*L-1}$</p>
 
-La concentration en bleu patenté de la solution est donc de $\pu{4,7e-6 mol\*L-1}$ et comme le sirop a été dilué 10 fois pour obtenir S, la concentration<br>du sirop est 10 fois plus grande : 
+---
 
-<div style="position:relative;margin:auto;width:fit-content;border:solid 4px #FF644E;padding:0 50px 0 50px;border-radius:10px">
-$$C_{sirop}=\pu{4,7e-5 mol*L-1}$$
+<h3>B.3. La quantité dans un verre</h3>
+<p>Un verre contient environ 20&nbsp;cL, dont <span class="imp">1&nbsp;volume de sirop pour 9&nbsp;volumes d'eau</span>&nbsp;: 2,0&nbsp;cL de sirop.</p>
+<div class="calcul" style="font-size:.86em">
+<p class="fragment fade-up">$n = C_\text{sirop} \times V_\text{sirop} = \pu{4,7E-5 mol*L-1} \times \pu{2,0E-2 L}$</p>
+<p class="fragment fade-up">$n = \pu{9,4E-7 mol}$</p>
 </div>
-
-{{%/section%}}
-
-----
-
-{{%section%}}
-
-Solution graphique :
-
-![](/dsbeer.png)
+<p class="petit fragment fade-up">Autrement dit, le verre contient 20&nbsp;cL de solution S&nbsp;:<br>$\pu{4,7E-6 mol*L-1} \times \pu{0,20 L}$ donne le même résultat.</p>
 
 ---
 
-On obtient $4,7$ μ$\pu{mol\*L-1}$ de bleu patenté dans la solution et donc $\pu{4,7e-5 mol*L-1}$ pour le sirop
-
-La réponse est cohérente<br>par rapport aux calculs.
-
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-B. Passons au volume de sirop dans un verre :
-
-<p class="fragment fade-up">Le volume typique d'un verre est de $\pu{20 cL}$<br>mais le sirop est généralement dilué.</p>
-
-<p class="fragment fade-up">Supposons que le sirop est dilué 10 fois<br>(il est généralement recommandé d'avoir<br>1 volume de sirop pour 9 volumes d'eau).</p>
-
-<p class="fragment fade-up">Cela fait alors un volume $V_{sirop}=\pu{2,0 cL}$.</p>
-
-<p class="fragment fade-up"><u>Rq</u> : on aurait aussi pu dire qu'un verre<br>contient au final la solution S...</p>
-
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-C. On peut enfin déterminer la quantité de matière<br>en bleu patenté contenu dans un verre :
-
-$$
-\begin{aligned}
-n&=C_{sirop}\times V_{sirop}\\\\
-&=\pu{4,7e-5 mol*L-1}\times \pu{2,0e-2 L}\\\\
-&=\pu{9,4e-7 mol}
-\end{aligned}
-$$
-
----
-
-Or on a vu au début que la quantité journalière à ne pas dépasser était $n_{max}=\pu{2,7e-4 mol}$.
-
-<p class="fragment fade-up">Cela représente un nombre de verres : </p>
-
-<div class="fragment fade-up">
-
-$$
-\left\lfloor\frac{n_{max}}{n}\right\rfloor = \left\lfloor\frac{\pu{2,7e-4 mol}}{\pu{9,4e-7 mol}}\right\rfloor = \pu{2,8E2}
-$$
-
+<h3>Le nombre de verres</h3>
+<div class="calcul" style="font-size:.86em">
+<p>$\dfrac{n_\text{max}}{n} = \dfrac{\pu{2,7E-4 mol}}{\pu{9,4E-7 mol}} \approx 290$</p>
 </div>
+<div class="fragment fade-up"><img class="dessin" style="width:640px" src="/corrections/verres.svg" alt="285 petits verres rangés côte à côte"></div>
+<p class="fragment fade-up">Un adulte de 60&nbsp;kg peut boire <span class="corr">près de 300 verres</span> par jour sans dépasser la DJA.</p>
 
-<p class="fragment fade-up">Une personne de 60 kg ne doit donc pas boire plus de 280 verres de sirop par jour pour éviter la toxicité du bleu patenté.</p>
+{{%note%}}
+Sans arrondi intermédiaire : 285 verres. Avec les estimations faites (masse, volume du verre, dilution), seul l'ordre de grandeur compte. Toute estimation raisonnable et justifiée est acceptée.
+{{%/note%}}
 
 ---
 
-<span class="imp">Commentaire</span> (à ne pas oublier car demandé explicitement et donc intervenant dans le barême) : il y a de la marge...
+<h3>Commentaire</h3>
+<p>300&nbsp;verres de 20&nbsp;cL&hellip;</p>
+<p class="fragment fade-up">font <span class="imp">60&nbsp;litres</span> par jour&nbsp;: personne n'atteindra la DJA en buvant du sirop.</p>
+<p class="fragment fade-up">Bien avant le colorant, c'est le <b>sucre</b> qui poserait problème&nbsp;: 60&nbsp;litres de boisson en contiennent plusieurs kilogrammes.</p>
+
+{{%note%}}
+Le commentaire est demandé dans l'énoncé : il compte dans le barème. La DJA vaut pour une consommation quotidienne pendant toute la vie, toutes sources confondues : la dépasser un jour ne rend pas malade.
+{{%/note%}}
 
 {{%/section%}}
 
 ---
 
+<i data-part="bilan" hidden></i>
 
-
-[Retour site](https://coursphychi.github.io/1spe/spectro/)
+<a class="bouton" href="https://coursphychi.github.io/1spe/spectro/">Retour au site</a>

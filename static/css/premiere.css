@@ -198,6 +198,7 @@ html, body { overscroll-behavior: none; }
 .reveal .tav th { background: color-mix(in srgb, var(--acc) 26%, var(--fond)); color: var(--txt); }
 .reveal .tav td { min-width: 5.4em; box-sizing: border-box; background: var(--txt); color: var(--encre); white-space: nowrap; }
 .reveal .tav .eq th { padding-inline: 1.1em; font-size: 1.06em; }
+.reveal .tav.serre :is(th, td) { min-width: 0; padding-inline: .6em; } .reveal .tav.serre .eq th { padding-inline: .8em; }   /* six colonnes et plus */
 .reveal .tav .op { position: absolute; left: -.05em; top: 50%; transform: translate(-50%, -54%); z-index: 1; font-style: normal; font-size: 1.25em; line-height: 1; color: var(--txt); }
 .reveal .tav .nul { background: #ffd84d; }
 .reveal .tav td mjx-container { color: var(--encre); }
@@ -228,6 +229,9 @@ html, body { overscroll-behavior: none; }
 .reveal .w-outil td input { width: 4.6em; background: #ffe9a3; }
 .reveal .w-outil input.faux { background: #ffb3a7; }
 @media (prefers-reduced-motion: reduce) { .reveal .w-part, .reveal .w-neuf { animation: none; } }
+.reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
+.reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
+.reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
 
 /* ------------------------------------------------------------ oxydo-réduction : oxydants en rouge, réducteurs en bleu, électrons en jaune */
 .reveal .t-ox, .reveal .ox-ox { color: #ff9b8a; } .reveal .t-red, .reveal .ox-red { color: #8fcdff; } .reveal .t-el, .reveal .ox-el { color: #ffe27a; }
