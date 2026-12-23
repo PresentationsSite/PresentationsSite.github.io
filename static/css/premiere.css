@@ -249,6 +249,12 @@ html, body { overscroll-behavior: none; }
 .reveal .le-deux { display: grid; grid-template-columns: 450px 450px; gap: 40px; justify-content: center; } .reveal .le-w .le-deux .le-svg { width: 450px; border-radius: 24px; background: color-mix(in srgb, var(--fond2) 60%, transparent); }
 .reveal .le-cur { display: inline-flex; align-items: center; gap: 16px; } .reveal .le-cur > span { min-width: 7.4em; text-align: right; font-variant-numeric: tabular-nums; } .reveal .le-w .w-rang .le-cur input { width: 320px; }
 /* fin Lewis */
+/* Cohésion (js/premiere/cohesion.js) ; suppose le bloc Lewis (.le-…) */
+.reveal .co-cristal .le-svg { width: 860px; } .reveal .co-london .le-svg { width: 860px; } .reveal .co-dissoudre .le-svg { width: 760px; }
+.reveal .co-ampoule .le-svg { width: 520px; height: 409px; } .reveal .co-savon .le-svg { width: 860px; border-radius: 18px; }
+.reveal .le-w .le-m b.ok { color: #9be86a; } .reveal .le-w .le-m b.ko { color: #ff8f7d; } .reveal .le-w .le-m b.co-e { color: #8fcdff; } .reveal .le-w .le-m b.co-h { color: #ffd84d; }
+.reveal .co-t { font-size: .74em; } .reveal .co-t :is(th, td) { padding: .5em 1.3em; }
+/* fin Cohésion */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
