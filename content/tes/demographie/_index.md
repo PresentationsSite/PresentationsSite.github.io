@@ -347,7 +347,7 @@ Relances possibles : que se passe-t-il dans le monde à ces dates ? Une populati
 ---
 
 <h3>Le Japon en Python</h3>
-{{< runpython lang="python" mode="toggle" width="900" height="400" >}}
+{{< runpython lang="python" mode="toggle" width="900" height="400" theme="dark">}}
 q = (116.8/83.6)**(1/30)
 print(f"raison de la suite : {q:.4f}")
 
