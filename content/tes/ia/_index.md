@@ -66,7 +66,8 @@ Faire défendre chaque choix par un élève, puis demander à la classe quelle d
 ---
 
 <h3>La première programmeuse :<br>Ada Lovelace</h3>
-{{< youtube-slide id="l69wsNx3XlY" ratio="16x9" >}}
+<div class="photo arte"><iframe data-src="https://www.arte.tv/embeds/fr/090626-014-A?autoplay=false" title="Ada Lovelace, l’invention de l’ordinateur (Arte)" allow="autoplay; fullscreen; encrypted-media" allowfullscreen></iframe></div>
+<p class="petit"><span class="imp">Cherchez la femme !</span>, épisode 14 (Julie Gavras) · <a href="https://www.arte.tv/fr/videos/090626-014-A/" target="_blank" rel="noopener">voir sur arte.tv</a></p>
 
 ---
 
@@ -78,7 +79,7 @@ Faire défendre chaque choix par un élève, puis demander à la classe quelle d
 {{< qcm
     q=`On veut un programme qui reconnaît un chat sur une photo. Quelle est la meilleure façon de s’y prendre ?`
     a1=`écrire la règle : « deux oreilles pointues, des moustaches… »`
-    a2=`enregistrer la photo de tous les chats du monde`
+    a2=`photographier tous les chats du monde`
     a3=`lui montrer des milliers de photos étiquetées « chat » ou « pas chat »`
     a4=`c’est impossible`
     bonne="3"
@@ -307,7 +308,7 @@ Un nouvel exemple ? On l’ajoute, et c’est tout.</li>
 
 <div class="part-title">
 <span class="num">03</span><h2>Apprendre<br>tout seul</h2>
-<p>L’apprentissage non supervisé et les <i>k</i>-moyennes</p>
+<p>L’apprentissage non supervisé et les <i>k</i>&#8288;-&#8288;moyennes</p>
 </div>
 <i data-part="menthe" hidden></i>
 
@@ -319,11 +320,11 @@ Un nouvel exemple ? On l’ajoute, et c’est tout.</li>
     a2=`chacun au milieu de ses clients`
     a3=`le plus loin possible les uns des autres`
     bonne="2"
-    expl=`Mais si un camion se déplace, certains clients en changent… et le milieu bouge. On recommence, jusqu’à ce que plus rien ne change : c’est l’<b>algorithme des <i>k</i>-moyennes</b>.` >}}
+    expl=`Mais si un camion se déplace, certains clients en changent… et le milieu bouge. On recommence, jusqu’à ce que plus rien ne change : c’est l’<b>algorithme des <i>k</i>&#8288;-&#8288;moyennes</b>.` >}}
 
 ---
 
-<h3>Les <i>k</i>-moyennes, pas à pas</h3>
+<h3>Les <i>k</i>&#8288;-&#8288;moyennes, pas à pas</h3>
 <div class="sw" data-w="kmoyennes" data-prevent-swipe></div>
 
 {{%note%}}
@@ -372,7 +373,7 @@ Méthode du coude. Faire voter la classe à main levée sur le bon k avant d’a
 
 <h3>Il trouve toujours des groupes…</h3>
 <div class="photo" style="width:330px"><img src="https://coursphychi.github.io/xkcdkmeans.png" alt="Dessin de xkcd : une conférencière présente trois catégories de personnes"></div>
-<p class="petit fragment fade-up">« Il y a trois sortes de gens : ceux qui utilisent les <i>k</i>-moyennes avec <i>k</i> = 3,<br>et deux autres types dont l’interprétation reste floue. » (Dessin : xkcd)</p>
+<p class="petit fragment fade-up">« Il y a trois sortes de gens : ceux qui utilisent les <i>k</i>&#8288;-&#8288;moyennes avec <i>k</i> = 3,<br>et deux autres types dont l’interprétation reste floue. » (Dessin : xkcd)</p>
 
 {{%note%}}
 L’algorithme rend k groupes même quand il n’y en a aucun. Pour choisir k plus finement que par le coude, on utilise les coefficients de silhouette : pour chaque point, on compare la distance moyenne aux points de son groupe et à ceux du groupe voisin le plus proche.
@@ -592,7 +593,7 @@ Avant d’écrire, faire deviner la lettre suivante à la classe. Mémoire 0, 1,
 {{< qcm
     q=`Avec 6 lettres de mémoire, la machine recopie des vers entiers de La Fontaine. Pourquoi ?`
     a1=`elle a compris le texte`
-    a2=`après 6 lettres données, elle n’a souvent vu qu’une seule suite`
+    a2=`six lettres n’ont souvent qu’une seule suite`
     a3=`la température est trop haute`
     bonne="2"
     expl=`« partir » n’est suivi que de quelques lettres dans dix fables. Pour écrire du neuf, il faut <b>beaucoup plus de textes</b> et une façon de rapprocher des phrases qui se ressemblent sans être identiques : c’est ce qu’apporte le réseau de neurones.` >}}
@@ -858,7 +859,7 @@ Expérience de pensée du philosophe Nick Bostrom (« Superintelligence », 20
 ---
 
 <h3>2047</h3>
-<div class="photo" style="width:262px"><video controls preload="none" src="https://coursphychi.github.io/jokeai.mp4"></video></div>
+<div class="photo" style="width:292px;height:520px"><video controls preload="metadata" poster="/ia-2047.jpg" width="292" height="520" style="width:100%;height:100%;object-fit:cover" src="https://coursphychi.github.io/jokeai.mp4"></video></div>
 
 {{% /section %}}
 
@@ -873,7 +874,7 @@ Expérience de pensée du philosophe Nick Bostrom (« Superintelligence », 20
 <h3>À retenir</h3>
 <div class="recap">
 <div style="--c:#ff5c4d"><b>Supervisé</b><p>Des exemples étiquetés. <i>k</i> plus proches voisins : on interroge les plus ressemblants, et ils votent.</p></div>
-<div style="--c:#00b48a"><b>Non supervisé</b><p>Pas d’étiquettes. <i>k</i>-moyennes : colorier, déplacer les centres, recommencer.</p></div>
+<div style="--c:#00b48a"><b>Non supervisé</b><p>Pas d’étiquettes. <i>k</i>&#8288;-&#8288;moyennes : colorier, déplacer les centres, recommencer.</p></div>
 <div style="--c:#ff8a1f"><b>Par renforcement</b><p>Essayer, puis renforcer ce qui a réussi. Attention à ce que l’on récompense.</p></div>
 <div style="--c:#3a5bff"><b>Tester</b><p>Toujours sur des données nouvelles. Précision et sensibilité se contrarient souvent.</p></div>
 <div style="--c:#f5489a"><b>LLM</b><p>Un réseau de neurones qui prédit le mot suivant. Plausible ne veut pas dire vrai.</p></div>
@@ -887,6 +888,6 @@ Expérience de pensée du philosophe Nick Bostrom (« Superintelligence », 20
 <p><a class="lien" href="https://coursphychi.github.io/tes/vivant/ia/">↩ Retour au site</a> <a class="lien" href="https://presentationssite.github.io/tes/biais/">Revoir les biais cognitifs</a></p>
 <i data-part="bleu" hidden></i>
 
-<script src="/js/soleil/core.js"></script>
-<script src="/js/tes/oeil.js?v=20261223a"></script>
-<script src="/js/tes/ia.js?v=20261223a"></script>
+<script src="/js/soleil/core.js?v=20261223d"></script>
+<script src="/js/tes/oeil.js?v=20261223d"></script>
+<script src="/js/tes/ia.js?v=20261223d"></script>

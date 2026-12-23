@@ -1,0 +1,31 @@
+/* Présentation « Modèles démographiques » (terminale enseignement scientifique) : même thème que « Croissances exponentielles »
+   (animations et quiz : static/js/tes/demographie.js) */
+@import url('exponentielle.css');
+
+/* question d'une activité, puis son corrigé pas à pas */
+.enonce { max-width: 860px; margin: 0 auto .7em; padding: .55em 1em .6em; font-size: .72em; line-height: 1.35; border-radius: 0 18px 18px 0; border-left: 5px solid var(--acc); background: linear-gradient(90deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03)); text-align: left; }
+.enonce b:first-child { color: var(--acc); }
+.calcul { display: grid; gap: .45em; width: fit-content; max-width: 900px; margin: .3em auto; text-align: left; font-size: .72em; line-height: 1.35; }
+.calcul > div { text-wrap: balance; padding: .3em .9em; border-radius: 14px; background: rgba(255, 255, 255, .05); }
+.calcul .imp { font-weight: 800; }
+
+/* longue citation */
+.texte { max-width: 880px; margin: .2em auto 0; padding: .9em 1.2em; font-size: .6em; line-height: 1.5; font-weight: 300; text-align: left; border-radius: 22px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .13); }
+.reveal .texte p { margin: 0 0 .6em; font-size: 1em; text-wrap: pretty; } .reveal .texte p:last-child { margin: 0; }
+.texte b { color: var(--acc); }
+.texte .de { display: block; text-align: right; font-size: .85em; color: var(--mut); }
+
+/* tableau de valeurs */
+.reveal .valeurs { width: auto; margin: .4em auto; border-collapse: separate; border-spacing: 5px; font-size: .62em; }
+.reveal .valeurs :is(th, td) { padding: .35em .75em; border: 0 !important; border-radius: 9px; text-align: center; background: rgba(255, 255, 255, .06); font-variant-numeric: tabular-nums; }
+.reveal .valeurs th { font-weight: 600; color: var(--mut); background: none; } .reveal .valeurs tr > th:first-child { text-align: right; color: #fff; }
+.reveal .valeurs .v { color: #6fe3a0; } .reveal .valeurs .r { color: #ff7f8f; } .reveal .valeurs .o { color: #ffd166; font-weight: 800; }
+
+/* étapes d'un raisonnement */
+.pas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 940px; margin: .5em auto; text-align: left; }
+.pas > div { padding: .7em .9em .8em; border-radius: 20px; background: rgba(255, 255, 255, .05); border-top: 5px solid var(--c); font-size: .62em; line-height: 1.4; }
+.pas b.t { display: block; margin-bottom: .35em; font-size: 1.2em; color: var(--c); } .pas .n { display: block; font-size: 2em; line-height: 1; font-weight: 800; color: var(--c); }
+.pas p { margin: 0; font-size: 1em; }
+.reveal .sw .sw-chips + .sw-btn { margin-left: 0; }
+.sec { white-space: nowrap; } /* formule collée au signe qui la suit */
+.reveal .hero.hero-terre h1.deux { padding-bottom: .14em; }

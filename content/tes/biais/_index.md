@@ -18,7 +18,7 @@ highlight_theme = "atom-one-light"
 <div class="sw hero-oeil" data-w="hero-oeil" data-mode="humain"></div>
 <h1>Biais cognitifs</h1>
 <p class="sub">Peut-on se fier à son cerveau ?</p>
-<p class="hint">→ avancer &nbsp;·&nbsp; ↓ sous-parties &nbsp;·&nbsp; 1 à 4 : voter</p>
+<p class="hint">→ avancer &nbsp;·&nbsp; ↓ sous-parties</p>
 </div>
 <i data-part="corail" hidden></i>
 
@@ -48,8 +48,8 @@ Laisser cinq secondes, faire voter, puis laisser trente secondes de plus et refa
 
 <h3>Deux façons de penser</h3>
 <div class="cartes deux">
-<div class="fragment fade-up" style="--c:#ff5c4d"><b class="t"><span class="n">1</span>Vite</b>Une réponse surgit, sans effort : « 10 centimes ! » C’est elle qui nous fait reconnaître un visage, attraper un ballon, finir une phrase.<br><span class="imp">Presque toujours utile.</span></div>
-<div class="fragment fade-up" style="--c:#3a5bff"><b class="t"><span class="n">2</span>Lentement</b>On pose l’opération, on vérifie. C’est fatigant, alors on s’en dispense dès que la première réponse paraît bonne.<br><span class="imp">Souvent paresseuse.</span></div>
+<div class="fragment fade-up" style="--c:#ff5c4d"><b class="t"><span class="n">1</span>Vite</b>Une réponse surgit, sans effort : « 10 centimes ! »<br>C’est ainsi qu’on reconnaît un visage, qu’on attrape un ballon.<br><span class="imp">Presque toujours utile.</span></div>
+<div class="fragment fade-up" style="--c:#3a5bff"><b class="t"><span class="n">2</span>Lentement</b>On pose l’opération, on vérifie.<br>C’est fatigant : on s’en dispense dès que la première réponse paraît bonne.<br><span class="imp">Souvent paresseuse.</span></div>
 </div>
 <div class="encadre fragment fade-up"><b>Biais cognitif</b> : erreur <b>systématique</b> de jugement.<span class="pt">Pas une erreur au hasard : tout le monde dévie dans le même sens.</span></div>
 <i data-part="corail" hidden></i>
@@ -109,7 +109,7 @@ Faire voter sur l’image avant de toucher aux commandes. Puis masquer le décor
 ---
 
 <h3>Comptez les passes de l’équipe en blanc</h3>
-<div class="photo" style="width:600px"><video controls preload="metadata" src="/gorille.mp4"></video></div>
+<div class="photo" style="width:600px"><video controls preload="metadata" width="640" height="480" style="width:100%;height:auto" src="/gorille.mp4"></video></div>
 
 {{%note%}}
 Promettre une récompense à qui trouve le bon nombre de passes (15). Exiger le silence jusqu’à la fin. Vidéo de Simons et Chabris (1999).
@@ -527,6 +527,6 @@ Prendre les propositions de la classe à tour de rôle, et exiger une règle éc
 <p><a class="lien" href="https://coursphychi.github.io/tes/vivant/ia/">↩ Retour au site</a></p>
 <i data-part="corail" hidden></i>
 
-<script src="/js/soleil/core.js"></script>
-<script src="/js/tes/oeil.js?v=20261223a"></script>
-<script src="/js/tes/biais.js?v=20261223a"></script>
+<script src="/js/soleil/core.js?v=20261223d"></script>
+<script src="/js/tes/oeil.js?v=20261223d"></script>
+<script src="/js/tes/biais.js?v=20261223d"></script>

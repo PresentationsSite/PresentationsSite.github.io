@@ -117,8 +117,8 @@
     let i = 0, rep = []; const box = S.el('div', 'raf'); root.appendChild(box);
     const points = () => items.map((_, k) => `<i class="${rep[k] === undefined ? '' : rep[k] ? 'ok' : 'ko'}${k === i ? ' cur' : ''}"></i>`).join('');
     function question() {
-      const it = items[i]; box.innerHTML = ''; box.append(S.el('div', 'raf-n', (i + 1) + ' / ' + items.length), S.el('div', 'raf-q', '<div>' + it.q + '</div>'));
-      const r = S.el('div', 'raf-b'), ex = S.el('div', 'raf-e', it.e), f = S.el('div', 'raf-f'), pts = S.el('div', 'raf-pts', points()), bs = {}; let nx;
+      const it = items[i]; box.innerHTML = ''; box.append(S.el('div', 'raf-n', (i + 1) + ' / ' + items.length), S.el('div', 'raf-q', '<div>' + U.typo(it.q) + '</div>'));
+      const r = S.el('div', 'raf-b'), ex = S.el('div', 'raf-e', U.typo(it.e)), f = S.el('div', 'raf-f'), pts = S.el('div', 'raf-pts', points()), bs = {}; let nx;
       choix.forEach(c => { bs[c.id] = O.bouton(r, c.label, 'raf-c', b => { if (!nx.hidden) return; rep[i] = c.id === it.r; b.classList.add(rep[i] ? 'ok' : 'ko'); bs[it.r].classList.add('ok'); Object.values(bs).forEach(x => { x.disabled = true; }); ex.classList.add('vu'); nx.hidden = false; pts.innerHTML = points(); }); bs[c.id].style.setProperty('--c', c.color); });
       f.append(pts); nx = O.bouton(f, i === items.length - 1 ? 'Bilan ▸' : 'Suivant ▸', 'raf-s', () => { if (i === items.length - 1) bilan(); else { i++; question(); } }); nx.hidden = true; box.append(r, ex, f);
     }

@@ -312,7 +312,7 @@ Question qui revient souvent : la Lune et le cycle menstruel ? Essentiellement u
 ---
 
 <h3>Calendriers lunaires et luni-solaires</h3>
-<div class="cartes">
+<div class="cartes" style="font-size:.87em;margin:0">
 <div class="fragment fade-up"><b class="t"><span class="n">1</span>Hégirien</b>12 mois lunaires purs (354 ou 355 j), début de mois à l’observation du croissant : le Ramadan fait le tour des saisons en ≈ 33 ans.</div>
 <div class="fragment fade-up"><b class="t"><span class="n">2</span>Hébraïque</b>Luni-solaire : 7 années de 13 mois sur 19 ans (cycle de Méton : 235 lunaisons ≈ 19 ans).</div>
 <div class="fragment fade-up"><b class="t"><span class="n">3</span>Chinois</b>Luni-solaire aussi : le Nouvel An tombe entre le 21 janvier et le 20 février.</div>
