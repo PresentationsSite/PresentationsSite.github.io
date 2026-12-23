@@ -409,7 +409,7 @@ Identification : r − a(u − b) = (r + ab) − au = a(K − u) avec K = b + r/
 ---
 
 <h3>La suite logistique en Python</h3>
-{{< runpython lang="python" mode="toggle" width="900" height="400" >}}
+{{< runpython lang="python" mode="toggle" width="900" height="400" theme="dark" >}}
 pop = 100
 r = 2/100
 a = 0.0001
