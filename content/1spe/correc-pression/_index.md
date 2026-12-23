@@ -1,306 +1,229 @@
 +++
 title = "Correction fosse de plongée"
 outputs = ["Reveal"]
+deck_css = "css/premiere.css"
 [reveal_hugo]
-theme = "moon"
+theme = "black"
+width = 1120
+height = 700
 highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!--
+  Corrigé de l'activité « Plongée sous-marine en fosse » (act-pression1.pdf du site du cours)
+  Style de 1re spé (aplats, dessins naïfs) : static/css/premiere.css, où les briques sont décrites en tête de fichier (.tav : tableau d'avancement).
+  Couleur d'une partie : <i data-part="…" hidden></i> dans sa première diapo.
+  Dessins : static/pression/ · Votes : shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse)
+-->
 
-<style>
-img {border: none !important}
+{{< premiere-scripts >}}
 
-.imp {font-weight:bold;color:#FF968D;}
+{{%section%}}
 
-span {font-weight:normal;color:#93a1a1;}
+<div class="hero">
+<i data-part="intro" hidden></i>
+<img src="/pression/hero.svg" alt="Un plongeur et des bulles qui grossissent en montant">
+<h1>Plongée sous-marine en fosse</h1>
+<p class="sub">Correction</p>
+</div>
 
-ul {
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-color:#93a1a1;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-}
-
-</style>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-<style>
-.shape {
-    display: inline-block;
-    margin: 5px;
-    margin-bottom: -1px;
-}
-.circle {
-    width: 30px;
-    height: 30px;
-    background-color: #FF644E;
-    border-radius: 50%;
-}
-.square {
-    width: 30px;
-    height: 30px;
-    background-color: #0076BA;
-}
-.triangle {
-    width: 0;
-    height: 0;
-    border-left: 15px solid transparent;
-    border-right: 15px solid transparent;
-    border-bottom: 30px solid #FFD932;
-}
-.circlevert {
-    width: 30px;
-    height: 30px;
-    background-color: #1DB100;
-    border-radius: 50%;
-}
-
-</style>
-
-
-# Correction de l'éxercice fosse<br>de plongée
-
----
-
-
-
-## 1.1. <span style="font-size:1em;color:#FF95CA"><i class="fas fa-smile"></i></span>
-
-La pression dans l'eau augmente<br>proportionnellement à la profondeur du plongeur.
+{{%/section%}}
 
 ---
 
 {{%section%}}
 
-## 1.2. <span style="font-size:1em;color:#FFD932"><i class="fas fa-brain"></i></span>
-
----
-
-Appelons B un point à la surface (<b style="color:#FFD932">$z_B=\pu{0 m}$</b>)<br>et A un point à une profondeur de 20 m (<b style="color:#61D836">$z_A=\pu{-20 m}$</b>)
-
-<p class="fragment fade-up">Puis appliquons le principe fondamental de l'hydrostatique entre A et B :<p>
-
----
-
-${\color{#FFD932}P_B} - {\color{#61D836}P_A} = \rho g ({\color{#61D836}z_A}-{\color{#FFD932}z_B})$
-
-<p class="fragment fade-up">On cherche la pression à la profondeur de 20 m <b style="color:#61D836">$P_A$</b> :</p>
-
-<p class="fragment fade-up">$- {\color{#61D836}P_A} = \rho g ({\color{#61D836}z_A}-{\color{#FFD932}z_B})-{\color{#FFD932}P_B}$</p>
-
-<p class="fragment fade-up">$\quad\;\; {\color{#61D836}P_A} = {\color{#FF644E}-}\rho g ({\color{#61D836}z_A}-{\color{#FFD932}z_B}){\color{#FF644E}+}{\color{#FFD932}P_B}$</p>
-
----
-
-Application numérique :
-
-<div class="fragment fade-up">
-
-$ 
-\begin{aligned}
-{\color{#61D836}P_A}  &= - \pu{1,0*10^3}\times\pu{9,81}\times({\color{#61D836}-20}-{\color{#FFD932}0})+{\color{#FFD932}\pu{1,013E5}}\\\\
-&=\pu{3,0E5 Pa}
-\end{aligned}
-$
-
+<div class="part-title">
+<i data-part="turquoise" hidden></i>
+<img src="/pression/p-eau.svg" alt="Forces plus grandes en profondeur">
+<span class="num">1</span>
+<h2>Pression à une profondeur donnée</h2>
 </div>
 
-<div class="fragment fade-up">
+---
 
-On retrouve bien une pression de 3,0 bar<br>soit environ 3 fois la pression atmosphérique.
+<h3>Question 1.1</h3>
+<p class="ask">Comment évolue la pression quand le plongeur descend&nbsp;?</p>
+<p class="fragment fade-up">Elle <span class="imp">augmente</span> régulièrement avec la profondeur&nbsp;:<br>à chaque mètre, la même quantité s'ajoute.</p>
 
+{{%note%}}
+Attention au vocabulaire : la pression n'est pas proportionnelle à la profondeur, puisqu'elle n'est pas nulle à la surface. C'est l'augmentation de pression qui l'est.
+{{%/note%}}
+
+---
+
+<h3>Question 1.2</h3>
+<p class="ask">À 20&nbsp;mètres, la pression est-elle bien le triple<br>de la pression atmosphérique&nbsp;?</p>
+<div class="cote">
+<div>
+<ul style="font-size:.86em">
+<li class="fragment fade-up">B à la surface&nbsp;: $z_B = 0$<br>$P_B = \pu{1,013E5 Pa}$</li>
+<li class="fragment fade-up">A au fond&nbsp;: $z_A = \pu{-20 m}$<br>$P_A$ inconnue</li>
+</ul>
+</div>
+<img src="/pression/c-axe.svg" alt="B à la surface, A au fond, axe des altitudes vers le haut" style="width:400px">
 </div>
 
-{{%/section%}}
+---
 
+<h3>Question 1.2</h3>
+<div class="calcul" style="font-size:.86em">
+<p class="fragment fade-up">$P_B - P_A = \rho g (z_A - z_B)$</p>
+<p class="fragment fade-up">$P_A = P_B - \rho g (z_A - z_B)$</p>
+<p class="fragment fade-up">$P_A = \pu{1,013E5} - \pu{1,0E3} \times 9{,}81 \times (-20 - 0)$</p>
+</div>
+<div class="formule moy fragment fade-up">$P_A = \pu{3,0E5 Pa}$</div>
+<p class="fragment fade-up">$\dfrac{P_A}{P_B} = \dfrac{3{,}0}{1{,}0}$&nbsp;: environ <span class="corr">trois fois</span> la pression atmosphérique.</p>
 
 ---
 
-## 1.3. <span style="font-size:1em;color:#FF95CA"><i class="fas fa-smile"></i></span>
-
-$P_0 = P(h=0) = \pu{101,3E3} = \pu{1,013E5}$
-
-<p class="fragment fade-up">
-$P_0$ (pression à la surface du liquide)<br>représente la pression atmosphérique.
-</p>
+<h3>Question 1.3</h3>
+<p class="ask">Que représente $P_0$, la pression pour $h = 0$&nbsp;?</p>
+<p class="fragment fade-up">$P_0 = \pu{101,3E3 Pa} = \pu{1,013E5 Pa}$</p>
+<p class="fragment fade-up">À la surface, le liquide touche l'air&nbsp;: c'est la <span class="imp">pression atmosphérique</span>.</p>
 
 ---
 
-{{%section%}}
+<h3>Question 1.4</h3>
+<p class="ask">Les mesures sont-elles compatibles avec la loi&nbsp;?</p>
+<div class="cases">
+<div class="fragment fade-up"><b>mesures</b><br>$P = \pu{9,771E3} \times h + \pu{101,3E3}$</div>
+<div class="fragment fade-up"><b>loi</b><br>$P = \rho g \times h + P_0$</div>
+</div>
+<p class="fragment fade-up">$\rho g = \pu{1,0E3} \times 9{,}81 = \pu{9,81E3 Pa/m}$</p>
+<p class="fragment fade-up">Écart entre les pentes&nbsp;: <span class="corr">$0{,}4\,\%$</span>. Les mesures sont compatibles avec la loi.</p>
 
-## 1.4. <span style="font-size:1em;color:#FFD932"><i class="fas fa-brain"></i></span>
-
-La modélisation des résultats expérimentaux donne :<br>
-$\begin{equation}
-P=\pu{9,77E3}\times h+\pu{101,3E3} \tag{a}
-\end{equation}$<br>
-et comme on l'a vu à question 1.2, la loi fondamentale de la statique des fluides prédit :<br>
-$\begin{equation}
-P_A = -\rho g (z_A-z_B)+P_B \tag{b}
-\end{equation}$
-
----
-
-Si B est un point à la surface, $P_B=P_0=\color{#FFD932}\pu{101,3E3 Pa}$<br>et $z_B=\color{#61D836}\pu{0 m}$.
-
-<p class="fragment fade-up">Si A est un point à la profondeur $h$,<br>alors $z_A=\color{#FF644E}-h$.</p>
-
-<p class="fragment fade-up">Posons $P_A=\color{#73FDEA}P$.</p>
-
-<p class="fragment fade-up">Dans le cas de l'eau : $\rho \times g= \pu{1,0E3}\times\pu{9,81} = \color{#FF95CA}\pu{9,81E3}$</p>
+{{%note%}}
+La loi s'écrit P_A = P_B − ρg(z_A − z_B) ; avec z_A = −h, z_B = 0 et P_B = P0, on obtient P = ρ g h + P0. Écart : (9,81 − 9,771) / 9,81 = 0,4 %.
+{{%/note%}}
 
 ---
 
-(b) devient :
-
-$
-\begin{aligned}
-{\color{#73FDEA}P} &= - {\color{#FF95CA}\pu{9,81E3}} ({\color{#FF644E}-h}-{\color{#61D836}0})+{\color{#FFD932}\pu{101,3E3}}\\\\
-   &= \pu{9,81E3}\times h + \pu{101,3E3}
-\end{aligned}
-$
-
-<p class="fragment fade-up">On retrouve bien quelque chose de très proche de (a).</p>
-
-{{%/section%}}
-
----
-
-## 1.5. <span style="font-size:1em;color:#FF95CA"><i class="fas fa-smile"></i></span>
-
-Sources d'erreur :
-
+<h3>Question 1.5</h3>
+<p class="ask">Quelles sources d'erreurs&nbsp;?</p>
 <ul>
-<li class="fragment fade-up">mauvaise lecture de la profondeur,</li>
-<li class="fragment fade-up">erreur de mesure du capteur de pression.</li>
+<li class="fragment fade-up">Lecture de la <b>profondeur</b>.</li>
+<li class="fragment fade-up">Précision du <b>capteur</b> de pression.</li>
+<li class="fragment fade-up">Eau entrée dans le tube&nbsp;: la profondeur à compter est celle du niveau <b>dans</b> le tube.</li>
 </ul>
 
----
-
-## 2.1. <span style="font-size:1em;color:#FF95CA"><i class="fas fa-smile"></i></span>
-
-D'après la loi de Mariotte :
-
-$P_1\times V_1 = P_2\times V_2$
-
----
-
-## 2.2. <span style="font-size:1em;color:#FFD932"><i class="fas fa-brain"></i></span>
-
-Sachant qu'avec la <span class="imp">profondeur</span>, la <span class="imp">pression</span> augmente<br>et donc le <span class="imp">volume</span> d'air disponible diminue (Mariotte),<br>si le plongeur consomme le même volume d'air<br>à chaque respiration, il aura une autonomie<br>moins grande en profondeur.
+{{%/section%}}
 
 ---
 
 {{%section%}}
 
-## 2.3. <span style="font-size:1em;color:#FFD932"><i class="fas fa-brain"></i></span>
-
-À 20 m de profondeur, on est à la pression $P_2$<br>calculée en 1.2., soit environ 3,0 bar.
-
-<p class="fragment fade-up">
-Appliquons la loi de Mariotte<br>pour connaître le volume $V_2$ d'air disponible :
-</p>
-
-<p class="fragment fade-up">
-$P_1 V_1 = P_2 V_2$<br>
-</p>
-
-----
-
-
-$$\Rightarrow V_2 = \frac{P_1 V_1}{P_2}$$
-
-<p class="fragment fade-up">
-$$V_2 = \frac{\pu{200 bar}\times \pu{12 L}}{\pu{3,0 bar}}$$
-</p>
-
-<p class="fragment fade-up">
-$$V_2 = \pu{8,0E2 L}$$
-</p>
-
-<p class="fragment fade-up">
-Il y a environ 800 L d'air disponible
-</p>
-
+<div class="part-title">
+<i data-part="vert" hidden></i>
+<img src="/pression/p-seringue.svg" alt="De l’air comprimé">
+<span class="num">2</span>
+<h2>Autonomie d'un plongeur</h2>
+</div>
 
 ---
 
-Et comme le plongeur consomme<br>15 L d'air par minute,<br>son autonomie est de :
+<h3>Question 2.1</h3>
+<p class="ask">Relation entre $P_1$, $V_1$, $P_2$ et $V_2$&nbsp;?</p>
+<p class="fragment fade-up">Même air, même température&nbsp;: loi de <span class="imp">Mariotte</span>.</p>
+<div class="formule fragment fade-up">$P_1 \times V_1 = P_2 \times V_2$</div>
 
-<p class="fragment fade-up">
-$$\frac{\pu{8,0E2 L}}{\pu{15 L*min-1}} = \pu{53 min}$$
-</p>
+---
+
+{{< qcm-ciel tag="À votre avis"
+    q=`Le plongeur respire le même volume à chaque inspiration. Quand il descend, <span class="nb">son autonomie…</span>`
+    a1=`augmente`
+    a2=`diminue`
+    a3=`ne change pas`
+    bonne="2"
+    expl=`La pression augmente, donc l'air de la bouteille offre un volume plus petit. Il est épuisé plus vite.` >}}
+
+{{%note%}}
+Question 2.2 de l'énoncé.
+{{%/note%}}
+
+---
+
+<h3>Question 2.3</h3>
+<p class="ask">Quel volume d'air à 20&nbsp;m de profondeur&nbsp;?</p>
+<div class="calcul" style="font-size:.86em">
+<p class="fragment fade-up">$V_2 = \dfrac{P_1 \times V_1}{P_2} = \dfrac{\pu{200 bar} \times \pu{12 L}}{\pu{3,0 bar}}$</p>
+<p class="fragment fade-up">$V_2 = \pu{8,0E2 L}$</p>
+</div>
+<div class="fragment fade-up"><img class="dessin" style="width:620px" src="/pression/c-air.svg" alt="12 litres d’air à 200 bar occupent 800 litres à 3,0 bar"></div>
+
+---
+
+<h3>Question 2.3</h3>
+<p class="ask">Combien de temps peut-il rester&nbsp;?</p>
+<div class="formule fragment fade-up">$\Delta t = \dfrac{\pu{8,0E2 L}}{\pu{15 L*min-1}} = \pu{53 min}$</div>
+
+{{%note%}}
+Pour aller plus loin : quand la bouteille est à la pression de l'eau, 12 L y restent et ne sortent plus. Le volume réellement disponible est 788 L, ce qui donne encore 53 min.
+{{%/note%}}
+
+---
+
+<h3>Question 2.4</h3>
+<p class="ask">Et avec une réserve de 50&nbsp;bars&nbsp;?</p>
+<p class="fragment fade-up">Une partie de l'air doit rester dans la bouteille&nbsp;:<br>la durée de la plongée est <span class="corr">réduite</span>.</p>
+
+{{%note%}}
+Avec le calcul : (200 − 50) × 12 / 3,0 = 600 L, soit 40 min.
+{{%/note%}}
 
 {{%/section%}}
 
 ---
 
-## 2.4. <span style="font-size:1em;color:#FF95CA"><i class="fas fa-smile"></i></span>
+{{%section%}}
 
-Pour qu'il y ait encore de la pression dans la bouteille,<br>il doit rester de l'air...
-
-<p class="fragment fade-up">
-L'autonomie est donc bien sûr diminuée.
-</p>
-
----
-
-## 3.1. <span style="font-size:1em;color:#FF95CA"><i class="fas fa-smile"></i></span>
-
-$$F = P\times S$$
+<div class="part-title">
+<i data-part="orange" hidden></i>
+<img src="/pression/p-force.svg" alt="Forces pressantes">
+<span class="num">3</span>
+<h2>La manœuvre de Valsalva</h2>
+</div>
 
 ---
 
-## 3.2. <span style="font-size:1em;color:#FFD932"><i class="fas fa-brain"></i></span>
-
-$$F_1 = \pu{1,0 bar}\times \pu{70 mm2}$$
-
-<p class="fragment fade-up">
-$$F_1 = (\pu{1,0E5 Pa})\times(\pu{70E-6 m^2})$$
-</p>
-
-<p class="fragment fade-up">
-$$F_1 = \pu{7,0 N}$$
-</p>
+<h3>Question 3.1</h3>
+<p class="ask">Relation entre $P$, $F$ et $S$&nbsp;?</p>
+<div class="formule fragment fade-up">$F = P \times S$</div>
 
 ---
 
-{{< slide  background-image="/exotympan.png" background-size="contain" background-transition="concave">}}
+<h3>Question 3.2</h3>
+<p class="ask">Force exercée par l'air sur le tympan&nbsp;?</p>
+<div class="calcul" style="font-size:.86em">
+<p class="fragment fade-up">$P = \pu{1,0 bar} = \pu{1,0E5 Pa}$</p>
+<p class="fragment fade-up">$S = \pu{70 mm2} = \pu{70E-6 m2}$</p>
+<p class="fragment fade-up">$F_1 = \pu{1,0E5 Pa} \times \pu{70E-6 m2}$</p>
+</div>
+<div class="formule moy fragment fade-up">$F_1 = \pu{7,0 N}$</div>
 
-## 3.3. <span style="font-size:1em;color:#FFD932"><i class="fas fa-brain"></i></span>
-
-<br><br><br><br><br><br><br>
-
-Une force résultante non nulle agit donc sur le tympan, provoquant une douleur.
-
----
-
-## 3.4. <span style="font-size:1em;color:#FFD932"><i class="fas fa-brain"></i></span>
-
-La manœuvre permet de faire entrer l'air extérieur<br>(à pression plus élevée) dans l'oreille interne.
-
-Cela équilibre les pressions de part et d'autre<br>du tympan, rendant la résultante des forces<br>pressantes nulle. Plus de douleur.
+{{%note%}}
+1 mm = 10⁻³ m, donc 1 mm² = 10⁻⁶ m².
+{{%/note%}}
 
 ---
 
-## Bilan :
-
-13 questions $\rightarrow$ 13 pts
-
-Dont 6 <span style="font-size:1em;color:#FF95CA"><i class="fas fa-smile"></i></span> !!!
-
-$\Rightarrow$ $\approx 9/20$ très facilement accessible. 
-
-Et rien interdit de grappiller des points<br>sur les questions <span style="font-size:1em;color:#FFD932"><i class="fas fa-brain"></i></span>.
+<h3>Question 3.3</h3>
+<p class="ask">Représenter les deux forces, à l'échelle<br>1&nbsp;cm pour 7&nbsp;N.</p>
+<p class="fragment fade-up">$F_1 = \pu{7,0 N}$&nbsp;: <span class="corr">1&nbsp;cm</span> &emsp; $F_2 = \pu{21 N}$&nbsp;: <span class="corr">3&nbsp;cm</span></p>
+<div class="fragment fade-up"><img class="dessin" style="width:310px" src="/pression/tympan-a.svg" alt="L’eau pousse trois fois plus fort que l’air sur le tympan"></div>
+<p class="fragment fade-up">Les forces ne se compensent pas&nbsp;: le tympan se déforme, d'où la <span class="imp">douleur</span>.</p>
 
 ---
 
-[Retour site](https://coursphychi.github.io/1spe/pression/)
+<h3>Question 3.4</h3>
+<p class="ask">Pourquoi la manœuvre soulage-t-elle&nbsp;?</p>
+<div><img class="dessin" style="width:880px" src="/pression/tympan.svg" alt="Avant et après la manœuvre de Valsalva"></div>
+<p class="fragment fade-up">L'air soufflé entre dans l'<span class="imp">oreille moyenne</span>. Les pressions s'égalisent, les deux forces se <span class="corr">compensent</span>.</p>
+
+{{%/section%}}
+
+---
+
+<i data-part="bilan" hidden></i>
+
+<a class="bouton" href="https://coursphychi.github.io/1spe/pression/">Retour au site</a>
