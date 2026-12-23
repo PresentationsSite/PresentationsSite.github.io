@@ -273,6 +273,14 @@ html, body { overscroll-behavior: none; }
 .reveal .sy-t { margin: .2em auto .5em; border-collapse: collapse; font-size: .7em; } .reveal .sy-t :is(th, td) { padding: .35em 1em; border: 0; border-bottom: 2px solid #ffffff2b; text-align: center; } .reveal .sy-t th { border-right: 2px solid #ffffff55; text-align: left; }
 .reveal .qc.avec-img:has(.qc-img[src^="/synthese/"]) { grid-template-columns: minmax(0, 1fr) 340px; } .reveal .qc .qc-img[src^="/synthese/"] { width: 100%; height: auto; }
 /* fin Synthèse */
+/* Combustions (js/premiere/combustion.js) ; suppose les blocs Lewis (.le-…) et Synthèse (.sy-t) */
+.reveal .cb-ajuster .le-svg { width: 820px; } .reveal .cb-air .le-svg { width: 760px; } .reveal .cb-canette .le-svg { width: 740px; } .reveal .cb-energie .le-svg { width: 740px; }
+.reveal .cb-eq { margin: .1em 0; font-size: .75em; } .reveal .cb-coefs { display: flex; justify-content: center; align-items: center; gap: 14px; margin: .5em 0 .4em; font-size: .85em; } .reveal .cb-c { display: inline-flex; align-items: center; gap: 8px; } .reveal .cb-c b { min-width: 1.3em; text-align: center; color: #ffd84d; }
+.reveal .cb-c button { width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #ffffff2b; color: inherit; font: 800 24px/1 Nunito, sans-serif; cursor: pointer; } .reveal .cb-c button:hover { background: #ffffff55; }
+.reveal .cb-canette .le-deuxch { gap: 24px; }
+.reveal .cb-duo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 40px; } .reveal .cb-duo img.cb-photo { box-sizing: border-box; height: 380px; margin: 0; padding: 16px; border-radius: 22px; background: #fff !important; }
+.reveal .qc.avec-img:has(.qc-img[src^="/combustion/"]) { grid-template-columns: minmax(0, 1fr) 320px; } .reveal .qc .qc-img[src^="/combustion/"] { width: 100%; height: auto; }
+/* fin Combustions */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
