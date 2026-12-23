@@ -229,6 +229,14 @@ html, body { overscroll-behavior: none; }
 .reveal .w-outil td input { width: 4.6em; background: #ffe9a3; }
 .reveal .w-outil input.faux { background: #ffb3a7; }
 @media (prefers-reduced-motion: reduce) { .reveal .w-part, .reveal .w-neuf { animation: none; } }
+.reveal .ti-w { font-size: .62em; } .reveal .ti-w .ti-svg { display: block; width: 100%; height: auto; margin: 0 auto; }   /* titrage */
+.reveal .ti-w .w-rang { gap: 14px; margin-top: 12px; font-size: 1em; } .reveal .ti-w button { font-size: 1em; } .reveal .ti-w button[hidden], .reveal .ti-w .w-rang[hidden] { display: none; }
+.reveal .ti-w .w-seg { width: fit-content; margin: 0 auto 14px; } .reveal .ti-w .nb { white-space: nowrap; } .reveal .ti-w :is(sub, sup) { font-size: .68em; line-height: 0; }
+.reveal .ti-w .ti-m { min-height: 1.4em; margin: .6em 0 0; line-height: 1.35; } .reveal .ti-w .ti-m b { color: var(--acc); }
+.reveal .ti-deux { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 30px; align-items: center; } .reveal .ti-pan .w-rang { flex-wrap: wrap; } .reveal .ti-pan .ti-m { display: grid; place-content: center; min-height: 6.6em; }
+.reveal .ti-lu { margin: 0; font-size: 1.25em; font-variant-numeric: tabular-nums; } .reveal .ti-cal { display: block; text-align: left; line-height: 1.6; }
+.reveal .ti-leg { display: flex; justify-content: center; gap: 1.5em; margin: 0 0 8px; } .reveal .ti-leg i { display: inline-block; width: 1.1em; height: .3em; margin-right: .4em; border-radius: 3px; vertical-align: .22em; }
+.reveal .ti-cur > span { min-width: 6.4em; text-align: right; font-variant-numeric: tabular-nums; } .reveal .ti-w .w-rang .ti-cur input { width: 320px; }
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
