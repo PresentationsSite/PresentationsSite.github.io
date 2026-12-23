@@ -77,29 +77,9 @@
           style="display:inline-block;vertical-align:top;width:100%;{{ if $w }}max-width:{{ $w }}px;{{ end }}height:{{ $h }}px;border:0;overflow:hidden;border-radius:8px;background:transparent;color-scheme:normal;"
           sandbox="allow-scripts allow-same-origin allow-popups allow-modals allow-downloads">
   </iframe>
-  <script>
-  /* Secours pour les thèmes classiques : si jamais le hash n'a pas suffi
+  {{- /* Secours pour les thèmes classiques : si jamais le hash n'a pas suffi
      (très rare), on retransmet la config par postMessage. En présentation
-     reveal.js ce script peut ne pas s'exécuter — c'est voulu, le hash gère tout. */
-  (function(){
-    var iframe = document.getElementById({{ $uid }});
-    if (!iframe) return;
-    var cfg = {
-      code: {{ $b64 }},
-      lang: {{ $lang }},
-      mode: {{ $mode }},
-      autorun: {{ $autorun }}
-    };
-    var sent = false;
-    function send(){
-      if (sent || !iframe.contentWindow) return;
-      sent = true;
-      iframe.contentWindow.postMessage({ __trinket: true, cfg: cfg }, "*");
-    }
-    window.addEventListener("message", function(e){
-      if (e.source === iframe.contentWindow && e.data && e.data.__trinket_ready) send();
-    });
-    iframe.addEventListener("load", function(){ setTimeout(send, 50); });
-  })();
-  </script>
+     reveal.js ce script peut ne pas s'exécuter — c'est voulu, le hash gère tout.
+     Script sur une seule ligne : sur plusieurs, Markdown y glisserait des paragraphes et des guillemets typographiques. */ -}}
+<script> (function(){ var iframe = document.getElementById({{ $uid }}); if (!iframe) return; var cfg = { code: {{ $b64 }}, lang: {{ $lang }}, mode: {{ $mode }}, autorun: {{ $autorun }} }; var sent = false; function send(){ if (sent || !iframe.contentWindow) return; sent = true; iframe.contentWindow.postMessage({ __trinket: true, cfg: cfg }, "*"); } window.addEventListener("message", function(e){ if (e.source === iframe.contentWindow && e.data && e.data.__trinket_ready) send(); }); iframe.addEventListener("load", function(){ setTimeout(send, 50); }); })(); </script>
 </div>

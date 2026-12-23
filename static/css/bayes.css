@@ -1,0 +1,101 @@
+/*
+ * Thème « Tapis de jeu » : présentation « Inférence bayésienne » (terminale enseignement scientifique).
+ * Feutrine de couleur, cartes crème, jetons : rouge = l'hypothèse H est vraie, bleu = elle est fausse, dans toutes les animations.
+ * Les diapos de vote passent sur papier crème. Composants communs (QCM, sondages, rafales, encadrés) repris de oeil.css.
+ *
+ * Animations : static/js/tes/bayes.js · Couleur du tapis d'une partie : <i data-part="bleu" hidden></i>  (vert, bleu, bordeaux, violet, petrole, nuit)
+ */
+@import url('oeil.css');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Figtree:wght@400;600;700;800&display=swap');
+
+:root, html[data-part] {
+  --encre: #22202b; --papier: #fffaf0; --creme: #fff4dc; --mut: #5a5562; --ok: #1e9a63; --vote: #f3dfb5;
+  --acc: #f2b632; --sur: #22202b; --doux: #ffe39c; --plein: var(--fond); --vrai: #e04a35; --faux: #2f73d6;
+  --r-main-font: 'Figtree', 'Source Sans Pro', sans-serif; --r-heading-font: 'Fraunces', Georgia, serif;
+  --r-main-color: #fff4dc; --r-heading-color: #fff4dc; --r-link-color: #ffd36b;
+}
+:root, html[data-part="vert"] { --fond: #14533f; } html[data-part="intro"] { --fond: #14533f; }
+html[data-part="bleu"] { --fond: #1c3f6e; } html[data-part="bordeaux"] { --fond: #6d2638; } html[data-part="violet"] { --fond: #4a3274; } html[data-part="petrole"] { --fond: #0f5663; } html[data-part="nuit"] { --fond: #272a45; }
+
+/* ------------------------------------------------------------------ feutrine */
+#trame { display: none; }
+html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5; background:
+  radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, .2), transparent 62%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"); }
+html::after { content: ""; position: fixed; inset: 14px; z-index: -1; pointer-events: none; border: 2px solid rgba(255, 244, 220, .28); border-radius: 26px; }
+html:has(.reveal .slides section.present:not(.stack) .part-title) { background: var(--fond); }
+html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage)) { background: var(--vote); }
+html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage))::before { opacity: .22; }
+html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage))::after { border-color: rgba(34, 32, 43, .22); }
+
+/* ------------------------------------------------------------------ texte */
+.reveal { color: var(--creme); font-family: var(--r-main-font); }
+.reveal h1, .reveal h2, .reveal h3 { color: var(--creme); font-family: var(--r-heading-font); font-weight: 700; letter-spacing: -.015em; line-height: 1.08; }
+.reveal h1 { font-size: 2.6em; } .reveal h2 { font-size: 1.8em; } .reveal h3 { font-size: 1.3em; }
+.reveal .petit { color: rgba(255, 244, 220, .84); } .reveal .petit b { color: #fff; }
+.reveal .imp { background: none; color: #ffd36b; padding: 0; }
+.reveal :is(.encadre, .cartes, .recap, .qcm, .sondage, .sw, .formule, .chat) .imp { color: inherit; background: linear-gradient(transparent 58%, var(--doux) 58% 94%, transparent 94%); }
+.reveal :is(.qcm, .sondage, .encadre, .cartes > div, .recap > div) { color: var(--encre); }
+.reveal .progress { background: rgba(0, 0, 0, .25); color: var(--acc); } .reveal .progress span { background: var(--acc); }
+.reveal .controls { color: var(--creme); } html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage)) .reveal .controls { color: var(--encre); }
+.reveal .H { font-weight: 700; color: var(--vrai); } .reveal .nH { font-weight: 700; color: var(--faux); }
+
+/* ------------------------------------------------------------------ titres */
+.reveal .sw.hero-jetons { max-width: 860px; padding: 0; background: none; border: 0; box-shadow: none; }
+.reveal .hero h1 { margin: .3em 0 0; font-size: 2.35em; } .hero .sub { font-size: .9em; } .hero .hint { color: rgba(255, 244, 220, .75); }
+.part-title { color: var(--creme); } .part-title .num { display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: .2em; font: 800 46px/1 'Fraunces', serif; color: var(--creme); background: radial-gradient(circle, var(--vrai) 0 57%, #fff4dc 58% 61%, transparent 62%), repeating-conic-gradient(from -11deg, #fff4dc 0 22deg, var(--vrai) 22deg 60deg); border-radius: 50%; box-shadow: 0 8px 18px rgba(0, 0, 0, .35); }
+.reveal .part-title h2 { font-size: 2.3em; color: var(--creme); } .part-title p { color: var(--creme); }
+
+/* ------------------------------------------------------------------ cartes posées sur le tapis */
+.reveal .encadre, .cartes > div, .recap > div, .formule, .reveal .sw, .reveal .photo { background: var(--papier); border: 0; border-radius: 16px; box-shadow: 0 2px 0 rgba(255, 255, 255, .55) inset, 0 10px 24px rgba(0, 0, 0, .34), 0 2px 4px rgba(0, 0, 0, .3); }
+.cartes > div, .recap > div { border-top: 9px solid var(--c, var(--acc)); }
+.reveal .photo { border: 9px solid #fffaf0; border-radius: 10px; }
+.reveal .lien { color: var(--encre); background: var(--papier); border: 0; border-bottom: 5px solid var(--acc); box-shadow: 0 6px 14px rgba(0, 0, 0, .3); } .reveal .lien:hover { transform: translateY(2px); box-shadow: 0 3px 8px rgba(0, 0, 0, .3); }
+.reveal h1, .reveal h2, .reveal h3 { text-shadow: 0 2px 6px rgba(0, 0, 0, .28); }
+.citation .de { color: rgba(255, 244, 220, .8); }
+.reveal ul.liste { color: var(--creme); } .reveal ul.liste li::before { border-radius: 50%; }
+
+/* syllogisme : trois cartes l'une sous l'autre */
+.syllo { display: grid; gap: 14px; width: 720px; margin: .4em auto; }
+.syllo > div { text-wrap: balance; display: flex; align-items: center; gap: .8em; padding: .5em .9em; font-size: .82em; line-height: 1.25; text-align: left; color: var(--encre); background: var(--papier); border-radius: 14px; box-shadow: 0 8px 18px rgba(0, 0, 0, .32); }
+.syllo > div::before { content: "si"; flex: none; width: 3.4em; font: 700 .72em 'Figtree', sans-serif; color: var(--mut); } .syllo > div + div::before { content: "et si"; } .syllo > div:last-child::before { content: "alors"; color: var(--vrai); }
+
+/* ------------------------------------------------------------------ animations */
+.reveal .sw { font-family: 'Figtree', 'Source Sans Pro', sans-serif; padding: 12px 14px; }
+.reveal .sw :is(.sw-btn, .sw-chip), .reveal .raf-c, .reveal .raf-s { font-family: 'Figtree', sans-serif; border: 2px solid var(--encre); border-radius: 99px; box-shadow: 0 3px 0 var(--encre); }
+.reveal .sw :is(.sw-btn, .sw-chip):hover, .reveal .raf-s:hover { transform: translateY(1px); box-shadow: 0 2px 0 var(--encre); } .reveal .sw :is(.sw-btn, .sw-chip):active { transform: translateY(3px); box-shadow: none; }
+.reveal .sw .sw-chip.on { transform: translateY(2px); box-shadow: 0 1px 0 var(--encre); }
+.reveal .sw .sw-btn.main, .reveal .raf-s { color: #fff; background: #1f7a55; }
+.reveal .sw .sw-read { color: var(--encre); } .reveal .sw .sw-read b.H { color: var(--vrai); } .reveal .sw .sw-read b.nH { color: var(--faux); }
+.reveal .sw input[type=range] { background: linear-gradient(90deg, var(--sw-c, var(--acc)) var(--p, 50%), #fff var(--p, 50%)); }
+.raf-n { font: 700 20px 'Figtree', sans-serif; } .raf-q { font-family: 'Fraunces', serif; font-weight: 500; } .raf-pts i { border-radius: 50%; } .raf-score b { font-family: 'Fraunces', serif; color: var(--vrai); }
+
+/* ------------------------------------------------------------------ votes */
+.qcm-tag { font-family: 'Figtree', sans-serif; border-radius: 99px; } .qcm-q { font-family: 'Fraunces', serif; font-weight: 500; font-size: .86em; }
+.qcm-opt, .sond { background: var(--papier); border: 0; border-radius: 14px; box-shadow: 0 5px 14px rgba(70, 45, 5, .28), 0 1px 2px rgba(0, 0, 0, .25); --c: #e04a35; }
+.qcm-opt:nth-child(1), .sond:nth-child(1) { --c: #e04a35; } .qcm-opt:nth-child(2), .sond:nth-child(2) { --c: #2f73d6; } .qcm-opt:nth-child(3), .sond:nth-child(3) { --c: #1f7a55; } .qcm-opt:nth-child(4), .sond:nth-child(4) { --c: #7a4bb5; }
+.qcm-opt:hover { box-shadow: 0 2px 7px rgba(70, 45, 5, .3); } .qcm-n { border-radius: 50%; font: 800 1.15em 'Fraunces', serif; box-shadow: 0 0 0 3px var(--papier), 0 0 0 5px var(--c); }
+.qcm.revealed .qcm-opt.ok { box-shadow: 0 0 0 4px var(--ok), 0 5px 14px rgba(70, 45, 5, .28); background: #ddf6e6; }
+.qcm-expl { border: 0; border-left: 10px solid var(--ok); box-shadow: 0 5px 14px rgba(70, 45, 5, .22); background: var(--papier); } .qcm-go { background: var(--papier); border-radius: 99px; }
+.sond-b { background: #efe4cc; } .reveal .sond-v button { border-radius: 50%; width: 38px; background: #fff; }
+
+/* ------------------------------------------------------------------ formules colorées */
+.bayes-f { display: flex; align-items: center; justify-content: center; gap: .35em; width: fit-content; margin: .35em auto; padding: .55em 1em; font: 500 1em/1.2 'Fraunces', serif; color: var(--encre); background: var(--papier); border-radius: 16px; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); white-space: nowrap; }
+.bayes-f .fr { display: inline-grid; text-align: center; } .bayes-f .fr > * { padding: .1em .25em; } .bayes-f .fr > * + * { border-top: 2.5px solid var(--encre); }
+.bayes-f i { font-style: normal; font-weight: 700; } .bayes-f .a { color: #a8301f; } .bayes-f .b { color: var(--vrai); } .bayes-f .c { color: #1b4c96; } .bayes-f .d { color: var(--faux); } .bayes-f .p { color: #7a2f8f; } .bayes-f .ov { text-decoration: overline; text-decoration-thickness: 2px; }
+.bayes-f.pt2 { font-size: .8em; } .reveal .ov { text-decoration: overline; text-decoration-thickness: 2px; } .cartes .frac { display: block; margin-top: .5em; font-size: 1.1em; }
+.sondage .qcm-q { font-size: .78em; } .reveal .sw .serre input[type=range] { width: 128px; }
+
+/* message (filtre antispam) */
+.msg { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 9px; min-height: 104px; padding: 12px; background: #fff; border: 2px solid #ddd0b5; border-radius: 12px; }
+.reveal .msg button { padding: .3em .7em; font: 600 19px 'Figtree', sans-serif; color: var(--encre); background: #f4ecda; border: 2px solid transparent; border-radius: 8px; cursor: pointer; }
+.reveal .msg button.lu { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, #fff); }
+
+/* tableau de symptômes */
+.sympt { display: grid; grid-template-columns: 1.4fr repeat(3, .8fr) 1.55fr; gap: 6px 10px; align-items: center; font-size: 18px; } .sympt > b { font-size: 17px; } .sympt .v { text-align: center; padding: .15em 0; border-radius: 8px; background: #f4ecda; font-variant-numeric: tabular-nums; } .sympt .v.on { font-weight: 800; background: #ffe39c; }
+.reveal .sympt .sw-chips { flex-wrap: nowrap; gap: 5px; justify-content: flex-start; } .reveal .sympt .sw-chip { padding: .16em .62em; font-size: 14.5px; }
+
+.deux-col { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; max-width: 940px; margin: 0 auto; text-align: left; } .deux-col p { margin: 0 0 .6em; font-size: .72em; line-height: 1.4; }
+.reveal .tableau { width: auto; margin: .3em auto; font-size: .62em; color: var(--encre); background: var(--papier); border-radius: 14px; border-collapse: separate; border-spacing: 0; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); overflow: hidden; } .reveal .tableau :is(th, td) { padding: .5em 1em; text-align: center; border: 0; border-bottom: 1.5px solid #e4d7bb; } .reveal .tableau tr:last-child > * { border-bottom: 0; }
+.reveal pre { border: 0; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); }
+@media print { html::before, html::after { display: none; } }

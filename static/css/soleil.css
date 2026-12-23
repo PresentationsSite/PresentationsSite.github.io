@@ -302,3 +302,7 @@ body::after {
 .recap > div > b { display: block; font-size: .72em; color: var(--c, var(--acc)); text-shadow: 0 0 14px color-mix(in srgb, var(--c, var(--acc)) 60%, transparent); }
 .recap > div > span { display: block; font-size: .46em; color: var(--mut); margin-top: .1em; }
 .recap > div > p { font-size: .5em; line-height: 1.35; margin: .5em 0 0; }
+
+/* ------------------------------------------------------------- passages à la ligne
+   Lignes de longueurs voisines ; les espaces insécables après les articles sont posées par U.typo (static/js/soleil/core.js). */
+.reveal :is(h1, h2, h3, p, li, .sub, .encadre, .citation, .qcm-q, .qcm-t, .qcm-expl, .raf-q, .raf-q > div, .raf-e, .sw-read, .recap b, .recap span) { text-wrap: balance; }

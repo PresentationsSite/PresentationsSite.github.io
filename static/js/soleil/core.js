@@ -68,6 +68,105 @@
     return tot;
   };
 
+  /* ------------------------------------------------- passages à la ligne harmonieux */
+  /** mots-outils jamais laissés en fin de ligne : l'espace qui les suit devient insécable (COURT : articles et petits mots ; LONG : aussi les prépositions) */
+  var COURT = 'l[ea]s?|une?|d[eu]s?|aux?|ce|cet|cette|ces|[mts](?:on|a|es)|[nv]os|[nv]otre|leurs?|et|ou|en|à|y|qu[ei]|si|ne|se|on|il|elle|très|quel(?:le)?s?|n[°o]|\\d+';
+  function liant(m) { return new RegExp('(^|[\\s\\u00A0(«“\'’])((?:' + m + '))[ \\n]+(?=\\S)', 'gi'); }
+  var LC = liant(COURT), LL = liant(COURT + '|ils|elles|plus|par|pour|sur|sous|dans|sans|avec|chez|vers|entre|comme|chaque');
+  U.typo = function (s, etroit, ponct) {
+    var re = etroit ? LC : LL;
+    // les formules $…$ et les balises ne sont pas modifiées ; deux passes : « de la vie » enchaîne deux mots-outils
+    return s.split(/(\$[^$]*\$|<[^>]*>)/).map(function (m, i) {
+      if (i % 2) return m; m = m.replace(/ (?=[;:!?»%‰€])/g, '\u00A0').replace(/« /g, '«\u00A0').replace(/([A-Za-zÀ-ÿ])-(?=[A-Za-zÀ-ÿ])/g, etroit ? '$1-' : '$1-\u2060'); return ponct ? m : m.replace(re, '$1$2\u00A0').replace(re, '$1$2\u00A0');
+    }).join('');
+  };
+  /**
+   * Coupe un texte en lignes pour un canvas (la police g.font doit être réglée) : le moins de lignes possible, de longueurs voisines,
+   * de préférence après une ponctuation, jamais après un article. « \n » impose une coupure.
+   */
+  U.couper = function (g, str, larg) {
+    var res = [];
+    U.typo(str).split('\n').forEach(function (par) {
+      var m = par.split(/ +/).filter(Boolean), n = m.length, w = function (i, j) { return g.measureText(m.slice(i, j).join(' ')).width; };
+      var L = 1, d = 0, k; for (k = 1; k <= n; k++) if (w(d, k) > larg && k - 1 > d) { L++; d = k - 1; }
+      if (L < 2) { res.push(m.join(' ')); return; }
+      var vise = w(0, n) / L, c = [], de = [], i, j, l; for (l = 0; l <= L; l++) { c.push([]); de.push([]); } c[0][0] = 0;
+      for (l = 1; l <= L; l++) for (j = l; j <= n; j++) for (i = l - 1; i < j; i++) {
+        if (c[l - 1][i] == null) continue; var x = w(i, j); if (x > larg && j - i > 1) continue;
+        var e = (x - vise) / vise, cout = c[l - 1][i] + e * e - (j < n && /[.,;:!?…»)]$/.test(m[j - 1]) ? .06 : 0); if (c[l][j] == null || cout < c[l][j]) { c[l][j] = cout; de[l][j] = i; }
+      }
+      if (c[L][n] == null) { res.push(m.join(' ')); return; }
+      var T = []; for (l = L, j = n; l > 0; l--) { T.unshift(m.slice(de[l][j], j).join(' ')); j = de[l][j]; } res = res.concat(T);
+    });
+    return res;
+  };
+  /** retours à la ligne « comme à la main » : sans ajouter de ligne, on les équilibre et l'on coupe de préférence
+      après une ponctuation, sinon devant un groupe de mots. Les <br> déjà écrits sont respectés.
+      Se calcule quand la diapositive est affichée (il faut des largeurs réelles), une seule fois par bloc. */
+  var BLOCS = 'h1,h2,h3,p,li,.sub,.encadre,.citation,.qcm-q,.qcm-t,.qcm-expl,.raf-q > div,.raf-e,.enonce,.cartes > div,.duel > div,.recap span,.sond > span';
+  var OUVRE = /^[«“(]?(?:(?:d|l|qu|jusqu|puisqu|lorsqu|s)[’'].*|à|a|au|aux|en|dans|sur|sous|par|pour|avec|sans|chez|vers|contre|entre|depuis|selon|et|ou|mais|donc|car|puis|ni|qui|que|dont|où|quand|si|comme|quel|quelle|alors|plutôt)$/i;
+  var LIE = new RegExp('^[«“(]?(?:(?:l|d|qu|n|s|c|j)[’\'])?(?:' + COURT + ')$', 'i');
+  function peine(av, ap) { /* prix d'une coupure entre le mot av et le mot ap */
+    if (LIE.test(av.replace(/\u00a0/g, ''))) return .6; /* jamais après un article, sauf s'il fallait ajouter une ligne */
+    if (/[.?!…:][\s\u00a0]*»?$/.test(av)) return 0;
+    if (/[;,)»]$/.test(av)) return .02;
+    if (/^[«(—–]/.test(ap)) return .04;
+    var dur = /^(très|trop|plus|moins|pas|si|tout|tous|toute|toutes|que|qui|ne|deux|trois|premier|première|même|quelle?|chaque|avec|dans|pour|par|sans|vers|entre|est|sont|a|ont|et|ou|mais|comme)$/i.test(av) ? .14 : 0;
+    if (ap === 'pas') dur += .1; if (/^(de|du|des|d’\S*)$/i.test(ap)) return .1 + dur;
+    return (OUVRE.test(ap) ? .05 : .16) + dur;
+  }
+  function lignes(el) {
+    if (el._lignes || el.closest('.notes, aside, pre, .MathJax')) return; if (!el.clientWidth) return; var cs = getComputedStyle(el); el._lignes = true;
+    var larg = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 1, segs = [[]], avant = el.style.whiteSpace;
+    if (cs.whiteSpace.indexOf('pre') === 0 || cs.whiteSpace === 'nowrap' || /flex|grid/.test(cs.display)) return;
+    /* 1. morceaux insécables, séparés par des espaces ordinaires ; un <br> ou un bloc ouvre un nouveau paragraphe */
+    (function va(n) {
+      for (var c = n.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) { var re = /[ \n\t]+|[^ \n\t]+/g, m; while (m = re.exec(c.nodeValue)) segs[segs.length - 1].push({ n: c, i: m.index, l: m[0].length, t: m[0], esp: /^[ \n\t]/.test(m[0]) }); }
+        else if (c.nodeType === 1) { var d = getComputedStyle(c); if (d.display === 'none' || d.position === 'absolute') continue; if (c.tagName === 'BR') segs.push([]); else if (d.display === 'inline') va(c); else if (/^inline/.test(d.display) || c.tagName === 'MJX-CONTAINER') segs[segs.length - 1].push({ e: c, t: '□' }); else segs.push([]); }
+      }
+    })(el);
+    var sec = el.closest('section'), inter = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.35, place = sec ? 690 - sec.offsetHeight : 0, haut = el.offsetHeight; el.style.whiteSpace = 'nowrap'; if (el.offsetHeight >= haut) { el.style.whiteSpace = avant; return; } /* tout tient déjà */
+    var coupes = [], X = function (e) { var v = 0; while (e && e !== el && el.contains(e)) { v += e.offsetLeft; e = e.offsetParent; } return v; };
+    /* chaque mot est enveloppé le temps de la mesure (balise neutre, qu'aucun style ne vise) : offsetLeft ignore les transitions de reveal, pas getBoundingClientRect */
+    var textes = []; segs.forEach(function (S) { S.forEach(function (o) { if (o.n && !o.esp) { var h = document.createElement('x-mot'); h.textContent = o.t; o.h = h; } if (o.n && textes.indexOf(o.n) < 0) textes.push(o.n); }); });
+    var remplace = textes.map(function (n) { var b = document.createElement('x-mot'); segs.forEach(function (S) { S.forEach(function (o) { if (o.n === n) b.appendChild(o.h || document.createTextNode(o.t)); }); }); n.parentNode.replaceChild(b, n); return b; });
+    segs.forEach(function (S) { S.forEach(function (o) { var h = o.e || o.h; if (h && h.offsetWidth) { var x = X(h); o.b = [x, x + h.offsetWidth]; } }); });
+    remplace.forEach(function (b, i) { b.parentNode.replaceChild(textes[i], b); }); var bord = function (o) { return o.b; };
+    segs.forEach(function (S) {
+      var M = [], cur = null, esp = null; S.forEach(function (o) { if (o.esp) { if (cur) { cur = null; } esp = o; return; } var b = bord(o); if (!b) return; if (!cur) { cur = { a: b[0], b: b[1], t: o.t, esp: esp }; M.push(cur); esp = null; } else { cur.b = b[1]; cur.t += o.t; } });
+      var n = M.length, i, j, k; if (n < 3 || M[n - 1].b - M[0].a <= larg) return;
+      /* 2. nombre minimal de lignes, puis la meilleure répartition */
+      var L = 1, deb = 0; for (i = 1; i < n; i++) if (M[i].b - M[deb].a > larg) { L++; deb = i; }
+      var fin = function (q) { return q > 0 && /[.?!…:;]»?$/.test(M[q - 1].t.replace(/\u00a0/g, '')); }; /* éviter de finir une ligne sur le tout début d'une phrase */
+      var essai = function (L) {
+        var tot = M[n - 1].b - M[0].a, vise = Math.min(tot / L * 1.03, larg), C = [[0]], D = [], k, j, i, P = [];
+        for (k = 1; k <= L; k++) { C[k] = []; D[k] = []; for (j = 1; j <= n; j++) for (i = k - 1; i < j; i++) { if (C[k - 1][i] == null) continue; var w = M[j - 1].b - M[i].a; if (w > larg) continue; var e = (w - vise) / vise, c = C[k - 1][i] + (e > 0 ? .6 : 1) * e * e + (j < n ? peine(M[j - 1].t, M[j].t) + (fin(j - 1) && !fin(j) ? .13 : fin(j - 2) && !fin(j) ? .05 : 0) : 0) + (j - i === 1 && n > 4 ? .15 : 0); if (C[k][j] == null || c < C[k][j]) { C[k][j] = c; D[k][j] = i; } } }
+        if (C[L][n] == null) return null; for (k = L, j = n; k > 1; k--) { j = D[k][j]; P.push(M[j].esp); } return { c: C[L][n], P: P };
+      };
+      /* une ligne de plus seulement si elle évite de couper après un article, et si la diapositive a la place */
+      var A = essai(L), B = !A || A.c > .6 ? essai(L + 1) : null; if (B && (!A || B.c < A.c - .3) && place >= inter) { place -= inter; A = B; }
+      if (A) coupes = coupes.concat(A.P);
+    });
+    el.style.whiteSpace = avant;
+    /* 3. pose des <br>, en partant de la fin pour ne pas décaler les positions */
+    var poses = []; coupes.forEach(function (o) { if (!o) return; var s = o.n.splitText(o.i + o.l), br = document.createElement('br'); br.className = 'auto'; s.parentNode.insertBefore(br, s); poses.push(br); });
+    if (el.offsetHeight > haut + 4 && (!sec || sec.offsetHeight > 692)) poses.forEach(function (b) { b.parentNode.removeChild(b); }); /* sinon, on renonce */
+  }
+  U.lignes = function (racine) { if (racine) racine.querySelectorAll(BLOCS).forEach(function (e) { try { lignes(e); } catch (x) { } }); };
+  function lignesDia() {
+    var vue = function () { if (!window.Reveal || !Reveal.getCurrentSlide) return; if (document.fonts && document.fonts.status === 'loading') { document.fonts.ready.then(vue); return; } U.lignes(Reveal.getCurrentSlide()); };
+    var apres = function () { requestAnimationFrame(vue); }, pret = function () { vue(); Reveal.on('slidechanged', vue); Reveal.on('fragmentshown', vue); document.addEventListener('click', apres); document.addEventListener('keydown', apres); };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { if (window.Reveal && Reveal.isReady && Reveal.isReady()) pret(); else if (window.Reveal && Reveal.on) Reveal.on('ready', pret); });
+  }
+
+  /** applique U.typo à tout le texte des diapositives (hors code, formules et dessins) */
+  function typoDom(racine) {
+    var tw = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, { acceptNode: function (t) { return !/[ -]/.test(t.nodeValue) || t.parentNode.closest('pre, code, script, style, textarea, svg, mjx-container, .runpy, [contenteditable]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } }), t, L = [];
+    while ((t = tw.nextNode())) L.push(t);
+    L.forEach(function (x) { if (x.nodeValue.indexOf('$') >= 0 && (x.nodeValue.split('$').length % 2) === 0) return; var v = U.typo(x.nodeValue, x.parentNode.closest('.qcm-t, .pas, .recap, .duel, .cartes'), !x.parentNode.closest('.sw')); if (v !== x.nodeValue) x.nodeValue = v; });
+  }
+
   /* Longueur d'onde (nm) -> couleur approximative (algorithme de Bruton), [r,g,b] 0-255 */
   U.wl2rgb = function (nm) {
     var r = 0, g = 0, b = 0, f;
@@ -464,12 +563,13 @@
   }
   function boot() {
     hoistFilters();
+    var dia = document.querySelector('.reveal .slides'); if (dia) typoDom(dia);
     scan();
     // le DOM des animations est construit d'emblée (pour que reveal.js centre correctement les slides) ;
     // seul leur dessin est paresseux (voir tick)
     inst.forEach(build);
     relayout();
-    if (window.Reveal && Reveal.on) { Reveal.on('ready', relayout); }
+    if (window.Reveal && Reveal.on) { Reveal.on('ready', relayout); lignesDia(); }
     setTimeout(relayout, 600);
     if (!bindQcmEvents()) { var n = 0, iv = setInterval(function () { if (bindQcmEvents() || ++n > 50) clearInterval(iv); }, 100); }
     requestAnimationFrame(tick);
