@@ -237,6 +237,18 @@ html, body { overscroll-behavior: none; }
 .reveal .ti-lu { margin: 0; font-size: 1.25em; font-variant-numeric: tabular-nums; } .reveal .ti-cal { display: block; text-align: left; line-height: 1.6; }
 .reveal .ti-leg { display: flex; justify-content: center; gap: 1.5em; margin: 0 0 8px; } .reveal .ti-leg i { display: inline-block; width: 1.1em; height: .3em; margin-right: .4em; border-radius: 3px; vertical-align: .22em; }
 .reveal .ti-cur > span { min-width: 6.4em; text-align: right; font-variant-numeric: tabular-nums; } .reveal .ti-w .w-rang .ti-cur input { width: 320px; }
+/* Lewis (js/premiere/lewis.js) */
+.reveal .le-w { font-size: .62em; } .reveal .le-w .le-svg { display: block; width: 800px; height: auto; margin: 0 auto; } .reveal .le-w button { font-size: 1em; }
+.reveal .le-w .w-seg { width: fit-content; margin: 0 auto 10px; } .reveal .le-w .w-seg button { padding-inline: 14px; } .reveal .le-w .w-seg button:disabled { opacity: .3; } .reveal .le-w .w-rang { gap: 14px; margin-top: 12px; font-size: 1em; }
+.reveal .le-w .nb { white-space: nowrap; } .reveal .le-w :is(sub, sup) { font-size: .68em; line-height: 0; }
+.reveal .le-w .le-m { min-height: 2.7em; margin: .5em 0 0; line-height: 1.35; } .reveal .le-w .le-m b { color: var(--acc); }
+.reveal .le-w .le-cpt { margin: .2em 0; } .reveal .le-clic { fill: #fff; fill-opacity: 0; cursor: pointer; outline: none; } .reveal .le-clic:hover { fill-opacity: .16; }
+.reveal .le-schema .le-svg { width: 670px; }
+.reveal .le-w .le-3d { width: 455px; cursor: grab; touch-action: none; } .reveal .le-w .le-3d:active { cursor: grabbing; }
+.reveal .le-deuxch { display: flex; justify-content: center; gap: 40px; } .reveal .le-w .le-deuxch .w-seg { margin: 0 0 10px; } .reveal .le-w .le-deuxch .w-seg button { min-width: 54px; }
+.reveal .le-deux { display: grid; grid-template-columns: 450px 450px; gap: 40px; justify-content: center; } .reveal .le-w .le-deux .le-svg { width: 450px; border-radius: 24px; background: color-mix(in srgb, var(--fond2) 60%, transparent); }
+.reveal .le-cur { display: inline-flex; align-items: center; gap: 16px; } .reveal .le-cur > span { min-width: 7.4em; text-align: right; font-variant-numeric: tabular-nums; } .reveal .le-w .w-rang .le-cur input { width: 320px; }
+/* fin Lewis */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }

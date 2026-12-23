@@ -1,146 +1,30 @@
 +++
-title = "Lewis et polarité"
+title = "De la structure à la polarité"
 outputs = ["Reveal"]
+deck_css = "css/premiere.css"
 [reveal_hugo]
-theme = "moon"
+theme = "black"
+width = 1120
+height = 700
 highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!--
+  Style de 1re spé (aplats, dessins naïfs) : static/css/premiere.css, où les briques sont décrites en tête de fichier (.tav : tableau d'avancement).
+  Couleur d'une partie : <i data-part="…" hidden></i> dans sa première diapo. Doublets liants en jaune, non liants en bleu, lacunes en rose.
+  Dessins : static/lewis/ · Animations : static/js/premiere/lewis.js · Votes : shortcode qcm-ciel (clic ou touches 1 à 5 ; Maj retire un vote ; → révèle la réponse)
+-->
 
-<style>
-img {border: none !important}
-
-.imp {font-weight:bold;color:#FF968D;}
-
-span {font-weight:normal;color:#93a1a1;}
-
-ul {
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-color:#93a1a1;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-}
-
-.video-container {
-position: relative;
-width: 90%;
-max-width: 100%;
-margin: auto;
-padding-bottom: 50.7%; 
-height: 0;
-}
-.video-container iframe {
-position: absolute;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
-}
-
-</style>
-
-
-
-
-# Lewis et polarité
-
----
+{{< premiere-scripts "lewis" >}}
 
 {{%section%}}
 
-## Schéma de Lewis
-
----
-
-Les éléments cherchent à acquérir la structure électronique plus stable d'un <span class="imp">gaz noble</span>.
-
-<p class="fragment fade-up">Pour cela ils peuvent :</p>
-
-
-<ul>
-<li class="fragment fade-up"> perdre ou gagner des électrons<br>et former ainsi des <span class="imp">ions</span>.</li>
-
-<li class="fragment fade-up"> mettre en commun un ou plusieurs électrons avec d'autres éléments dans des <span class="imp">liaisons covalentes</span> (chaque liaison ajoute un électron à la structure électronique). Ils forment alors des <span class="imp">molécules</span>.</li>
-</ul>
-
----
-
-{{< slide  background-image="/liaiscov.png" background-size="contain" background-transition="concave">}}
-
----
-
-Le schéma de Lewis d'une molécule permet de visualiser les électrons de valence des éléments.
-
-<p class="fragment fade-up">Un doublet d'électrons est représenté par <b style="color:#fff;">un tiret</b>.</p>
-
-<ul>
-<li class="fragment fade-up">Il peut s'agir soit d'un <b style="color:#FFF056;">doublet liant</b> qui relie deux éléments différents (une liaison covalente),</li>
-<li class="fragment fade-up">soit d'un <b style="color:#56C1FF;">doublet non-liant</b> qui représente des électrons de valence ne participant pas à une liaison.</li>
-</ul>
-
----
-
-Pour être le plus stable possible, un élément doit s'entourer de <b style="color:#fff;">4 doublets</b> (liants ou non-liants) car la configuration électronique de la couche de valence des gaz nobles est ns<sup>2</sup>np<sup>6</sup> et comporte donc 8 électrons.
-
-<p class="fragment fade-up">Si l'élément est bien entouré de 4 doublets,<br>on dit qu'il respecte la <span class="imp">règle de l'octet</span>.</p>
-
----
-
-Exception : 
-
-l'Hydrogène cherche, lui, à ressembler à l'Hélium de configuration 1s<sup>2</sup>. Il ne lui manque qu'un électron<br>et il va donc former une liaison. 
-
-<p class="fragment fade-up">Dans une molécule, un Hydrogène est donc<br>toujours entouré d'<b style="color:#FFF056;">un unique doublet liant</b>.</p>
-
-<p class="fragment fade-up">On dit dans ce cas que l'Hydrogène<br>respecte la <span class="imp">règle du duet</span>.</p>
-
----
-
-{{< slide  background-image="/schemlew1.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-image="/schemlew2.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-image="/schemlew3.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-image="/schemlew4.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-image="/schemlew5.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-image="/schemlew6.png" background-size="contain" background-transition="concave">}}
-
----
-
-Donner les schémas de Lewis<br>des molécules de formule brute suivante :
-
-<span class="fragment">$\ce{H2}$</span>, <span class="fragment">$\ce{O2}$</span>, <span class="fragment">$\ce{N2}$</span>, <span class="fragment">$\ce{H2O}$</span>, <span class="fragment">$\ce{CO2}$</span>, <span class="fragment">$\ce{SiO2}$</span>, <span class="fragment">$\ce{NH3}$</span>, <span class="fragment">$\ce{CH4}$</span>, <span class="fragment">$\ce{HCl}$</span>.
-
----
-
-{{< slide  background-image="/lacuneelec.png" background-size="contain" background-transition="concave">}}
-
-Si un élément autre que l'hydrogène est entouré de moins de 4 doublets, alors on complète pour arriver à 4 par des <span class="imp">lacunes électroniques</span>.
-
-<br><br><br><br><br><br>
-
-
-On parle alors d'acide de Lewis.
+<div class="hero">
+<i data-part="intro" hidden></i>
+<img src="/lewis/hero.svg" alt="Une molécule d’eau, coudée, et une molécule de dioxyde de carbone, droite">
+<h1>De la structure<br>à la polarité</h1>
+<p class="sub">Deviner une forme en comptant des électrons</p>
+</div>
 
 {{%/section%}}
 
@@ -148,159 +32,102 @@ On parle alors d'acide de Lewis.
 
 {{%section%}}
 
-## Charges formelles et ions
+<div class="part-title">
+<i data-part="bleu" hidden></i>
+<img src="/lewis/p-lewis.svg" alt="Schéma de Lewis du dioxyde de carbone">
+<span class="num">1</span>
+<h2>Le schéma de Lewis</h2>
+</div>
 
 ---
 
-
-La <span class="imp">charge formelle $q$</span> d'un élément vaut :
-
-<div class="fragment fade-up" style="position:relative;margin:auto;border:solid 5px #FF968D;width:fit-content;border-radius:15px;">
-<div style="width:fit-content;padding:10px 20px 20px 20px;">
-$q = {\color{#FFF}n_v} - {\color{#FFF056}n_{l}} - 2\times {\color{#56C1FF}n_{nl}}$
-</div>
-</div>
-
-<p class="fragment fade-up">où </p>
-
-<ul>
-<li class="fragment fade-up">${\color{#FFF}n_v} $ est le nombre d'électrons de valence de l'atome,</li>
-<li class="fragment fade-up">$\color{#FFF056}n_{l}$ est le nombre de doublets liants,</li>
-<li class="fragment fade-up">$\color{#56C1FF}n_{nl}$ est le nombre de doublets non liants.</li>
+{{< qcm-ciel tag="À votre avis"
+    q=`Deux noyaux d'hydrogène, positifs, se repoussent. Qu'est-ce qui les tient ensemble <span class="nb">dans $\ce{H2}$&nbsp;?</span>`
+    a1=`la gravitation`
+    a2=`les électrons placés entre eux`
+    a3=`les deux noyaux finissent par s'attirer`
+    a4=`rien&nbsp;: ils sont en contact`
+    bonne="2"
+    expl=`Les électrons, négatifs, attirent les deux noyaux à la fois.` >}}
 
 {{%note%}}
-Qui pour expliquer la formule ?
+Conception visée : la liaison comme un ressort ou un bâton entre deux boules. La gravitation est environ 10³⁶ fois trop faible.
 {{%/note%}}
 
 ---
 
-Si un élément isolé possède une charge formelle,<br>il s'agit d'un <span class="imp">ion monoatomique</span>.
-
-<p class="fragment fade-up">
-Dans un édifice polyatomique, si les différentes charges formelles des éléments ne s'annulent pas,<br>il s'agit d'un <span class="imp">ion polyatomique</span>.
-</p>
+<p>Une liaison covalente&nbsp;: <span class="imp">un doublet d'électrons partagé</span>.</p>
+<div class="fragment fade-up"><img class="dessin" style="width:880px" src="/lewis/doublet.svg" alt="Deux noyaux positifs attirés par le doublet placé entre eux"></div>
+<p class="fragment fade-up">Chaque atome profite ainsi d'<b>un électron de plus</b>.</p>
 
 ---
 
-{{< slide  background-image="/ionhplus.png" background-size="contain" background-transition="concave">}}
+<p>Combien de liaisons&nbsp;? Autant qu'il manque d'électrons<br>pour ressembler au <span class="imp">gaz noble</span> le plus proche.</p>
+<div class="fragment fade-up"><img class="dessin" style="width:940px" src="/lewis/places.svg" alt="Hydrogène : 1 liaison ; carbone : 4 ; azote : 3 ; oxygène : 2 ; fluor : 1"></div>
 
-Exemples : 
-
-<br><br><br><br>
-
-Pour l'atome d'Hydrogène : ${\color{#FFF}n_v} =$ <span class="fragment">${\\,\color{#FFF}1}$</span><br>
-<p class="fragment fade-up">Ici : ${\color{#FFF056}n_{l}} = $<span class="fragment">${\,\color{#FFF056}0}$</span>&nbsp;&nbsp;et&nbsp;&nbsp;${\color{#56C1FF}n_{nl}} =$<span class="fragment"> $\,{\color{#56C1FF}0}$</span></p>
-<p class="fragment fade-up">$\Rightarrow$ Charge formelle : <span class="fragment">$q =  {\color{#FFF}1}-{\color{#FFF056}0}-{\color{#56C1FF}0}\times 2 = +1$</span></p>
-
-<p class="fragment fade-up">On obtient l'ion hydrogène $\ce{H+}$.</p>
+{{%note%}}
+Rappel de seconde. L'hydrogène vise l'hélium (2 électrons), les autres visent le néon (8 électrons). Faire retrouver le nombre d'électrons de valence à partir de la colonne.
+{{%/note%}}
 
 ---
 
-{{< slide  background-image="/ionnaplus.png" background-size="contain" background-transition="concave">}}
-
-
-
-<br><br><br>
-
-
-Pour l'atome de Sodium : ${\color{#FFF}n_v} =$ <span class="fragment">${\\,\color{#FFF}1}$</span><br>
-<p class="fragment fade-up">Ici : ${\color{#FFF056}n_{l}} = $<span class="fragment">${\,\color{#FFF056}0}$</span>&nbsp;&nbsp;et&nbsp;&nbsp;${\color{#56C1FF}n_{nl}} =$<span class="fragment"> $\,{\color{#56C1FF}0}$</span></p>
-<p class="fragment fade-up">$\Rightarrow$ Charge formelle : <span class="fragment">$q =  {\color{#FFF}1}-{\color{#FFF056}0}-{\color{#56C1FF}0}\times 2 = +1$</span></p>
-
-<p class="fragment fade-up">On obtient l'ion sodium $\ce{Na+}$.</p>
+<h3>Le schéma de Lewis</h3>
+<p>Il représente tous les <span class="imp">électrons de valence</span>, groupés par deux.<br>Un trait = un doublet = deux électrons.</p>
+<ul>
+<li class="fragment fade-up">Doublet <b style="color:#ffd84d">liant</b>&nbsp;: partagé entre deux atomes.</li>
+<li class="fragment fade-up">Doublet <b style="color:#8fcdff">non liant</b>&nbsp;: sur un seul atome.</li>
+</ul>
 
 ---
 
-{{< slide  background-image="/ionclmoins.png" background-size="contain" background-transition="concave">}}
+{{< qcm-ciel tag="À votre avis"
+    q=`Le carbone a 4&nbsp;électrons de valence, l'oxygène 6. Combien de doublets faut-il placer pour <span class="nb">$\ce{CO2}$&nbsp;?</span>`
+    a1=`4`
+    a2=`8`
+    a3=`10`
+    a4=`16`
+    bonne="2"
+    expl=`$4 + 2 \times 6 = 16$&nbsp;électrons, soit 8&nbsp;doublets. Ni un de plus, ni un de moins.` >}}
 
-<br><br><br>
-
-<p class="fragment fade-up">
-Pour l'atome de Chlore : ${\color{#FFF}n_v} =  {\color{#FFF}7}$.<br>
-Ici : ${\color{#FFF056}n_{l}} =  {\color{#FFF056}0}$  &nbsp; et&nbsp;&nbsp;&nbsp; ${\color{#56C1FF}n_{nl}} = {\color{#56C1FF}4}$.<br>
-$\Rightarrow$ Charge formelle : $q =  {\color{#FFF}7}-{\color{#FFF056}0}-{\color{#56C1FF}4}\times 2 = -1$.
-</p>
-
-<p class="fragment fade-up">
-On obtient l'ion chlorure $\ce{Cl-}$.
-</p>
-
----
-
-{{< slide  background-image="/ionodeuxmoins.png" background-size="contain" background-transition="concave">}}
-
-
-<br><br><br>
-
-<p class="fragment fade-up">
-Pour l'atome d'Oxygène : ${\color{#FFF}n_v} =  {\color{#FFF}6}$.<br>
-Ici ${\color{#FFF056}n_{l}} =  {\color{#FFF056}0}$ &nbsp; et &nbsp; ${\color{#56C1FF}n_{nl}} = {\color{#56C1FF}4}$.<br>
-$\Rightarrow$ Charge formelle : $q =  {\color{#FFF}6}-{\color{#FFF056}0}-{\color{#56C1FF}4}\times 2 = -2$.
-</p>
-
-<p class="fragment fade-up">
-On obtient l'ion oxyde $\ce{O^2-}$.
-</p>
+{{%note%}}
+Erreurs attendues : oublier le second oxygène (10 électrons) ; donner le nombre d'électrons au lieu du nombre de doublets (16).
+{{%/note%}}
 
 ---
 
-{{< slide  background-image="/ionnh4plus.png" background-size="contain" background-transition="concave">}}
-
-
-<br><br><br><br><br>
-
-<p class="fragment fade-up">
-Pour l'atome d'Azote : ${\color{#FFF}n_v} = {\color{#FFF}5}$.<br>
-Ici : ${\color{#FFF056}n_{l}} =  {\color{#FFF056}4}$ &nbsp; et &nbsp; ${\color{#56C1FF}n_{nl}} = {\color{#56C1FF}0}$.<br>
-$\Rightarrow$ Charge formelle : $q =  {\color{#FFF}5}-{\color{#FFF056}4}-{\color{#56C1FF}0}\times 2 = +1$.
-</p>
-
-<p class="fragment fade-up">
-On obtient l'ion ammonium $\ce{NH4+}$.
-</p>
+<p>8&nbsp;doublets à placer pour $\ce{CO2}$&nbsp;:</p>
+<div><img class="dessin" style="width:1000px" src="/lewis/methode.svg" alt="Relier, compléter les bords, puis partager davantage"></div>
+<p class="fragment fade-up">S'il manque des électrons à un atome,<br>un doublet non liant voisin devient une <span class="imp">liaison de plus</span>.</p>
 
 ---
 
-{{< slide  background-image="/ionhydronium.png" background-size="contain" background-transition="concave">}}
+<div class="sw" data-w="schema"></div>
 
-
-<br><br><br><br><br>
-
-<p class="fragment fade-up">
-Pour l'atome d'Oxygène : ${\color{#FFF}n_v} = {\color{#FFF}6}$.<br>
-Ici : ${\color{#FFF056}n_{l}} =  {\color{#FFF056}3}$ &nbsp; et &nbsp; ${\color{#56C1FF}n_{nl}} = {\color{#56C1FF}1}$.<br>
-$\Rightarrow$ Charge formelle : $q =  {\color{#FFF}6}-{\color{#FFF056}3}-{\color{#56C1FF}1}\times 2 = +1$.
-</p>
-
-<p class="fragment fade-up">
-On obtient l'ion oxonium $\ce{H3O+}$.
-</p>
+{{%note%}}
+Commencer par H2O, puis CO2. Pour CO2, essayer aussi une liaison triple et une simple : l'octet est respecté partout, mais des charges formelles apparaissent. Les ions et BH3 serviront dans la suite.
+{{%/note%}}
 
 ---
 
-{{< slide  background-image="/ionohmoins.png" background-size="contain" background-transition="concave">}}
-
-
-<br><br><br><br><br>
-
-<p class="fragment fade-up">
-Pour l'atome d'Oxygène : ${\color{#FFF}n_v} = {\color{#FFF}6}$.<br>
-Ici : ${\color{#FFF056}n_{l}} =  {\color{#FFF056}1}$ &nbsp; et &nbsp; ${\color{#56C1FF}n_{nl}} = {\color{#56C1FF}3}$.<br>
-$\Rightarrow$ Charge formelle : $q =  {\color{#FFF}6}-{\color{#FFF056}1}-{\color{#56C1FF}3}\times 2 = -1$.
-</p>
-
-<p class="fragment fade-up">
-On obtient l'ion hydroxyde $\ce{OH-}$.
-</p>
+<p class="ask">Établir les schémas de Lewis de<br>$\ce{H2}$, $\ce{O2}$, $\ce{N2}$, $\ce{HCl}$, $\ce{H2O}$, $\ce{CO2}$, $\ce{NH3}$, $\ce{CH4}$.</p>
+<div class="fragment fade-up"><img class="dessin" style="width:880px" src="/lewis/molecules.svg" alt="Schémas de Lewis des huit molécules"></div>
 
 ---
 
-{{< slide  background-image="/exoqformelle.png" background-size="contain" background-transition="concave">}}
+{{< qcm-ciel tag="À votre avis"
+    q=`Le bore a 3&nbsp;électrons de valence. Combien d'électrons entourent B <span class="nb">dans $\ce{BH3}$&nbsp;?</span>`
+    a1=`3`
+    a2=`6`
+    a3=`8`
+    a4=`10`
+    bonne="2"
+    expl=`Trois liaisons, donc trois doublets. Il en manque un pour atteindre 8&nbsp;électrons.` >}}
 
-<br><br><br><br><br><br><br>
+---
 
-- Déterminer les charges formelles<br>de chaque élément.
-- S'agit-il d'un ion polyatomique ?
+<div><img class="dessin" style="width:960px" src="/lewis/lacune.svg" alt="Borane : trois doublets et une lacune"></div>
+<p class="fragment fade-up">Une <b style="color:#ff95ca">lacune électronique</b> signale un doublet manquant.</p>
+<p class="fragment fade-up">L'entité est alors très <span class="imp">réactive</span>&nbsp;: elle accepte volontiers<br>le doublet non liant d'une autre.</p>
 
 {{%/section%}}
 
@@ -308,228 +135,289 @@ On obtient l'ion hydroxyde $\ce{OH-}$.
 
 {{%section%}}
 
-## Géométrie
-
----
-
-Un élément est le plus souvent entouré de 4 doublets. Or ces électrons se repoussent électrostatiquement !
-
----
-
-Résultat, les 4 doublets (liants ou non liants) se répartissent spatialement pour former un tétraèdre.
-
----
-
-{{< slide  background-video="/vidlewistetra.mp4" background-size="contain" background-video-loop="true" background-transition="concave">}}
-
----
-
-En fonction de la nature liante ou non liante des doublets, on va pouvoir en déduire la géométrie possibles des molécules.
-
----
-
-4 doublets liants<br>$\rightarrow$ l'atome central est au centre d'un <span class="imp">tétraèdre</span>
-
-
-Exemple du méthane $\ce{CH4}$ :
-
-<div style="position:relative;margin:auto;width:50%;">
-<img src="/ch4model.png" style="width:100%; background:none;box-shadow:none;">
+<div class="part-title">
+<i data-part="violet" hidden></i>
+<img src="/lewis/p-ion.svg" alt="Schéma de Lewis de l’ion oxonium">
+<span class="num">2</span>
+<h2>Charges formelles et ions</h2>
 </div>
 
 ---
 
-3 doublets liants, 1 non-liant<br>$\rightarrow$ l'atome central est au sommet<br>d'une <span class="imp">pyramide à base triangulaire</span>
+{{< qcm-ciel tag="À votre avis"
+    q=`Dans l'ion $\ce{H3O+}$, quel atome porte <span class="nb">la charge&nbsp;?</span>`
+    a1=`le dernier hydrogène arrivé`
+    a2=`l'oxygène`
+    a3=`les trois hydrogènes, un tiers chacun`
+    a4=`aucun&nbsp;: c'est l'ion entier`
+    img="/lewis/q-ion.svg" alt="Ion oxonium entre crochets, avec la charge à l’extérieur"
+    bonne="2"
+    expl=`Coupons chaque liaison en deux&nbsp;: l'oxygène garde 5&nbsp;électrons, alors qu'il en avait 6. Chaque hydrogène en garde 1, comme au départ.` >}}
 
-Exemple de l'ammoniac $\ce{NH3}$ :
-
-<div style="position:relative;margin:auto;width:50%;">
-<img src="/nh3model.png" style="width:100%; background:none;box-shadow:none;">
-</div>
-
----
-
-2 doublets liants, 2 non-liants<br>$\rightarrow$ géométrie <span class="imp">coudée</span>
-
-Exemple de l'eau $\ce{H2O}$ :
-
-<div style="position:relative;margin:auto;width:50%;">
-<img src="/h2omodel.png" style="width:100%; background:none;box-shadow:none;">
-</div>
+{{%note%}}
+Conception visée : H+ est arrivé avec sa charge, il l'a donc gardée. Les trois hydrogènes sont en fait indiscernables. La charge formelle est une comptabilité : la répartition réelle des charges dépend aussi des électronégativités.
+{{%/note%}}
 
 ---
 
-Une double liaison rend la molécule plane.
-
-Une double liaison et deux liaisons simples
-<br>$\rightarrow$ géométrie <span class="imp">triangulaire</span>
+<p>On coupe chaque liaison en deux&nbsp;: <span class="imp">un électron chacun</span>.</p>
+<div class="fragment fade-up"><img class="dessin" style="width:960px" src="/lewis/partage.svg" alt="Dans l’eau, l’oxygène garde 6 électrons ; dans l’ion oxonium 5 ; dans l’ion hydroxyde 7"></div>
 
 ---
 
-Exemple : méthanal $\ce{CH2O}$ (formol)
+<h3>Charge formelle</h3>
+<p>Électrons de l'atome isolé − électrons après partage</p>
+<div class="formule fragment fade-up">$q = n_\text{v} - (\textcolor{#8a6200}{n_\text{liants}} + 2 \times \textcolor{#17609F}{n_\text{non liants}})$</div>
+<p class="petit fragment fade-up">$n_\text{v}$&nbsp;: nombre d'électrons de valence<br>$n_\text{liants}$, $n_\text{non liants}$&nbsp;: nombres de doublets autour de l'atome</p>
+<p class="fragment fade-up">La somme des charges formelles est la <span class="imp">charge de l'entité</span>.</p>
 
-<div style="position:relative;margin:auto;width:60%;">
-<img src="/formolmodel.png" style="width:100%; background:none;box-shadow:none;">
-</div>
-
-    
----
-
-deux doubles liaisons <br>$\rightarrow$ géométrie <span class="imp">linéaire</span>
-
-Exemple du $\ce{CO2}$ :
-
-<div style="position:relative;margin:auto;width:50%;">
-<img src="/co2model.png" style="width:100%; background:none;box-shadow:none;">
-</div>
+{{%note%}}
+Faire expliquer la formule : pourquoi un 2 devant les non liants et pas devant les liants ?
+{{%/note%}}
 
 ---
 
-<div style="position:relative;margin:auto;"> 
-<iframe title="Lewis 4 Charge Clouds methane ammonia water" frameborder="0" width="800px" height="600px" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/f15282347fd1478ebed3c3a43e95146b/embed?ui_theme=dark"> </iframe></div>
+<p class="ask">Établir les schémas de Lewis des ions<br>$\ce{H+}$, $\ce{Na+}$, $\ce{Cl-}$, $\ce{O^2-}$, $\ce{HO-}$, $\ce{H3O+}$, $\ce{NH4+}$.</p>
+<div class="fragment fade-up"><img class="dessin" style="width:940px" src="/lewis/ions.svg" alt="Schémas de Lewis des sept ions"></div>
 
-
----
-
-[Représentation 3D de molécules](https://molview.org/?cid=2519)
-
-
-{{%/section%}}
+{{%note%}}
+Exemple à détailler : ion ammonium, 5 + 4 − 1 = 8 électrons, soit 4 doublets, tous liants. Azote : 5 − 4 = +1. Pour Na+, la dernière couche est vide : quatre lacunes.
+{{%/note%}}
 
 ---
 
-{{%section%}}
-
-## Polarité
+{{< qcm-ciel tag="À votre avis"
+    q=`L'ion $\ce{H+}$ n'a plus aucun électron. Que lui arrive-t-il <span class="nb">dans l'eau&nbsp;?</span>`
+    a1=`il reste seul`
+    a2=`il capte un électron libre`
+    a3=`il se fixe sur une molécule d'eau`
+    a4=`il repousse les molécules d'eau`
+    bonne="3"
+    expl=`Il porte une lacune, et l'oxygène de l'eau porte des doublets non liants.` >}}
 
 ---
 
-<div style="position:relative;margin:auto;padding:10px 50px 20px 50px;border: solid 5px #FF968D; border-radius: 15px;font-size:1.0em;width:fit-content;">
+<div><img class="dessin" style="width:1000px" src="/lewis/proton.svg" alt="Un doublet de l’eau comble la lacune de l’ion hydrogène : il se forme un ion oxonium"></div>
+<p class="fragment fade-up">Dans l'eau, on trouve donc des ions <span class="imp">oxonium</span> $\ce{H3O+}$.</p>
+
+---
+
+<div class="cote">
 <div>
-L'<span class="imp">électronégativité</span> caractérise la capacité<br>d'un atome à attirer à lui le doublet<br>d'électrons d'une liaison chimique.
+<p class="ask">Pyridine N-oxyde</p>
+<p>Quels atomes portent une charge formelle&nbsp;?<br>Est-ce un ion&nbsp;?</p>
+<p class="fragment fade-up">N&nbsp;: $5 - 4 = +1$<br>O&nbsp;: $6 - (1 + 2 \times 3) = -1$</p>
+<p class="fragment fade-up"><span class="corr">Charge totale nulle&nbsp;: c'est une molécule</span></p>
 </div>
+<div class="r-stack"><img src="/lewis/noxyde.svg" alt="Schéma de Lewis de la pyridine N-oxyde" style="width:520px"><img class="fragment" src="/lewis/noxyde2.svg" alt="Charge +1 sur l’azote, −1 sur l’oxygène" style="width:520px"></div>
+</div>
+
+{{%note%}}
+Une molécule neutre peut porter des charges formelles, à condition qu'elles se compensent.
+{{%/note%}}
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+<div class="part-title">
+<i data-part="vert" hidden></i>
+<img src="/lewis/p-tetra.svg" alt="Molécule de méthane">
+<span class="num">3</span>
+<h2>La forme des molécules</h2>
 </div>
 
 ---
 
-{{< slide  background-image="/tabelneg.png" background-size="contain" background-transition="concave-in fade-out">}}
+{{< qcm-ciel tag="À votre avis"
+    q=`Voici le schéma de Lewis du méthane. Comment les hydrogènes sont-ils placés <span class="nb">en réalité&nbsp;?</span>`
+    a1=`en croix, comme sur le schéma`
+    a2=`aux sommets d'un tétraèdre`
+    a3=`tous du même côté`
+    a4=`ils changent sans cesse de place`
+    img="/lewis/q-ch4.svg" alt="Schéma de Lewis du méthane, en croix"
+    bonne="2"
+    expl=`Les quatre doublets se repoussent, et rien ne les oblige à rester dans un plan.` >}}
+
+{{%note%}}
+Conception visée : le schéma de Lewis montre la forme. Il ne montre que les doublets.
+{{%/note%}}
 
 ---
 
-{{< slide  background-image="/tabelnegfleche.png" background-size="contain" background-transition="fade-in concave-out">}}
-
-
----
-
-L'électronégativité augmente globalement<br>lorsqu'on avance sur une période (une ligne)<br>
-et lorsqu'on remonte une famille (une colonne).
-
-<p class="fragment fade-up">L'élément le plus électronégatif est le <span class="imp">fluor</span><br>et l'<span class="imp">oxygène</span> arrive juste derrière.</p>
-
-<p class="fragment fade-up">Le carbone et l'hydrogène<br>ont des électronégativité comparables. </p>
+<p>Les doublets sont tous négatifs&nbsp;: ils se <span class="imp">repoussent</span>.</p>
+<div class="fragment fade-up"><img class="dessin" style="width:900px" src="/lewis/croix.svg" alt="À plat, 90° ; en tétraèdre, 109,5°"></div>
 
 ---
 
-La liaison entre deux atomes est :
+<div class="sw" data-w="nuages"></div>
 
-<br>
+{{%note%}}
+« Bousculer » replace les doublets au hasard : la forme finale est toujours la même. Faire tourner la molécule à la souris. Pour NH3 et H2O, cacher les nuages : que voit-on si l'on ne regarde que les atomes ?
+{{%/note%}}
 
+---
+
+<h3>Le principe</h3>
+<p>Autour d'un atome, les groupes d'électrons<br>se placent <span class="imp">le plus loin possible</span> les uns des autres.</p>
 <ul>
-<li class="fragment fade-up"><span class="imp">covalente apolaire</span> si les deux atomes ont<br>une <span class="imp">différence d'électronégativité faible</span><br>(comme entre $\ce{C}$ et $\ce{H}$).</li>
+<li class="fragment fade-up">Un doublet <b style="color:#8fcdff">non liant</b> prend de la place comme les autres.</li>
+<li class="fragment fade-up">Une liaison double ou triple compte pour <b>un seul</b> groupe.</li>
 </ul>
-<ul>
 
 ---
 
+{{< qcm-ciel tag="À votre avis"
+    q=`L'oxygène de l'eau est entouré de deux liaisons et de deux doublets non liants. La molécule <span class="nb">est donc…</span>`
+    a1=`droite`
+    a2=`coudée`
+    a3=`carrée`
+    a4=`tétraédrique`
+    img="/lewis/q-eau.svg" alt="Schéma de Lewis de l’eau"
+    bonne="2"
+    expl=`Les quatre doublets pointent vers les sommets d'un tétraèdre, mais deux de ces sommets sont inoccupés.` >}}
+
+{{%note%}}
+« Tétraédrique » est vrai des doublets, pas des atomes : la géométrie d'une molécule se décrit à partir des atomes.
+{{%/note%}}
+
+---
+
+<div><img class="dessin" style="width:870px" src="/lewis/geometries.svg" alt="Cinq géométries : linéaire, triangulaire, tétraédrique, pyramidale à base triangulaire, coudée"></div>
+
+{{%note%}}
+Les doublets non liants, retenus par un seul noyau, s'étalent davantage : ils resserrent les liaisons, de 109,5° à 107° puis 104,5°.
+{{%/note%}}
+
+---
+
+<h3>Prévoir une géométrie</h3>
 <ul>
-<li><span class="imp">covalente polaire</span> si les deux atomes ont<br>une <span class="imp">différence d'électronégativité moyenne</span> (comme entre $\ce{O}$ et $\ce{H}$).</li>
+<li class="fragment fade-up">Établir le <b>schéma de Lewis</b>.</li>
+<li class="fragment fade-up">Compter les <b>groupes d'électrons</b> autour de l'atome central.</li>
+<li class="fragment fade-up">Les écarter&nbsp;: 2 sur une droite, 3 à 120° dans un plan, 4 en tétraèdre.</li>
+<li class="fragment fade-up">Ne regarder que les <b>atomes</b>, et nommer la forme.</li>
 </ul>
+<p class="petit fragment fade-up"><a href="https://molview.org/?cid=2519">Voir des molécules en 3D sur MolView</a></p>
 
-
----
-
-<ul>
-<li><span class="imp">ionique</span> lorsque la <span class="imp">différence est si grande</span> que l'atome le plus électronégatif s'est accaparé le doublet (comme entre $\ce{Na}$ et $\ce{Cl}$).</li>
-</ul>
+{{%/section%}}
 
 ---
 
-Dans une liaison covalente polarisée, les charges sont distribuées inégalement entre les deux atomes :
+{{%section%}}
 
-<br>
-
-<ul>
-<li class="fragment fade-up">il y a une <b style="color:#56C1FF;">charge partielle négative $\delta -$</b><br>au niveau de l'atome <b style="color:#56C1FF;">le plus électronégatif</b>,</li>
-<br>
-<li class="fragment fade-up">et une <b style="color:#FF968D;">charge partielle positive $\delta +$</b><br>au niveau de l'atome <b style="color:#FF968D;">le moins électronégatif</b><br>(le plus électropositif).</li>
-</ul>
-
----
-
-On a alors un <span class="imp">dipole</span> électrostatique (un pôle plus et un pôle moins) qui crée un <span class="imp">champ électrostatique</span>.
-
-<p class="fragment fade-up">Exemple de liaison covalente polaire : la liaison $\ce{O-H}$</p>
-
-
-<div class="fragment fade-up" style="position:relative;margin:auto;width:50%;">
-<img src="/liaisonoh.png" style="width:100%; background:none;box-shadow:none;">
+<div class="part-title">
+<i data-part="orange" hidden></i>
+<img src="/lewis/p-pol.svg" alt="Molécule d’eau et ses charges partielles">
+<span class="num">4</span>
+<h2>La polarité</h2>
 </div>
 
 ---
 
-La double liaison $\ce{C=O}$, elle aussi, est polaire :
+{{< qcm-ciel tag="À votre avis"
+    q=`Dans la molécule $\ce{HCl}$, où se trouve le doublet <span class="nb">partagé&nbsp;?</span>`
+    a1=`exactement au milieu`
+    a2=`plutôt du côté de H`
+    a3=`plutôt du côté de Cl`
+    a4=`entièrement sur Cl`
+    img="/lewis/q-hcl.svg" alt="Molécule de chlorure d’hydrogène"
+    bonne="3"
+    expl=`Le chlore attire davantage les électrons, mais il ne les arrache pas.` >}}
 
-<div class="fragment fade-up" style="position:relative;margin:auto;width:50%;">
-<img src="/liaisonco.png" style="width:100%; background:none;box-shadow:none;">
+---
+
+<p>L'<span class="imp">électronégativité</span> mesure la tendance d'un atome<br>à attirer à lui les électrons d'une liaison.</p>
+<div class="fragment fade-up"><img class="dessin" style="width:820px" src="/lewis/tableau.svg" alt="Électronégativités des trois premières lignes du tableau périodique"></div>
+<p class="petit fragment fade-up">Le <b>fluor</b> l'emporte sur tous, juste devant l'<b>oxygène</b>.</p>
+
+{{%note%}}
+Vers la droite, le noyau porte plus de protons. Vers le bas, le doublet est plus loin du noyau. Les gaz nobles, qui ne forment presque pas de liaisons, ne figurent pas dans ce tableau.
+{{%/note%}}
+
+---
+
+<div class="sw" data-w="corde"></div>
+
+{{%note%}}
+Chaque point est une position possible d'un électron du doublet. Comparer H–H, H–Cl, H–O, H–F, puis C–H et Na–Cl. Les seuils 0,5 et 1,7 sont des repères : HF les dépasse et reste une molécule.
+{{%/note%}}
+
+---
+
+<div><img class="dessin" style="width:900px" src="/lewis/partages.svg" alt="Partage équitable dans H₂, inégal dans HCl, plus de partage dans NaCl"></div>
+<p class="fragment fade-up">Liaison <span class="imp">polarisée</span>&nbsp;: les électronégativités sont différentes.<br>Le plus électronégatif porte la charge partielle <b>δ−</b>, l'autre <b>δ+</b>.</p>
+<p class="petit mut fragment fade-up">La liaison $\ce{C-H}$ (écart 0,35) est considérée comme apolaire.</p>
+
+---
+
+{{< qcm-ciel tag="À votre avis"
+    q=`Les deux liaisons $\ce{C=O}$ de $\ce{CO2}$ sont polarisées. Un champ électrique fait-il tourner <span class="nb">la molécule&nbsp;?</span>`
+    a1=`oui, comme une aiguille de boussole`
+    a2=`non, elle reste indifférente`
+    a3=`oui, mais seulement un tour`
+    a4=`seulement si elle est chargée`
+    img="/lewis/q-co2.svg" alt="Dioxyde de carbone et ses charges partielles"
+    bonne="2"
+    expl=`Les deux oxygènes sont de part et d'autre du carbone&nbsp;: les effets se compensent exactement.` >}}
+
+{{%note%}}
+Conception visée : liaisons polarisées, donc molécule polaire. L'animation suivante permet de plier CO2 pour voir ce que la forme change.
+{{%/note%}}
+
+---
+
+<div class="sw" data-w="plier"></div>
+
+{{%note%}}
+Commencer par l'eau, puis CO2 à 180°, puis plier CO2 : dès que la molécule est coudée, les deux centres se séparent. Ce sont les vraies formes qui comptent : bouton « Angle réel ».
+{{%/note%}}
+
+---
+
+<p>Molécule <span class="imp">polaire</span>&nbsp;: le centre des charges <b>+</b> et celui des charges <b>−</b> sont <b>séparés</b>.</p>
+<div><img class="dessin" style="width:900px" src="/lewis/centres.svg" alt="Eau et ammoniac polaires, dioxyde de carbone apolaire"></div>
+<p class="fragment fade-up">Il faut des <b>liaisons polarisées</b>, et une <b>forme</b> qui ne les compense pas.</p>
+
+---
+
+<p class="ask">Ces deux molécules sont-elles polaires&nbsp;?</p>
+<div><img class="dessin" style="width:700px" src="/lewis/chlore.svg" alt="Chloroforme et tétrachlorométhane"></div>
+<p class="petit ">$\chi(\ce{H}) = 2{,}20 \quad \chi(\ce{C}) = 2{,}55 \quad \chi(\ce{Cl}) = 3{,}16$</p>
+<p class="fragment fade-up"><span class="corr">$\ce{CHCl3}$ est polaire, $\ce{CCl4}$ est apolaire</span></p>
+
+{{%note%}}
+Les liaisons C–Cl sont polarisées (écart 0,61), les liaisons C–H presque pas. Dans CCl4, le centre des quatre chlores est sur le carbone.
+{{%/note%}}
+
+---
+
+<p class="ask">Pourquoi l'eau chauffe-t-elle plus vite que l'huile&nbsp;?</p>
+<div><img class="dessin" style="width:560px" src="/lewis/ondes.svg" alt="Au four à micro-ondes, l’eau devient brûlante, l’huile reste tiède"></div>
+<p class="fragment fade-up">Le champ électrique, qui change de sens sans cesse,<br>fait pivoter les molécules d'<b>eau</b>, <span class="imp">polaires</span>.<br>Elles bousculent leurs voisines.</p>
+<p class="fragment fade-up">Les molécules d'huile sont presque apolaires&nbsp;: le champ a peu de prise.</p>
+
+{{%note%}}
+2,45 GHz : le champ change de sens environ 5 milliards de fois par seconde. L'huile n'est pas tout à fait apolaire, et elle est chauffée aussi par le récipient.
+{{%/note%}}
+
+---
+
+<div class="cote">
+<div>
+<h3>Moment dipolaire</h3>
+<p>Un vecteur $\vec{p}$ qui va du centre des charges <b>−</b> vers celui des charges <b>+</b>.</p>
+<p class="fragment fade-up">Celui de la molécule est la <b>somme</b> de ceux des liaisons.</p>
+<p class="fragment fade-up">Dans $\ce{CO2}$, les deux flèches s'annulent.</p>
+</div>
+<img src="/lewis/p-moment.svg" alt="Moment dipolaire de l’eau, de l’oxygène vers les hydrogènes" style="width:400px">
 </div>
 
----
-
-Expliquez alors pourquoi <span class="imp">la molécule d'eau est polaire</span> alors que la molécule de dioxyde de carbone<br>est apolaire.
-
----
-
-{{< slide  background-image="/polah2o.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-image="/polaco2.png" background-size="contain" background-transition="concave">}}
-
----
-
-Cela montre l'importance de la géométrie !
-
-<br>
-<div class="fragment fade-up">
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/sommeliaisons.png" style="box-shadow:none;background:none;">
-</div>
-
-
-
----
-
-
-Si le barycentre (moyenne géométrique)<br>des charges partielles positives n'est pas confondu<br>avec celui des charges partielles négatives,<br>alors la molécules est polaire.
-
-
-<br>
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/barycharge.png" style="box-shadow:none;background:none;">
-</div>
-
----
-
-Moralité :
-
-la présence de liaisons polarisées est une condition nécessaire mais non suffisante pour que<br>la molécule soit polaire ; 
-
-<p class="fragment fade-up">il faut en plus que la géométrie de la molécule n'entraîne pas la compensation des champs électrostatiques créés par ces liaisons.</p>
-
----
-
-Prévoir la polarité de la molécule de méthane $\ce{CH4}$<br>et celle d'ammoniac $\ce{NH3}$.
+{{%note%}}
+Hors programme en tant que tel, mais présent dans beaucoup de documents. Attention au sens : en physique, du − vers le +. Certains livres anglo-saxons de chimie dessinent la flèche dans l'autre sens.
+{{%/note%}}
 
 ---
 
@@ -537,20 +425,144 @@ Prévoir la polarité de la molécule de méthane $\ce{CH4}$<br>et celle d'ammon
 
 ---
 
-Point commun des molécules qui dévient le jet ?
-
-
----
-
-{{< slide  background-image="/propanol.png" background-size="contain" background-transition="concave">}}
+<div class="cote">
+<div>
+<p>Une règle frottée attire un filet d'eau.</p>
+<p class="fragment fade-up">Effet de la <b>polarité</b>&nbsp;? Il existe, mais il est faible.</p>
+<p class="fragment fade-up">Pour l'essentiel, la règle attire dans le jet des <span class="imp">ions</span> de signe opposé au sien&nbsp;: le jet se charge, et il est attiré.</p>
+</div>
+<img src="/lewis/jet.svg" alt="Un filet d’eau dévié vers une règle frottée" style="width:520px">
+</div>
 
 {{%note%}}
-Expérience généralement utilisée pour démontrer le caractère polaire alors que c'est surtout la présence de charge libre (caractère conducteur) qui est démontrée (lui-même lié à la polarité des molécules qui permettent la solvatation des ions). Argument majeur contre la polarité : à l'échelle des molécules d'eau, le champ électrique est uniforme or dans un champ uniforme, les molécules d'eau ne subissent qu'un couple et pas de force résultante (puisque chacune des charges subit la même attraction) !
+Un champ uniforme ferait tourner les molécules polaires sans les déplacer. L'explication par la seule polarité, très répandue, est donc insuffisante. Référence : Ziaei-Moayyed, Goodman et Williams, J. Chem. Educ., 2000.
 {{%/note%}}
-
 
 {{%/section%}}
 
 ---
 
-[Retour site](https://coursphychi.github.io/1spe/lewis/)
+{{%section%}}
+
+<div class="part-title">
+<i data-part="bilan" hidden></i>
+<h2>Bilan</h2>
+</div>
+
+---
+
+{{< qcm-ciel
+    q=`Dans un schéma de Lewis, un trait représente…`
+    a1=`un électron`
+    a2=`deux électrons`
+    a3=`un proton et un électron`
+    a4=`une paire d'atomes`
+    bonne="2"
+    expl=`Liant ou non liant, un doublet contient deux électrons.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Combien de doublets compte le schéma de Lewis <span class="nb">de $\ce{NH3}$&nbsp;?</span>`
+    a1=`3`
+    a2=`4`
+    a3=`5`
+    a4=`8`
+    bonne="2"
+    expl=`$5 + 3 \times 1 = 8$&nbsp;électrons, soit 4&nbsp;doublets&nbsp;: 3&nbsp;liants et 1&nbsp;non liant.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Dans $\ce{N2}$, les deux azotes sont reliés par une liaison…`
+    a1=`simple`
+    a2=`double`
+    a3=`triple`
+    a4=`quadruple`
+    bonne="3"
+    expl=`Chaque azote a 5&nbsp;électrons de valence&nbsp;: il lui en manque 3.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Un atome de carbone porte 3&nbsp;doublets liants et 1&nbsp;doublet non liant. Sa charge formelle <span class="nb">vaut…</span>`
+    a1=`−1`
+    a2=`0`
+    a3=`+1`
+    a4=`−2`
+    bonne="1"
+    expl=`Après partage, il a $3 + 2 = 5$&nbsp;électrons au lieu de 4.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Une lacune électronique signale…`
+    a1=`une charge positive`
+    a2=`un doublet manquant`
+    a3=`un atome manquant`
+    a4=`un doublet non liant`
+    bonne="2"
+    expl=`L'ion $\ce{H+}$ porte une lacune et une charge&nbsp;; $\ce{BH3}$ porte une lacune, sans charge.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Quelle est la géométrie de l'ammoniac $\ce{NH3}$&nbsp;?`
+    a1=`triangulaire`
+    a2=`tétraédrique`
+    a3=`pyramidale à base triangulaire`
+    a4=`coudée`
+    bonne="3"
+    expl=`Quatre doublets, dont un non liant&nbsp;: les trois hydrogènes forment la base, l'azote le sommet.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Laquelle de ces liaisons est <b>la plus</b> polarisée&nbsp;?`
+    a1=`$\ce{C-H}$`
+    a2=`$\ce{N-H}$`
+    a3=`$\ce{O-H}$`
+    a4=`$\ce{H-H}$`
+    bonne="3"
+    expl=`L'électronégativité augmente du carbone à l'azote, puis à l'oxygène.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Le borane $\ce{BH3}$ est triangulaire. L'ammoniac $\ce{NH3}$, lui, est pyramidal, à cause…`
+    a1=`de la taille de l'azote`
+    a2=`du doublet non liant de l'azote`
+    a3=`de la charge de l'azote`
+    a4=`des trois hydrogènes, plus gros`
+    bonne="2"
+    expl=`Il repousse les trois liaisons. Le bore, lui, n'a que trois doublets.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Une molécule dont les liaisons sont polarisées est-elle polaire&nbsp;?`
+    a1=`oui, toujours`
+    a2=`non, jamais`
+    a3=`cela dépend de sa forme`
+    a4=`cela dépend de sa masse`
+    bonne="3"
+    expl=`$\ce{H2O}$ l'est, $\ce{CO2}$ ne l'est pas.` >}}
+
+---
+
+{{< qcm-ciel
+    q=`Laquelle de ces molécules est <b>polaire</b>&nbsp;?`
+    a1=`$\ce{O2}$`
+    a2=`$\ce{CH4}$`
+    a3=`$\ce{CCl4}$`
+    a4=`$\ce{CH3Cl}$`
+    bonne="4"
+    expl=`Une seule liaison nettement polarisée, $\ce{C-Cl}$&nbsp;: rien ne la compense.` >}}
+
+{{%/section%}}
+
+---
+
+<i data-part="bilan" hidden></i>
+
+<a class="bouton" href="https://coursphychi.github.io/1spe/lewis/">Retour au site</a>
