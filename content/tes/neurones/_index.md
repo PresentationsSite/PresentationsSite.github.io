@@ -113,4 +113,4 @@ initializeUserGrid();
 ---
 
 
-[Retour site](https://coursphychi.github.io/tes/vivant/ia/#algorithme-des-k-moyennes----exemple-dapprentissage-non-supervisé)
+[Retour site](https://coursphychi.github.io/tes/vivant/ia/)

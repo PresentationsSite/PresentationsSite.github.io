@@ -1,0 +1,24 @@
+{{- /*
+  Shortcode : sondage  (pour reveal-hugo, thème css/oeil.css + js/tes/oeil.js)
+  ---------------------------------------------------------------------------
+  Question sans bonne réponse : on compte les mains levées, et les barres montrent la répartition de la classe.
+  Touches 1 à 4 : une voix de plus ; Maj + touche : une voix de moins ; boutons + et − à l'écran.
+  Une pression sur → affiche le commentaire (note) et, si r1…r4 sont donnés (en %), un trait à la valeur mesurée dans une étude.
+
+    {{< sondage q=`Question` a1=`Proposition 1` a2=`Proposition 2` r1="68" r2="32" note=`Commentaire` >}}
+*/ -}}
+<div class="sondage">
+<div class="qcm-tag"><span class="qcm-hand">✋</span> Sondage à main levée</div>
+<div class="qcm-q">{{ .Get "q" | safeHTML }}</div>
+<div class="sond-l">
+{{- range $i, $k := slice "a1" "a2" "a3" "a4" }}
+{{- $m := add $i 1 }}
+{{- with $.Get $k }}
+<div class="sond"><span class="qcm-n">{{ $m }}</span><span>{{ . | safeHTML }}</span><span class="sond-b"><i></i><em></em>{{ with $.Get (printf "r%d" $m) }}<s style="left:{{ . | safeCSS }}%"></s>{{ end }}</span><span class="sond-v"><button type="button" data-d="-1" aria-label="une voix de moins">−</button><button type="button" data-d="1" aria-label="une voix de plus">+</button></span></div>
+{{- end }}
+{{- end }}
+</div>
+{{- with .Get "note" }}
+<div class="qcm-expl fragment">{{ . | safeHTML }}</div>
+{{- end }}
+</div>
