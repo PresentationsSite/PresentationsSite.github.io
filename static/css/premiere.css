@@ -255,6 +255,17 @@ html, body { overscroll-behavior: none; }
 .reveal .le-w .le-m b.ok { color: #9be86a; } .reveal .le-w .le-m b.ko { color: #ff8f7d; } .reveal .le-w .le-m b.co-e { color: #8fcdff; } .reveal .le-w .le-m b.co-h { color: #ffd84d; }
 .reveal .co-t { font-size: .74em; } .reveal .co-t :is(th, td) { padding: .5em 1.3em; }
 /* fin Cohésion */
+/* Entités organiques (js/premiere/orga.js) ; suppose le bloc Lewis (.le-…) */
+.reveal .or-p { color: #a8e67a; } .reveal .or-r { color: #8fcdff; } .reveal .or-s { color: #ff9d8c; } .reveal .le-w .le-m b.or-p { color: #a8e67a; } .reveal .le-w .le-m b.or-r { color: #8fcdff; } .reveal .le-w .le-m b.or-s { color: #ff9d8c; } .reveal .or-co2 a { color: #1d5fae; }
+.reveal .or-atelier .le-svg { width: 700px; border-radius: 18px; background: #ffffff14; } .reveal .or-dessiner .le-svg { width: 840px; border-radius: 18px; background: #ffffff14; }
+.reveal .or-nommer .le-svg { width: 860px; } .reveal .or-vibre .le-svg { width: 780px; } .reveal .or-spectre .le-svg { width: 680px; }
+.reveal .or-nom { display: flex; justify-content: center; align-items: center; gap: .3em; min-height: 1.6em; margin: .1em 0; font-size: 1.15em; font-weight: 800; } .reveal .or-v { padding: 0 .5em; border: 2px dashed #ffffff55; border-radius: 10px; color: #c9d3d8; font-size: .75em; }
+.reveal .or-cible { margin: 0 0 .4em; font-size: 1em; } .reveal .or-n { margin-right: .5em; color: #c9d3d8; font-size: .8em; } .reveal .or-tr { min-height: 1.3em; margin: .1em 0 0 !important; font-size: .68em; } .reveal .or-atelier .w-rang { margin-top: 6px; } .reveal .or-atelier .w-seg { margin-bottom: 6px; }
+.reveal :is(.or-atelier, .or-dessiner, .or-spectre) .w-rang .w-seg { margin: 0; } .reveal .qc.avec-img:has(.qc-img[src^="/orga/"]) { grid-template-columns: minmax(0, 1fr) 460px; } .reveal .qc .qc-img[src^="/orga/"] { width: 100%; height: auto; } .reveal .or-tr b.ok { color: #9be86a; }
+.reveal .or-plus { cursor: pointer; outline: none; } .reveal .or-plus circle { fill: #ffffff1c; stroke: #ffffff77; stroke-width: 1.6; stroke-dasharray: 4 4; } .reveal .or-plus:is(:hover, :focus-visible) circle { fill: #62baff66; stroke: #fff8e8; } .reveal .or-moins circle { fill: #ff7a6633; stroke: #ff7a66; }
+.reveal .or-t { margin: .5em auto; border-collapse: collapse; font-size: .72em; } .reveal .or-t :is(th, td) { padding: .35em .8em; border: 0; border-bottom: 2px solid #ffffff2b; text-align: center; font-weight: 600; } .reveal .or-t th { border-right: 2px solid #ffffff55; text-align: left; }
+.reveal .or-co2 { position: absolute; left: 0; right: 0; bottom: -40px; margin: 0; color: #17242b; font-size: .8em; }
+/* fin Entités organiques */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
