@@ -12,6 +12,8 @@
         bonne="3"
         expl=`Explication affichée avec la réponse` >}}
 
+  Avec verif="1", aucune correction n'est affichée : le bouton mène à la diapo suivante, qui permet de vérifier (animation).
+
   Le comportement (touches, révélation) est dans static/js/soleil/core.js ; le style dans static/css/soleil.css.
 */ -}}
 {{- $b := int (.Get "bonne") -}}
@@ -27,6 +29,10 @@
 {{- end }}
 {{- end }}
 </div>
+{{- if .Get "verif" }}
+<button type="button" class="qcm-go">Vérifier ▸</button>
+{{- else }}
 <div class="qcm-expl fragment">{{ with .Get "expl" }}{{ . | safeHTML }}{{ else }}Bonne réponse : {{ $b }}.{{ end }}</div>
 <button type="button" class="qcm-go">Voir la réponse ▸</button>
+{{- end }}
 </div>

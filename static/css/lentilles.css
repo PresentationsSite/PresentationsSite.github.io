@@ -570,3 +570,5 @@ body::after {
 .reveal .rayon3 .suite { font-weight: 700; }
 /* tableau des défauts de l'œil */
 .reveal table.def { font-size: .58em; } .reveal table.def :is(th, td) { white-space: nowrap; vertical-align: middle; padding: .55em .9em; }
+.reveal .mw-msg b.obj { color: #56C1FF; }
+.reveal p.petite-f { font-size: .8em; margin-top: 0; }

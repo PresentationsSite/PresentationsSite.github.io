@@ -6,11 +6,15 @@
  *   herolent       page de titre : un cerisier, une lentille et son image renversée
  *   image          devant un écran : rien, un grand trou, un petit trou, une lentille
  *   ecran          position de l'écran et mise au point (data-m="cache" : lentille en partie cachée)
+ *   retirer        data-m="lentille" ou "ecran" : ce qui se passe quand on les retire
  *   double         les deux réfractions dans une lentille
  *   foyer          data-m="image" (l'objet s'éloigne), "film" (le film à l'envers), "complet" (F, F' et f')
+ *   mince          de la lentille réelle à la lentille mince (3 fragments .cpt)
  *   planfocal      objet lointain décalé par rapport à l'axe
  *   construction   les trois rayons particuliers, tracés un à un
  *   grandissement  image d'un objet, γ calculé en direct
+ *   thales         grandissement et théorème de Thalès (3 fragments .cpt)
+ *   reduit         de l'œil réel à l'œil réduit (3 fragments .cpt)
  *   oeil           accommodation, défauts de l'œil et corrections
  */
 (function () {
@@ -144,33 +148,35 @@
      « image » (rien, trou, lentille), « ecran » (mise au point), « cache » (lentille en partie masquée) */
   var BA = { y: 196, xa: 92, xp: 330, H: 150, foc: 238 * 200 / 438, xv: 780, w: 196, h: 250 };   /* banc : arbre, plaque, écran vu de face */
   function banc(ctx, s, o, t) {
-    var y = BA.y, xa = BA.xa, xp = BA.xp, oa = xp - xa, D = o.D, xs = xp + D, r = o.r, L = o.lent, m = D / oa, k = L ? 1 - D / 200 : 1 + D / oa, c = o.c || 0, rien = o.rien, H2 = BA.h / 2, front = xa + (xs - xa) * clamp(s.u / 2.2, 0, 1), fin = clamp((s.u - 2.1) / .6, 0, 1), i;
+    var y = BA.y, xa = BA.xa, xp = BA.xp, oa = xp - xa, D = o.D, xs = xp + D, r = o.r, L = o.lent, m = D / oa, ql = o.ql || 0, qe = o.qe || 0, De = D + qe * 372, me = De / oa, K = function (d) { return L ? 1 - d / 200 + ql * (d / 200 + d / oa) : 1 + d / oa; }, k = K(D), ke = K(De), c = o.c || 0, rien = o.rien, H2 = BA.h / 2, front = xa + (xs - xa) * clamp(s.u / 2.2, 0, 1), fin = clamp((s.u - 2.1) / .6, 0, 1), i;
     ctx.save(); ctx.fillStyle = 'rgba(0,0,0,.35)'; ell(ctx, xa, y + BA.H / 2, 46, 7); ctx.fill(); arbre(ctx, xa, y, BA.H);
     /* rayons issus de deux points de l'arbre */
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, front, 400); ctx.clip();
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, qe ? 900 : front, 400); ctx.clip();
     [[-BA.H * .46, ROSE], [BA.H * .45, BRUN]].forEach(function (p, j) {
       var P = [xa, y + p[0]], e = { w: 1.5, net: true, al: .62, p: [.5], q: 10 };
       if (rien) for (i = -9; i <= 9; i++) rayon(ctx, [P, [xs, y + i * 27]], p[1], { w: 1.4, net: true, al: .5, nu: i % 3 !== 0, q: 10, p: [i % 2 ? .38 : .5], t: Math.abs(i) < 5 && s.u > 2.3 ? s.u + i * 1.7 + 20 + j : null });
       else {
         for (i = -8; i <= 8; i++) { var q = y + i * 20; if (Math.abs(q - y) > r + 3) rayon(ctx, [P, [xp - 5, q]], p[1], { w: 1.2, net: true, al: .26, nu: true }); }
-        var n = r < 5 ? 0 : r < 18 ? 2 : 3; for (i = -n; i <= n; i++) { var h = n ? i / n * r * .93 : 0; if (h < -r + 2 * r * c) { if (c > 0) rayon(ctx, [P, [xp - 13, y + h]], p[1], { w: 1.3, net: true, al: .4, nu: true }); continue; } var ys = y - p[0] * m + h * k; e.t = s.u > 2.3 ? s.u + i * 1.9 + 20 + j : null; e.nu = n > 0 && Math.abs(i) !== n && i !== 0; e.w = r < 5 ? 2.4 : 1.5; e.al = r < 5 ? .9 : .62; rayon(ctx, [P, [xp, y + h], [xs, ys]], p[1], e); }
+        var n = r < 5 ? 0 : r < 18 ? 2 : 3; for (i = -n; i <= n; i++) { var h = n ? i / n * r * .93 : 0; if (h < -r + 2 * r * c) { if (c > 0) rayon(ctx, [P, [xp - 13, y + h]], p[1], { w: 1.3, net: true, al: .4, nu: true }); continue; } var ys = y - p[0] * me + h * ke; e.t = s.u > 2.3 ? s.u + i * 1.9 + 20 + j : null; e.nu = n > 0 && Math.abs(i) !== n && i !== 0; e.w = r < 5 ? 2.4 : 1.5; e.al = r < 5 ? .9 : .62; rayon(ctx, [P, [xp, y + h], [xp + De, ys]], p[1], e); }
       }
     }); ctx.restore();
     /* plaque percée, lentille, cache */
     if (!rien) {
-      ctx.fillStyle = grad(ctx, xp - 5, 0, xp + 5, 0, ['#8c97bb', '#4b567c', '#2d3557']); [[y - H2 - 16, y - r], [y + r, y + H2 + 16]].forEach(function (q) { rr(ctx, xp - 5, q[0], 10, q[1] - q[0], 3); ctx.fill(); }); if (L) lentille(ctx, xp, y, r, 13);
-      if (c > 0) { ctx.fillStyle = grad(ctx, xp - 21, 0, xp - 11, 0, ['#ffc46b', '#c57a1f']); rr(ctx, xp - 21, y - r - 62 + 2 * r * c, 10, 62, 3); ctx.fill(); }
+      ctx.fillStyle = grad(ctx, xp - 5, 0, xp + 5, 0, ['#8c97bb', '#4b567c', '#2d3557']); [[y - H2 - 16, y - r], [y + r, y + H2 + 16]].forEach(function (q) { rr(ctx, xp - 5, q[0], 10, q[1] - q[0], 3); ctx.fill(); }); if (L) { ctx.save(); ctx.globalAlpha = 1 - ql; lentille(ctx, xp, y, r, 13); ctx.restore(); }
+      if (c > 0) { ctx.fillStyle = grad(ctx, xp - 21, 0, xp - 11, 0, ['#ffc46b', '#c57a1f']); rr(ctx, xp - 21, y - r - 5, 10, 5 + 2 * r * c + (c >= 1 ? 5 : 0), 3); ctx.fill(); }   /* le cache couvre exactement la partie masquée */
     }
+    if (qe) { ctx.save(); ctx.globalAlpha = qe; arbre(ctx, xp + 200, y, BA.H * 200 / oa, true); ctx.restore(); }   /* sans écran, l'image existe toujours */
+    ctx.save(); ctx.globalAlpha *= 1 - qe;
     /* écran de profil : la lumière reçue s'y voit en couleur */
     ctx.fillStyle = grad(ctx, xs, 0, xs + 9, 0, ['#f4f6ff', '#a9b3d6']); rr(ctx, xs, y - H2, 9, BA.h, 3); ctx.fill();
-    if (!rien && c < 1) { ctx.save(); ctx.globalAlpha *= fin; ctx.beginPath(); ctx.rect(xs - 3, y - H2, 8, BA.h); ctx.clip(); [[-BA.H * .46, ROSE], [BA.H * .45, BRUN]].forEach(function (p) { var a = y - p[0] * m + k * (-r + 2 * r * c), b = y - p[0] * m + k * r, z = Math.max(5, Math.abs(b - a)); ctx.fillStyle = p[1]; ctx.globalAlpha = fin * clamp(.35 + 14 / z, 0, 1); ctx.fillRect(xs - 3, (a + b) / 2 - z / 2, 8, z); }); ctx.restore(); }
+    if (!rien && c < 1) { ctx.save(); ctx.globalAlpha *= fin; ctx.beginPath(); ctx.rect(xs - 3, y - H2, 8, BA.h); ctx.clip(); [[-BA.H * .46, ROSE], [BA.H * .45, BRUN]].forEach(function (p) { var a = y - p[0] * m + k * (-r + 2 * r * c), b = y - p[0] * m + k * r, z = Math.max(5, Math.abs(b - a)); ctx.fillStyle = p[1]; ctx.globalAlpha = fin * (1 - qe) * clamp(.35 + 14 / z, 0, 1); ctx.fillRect(xs - 3, (a + b) / 2 - z / 2, 8, z); }); ctx.restore(); }
     /* le même écran, vu de face */
     var x0 = BA.xv - BA.w / 2, y0 = y - H2, lum = rien ? .55 : (L ? 1 : clamp(.34 + .6 * Math.pow(r / 60, .75), 0, 1)) * (c >= 1 ? 0 : 1 - .62 * c); [y0, y0 + BA.h].forEach(function (q) { tirets(ctx, xs + 12, q, x0 - 4, q, 'rgba(205,218,255,.22)', 1.2, [4, 6]); });
     ctx.save(); rr(ctx, x0, y0, BA.w, BA.h, 6); ctx.fillStyle = '#0c1020'; ctx.fill(); ctx.clip();
     if (rien) { ctx.globalAlpha = .75 * fin; var g = ctx.createRadialGradient(BA.xv, y, 10, BA.xv, y, 190); g.addColorStop(0, '#c98fa9'); g.addColorStop(1, '#9a6d84'); ctx.fillStyle = g; ctx.fillRect(x0, y0, BA.w, BA.h); }
-    else { ctx.globalAlpha = lum * fin; ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(flou(s, function (x) { arbre(x, 0, 0, BA.H * m, true); }, BA.w, BA.h, k, r, c, 'a' + m.toFixed(3)), x0, y0, BA.w, BA.h); }
+    else { ctx.globalAlpha = lum * fin * (1 - qe); ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(flou(s, function (x) { arbre(x, 0, 0, BA.H * m, true); }, BA.w, BA.h, k, r, c, 'a' + m.toFixed(3)), x0, y0, BA.w, BA.h); }
     ctx.restore(); ctx.strokeStyle = 'rgba(235,240,255,.75)'; ctx.lineWidth = 2; rr(ctx, x0, y0, BA.w, BA.h, 6); ctx.stroke();
-    var yt = y + H2 + 34; txt(ctx, 'arbre', xa, yt, { size: 18, col: SLATE }); if (!rien) txt(ctx, L ? 'lentille' : 'plaque percée', xp, yt, { size: 18, col: SLATE }); txt(ctx, 'écran', xs + 4, yt, { size: 18, col: SLATE }); txt(ctx, 'écran vu de face', BA.xv, yt, { size: 18, col: SLATE }); ctx.restore();
+    var yt = y + H2 + 34; txt(ctx, 'écran', xs + 4, yt, { size: 18, col: SLATE }); txt(ctx, 'écran vu de face', BA.xv, yt, { size: 18, col: SLATE }); ctx.restore(); txt(ctx, 'arbre', xa, yt, { size: 18, col: SLATE }); if (!rien) txt(ctx, L && ql < .5 ? 'lentille' : 'plaque percée', xp, yt, { size: 18, col: SLATE }); if (qe) { ctx.save(); ctx.globalAlpha = qe; txt(ctx, 'image', xp + 200, yt, { size: 18, poids: 700, col: IMA }); ctx.restore(); } ctx.restore();
   }
   SonW.def('image', {
     build: function (el, I) {
@@ -181,7 +187,16 @@
     enter: function (el, I) { I.s.tp = null; I.s.mode('rien'); },
     tick: function (el, I, t) {
       var s = I.s, ctx = s.o.ctx, k = s.k; s.u += horloge(s, t); s.r = s.v; choisir(el, 'data-k', k); $('.ouv', el).style.visibility = k === 'grand' || k === 'petit' ? 'visible' : 'hidden'; valeur(el, 'r', fmt(s.v) + ' mm'); ctx.clearRect(0, 0, 900, 380); cadreRond(s.o, function (c) { banc(c, s, { D: 200, r: s.r, rien: k === 'rien', lent: k === 'lent' }, t); });
-      message(el, s, k === 'rien' ? 'Chaque point de l’écran reçoit de la lumière de <b>tous</b> les points de l’arbre.<br>L’écran est éclairé, mais aucune image ne se forme.' : k === 'lent' ? 'La lentille réunit en un point de l’écran les rayons issus d’un point de l’arbre.<br>L’image est <b>nette et lumineuse</b>.' : s.v > 14 ? 'Chaque point de l’arbre éclaire une <b>tache</b> sur l’écran, et ces taches se chevauchent.<br>L’image est <b>floue</b>.' : s.v > 5 ? 'Plus le trou est petit, plus les taches sont petites et l’image nette…<br>mais moins l’écran reçoit de lumière.' : 'Chaque point de l’arbre n’éclaire plus qu’un <b>point</b> de l’écran.<br>L’image est <b>nette, mais sombre</b> (c’est le principe du sténopé).');
+      message(el, s, k === 'rien' ? 'Chaque point de l’écran reçoit de la lumière de <b>tous</b> les points de l’arbre.<br>L’écran est éclairé, mais aucune image ne se forme.' : k === 'lent' ? 'La lentille réunit en un point de l’écran les rayons issus d’un point de l’arbre.<br>L’image est <b>nette et lumineuse</b>.' : s.v > 14 ? 'Chaque point de l’arbre éclaire une <b>tache</b> sur l’écran, et ces taches se chevauchent.<br>On ne voit qu’une forme <b>floue</b>.' : s.v > 5 ? 'Plus le trou est petit, plus les taches sont petites et l’image nette…<br>mais moins l’écran reçoit de lumière.' : 'Chaque point de l’arbre n’éclaire plus qu’un <b>point</b> de l’écran.<br>L’image est <b>nette, mais sombre</b> (c’est le principe du sténopé).');
+    }
+  });
+  SonW.def('retirer', {   /* data-m="lentille" ou "ecran" : ce que l'on retire une fois l'image formée sur l'écran */
+    build: function (el, I) { var s = I.s; s.m = el.dataset.m; el.innerHTML = corps([btn(s.m === 'lentille' ? 'Retirer la lentille' : 'Retirer l’écran', '', 'data-k="1"')]); s.o = toile($('.mw-cv', el), 900, 380, 900); clics(el, function () { s.on = !s.on; }); },
+    enter: function (el, I) { var s = I.s; s.tp = null; s.u = 5; s.on = false; s.q = 0; },
+    tick: function (el, I, t) {
+      var s = I.s, ctx = s.o.ctx, dt = horloge(s, t), L = s.m === 'lentille', b = $('button', el), nb = (s.on ? 'Remettre ' : 'Retirer ') + (L ? 'la lentille' : 'l’écran'); s.u += dt; s.q = clamp(s.q + (s.on ? dt : -dt) / 1.2, 0, 1); if (b.textContent !== nb) b.textContent = nb; var q = lisse(s.q);
+      ctx.clearRect(0, 0, 900, 380); cadreRond(s.o, function (c) { banc(c, s, { D: 200, r: 60, lent: true, ql: L ? q : 0, qe: L ? 0 : q }, t); });
+      message(el, s, !s.on ? 'L’image de l’arbre se forme sur l’écran.<br>' + (L ? 'Que voit-on si la lentille est retirée ?' : 'Que devient l’image si l’écran est retiré ?') : L ? 'Il n’y a <b>plus d’image</b> : chaque point de l’arbre éclaire une très large tache.<br>C’est la lentille qui forme l’image, elle ne fait pas que la retourner ou la rendre nette.' : 'L’image <b>existe toujours</b>, au même endroit : là où les rayons se croisent.<br>L’écran ne la fabrique pas, il renvoie seulement sa lumière vers nos yeux.');
     }
   });
   SonW.def('ecran', {   /* data-m="cache" : une partie de la lentille est masquée */
@@ -193,7 +208,7 @@
     tick: function (el, I, t) {
       var s = I.s, ctx = s.o.ctx, dt = horloge(s, t), d; s.u += dt; s.D = Math.abs(s.Dv - s.D) < .3 ? s.Dv : vers(s.D, s.Dv, dt, .07); s.c = Math.abs(s.cv - s.c) < .004 ? s.cv : vers(s.c, s.cv, dt, .07); d = s.Dv - 200; if (s.cache) valeur(el, 'c', fmt(s.cv * 100) + ' %'); valeur(el, 'D', Math.abs(d) < 5 ? 'bonne' : d < 0 ? 'trop près' : 'trop loin');
       ctx.clearRect(0, 0, 900, 380); cadreRond(s.o, function (c) { banc(c, s, { D: s.D, r: 60, lent: true, c: s.c }, t); }); var net = Math.abs(d) < 5;
-      message(el, s, s.cache && s.cv >= 1 ? 'La lentille est entièrement cachée.<br>Plus aucun rayon n’atteint l’écran, donc il n’y a plus d’image.' : s.cache && s.cv > 0 ? 'Chaque point image reçoit encore des rayons, mais moins nombreux.<br>L’image reste <b>entière</b>, mais elle est <b>moins lumineuse</b>' + (net ? '.' : ' (et floue ici).') : s.cache ? 'Descendre le cache devant la lentille.<br>Une partie de l’image disparaît-elle ?' : net ? 'Les rayons issus d’un même point se croisent <b>sur l’écran</b>.<br>L’image est nette : c’est la mise au point.' : d < 0 ? 'L’écran est <b>trop près</b> de la lentille : les rayons n’ont pas fini de converger.<br>Chaque point donne une tache, l’image est floue.' : 'L’écran est <b>trop loin</b> : les rayons se sont croisés, puis écartés à nouveau.<br>Chaque point donne une tache, l’image est floue.');
+      message(el, s, s.cache && s.cv >= 1 ? 'La lentille est entièrement cachée.<br>Plus aucun rayon n’atteint l’écran, donc il n’y a plus d’image.' : s.cache && s.cv > 0 ? 'Chaque point image reçoit encore des rayons, mais moins nombreux.<br>L’image reste <b>entière</b>, mais elle est <b>moins lumineuse</b>' + (net ? '.' : ' (et floue ici).') : s.cache ? 'Agrandir le cache devant la lentille.<br>Une partie de l’image disparaît-elle ?' : net ? 'L’écran est à l’endroit de l’image : les rayons issus d’un même point s’y croisent.<br>On la voit nette, la <b>mise au point</b> est faite.' : d < 0 ? 'L’écran est <b>trop près</b> : les rayons n’ont pas fini de converger.<br>L’image se forme plus loin, l’écran ne montre que des taches floues.' : 'L’écran est <b>trop loin</b> : les rayons se sont déjà croisés, puis écartés.<br>L’image se forme plus près, l’écran ne montre que des taches floues.');
     }
   });
 
@@ -207,13 +222,29 @@
     },
     enter: function (el, I) { I.s.tp = null; I.s.u = 0; },
     tick: function (el, I, t) {
-      var s = I.s, ctx = s.o.ctx, y = 200, u = (s.u += horloge(s, t)), K = [[0, 125], [2.4, 452], [5.4, 452], [7, 610], [9.6, 610], [12, 905]], fr = 905, i; for (i = 1; i < K.length; i++) if (u < K[i][0]) { fr = K[i - 1][1] + (K[i][1] - K[i - 1][1]) * (u - K[i - 1][0]) / (K[i][0] - K[i - 1][0]); break; }
+      var s = I.s, ctx = s.o.ctx, y = 200, u = (s.u += horloge(s, t)), fr = Math.min(905, 125 + 88 * u), i;   /* la lumière avance sans s'arrêter */
       ctx.clearRect(0, 0, 900, 400); axe(ctx, 20, 880, y); ctx.save(); ctx.beginPath(); for (i = -156; i <= 156; i += 4) ctx.lineTo(375 + Math.min(75, s.creux(Math.abs(i))), y + i); for (i = 156; i >= -156; i -= 4) ctx.lineTo(525 - Math.min(75, s.creux(Math.abs(i))), y + i); ctx.closePath(); ctx.fillStyle = grad(ctx, 375, 0, 525, 0, ['rgba(120,200,255,.32)', 'rgba(190,230,255,.17)', 'rgba(120,200,255,.32)']); ctx.fill(); ctx.strokeStyle = 'rgba(200,232,255,.85)'; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore();
       var n1 = clamp((fr - 440) / 12, 0, 1), n2 = clamp((fr - 560) / 40, 0, 1); s.R.forEach(function (r) { if (!r.h) return; [[r.x1, n1, 1], [r.x2, n2, -1]].forEach(function (q) { if (q[1]) tirets(ctx, q[0] - 40 * r.n[0], y + r.h - 40 * r.n[1] * q[2], q[0] + 40 * r.n[0], y + r.h + 40 * r.n[1] * q[2], 'rgba(255,255,255,' + .7 * q[1] + ')', 1.6, [5, 5]); }); });
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, fr, 400); ctx.clip(); s.R.forEach(function (r, i) { rayon(ctx, [[125, y], [r.x1, y + r.h], [r.x2, y + r.h], [775, y], [905, y - r.h * 130 / (775 - r.x2)]], LUM, { w: 2.2, al: .9, net: true, p: [.55], t: u > 12 ? u + i * 1.3 : null }); }); ctx.restore();
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, fr, 400); ctx.clip(); s.R.forEach(function (r, i) { rayon(ctx, [[125, y], [r.x1, y + r.h], [r.x2, y + r.h], [775, y], [905, y - r.h * 130 / (775 - r.x2)]], LUM, { w: 2.2, al: .9, net: true, p: [.55], t: u > 9 ? u + i * 1.3 : null }); }); ctx.restore();
       nuage(ctx, 125, y, 20, .8, '255,225,130'); point(ctx, 125, y, OBJ, 'A', 0, -28, 25); if (fr > 775) { nuage(ctx, 775, y, 20, .8, '255,225,130'); point(ctx, 775, y, IMA, 'A’', 2, -30, 25); }
       [['1', 338, n1], ['2', 562, n2]].forEach(function (b) { if (!b[2]) return; ctx.save(); ctx.globalAlpha = b[2]; ctx.fillStyle = '#ffe08a'; disque(ctx, b[1], 32, 14); ctx.fill(); txt(ctx, b[0], b[1], 33, { size: 19, poids: 800, col: '#16182c' }); ctx.restore(); });
-      message(el, s, fr < 440 ? 'Des rayons partent du point objet A et arrivent sur la lentille.' : fr < 600 ? '<b>1.</b> Réfraction sur la face d’entrée, de l’air au verre :<br>chaque rayon se <b>rapproche</b> de la normale.' : fr < 800 ? '<b>2.</b> Réfraction sur la face de sortie, du verre à l’air :<br>chaque rayon s’<b>éloigne</b> de la normale.' : 'Les deux réfractions dévient les rayons vers l’axe.<br>Ils convergent tous en un même point, l’image A’.');
+      var m1 = '<b>1.</b> À l’entrée, de l’air au verre : chaque rayon se <b>rapproche</b> de la normale.'; message(el, s, fr < 420 ? 'Des rayons partent du point objet A et arrivent sur la lentille.' : fr < 525 ? m1 : u < 15 ? m1 + '<br><b>2.</b> À la sortie, du verre à l’air : chaque rayon s’<b>éloigne</b> de la normale.' : 'Les deux réfractions dévient les rayons vers l’axe.<br>Ils convergent tous en un même point, l’image A’.');
+    }
+  });
+
+  /* ------------------------------------------------------------------ de la lentille réelle à la lentille mince (3 .cpt : épaisseur négligée, axe optique, centre O) */
+  SonW.def('mince', {
+    build: function (el, I) { el.innerHTML = corps([]); I.s.o = toile($('.mw-cv', el), 900, 360, 900); }, enter: function (el, I) { var s = I.s; s.tp = null; s.t = 0; s.a = [0, 0, 0]; },
+    tick: function (el, I, t) {
+      var s = I.s, ctx = s.o.ctx, dt = horloge(s, t), n = etape(el), x = 450, y = 180, R = 138; s.t += dt; s.a = s.a.map(function (v, k) { return clamp(v + (n > k ? dt : -dt) / (k ? .9 : 1.8), 0, 1); }); var A = s.a.map(lisse), e = 58 * (1 - A[0]);
+      ctx.clearRect(0, 0, 900, 360); cadreRond(s.o, function (c) {
+        if (A[1]) { c.save(); c.globalAlpha = A[1]; var z = 20 + 860 * A[1]; axe(c, 20, z, y); if (A[1] > .98) pointe(c, 884, y, 0, '#e8f4ff', 15); txt(c, 'axe optique', 815, y + 60, { size: 21, col: SLATE }); c.restore(); }
+        if (e > .5) { c.save(); c.globalAlpha = Math.min(1, e / 10); lentille(c, x, y, R, e); c.restore(); } if (A[0] > .7) { c.save(); c.globalAlpha = (A[0] - .7) / .3; lentille(c, x, y, R, 1, true); c.restore(); }
+        [-112, -76, -38, 0, 38, 76, 112].forEach(function (h, i) { var d = e * (1 - h * h / (R * R)); rayon(c, [[150, y], [x - d, y + h], [x + d + .01, y + h], [750, y], [905, y - h * 155 / 300]], LUM, { w: 2, net: true, al: .88, q: 12, p: [.5], t: s.t + i * 1.4 + 9 }); });
+        nuage(c, 150, y, 18, .8, '255,225,130'); nuage(c, 750, y, 18, .8, '255,225,130'); point(c, 150, y, OBJ, 'A', 0, -28, 24); point(c, 750, y, IMA, 'A’', 2, -30, 24);
+        if (A[2]) { c.save(); c.globalAlpha = A[2]; c.fillStyle = '#fff'; disque(c, x, y, 5.5 + 5 * (1 - A[2])); c.fill(); txt(c, 'O', x - 15, y + 19, { size: 22, poids: 800 }); c.restore(); }
+      });
+      message(el, s, ['Une lentille convergente est un morceau de verre aux bords plus minces que le centre.<br>La lumière y change deux fois de direction.', 'Lentille <b>mince</b> : on néglige son épaisseur, chaque rayon n’est dévié qu’une fois.<br>On la représente par un segment terminé par deux pointes de flèche.', 'L’<b>axe optique</b> est la droite perpendiculaire à la lentille qui passe par son centre.<br>Il est orienté dans le sens de propagation de la lumière.', 'Le <b>centre optique O</b> est le centre de la lentille.'][Math.min(3, n)]);
     }
   });
 
@@ -309,6 +340,22 @@
     }
   });
 
+  /* ------------------------------------------------------------------ grandissement et théorème de Thalès (3 .cpt : droites parallèles, triangles, rapports) */
+  SonW.def('thales', {
+    build: function (el, I) { el.innerHTML = corps([]); I.s.o = toile($('.mw-cv', el), 900, 318, 900); }, enter: function (el, I) { var s = I.s; s.tp = null; s.t = 0; s.f = 0; s.a = [0, 0, 0]; },
+    tick: function (el, I, t) {
+      var s = I.s, ctx = s.o.ctx, dt = horloge(s, t), n = etape(el), x = 400, y = 124, oa = 200, op = 310, ab = 66, bp = ab * op / oa; s.t += dt; s.f = Math.min(1, s.f + dt / 2); s.a = s.a.map(function (v, k) { return clamp(v + (n > k ? dt : -dt) / .7, 0, 1); }); var A = s.a.map(lisse), xa = x - oa, xi = x + op;
+      ctx.clearRect(0, 0, 900, 318); cadreRond(s.o, function (c) {
+        if (A[1]) [[xa, y - ab, OBJ], [xi, y + bp, IMA]].forEach(function (q) { c.save(); c.globalAlpha = .3 * A[1]; c.fillStyle = q[2]; c.beginPath(); c.moveTo(x, y); c.lineTo(q[0], y); c.lineTo(q[0], q[1]); c.closePath(); c.fill(); c.restore(); });
+        axe(c, 20, 880, y); lentille(c, x, y, 108, 12, true); rayon(c, [[xa, y - ab], [x, y], [xi, y + bp], [905, y + ab * 505 / oa]], R2, { w: 2.8, net: true, f: s.f, q: 14, p: [.55], sf: 200, t: s.f >= 1 ? s.t : null });
+        if (A[0]) { c.save(); c.globalAlpha = A[0]; c.strokeStyle = '#fff'; c.lineWidth = 2; [[xa, 1, -1], [xi, -1, 1]].forEach(function (q) { c.strokeRect(Math.min(q[0], q[0] + 14 * q[1]), Math.min(y, y + 14 * q[2]), 14, 14); }); c.restore(); }
+        var g = 4 + 2 * A[0]; fleche(c, xa, y, xa, y - ab, OBJ, g, 16); txt(c, 'A', xa, y + 24, { size: 23, poids: 800, col: OBJ }); txt(c, 'B', xa - 4, y - ab - 18, { size: 23, poids: 800, col: OBJ }); if (s.f > .8) { c.save(); c.globalAlpha = (s.f - .8) * 5; fleche(c, xi, y, xi, y + bp, IMA, g, 16); txt(c, 'A’', xi, y - 22, { size: 23, poids: 800, col: IMA }); txt(c, 'B’', xi - 3, y + bp + 20, { size: 23, poids: 800, col: IMA }); c.restore(); } c.fillStyle = '#fff'; disque(c, x, y, 4.5); c.fill(); txt(c, 'O', x + 16, y - 19, { size: 22, poids: 800 });
+        if (A[2]) { c.save(); c.globalAlpha = A[2]; cote(c, xa, x, 284, 'OA', OBJ); cote(c, x, xi, 284, 'OA’', IMA); c.setLineDash([3, 5]); c.strokeStyle = 'rgba(205,218,255,.45)'; c.lineWidth = 1.4; seg(c, xa, y + 40, xa, 294); seg(c, x, y + 112, x, 294); seg(c, xi, y + bp + 36, xi, 294); c.restore(); }
+      });
+      message(el, s, ['Le rayon qui passe par O n’est pas dévié : B, O et B’ sont alignés.<br>A, O et A’ le sont aussi, sur l’axe optique.', '(AB) et (A’B’) sont perpendiculaires à l’axe optique.<br>Elles sont donc <b>parallèles</b>.', 'Les triangles <b class="obj">OAB</b> et <b class="ima">OA’B’</b> forment une configuration « papillon ».<br>Le <b>théorème de Thalès</b> s’applique.', 'Les longueurs des côtés correspondants sont proportionnelles :'][Math.min(3, n)]);
+    }
+  });
+
   /* ------------------------------------------------------------------ grandissement */
   SonW.def('grandissement', {
     build: function (el, I) {
@@ -323,7 +370,7 @@
         x.fillStyle = 'rgba(205,218,255,.4)'; for (var i = -Math.ceil(440 / s.z); i * s.z < 460; i++) if (s.z > 7 || i % 5 === 0) x.fillRect(440 + i * s.z - .6, 185 - (i % 5 ? 3 : 6), 1.2, i % 5 ? 6 : 12);
         s.q = schema(x, s, { x: 440, y: 185, z: s.z, b: 362, h: 130, oa: s.a.oa, ab: s.a.ab, f: s.a.f, pr: s.pr, im: s.im }); x.strokeStyle = SLATE; x.lineWidth = 2; x.beginPath(); x.moveTo(24, 342); x.lineTo(24, 350); x.lineTo(24 + s.z, 350); x.lineTo(24 + s.z, 342); x.stroke(); txt(x, '1 cm', 32 + s.z, 347, { size: 17, col: SLATE, align: 'left', poids: 400 });
       });
-      var e = Math.abs(g - 1) < .005; message(el, s, op === Infinity ? 'L’objet est au foyer objet F : les rayons ressortent parallèles.<br>L’image est rejetée à l’infini.' : 'Image ' + (op > 0 ? 'réelle' : 'virtuelle') + ', ' + (op > 0 ? '<b class="renv">renversée</b>' : '<b class="droite">droite</b>') + ' et ' + (e ? '<b>de même taille</b>' : g > 1 ? '<b class="agr">agrandie</b>' : '<b class="redu">réduite</b>') + (loin ? ' (hors du cadre)' : '') + '<br><span class="ns">OA’ = ' + fmt(Math.abs(op), 1) + ' cm</span> &emsp; <span class="ns">A’B’ = ' + fmt(g * c.ab, 1) + ' cm</span> &emsp; <span class="ns">γ = A’B’ / AB = <b>' + fmt(g, 2) + '</b></span>');
+      var e = Math.abs(g - 1) < .005; message(el, s, op === Infinity ? 'L’objet est au foyer objet F : les rayons ressortent parallèles.<br>L’image est rejetée à l’infini.' : 'Image ' + (op > 0 ? 'réelle' : 'virtuelle') + ', ' + (op > 0 ? '<b class="renv">renversée</b>' : '<b class="droite">droite</b>') + ' et ' + (e ? '<b>de même taille</b>' : g > 1 ? '<b class="agr">agrandie</b>' : '<b class="redu">réduite</b>') + (loin ? ' (hors du cadre)' : '') + '<br><span class="ns">OA’ = ' + fmt(Math.abs(op), 1) + ' cm</span> &emsp; <span class="ns">A’B’ = ' + fmt(g * c.ab, 1) + ' cm</span> &emsp; <span class="ns">γ = A’B’ / AB = OA’ / OA = <b>' + fmt(g, 2) + '</b></span>');
     }
   });
 
@@ -346,6 +393,33 @@
     for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; x.fillStyle = i % 2 ? '#ff8fbd' : '#ff6aa6'; ell(x, 60 + 26 * Math.cos(a), 46 + 26 * Math.sin(a), 20, 12, a); x.fill(); } boule(x, 60, 46, 15, '#fff3a8', '#ffd23e', '#e0951a');
   }
   var FLE = null; function fleur(ctx, x, y, H, inv) { if (!FLE) { FLE = document.createElement('canvas'); FLE.width = 360; FLE.height = 480; var q = FLE.getContext('2d'); q.scale(3, 3); dessineFleur(q); } ctx.save(); ctx.translate(x, y); if (inv) ctx.scale(-1, -1); ctx.drawImage(FLE, -.375 * H, -H, .75 * H, H); ctx.restore(); }   /* pied en (x, y) */
+  /* globe oculaire vu en coupe ; xr : abscisse de la rétine, rat : accommodation (0 : repos, 1 : maximale) */
+  function globe(c, Y, xr, rat) {
+    var g0 = 612, cx = (g0 + xr + 8) / 2, rx = (xr + 8 - g0) / 2, ry = 132; c.save(); c.strokeStyle = '#d98a94'; c.lineWidth = 17; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx + rx * .93, Y + ry * .37); c.quadraticCurveTo(cx + rx + 34, Y + ry * .5, cx + rx + 62, Y + ry * .62); c.stroke();
+    ell(c, cx, Y, rx, ry); c.fillStyle = 'rgba(60,84,150,.22)'; c.fill(); c.strokeStyle = '#eef1fb'; c.lineWidth = 9; c.beginPath(); c.ellipse(cx, Y, rx, ry, 0, -Math.PI + .72, Math.PI - .72); c.stroke(); c.strokeStyle = '#ff7f93'; c.lineWidth = 5; c.beginPath(); c.ellipse(cx, Y, rx - 6.5, ry - 6.5, 0, -1.9, 1.9); c.stroke();
+    var xj = cx - rx * Math.cos(.72), yj = ry * Math.sin(.72); c.beginPath(); c.moveTo(xj, Y - yj); c.quadraticCurveTo(XC * 2 - xj - 4, Y, xj, Y + yj); c.fillStyle = 'rgba(150,210,255,.14)'; c.fill(); c.strokeStyle = '#a9dcff'; c.lineWidth = 5; c.stroke();
+    c.fillStyle = '#3f8f63'; [[Y - 90, 90 - PUP - 5], [Y + PUP + 5, 90 - PUP - 5]].forEach(function (z) { rr(c, 640, z[0], 9, z[1], 4); c.fill(); });
+    c.fillStyle = 'rgb(' + [205 + 50 * rat, 120 + 40 * rat, 90 - 40 * rat].map(Math.round).join() + ')'; [-1, 1].forEach(function (d) { ell(c, XL, Y + d * (76 + 6 * (1 - rat)), 8 + 5 * rat, 15); c.fill(); });
+    lentille(c, XL, Y, 62 - 4 * rat, 13 + 13 * rat); c.restore();
+  }
+  /* ------------------------------------------------------------------ de l'œil réel à l'œil réduit (3 .cpt : diaphragme, lentille, écran) */
+  SonW.def('reduit', {
+    build: function (el, I) { el.innerHTML = corps([]); I.s.o = toile($('.mw-cv', el), 880, 367, 1200); }, enter: function (el, I) { var s = I.s; s.tp = null; s.t = 0; s.a = [0, 0, 0]; },
+    tick: function (el, I, t) {
+      var s = I.s, ctx = s.o.ctx, dt = horloge(s, t), n = etape(el), Y = 226, G = 440, X0 = 850, E = X0 + 250, V = YEUX.normal.v0, C = ['#7fe0a4', '#a9dcff', '#ff9dac'], i; s.t += dt; s.a = s.a.map(function (v, k) { return clamp(v + (n > k ? dt : -dt) / .8, 0, 1); }); var A = s.a.map(lisse);
+      ctx.clearRect(0, 0, 1200, 500); cadreRond(s.o, function (c) {
+        axe(c, 14, 520, Y); axe(c, 640, 1186, Y); c.save(); c.translate(-G, 0); globe(c, Y, XL + 250, 0); c.restore();
+        [-44, -22, 0, 22, 44].forEach(function (h) {
+          var y1 = h * (1 - (XL - XC) * VC), p = -h * VC - y1 * V, e = { w: 2.1, net: true, al: .9, p: [.45], t: s.t + h / 9 + 20 }; rayon(c, [[-20, Y + h], [XC - G, Y + h], [XL - G, Y + y1], [XL + 246 - G, Y + y1 + p * 246]], LUM, e);
+          var q = -h / 250 * A[1], xf = A[2] > .5 ? E : 1210; rayon(c, [[620, Y + h], [X0, Y + h], [xf, Y + h + q * (xf - X0)]], LUM, e);
+        });
+        c.save(); c.globalAlpha = A[0]; c.fillStyle = C[0]; [[Y - 132, 80], [Y + 52, 80]].forEach(function (z) { rr(c, X0 - 40, z[0], 9, z[1], 3); c.fill(); }); c.globalAlpha = A[1]; lentille(c, X0, Y, 118, 13, true); c.globalAlpha = A[2]; c.fillStyle = C[2]; rr(c, E, Y - 125, 9, 250, 3); c.fill(); c.restore();
+        [[0, 'iris', 206, 74, 'diaphragme', X0 - 36, 74], [1, 'cornée et cristallin', 214, 396, 'lentille mince convergente', X0, 396], [2, 'rétine', 474, 74, 'écran', E + 4, 74]].forEach(function (k) { if (!A[k[0]]) return; c.save(); c.globalAlpha = A[k[0]]; txt(c, k[1], k[2], k[3], { size: 26, col: C[k[0]] }); txt(c, k[4], k[5], k[6], { size: 26, col: C[k[0]] }); c.restore(); });
+        fleche(c, 560, Y, 618, Y, 'rgba(255,255,255,.55)', 5, 20); txt(c, 'œil réel', 320, 462, { size: 27, poids: 800 }); txt(c, 'œil réduit', 920, 462, { size: 27, poids: 800 });
+      });
+      message(el, s, ['Comment représenter simplement l’œil<br>pour comprendre comment il forme une image ?', 'L’<b>iris</b>, percé de la pupille, règle la quantité de lumière qui entre.<br>On le remplace par un <b>diaphragme</b>.', 'La <b>cornée</b> et le <b>cristallin</b> font converger la lumière.<br>On les remplace par une seule <b>lentille mince convergente</b>.', 'La <b>rétine</b> reçoit l’image et transmet l’information au cerveau.<br>On la remplace par un <b>écran</b>.'][Math.min(3, n)]);
+    }
+  });
   SonW.def('oeil', {
     build: function (el, I) {
       var s = I.s; el.innerHTML = corps([btn('œil normal', '', 'data-k="normal"') + btn('myopie', '', 'data-k="myope"') + btn('hypermétropie', '', 'data-k="hyper"') + btn('presbytie', '', 'data-k="presb"'), '<span class="mw-sl"><span class="w-lab">objet : très loin</span><input type="range" class="w-range" data-c="u" min="0" max="1000" value="350" step="1"><span class="w-lab">très près</span></span>' + btn('œil au repos', '', 'data-b="repos"') + btn('verre correcteur', '', 'data-b="verre"')]); s.o = toile($('.mw-cv', el), 880, 367, 1200);
@@ -362,13 +436,7 @@
       function trace(x, y, p) { var T = [[x, y]]; G.forEach(function (g) { y += p * (g[0] - x); x = g[0]; T.push([x, y]); p -= y * g[1]; }); return { T: T, p: p, y: y }; }
       ctx.clearRect(0, 0, 1200, 500); cadreRond(s.o, function (c) {
         axe(c, 14, 985, Y);
-        /* globe oculaire */
-        var g0 = 612, cx = (g0 + xr + 8) / 2, rx = (xr + 8 - g0) / 2, ry = 132; c.save(); c.strokeStyle = '#d98a94'; c.lineWidth = 17; c.lineCap = 'round'; c.beginPath(); c.moveTo(cx + rx * .93, Y + ry * .37); c.quadraticCurveTo(cx + rx + 34, Y + ry * .5, cx + rx + 62, Y + ry * .62); c.stroke();
-        ell(c, cx, Y, rx, ry); c.fillStyle = 'rgba(60,84,150,.22)'; c.fill(); c.strokeStyle = '#eef1fb'; c.lineWidth = 9; c.beginPath(); c.ellipse(cx, Y, rx, ry, 0, -Math.PI + .72, Math.PI - .72); c.stroke(); c.strokeStyle = '#ff7f93'; c.lineWidth = 5; c.beginPath(); c.ellipse(cx, Y, rx - 6.5, ry - 6.5, 0, -1.9, 1.9); c.stroke();
-        var xj = cx - rx * Math.cos(.72), yj = ry * Math.sin(.72); c.beginPath(); c.moveTo(xj, Y - yj); c.quadraticCurveTo(XC * 2 - xj - 4, Y, xj, Y + yj); c.fillStyle = 'rgba(150,210,255,.14)'; c.fill(); c.strokeStyle = '#a9dcff'; c.lineWidth = 5; c.stroke();
-        c.fillStyle = '#3f8f63'; [[Y - 90, 90 - PUP - 5], [Y + PUP + 5, 90 - PUP - 5]].forEach(function (z) { rr(c, 640, z[0], 9, z[1], 4); c.fill(); });
-        c.fillStyle = 'rgb(' + [205 + 50 * rat, 120 + 40 * rat, 90 - 40 * rat].map(Math.round).join() + ')'; [-1, 1].forEach(function (d) { ell(c, XL, Y + d * (76 + 6 * (1 - rat)), 8 + 5 * rat, 15); c.fill(); });
-        lentille(c, XL, Y, 62 - 4 * rat, 13 + 13 * rat); c.restore();
+        globe(c, Y, xr, rat);
         if (s.va > .01) { c.save(); c.globalAlpha = s.va; if (s.kg === 'div') { c.beginPath(); c.moveTo(XV - 15, Y - 84); c.lineTo(XV + 15, Y - 84); c.quadraticCurveTo(XV - 9, Y, XV + 15, Y + 84); c.lineTo(XV - 15, Y + 84); c.quadraticCurveTo(XV + 9, Y, XV - 15, Y - 84); c.closePath(); c.fillStyle = 'rgba(150,240,200,.28)'; c.fill(); c.strokeStyle = 'rgba(180,255,220,.9)'; c.lineWidth = 2; c.stroke(); } else lentille(c, XV, Y, 84, 11); c.restore(); }
         /* rayons issus du pied A et du sommet B de la fleur */
         var k = trace(xa, 0, 1).y, ob = 74, Pi = null; function faisc(y0, col, al, L) { var z = trace(xa, y0, 0).y; L.forEach(function (h) { var p = (h - z) / k, x = xa, y = y0, r; if (xa < -20) { x = -20; y = y0 + p * (-20 - xa); } r = trace(x, y, p); var f = r.y + r.p * s.ret, xi = 1 / (avantCris(auVerre(w), vg) + s.vl); r.T.push([xr - 4, Y * 0 + f]); rayon(c, r.T.map(function (m) { return [m[0], Y + m[1]]; }), col, { w: 2.1, net: true, al: al, p: [.5], nu: false, t: s.t + h / 9 + 20 }); if (xi > s.ret + 5) { var xf = Math.min(xi, 1002 - XL); c.save(); c.globalAlpha = al * .7; tirets(c, xr + 6, Y + f, XL + xf, Y + r.y + r.p * xf, col, 1.6, [6, 6]); c.restore(); } if (y0 === 0) Pi = xi; }); }
