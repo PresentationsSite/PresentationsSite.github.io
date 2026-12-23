@@ -17,8 +17,8 @@ highlight_theme = "atom-one-light"
 <div class="hero">
 <div class="sw hero-oeil" data-w="hero-oeil" data-mode="machine"></div>
 <h1>Intelligence artificielle</h1>
-<p class="sub">Comment une machine apprend-elle ce qu’on ne sait pas lui expliquer ?</p>
-<p class="hint">→ avancer &nbsp;·&nbsp; ↓ sous-parties &nbsp;·&nbsp; 1 à 4 : voter</p>
+<p class="sub">Comment une machine apprend-elle<br>ce qu’on ne sait pas lui expliquer ?</p>
+<p class="hint">→ avancer &nbsp;·&nbsp; ↓ sous-parties</p>
 </div>
 <i data-part="bleu" hidden></i>
 
@@ -54,21 +54,18 @@ Faire défendre chaque choix par un élève, puis demander à la classe quelle d
 ---
 
 <h3>Le pari de l’intelligence artificielle</h3>
-<div class="encadre">Apprendre, raisonner, percevoir, créer :<br>tout cela pourrait être <b>reproduit par un ordinateur</b>.<span class="pt">C’est la conjecture qui donne naissance à la discipline, en 1956.</span></div>
-<p class="petit fragment fade-up">Une conjecture est une affirmation que l’on croit vraie, <span class="imp">sans l’avoir démontrée</span>.</p>
+<div class="encadre">Apprendre, raisonner, percevoir, créer :<br>tout cela pourrait être <b>reproduit<br>par un ordinateur</b>.<span class="pt">C’est la conjecture qui donne naissance à la discipline, en 1956.</span></div>
+<p class="petit fragment fade-up">Une conjecture est une affirmation que l’on croit vraie,<br><span class="imp">sans l’avoir démontrée</span>.</p>
 
 ---
 
 <h3>À quelle date ?</h3>
 <div class="sw" data-w="frise" data-prevent-swipe></div>
 
-{{%note%}}
-Chaque élève écrit sa date, puis on place la médiane de la classe. L’erreur la plus fréquente est de tout situer après 1980.
-{{%/note%}}
 
 ---
 
-<h3>La première programmeuse : Ada Lovelace</h3>
+<h3>La première programmeuse :<br>Ada Lovelace</h3>
 {{< youtube-slide id="l69wsNx3XlY" ratio="16x9" >}}
 
 ---
@@ -133,13 +130,13 @@ Chaque élève écrit sa date, puis on place la médiane de la classe. L’erreu
 <div class="sw" data-w="vertbleu" data-prevent-swipe></div>
 
 {{%note%}}
-Dix couleurs à étiqueter à la majorité, puis la machine devine. Elle finit par reproduire les goûts de cette classe-là : une autre classe obtiendra une autre frontière. Faire remarquer que la machine hérite aussi de nos hésitations.
+Dix couleurs à étiqueter à la majorité, puis la machine devine. Elle finit par reproduire les goûts de la classe : une autre classe obtiendra une autre frontière. La machine hérite aussi de nos hésitations.
 {{%/note%}}
 
 ---
 
 {{< qcm
-    q=`La machine a répondu juste comme la classe. D’où vient sa définition du bleu ?`
+    q=`La machine a souvent répondu juste comme la classe. D’où vient sa définition du bleu ?`
     a1=`d’un dictionnaire`
     a2=`de la physique : la longueur d’onde`
     a3=`de vos votes, et de rien d’autre`
@@ -151,16 +148,13 @@ Dix couleurs à étiqueter à la majorité, puis la machine devine. Elle finit p
 <h3>Les <i>k</i> plus proches voisins</h3>
 <div class="sw" data-w="knn" data-prevent-swipe></div>
 
-{{%note%}}
-Faire annoncer la couleur avant de poser le point. Puis afficher la carte des réponses et faire varier k : à k = 1, des îlots apparaissent autour des exceptions ; à k maximal, tout devient corail.
-{{%/note%}}
 
 ---
 
 <h3>La recette</h3>
 <ul class="liste">
 <li class="fragment fade-up">On garde <span class="imp">tous</span> les exemples étiquetés.</li>
-<li class="fragment fade-up">Un nouveau point arrive : on calcule sa distance à chacun d’eux.</li>
+<li class="fragment fade-up">Un nouveau point arrive : on calcule sa distance<br>à chacun d’eux.</li>
 <li class="fragment fade-up">On ne retient que les <i>k</i> plus proches.</li>
 <li class="fragment fade-up">L’étiquette est une catégorie ? Ils <span class="imp">votent</span>. C’est un nombre ? On prend leur <span class="imp">moyenne</span>.</li>
 </ul>
@@ -232,22 +226,15 @@ def KNN(X, k, Appr, Etiq):
     return stat.mode(votes)            # l’étiquette la plus fréquente
 ```
 
----
-
-<h3>Quelle est la meilleure valeur de <i>k</i> ?</h3>
-<div class="sw" data-w="courbek" data-prevent-swipe></div>
-
-{{%note%}}
-Faire parier la classe avant d’afficher chaque série. Ici les petites valeurs gagnent, car les exemples sont bien étiquetés. Remarquer surtout l’effet du nombre d’exemples. Résultats calculés pour cette présentation, sur 600 images de test jamais vues par l’algorithme.
-{{%/note%}}
 
 ---
 
 <h3>Par quel <i>k</i> commencer ?</h3>
 <ul class="liste">
 <li class="fragment fade-up">Sans autre idée, on part de la <span class="imp">racine carrée</span> du nombre d’exemples : pour 100 exemples, $k\approx 10$.</li>
-<li class="fragment fade-up">Puis on essaie d’autres valeurs, et l’on garde celle qui se trompe le moins.</li>
-<li class="fragment fade-up">L’algorithme ne suppose aucune formule cachée derrière les données : il est <span class="imp">non paramétrique</span>. Un nouvel exemple ? On l’ajoute, et c’est tout.</li>
+<li class="fragment fade-up">Puis on essaie d’autres valeurs, et l’on garde<br>celle qui se trompe le moins.</li>
+<li class="fragment fade-up">L’algorithme ne suppose aucune formule cachée derrière les données : il est <span class="imp">non paramétrique</span>.<br>
+Un nouvel exemple ? On l’ajoute, et c’est tout.</li>
 </ul>
 
 ---
@@ -348,8 +335,8 @@ Avant chaque étape, demander quels points vont changer de couleur, ou dans quel
 <h3>La recette</h3>
 <ul class="liste">
 <li class="fragment fade-up">On pose <i>k</i> centres au hasard.</li>
-<li class="fragment fade-up"><span class="imp">Colorier</span> : chaque point prend la couleur du centre le plus proche.</li>
-<li class="fragment fade-up"><span class="imp">Déplacer</span> : chaque centre va au barycentre de ses points.</li>
+<li class="fragment fade-up"><span class="imp">Colorier</span> : chaque point prend<br>la couleur du centre le plus proche.</li>
+<li class="fragment fade-up"><span class="imp">Déplacer</span> : chaque centre va<br>au barycentre de ses points.</li>
 <li class="fragment fade-up">On recommence tant que quelque chose bouge.</li>
 </ul>
 
@@ -404,7 +391,7 @@ L’algorithme rend k groupes même quand il n’y en a aucun. Pour choisir k pl
 <g stroke="#17173a" stroke-width="2"><circle cx="95" cy="123" r="6" fill="#3a5bff"/><circle cx="172" cy="86" r="6" fill="#3a5bff"/><circle cx="83" cy="110" r="6" fill="#3a5bff"/><circle cx="147" cy="90" r="6" fill="#3a5bff"/><circle cx="159" cy="65" r="6" fill="#3a5bff"/><circle cx="75" cy="118" r="6" fill="#3a5bff"/><circle cx="81" cy="94" r="6" fill="#3a5bff"/><circle cx="125" cy="150" r="6" fill="#3a5bff"/><circle cx="114" cy="108" r="6" fill="#3a5bff"/><circle cx="156" cy="137" r="6" fill="#3a5bff"/><circle cx="102" cy="171" r="6" fill="#3a5bff"/><circle cx="79" cy="127" r="6" fill="#3a5bff"/><circle cx="132" cy="120" r="6" fill="#3a5bff"/><circle cx="90" cy="135" r="6" fill="#3a5bff"/><circle cx="92" cy="95" r="6" fill="#3a5bff"/><circle cx="75" cy="175" r="6" fill="#3a5bff"/><circle cx="91" cy="169" r="6" fill="#3a5bff"/><circle cx="123" cy="109" r="6" fill="#3a5bff"/><circle cx="133" cy="131" r="6" fill="#3a5bff"/><circle cx="114" cy="62" r="6" fill="#3a5bff"/><circle cx="112" cy="158" r="6" fill="#3a5bff"/><circle cx="127" cy="162" r="6" fill="#3a5bff"/><circle cx="161" cy="137" r="6" fill="#3a5bff"/><circle cx="177" cy="56" r="6" fill="#3a5bff"/><circle cx="102" cy="14" r="6" fill="#3a5bff"/><circle cx="138" cy="124" r="6" fill="#3a5bff"/><circle cx="167" cy="105" r="6" fill="#3a5bff"/><circle cx="41" cy="174" r="6" fill="#3a5bff"/><circle cx="64" cy="67" r="6" fill="#3a5bff"/><circle cx="104" cy="146" r="6" fill="#3a5bff"/><circle cx="93" cy="128" r="6" fill="#3a5bff"/><circle cx="46" cy="193" r="6" fill="#3a5bff"/><circle cx="108" cy="125" r="6" fill="#3a5bff"/><circle cx="130" cy="127" r="6" fill="#3a5bff"/><circle cx="239" cy="112" r="6" fill="#ff8a1f"/><circle cx="237" cy="124" r="6" fill="#ff8a1f"/><circle cx="245" cy="119" r="6" fill="#ff8a1f"/><circle cx="239" cy="123" r="6" fill="#ff8a1f"/><circle cx="242" cy="122" r="6" fill="#ff8a1f"/><circle cx="236" cy="115" r="6" fill="#ff8a1f"/><circle cx="246" cy="123" r="6" fill="#ff8a1f"/><circle cx="385" cy="165" r="6" fill="#3a5bff"/><circle cx="394" cy="131" r="6" fill="#3a5bff"/><circle cx="387" cy="107" r="6" fill="#3a5bff"/><circle cx="396" cy="119" r="6" fill="#3a5bff"/><circle cx="386" cy="133" r="6" fill="#3a5bff"/><circle cx="395" cy="123" r="6" fill="#3a5bff"/><circle cx="385" cy="147" r="6" fill="#3a5bff"/><circle cx="391" cy="107" r="6" fill="#3a5bff"/><circle cx="393" cy="122" r="6" fill="#3a5bff"/><circle cx="385" cy="129" r="6" fill="#3a5bff"/><circle cx="387" cy="146" r="6" fill="#3a5bff"/><circle cx="387" cy="123" r="6" fill="#3a5bff"/><circle cx="397" cy="113" r="6" fill="#3a5bff"/><circle cx="395" cy="119" r="6" fill="#3a5bff"/><circle cx="397" cy="109" r="6" fill="#3a5bff"/><circle cx="389" cy="99" r="6" fill="#3a5bff"/><circle cx="381" cy="120" r="6" fill="#3a5bff"/><circle cx="390" cy="146" r="6" fill="#3a5bff"/><circle cx="403" cy="103" r="6" fill="#3a5bff"/><circle cx="377" cy="136" r="6" fill="#3a5bff"/><circle cx="389" cy="102" r="6" fill="#3a5bff"/><circle cx="390" cy="105" r="6" fill="#3a5bff"/><circle cx="376" cy="104" r="6" fill="#3a5bff"/><circle cx="382" cy="149" r="6" fill="#3a5bff"/><circle cx="389" cy="119" r="6" fill="#3a5bff"/><circle cx="410" cy="114" r="6" fill="#3a5bff"/><circle cx="495" cy="108" r="6" fill="#ff8a1f"/><circle cx="513" cy="106" r="6" fill="#ff8a1f"/><circle cx="547" cy="107" r="6" fill="#ff8a1f"/><circle cx="518" cy="130" r="6" fill="#ff8a1f"/><circle cx="473" cy="75" r="6" fill="#ff8a1f"/><circle cx="498" cy="15" r="6" fill="#ff8a1f"/><circle cx="501" cy="124" r="6" fill="#ff8a1f"/><circle cx="505" cy="116" r="6" fill="#ff8a1f"/><circle cx="511" cy="104" r="6" fill="#ff8a1f"/><circle cx="521" cy="45" r="6" fill="#ff8a1f"/><circle cx="529" cy="80" r="6" fill="#ff8a1f"/><circle cx="516" cy="99" r="6" fill="#ff8a1f"/><circle cx="486" cy="84" r="6" fill="#ff8a1f"/><circle cx="767" cy="106" r="6" fill="#3a5bff"/><circle cx="734" cy="123" r="6" fill="#3a5bff"/><circle cx="753" cy="121" r="6" fill="#3a5bff"/><circle cx="738" cy="112" r="6" fill="#3a5bff"/><circle cx="762" cy="107" r="6" fill="#3a5bff"/><circle cx="758" cy="129" r="6" fill="#3a5bff"/><circle cx="752" cy="104" r="6" fill="#3a5bff"/><circle cx="775" cy="122" r="6" fill="#3a5bff"/><circle cx="753" cy="115" r="6" fill="#3a5bff"/><circle cx="738" cy="117" r="6" fill="#3a5bff"/><circle cx="753" cy="109" r="6" fill="#3a5bff"/><circle cx="752" cy="135" r="6" fill="#3a5bff"/><circle cx="832" cy="122" r="6" fill="#ff8a1f"/><circle cx="823" cy="155" r="6" fill="#ff8a1f"/><circle cx="808" cy="183" r="6" fill="#ff8a1f"/><circle cx="781" cy="195" r="6" fill="#ff8a1f"/><circle cx="741" cy="199" r="6" fill="#ff8a1f"/><circle cx="705" cy="190" r="6" fill="#ff8a1f"/><circle cx="684" cy="169" r="6" fill="#ff8a1f"/><circle cx="672" cy="145" r="6" fill="#ff8a1f"/><circle cx="673" cy="96" r="6" fill="#ff8a1f"/><circle cx="685" cy="69" r="6" fill="#ff8a1f"/><circle cx="708" cy="54" r="6" fill="#ff8a1f"/><circle cx="742" cy="31" r="6" fill="#ff8a1f"/><circle cx="778" cy="41" r="6" fill="#ff8a1f"/><circle cx="801" cy="56" r="6" fill="#ff8a1f"/><circle cx="823" cy="88" r="6" fill="#ff8a1f"/></g>
 <g font-size="25" font-weight="800" text-anchor="middle" fill="#17173a"><text x="145" y="272">tailles</text><text x="450" y="272">densités</text><text x="755" y="272">formes</text></g>
 </svg>
-<p class="petit fragment fade-up">L’algorithme coupe toujours <span class="imp">à mi-chemin entre deux centres</span>. Où passeraient les coupures ici ?</p>
+<p class="petit fragment fade-up">L’algorithme coupe toujours <span class="imp">à mi-chemin entre deux centres</span>.<br>Où passeraient les coupures ici ?</p>
 
 ---
 
