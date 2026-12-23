@@ -416,7 +416,7 @@ Les liaisons C–Cl sont polarisées (écart 0,61), les liaisons C–H presque p
 </div>
 
 {{%note%}}
-Hors programme en tant que tel, mais présent dans beaucoup de documents. Sens de la flèche : du − vers le +, convention des physiciens et de l'IUPAC. Des livres de chimie, surtout anglo-saxons, emploient une flèche barrée côté + qui pointe vers le −.
+Hors programme en tant que tel, mais présent dans beaucoup de documents. Sens de la flèche : du − vers le +.
 {{%/note%}}
 
 ---
