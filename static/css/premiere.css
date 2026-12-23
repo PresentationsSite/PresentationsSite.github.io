@@ -312,6 +312,11 @@ html, body { overscroll-behavior: none; }
 .reveal .em-large text { user-select: none; -webkit-user-select: none; } .reveal .em-frein .le-cur span, .reveal .em-travail .le-cur span, .reveal .em-pendule .le-cur span { white-space: nowrap; min-width: 0; }
 .reveal .qc.avec-img:has(.qc-img[src^="/egiemeca/"]) { grid-template-columns: minmax(0, 1fr) 380px; } .reveal .qc .qc-img[src^="/egiemeca/"] { width: 100%; height: auto; }
 /* fin Énergie mécanique */
+/* Frottements fluides (js/premiere/tdfrottement.js) */
+.reveal .fr-w { display: flex; align-items: center; justify-content: center; gap: 40px; } .reveal .fr-w video { height: 620px; width: auto; margin: 0; border-radius: 18px; }
+.reveal .fr-w > div { width: 720px; } .reveal .fr-w svg { width: 100%; height: auto; display: block; } .reveal .fr-w .w-bilan { font-size: .72em; min-height: 3.1em; margin: 6px 0 0; } .reveal .fr-w .w-bilan b { color: var(--acc); }
+.reveal .fr-w .w-rang { margin-top: 0; font-size: .68em; } .reveal .fr-w .w-rang input[type="range"] { width: 340px; } .reveal .fr-w .w-go { min-width: 6em; }
+/* fin Frottements fluides */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
