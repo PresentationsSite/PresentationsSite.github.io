@@ -329,33 +329,78 @@ Le bon leurre est « asymétriquement dominé » : moins bon en tout que l’
 
 ---
 
-<h3>Et avec des visages ?</h3>
-<ul class="liste">
-<li class="fragment fade-up">En 2017, des chercheurs publient les notes données à <span class="imp">102 visages</span> par 2 513 personnes.</li>
-<li class="fragment fade-up">Chez les votants de 17 à 20 ans, deux hommes arrivent en tête à égalité (3,9 sur 7) : appelons-les <span class="imp">Richard</span> et <span class="imp">Louis</span>.</li>
-<li class="fragment fade-up">Une IA fabrique <span class="imp">Charles</span>, copie un peu moins réussie de l’un ou de l’autre.</li>
-</ul>
-<p class="petit fragment fade-up">Selon l’effet de leurre, qui devrait profiter de la présence d’un faux Louis ?</p>
+<h3>Et avec des visages ?</h3>
+<div class="sw" data-w="moities" data-cas="visages" data-prevent-swipe></div>
 
 {{%note%}}
-DeBruine et Jones, Face Research Lab London Set, https://doi.org/10.6084/m9.figshare.5047666 : 102 adultes volontaires, photographiés à Londres en 2012, qui ont consenti à l’usage de leurs images pour la recherche et son illustration.
+Ne rien dire de Charles avant le vote. La moitié gauche voit un faux Louis, la moitié droite un faux Richard. Les quatre portraits sont générés par une IA : personne ne porte ces visages.
 {{%/note%}}
 
 ---
 
-<h3>Richard, Charles et Louis</h3>
-<div class="sw" data-w="moities" data-cas="visages" data-prevent-swipe></div>
+<h3>Qui est Charles ?</h3>
+<div class="portraits">
+<div><img src="/biais-richard.jpg" alt="Richard"><b>Richard</b></div>
+<div class="fragment" data-fragment-index="2"><img src="/biais-faux-richard.jpg" alt="Charles, faux Richard"><b>Faux Richard</b><span>Charles, à droite</span></div>
+<div class="fragment" data-fragment-index="1"><img src="/biais-faux-louis.jpg" alt="Charles, faux Louis"><b>Faux Louis</b><span>Charles, à gauche</span></div>
+<div><img src="/biais-louis.jpg" alt="Louis"><b>Louis</b></div>
+</div>
+<p class="petit fragment" data-fragment-index="3">Selon l’effet de leurre, qui devait gagner des voix dans chaque moitié ?</p>
+
+{{%note%}}
+Prédiction : le faux Louis est battu par Louis, il doit donc profiter à Louis (moitié gauche) ; le faux Richard doit profiter à Richard (moitié droite). Comparer avec les voix de la classe, puis passer à l’expérience de l’an dernier.
+{{%/note%}}
+
+---
+
+<h3>La même expérience, en 2025-2026</h3>
+<div class="ancien">
+<div><img src="/biaisappat1.png" alt="Richard, Charles en faux Louis, Louis"><div class="fragment" data-fragment-index="1"><p style="--c:#6fb9f7;--p:29"><i></i><b>29</b></p><p style="--c:#f39c8d;--p:3"><i></i><b>3</b></p><p style="--c:#e36aa8;--p:13"><i></i><b>13</b></p></div></div>
+<div><img src="/biaisappat2.png" alt="Richard, Charles en faux Richard, Louis"><div class="fragment" data-fragment-index="1"><p style="--c:#6fb9f7;--p:27"><i></i><b>27</b></p><p style="--c:#f39c8d;--p:15"><i></i><b>15</b></p><p style="--c:#e36aa8;--p:3"><i></i><b>3</b></p></div></div>
+</div>
+<p class="petit">Une centaine d’élèves, trois classes de terminale : 45 votes par version.<br>Richard et Louis étaient à égalité dans une étude de 2017.</p>
+
+{{%note%}}
+Portraits : DeBruine et Jones, Face Research Lab London Set, https://doi.org/10.6084/m9.figshare.5047666 : 102 adultes volontaires, photographiés à Londres en 2012, qui ont consenti à l’usage de leurs images pour la recherche et son illustration ; notes données par 2 513 personnes (ici, celles des votants de 17 à 20 ans). Charles est une copie modifiée par une IA.
+Laisser la classe chercher ce qui colle à la théorie (Louis : 13 voix avec un faux Louis, 3 sans) et ce qui ne colle pas (Richard : 27 avec un faux Richard, 29 sans).
+{{%/note%}}
 
 ---
 
 {{< qcm
-    q=`Dans l’enquête, Louis chute de 13 à 3 voix quand on ajoute un faux Richard. Mais ces voix vont à Charles (15 voix), pas à Richard (27). Pourquoi le leurre a-t-il raté ?`
-    a1=`il y avait trop peu de votants`
-    a2=`Charles n’est pas nettement moins bien que Richard`
-    a3=`l’effet de leurre n’existe pas`
-    a4=`Louis n’était pas connu`
-    bonne="2"
-    expl=`Un leurre doit être <b>battu sans hésitation</b> par celui qu’il met en valeur. Ici, certains préfèrent le faux Richard au vrai : c’est un concurrent, pas un leurre.` >}}
+    q=`Avec le faux Louis, Louis obtient 13 voix ; avec le faux Richard, il n’en a que 3. Le faux Louis lui a-t-il fait <b>gagner</b> des voix ?`
+    a1=`oui, dix voix`
+    a2=`non, c’est le hasard`
+    a3=`impossible à dire : il manque un vote sans Charles`
+    a4=`non, c’est le faux Richard qui en a gagné dix`
+    bonne="3"
+    expl=`Le faux Louis lui en a peut-être fait gagner, le faux Richard lui en a peut-être pris : on compare deux situations truquées. Il fallait un <b>groupe témoin</b>, qui vote entre Richard et Louis seulement.` >}}
+
+---
+
+<h3>Et si c’était le hasard ?</h3>
+<div class="sw" data-w="rebattre" data-prevent-swipe></div>
+
+{{%note%}}
+Si Charles n’avait aucun effet, le bulletin d’un élève serait le même dans les deux versions : on peut donc mélanger les 90 bulletins, refaire deux tas et regarder quel écart le hasard produit seul.
+Louis : un écart de 10 voix sort environ une fois sur cent. Richard : un écart de 2 voix ou plus sort plus de huit fois sur dix. Avec 30 votants et les mêmes proportions, l’écart de Louis devient banal : on n’aurait rien pu conclure avec une seule classe.
+{{%/note%}}
+
+---
+
+<h3>Ce qui a raté</h3>
+<div class="cartes">
+<div class="fragment fade-up" style="--c:#3a5bff"><b class="t"><span class="n">1</span>Le départ</b>À égalité en 2017, pas pour nous : Richard l’emporte <span class="imp">deux fois sur trois</span>.</div>
+<div class="fragment fade-up" style="--c:#f5489a"><b class="t"><span class="n">2</span>Le leurre</b>15 voix pour le faux Richard : c’est un <span class="imp">concurrent</span>, pas un leurre.</div>
+<div class="fragment fade-up" style="--c:#ff8a1f"><b class="t"><span class="n">3</span>Le témoin</b>Personne n’a voté <span class="imp">sans Charles</span> : à qui a-t-il pris des voix ?</div>
+<div class="fragment fade-up" style="--c:#00b48a"><b class="t"><span class="n">4</span>L’échantillon</b>45 votes par version : assez pour voir un <span class="imp">gros écart</span>, pas un petit.</div>
+<div class="fragment fade-up" style="--c:#8a55f0"><b class="t"><span class="n">5</span>Et après ?</b>Un raté se <span class="imp">raconte</span> aussi : sinon, on ne lit que les coups de chance.</div>
+</div>
+
+{{%note%}}
+Le point 5 est le « biais de publication » : si vingt équipes testent un effet qui n’existe pas, l’une d’elles trouvera en moyenne un résultat « significatif » à 5 %. Si elle seule publie, tout le monde y croit.
+Pour la prochaine fois : quel protocole la classe proposerait-elle ?
+{{%/note%}}
 
 ---
 
@@ -527,6 +572,6 @@ Prendre les propositions de la classe à tour de rôle, et exiger une règle éc
 <p><a class="lien" href="https://coursphychi.github.io/tes/vivant/ia/">↩ Retour au site</a></p>
 <i data-part="corail" hidden></i>
 
-<script src="/js/soleil/core.js?v=20261223d"></script>
-<script src="/js/tes/oeil.js?v=20261223d"></script>
-<script src="/js/tes/biais.js?v=20261223d"></script>
+<script src="/js/soleil/core.js?v=20261223e"></script>
+<script src="/js/tes/oeil.js?v=20261223e"></script>
+<script src="/js/tes/biais.js?v=20261223e"></script>

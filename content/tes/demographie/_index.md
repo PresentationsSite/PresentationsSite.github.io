@@ -619,6 +619,6 @@ Estimation du Population Reference Bureau (117 milliards de naissances depuis lâ
 <p><a class="lien" href="https://coursphychi.github.io/tes/vivant/demographie/">â†© Retour au site</a></p>
 <i data-part="intro" hidden></i>
 
-<script src="/js/soleil/core.js?v=20261223d"></script>
-<script src="/js/tes/demographie-data.js?v=20261223d"></script>
-<script src="/js/tes/demographie.js?v=20261223d"></script>
+<script src="/js/soleil/core.js?v=20261223e"></script>
+<script src="/js/tes/demographie-data.js?v=20261223e"></script>
+<script src="/js/tes/demographie.js?v=20261223e"></script>

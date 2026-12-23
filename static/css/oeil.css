@@ -212,3 +212,12 @@ html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage)) { back
 
 /* lecteur d'Arte (présentation IA) */
 .reveal .photo.arte { width: 736px; height: 414px; background: var(--encre); } .reveal .photo.arte iframe { display: block; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; }
+
+
+/* portraits de l'expérience du leurre */
+.moit-c .port { display: flex; justify-content: center; gap: 22px; } .moit-c .port img { display: block; height: 292px; border: 3px solid var(--encre); border-radius: 14px; } .moit-c .port b { display: block; margin-top: 4px; font-size: 24px; line-height: 1.1; }
+.portraits { display: flex; justify-content: center; gap: 18px; } .reveal .portraits img { display: block; width: 100%; border: 3px solid var(--encre); border-radius: 14px; box-shadow: 5px 5px 0 var(--acc); }
+.portraits > div { width: 212px; font-size: .62em; line-height: 1.2; } .portraits b { display: block; margin-top: .55em; font-size: 1.1em; } .portraits span { display: block; color: var(--mut); }
+.ancien { display: flex; justify-content: center; gap: 26px; margin-bottom: .5em; } .ancien > div { width: 440px; } .reveal .ancien img { display: block; width: 100%; background: #000; border: 3px solid var(--encre); border-radius: 14px; }
+.ancien > div > div { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; height: 176px; border-bottom: 3px solid var(--encre); } .reveal .ancien p { display: flex; flex-direction: column-reverse; align-items: center; margin: 0; }
+.ancien p i { width: 74px; height: calc(var(--p) * 4.6px); background: var(--c); border: 2.5px solid var(--encre); border-bottom: 0; } .ancien p b { font-size: .8em; line-height: 1.2; }
