@@ -416,7 +416,7 @@ Les liaisons C–Cl sont polarisées (écart 0,61), les liaisons C–H presque p
 </div>
 
 {{%note%}}
-Hors programme en tant que tel, mais présent dans beaucoup de documents. Attention au sens : en physique, du − vers le +. Certains livres anglo-saxons de chimie dessinent la flèche dans l'autre sens.
+Hors programme en tant que tel, mais présent dans beaucoup de documents. Sens de la flèche : du − vers le +, convention des physiciens et de l'IUPAC. Des livres de chimie, surtout anglo-saxons, emploient une flèche barrée côté + qui pointe vers le −.
 {{%/note%}}
 
 ---
@@ -425,17 +425,48 @@ Hors programme en tant que tel, mais présent dans beaucoup de documents. Attent
 
 ---
 
-<div class="cote">
-<div>
-<p>Une règle frottée attire un filet d'eau.</p>
-<p class="fragment fade-up">Effet de la <b>polarité</b>&nbsp;? Il existe, mais il est faible.</p>
-<p class="fragment fade-up">Pour l'essentiel, la règle attire dans le jet des <span class="imp">ions</span> de signe opposé au sien&nbsp;: le jet se charge, et il est attiré.</p>
-</div>
-<img src="/lewis/jet.svg" alt="Un filet d’eau dévié vers une règle frottée" style="width:520px">
-</div>
+{{< qcm-ciel tag="À votre avis"
+    q=`Une règle frottée dévie un filet d'eau, mais pas un filet d'hexane. <span class="nb">Pourquoi&nbsp;?</span>`
+    a1=`les molécules d'eau, polaires, se tournent vers la règle, qui les attire`
+    a2=`l'eau contient des ions&nbsp;: le jet se charge`
+    a3=`l'eau est plus légère que l'hexane`
+    a4=`la règle aimante l'eau`
+    bonne="2"
+    expl=`La première réponse, donnée par de nombreux manuels, est un <b>mythe</b>.` >}}
 
 {{%note%}}
-Un champ uniforme ferait tourner les molécules polaires sans les déplacer. L'explication par la seule polarité, très répandue, est donc insuffisante. Référence : Ziaei-Moayyed, Goodman et Williams, J. Chem. Educ., 2000.
+Laisser défendre la réponse 1, la plus tentante après l'étude de la polarité. Les diapos suivantes la réfutent.
+{{%/note%}}
+
+---
+
+<h3>Le mythe du filet d'eau</h3>
+<p>Dans un champ uniforme, les deux forces sont <b>opposées</b>&nbsp;:</p>
+<div><img class="dessin" style="width:760px" src="/lewis/forces.svg" alt="Les forces exercées sur le côté positif et sur le côté négatif d’une molécule d’eau sont opposées"></div>
+<p class="fragment fade-up">la molécule <span class="imp">pivote</span>, mais n'avance pas.</p>
+
+{{%note%}}
+Près de la règle, le champ n'est pas tout à fait uniforme, mais il varie à peine à l'échelle d'une molécule : la force résultante est imperceptible.
+{{%/note%}}
+
+---
+
+<p class="ask">Deux expériences pour trancher</p>
+<div><img class="dessin" style="width:900px" src="/lewis/essais.svg" alt="Champ uniforme : le jet est dévié ; robinet protégé : il ne l’est plus"></div>
+<p class="fragment fade-up">Tout se joue <span class="imp">à la sortie du robinet</span>.</p>
+
+{{%note%}}
+Ziaei-Moayyed, Goodman et Williams, J. Chem. Educ., 2000, 77, 1520. Dans un champ uniforme, un dipôle ne subit aucune force résultante : le jet est donc chargé. Avec la sortie de la burette protégée par un tube métallique, aucune déviation n'est décelable, même dans un champ très inhomogène.
+{{%/note%}}
+
+---
+
+<div><img class="dessin" style="width:840px" src="/lewis/jet.svg" alt="La règle négative repousse les ions négatifs vers le robinet ; le jet emporte un excès d’ions positifs"></div>
+<p class="fragment fade-up">La règle trie les <span class="imp">ions</span> de l'eau&nbsp;: le jet part <b>chargé</b>, et il est attiré.</p>
+<p class="petit mut fragment fade-up">L'hexane, apolaire, dissout très mal les ions&nbsp;: rien à trier.</p>
+
+{{%note%}}
+La polarité joue donc un rôle, mais indirect : c'est elle qui permet à l'eau de contenir des ions. Même principe que la machine de Kelvin à gouttes d'eau (1867).
 {{%/note%}}
 
 {{%/section%}}
