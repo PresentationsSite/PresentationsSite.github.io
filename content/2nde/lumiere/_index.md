@@ -207,7 +207,7 @@ il trouve 298 000 km/s
 
 ---
 
-{{< youtube-slide id="yrRkJMHEcYE" ratio="16x9" >}}
+{{< youtube-slide id="yrRkJMHEcYE" ratio="4x3" >}}
 
 ---
 
