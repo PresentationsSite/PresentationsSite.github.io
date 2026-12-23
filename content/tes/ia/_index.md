@@ -403,16 +403,16 @@ L’algorithme rend k groupes même quand il n’y en a aucun. Pour choisir k pl
 
 <h3>Peindre avec <i>k</i> couleurs</h3>
 <div class="sw" data-w="palette" data-prevent-swipe></div>
-<p class="petit" style="font-size:.52em">Chaque pixel est un point (rouge ; vert ; bleu). Image : la Carène vue par le télescope James-Webb.</p>
+<p class="petit" style="font-size:.52em">Chaque pixel est un point (rouge ; vert ; bleu).<br>Image : la Carène vue par le télescope James-Webb.</p>
 
 ---
 
 <h3>Ranger sans savoir</h3>
 <ul class="liste">
-<li class="fragment fade-up">Regrouper des clients ou des auditeurs aux habitudes semblables.</li>
-<li class="fragment fade-up">Placer des entrepôts, des casernes, des camions à pizzas.</li>
-<li class="fragment fade-up">Repérer des zones sur une image satellite : forêts, champs, villes.</li>
-<li class="fragment fade-up"><span class="imp">Dégrossir</span> des données inconnues avant un algorithme plus savant.</li>
+<li class="fragment fade-up">Regrouper des clients ou des auditeurs<br>aux habitudes semblables.</li>
+<li class="fragment fade-up">Placer des entrepôts, des casernes,<br>des camions à pizzas.</li>
+<li class="fragment fade-up">Repérer des zones sur une image satellite :<br>forêts, champs, villes.</li>
+<li class="fragment fade-up"><span class="imp">Dégrossir</span> des données inconnues<br>avant un algorithme plus savant.</li>
 </ul>
 
 {{% /section %}}
@@ -432,11 +432,11 @@ L’algorithme rend k groupes même quand il n’y en a aucun. Pour choisir k pl
 <h3>Le jeu des dix allumettes</h3>
 <div class="encadre">À tour de rôle, on prend <b>1, 3 ou 4</b> allumettes.<br>Qui prend la dernière <b>gagne</b>.</div>
 <p class="petit fragment fade-up">Dans chaque gobelet, des billes de trois couleurs, une par coup possible.<br>La machine tire une bille au hasard et joue ce qu’elle indique.</p>
-<p class="petit fragment fade-up">Elle gagne ? On <span class="imp">ajoute</span> une bille pour chaque coup joué. Elle perd ? On <span class="imp">retire</span> ces billes.</p>
+<p class="petit fragment fade-up">Elle gagne ? On <span class="imp">ajoute</span> une bille pour chaque coup joué.<br>Elle perd ? On <span class="imp">retire</span> ces billes.</p>
 
 ---
 
-<h3>Battez la machine… tant que c’est possible</h3>
+<h3>Battez la machine…<br>tant que c’est possible</h3>
 <div class="sw" data-w="nim" data-prevent-swipe></div>
 
 {{%note%}}
@@ -531,13 +531,13 @@ Rond : essayer 1, 2, puis 3 neurones. Échiquier : combien en faut-il ? Au d�
 <g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M762 150l-4-52 28 24h42l28-24-4 52q0 50-45 50t-45-50z"/><path d="M790 152v6M824 152v6M800 175h14M752 176l-14-4M862 176l14-4"/></g>
 <g font-size="24" font-weight="800" text-anchor="middle" fill="#17173a"><text x="97" y="258">des pixels</text><text x="335" y="258">des traits</text><text x="573" y="258">des morceaux</text><text x="807" y="258">« chat »</text></g>
 </svg>
-<p class="petit fragment fade-up">Chaque couche combine les trouvailles de la précédente. Personne ne lui dit de chercher des oreilles :<br>les poids s’ajustent, et des détecteurs utiles <span class="imp">apparaissent</span>.</p>
+<p class="petit fragment fade-up">Chaque couche combine les trouvailles de la précédente.<br>Personne ne lui dit de chercher des oreilles :<br>les poids s’ajustent, et des détecteurs utiles <span class="imp">apparaissent</span>.</p>
 
 ---
 
 <h3>La boîte noire</h3>
 <div class="photo" style="width:560px"><img src="https://coursphychi.github.io/resumdeeplearning.png" alt="Dessin : des entrées, un gribouillis inextricable (« wtf ? »), des sorties"></div>
-<p class="petit fragment fade-up">On connaît la valeur de chaque poids, et l’on ne sait pas dire <span class="imp">pourquoi</span> le réseau répond « chat ».</p>
+<p class="petit fragment fade-up">On connaît la valeur de chaque poids, mais l’on ne sait pas vraiment<br>dire <span class="imp">pourquoi</span> le réseau répond « chat ».</p>
 
 ---
 
@@ -557,7 +557,7 @@ Ribeiro, Singh et Guestrin, « Why Should I Trust You? » (2016).
 
 <h3>Pour aller plus loin</h3>
 <p><a class="lien" href="https://www.3blue1brown.com/lessons/neural-networks#title" target="_blank">Les réseaux de neurones par 3Blue1Brown</a> <a class="lien" href="https://youtu.be/TdLa5h-x2nA" target="_blank">La leçon de Yann Le Cun au Collège de France</a></p>
-<p class="petit">Chez 3Blue1Brown, en haut de la page, un exemple interactif : dessiner un chiffre et regarder les couches s’allumer.</p>
+<p class="petit">Chez 3Blue1Brown, en haut de la page, un exemple interactif :<br>dessiner un chiffre et regarder les couches s’allumer.</p>
 
 {{% /section %}}
 
@@ -618,9 +618,9 @@ Avant d’écrire, faire deviner la lettre suivante à la classe. Mémoire 0, 1,
 <h3>Deux temps</h3>
 <div class="cartes deux">
 <div class="fragment fade-up" style="--c:#f5489a"><b class="t"><span class="n">1</span>Lire énormément</b>Prédire le mot suivant sur des milliers de milliards de mots.<br>Le modèle sait <span class="imp">continuer</span> n’importe quel texte, le meilleur comme le pire.</div>
-<div class="fragment fade-up" style="--c:#ff8a1f"><b class="t"><span class="n">2</span>Apprendre à se tenir</b>Des humains, ou d’autres IA, notent ses réponses : c’est l’apprentissage <span class="imp">par renforcement</span>.<br>Le modèle devient un assistant poli.</div>
+<div class="fragment fade-up" style="--c:#ff8a1f"><b class="t"><span class="n">2</span>Apprendre à se tenir</b>Des humains, ou d’autres IA, notent ses réponses :<br>c’est l’apprentissage <span class="imp">par renforcement</span>.<br>Le modèle devient un assistant poli.</div>
 </div>
-<p class="petit fragment fade-up">Comme la machine aux gobelets : on ajoute des billes aux réponses qui plaisent.</p>
+<p class="petit fragment fade-up">Comme la machine aux gobelets :<br>on ajoute des billes aux réponses qui plaisent.</p>
 
 ---
 
@@ -635,7 +635,7 @@ Avant d’écrire, faire deviner la lettre suivante à la classe. Mémoire 0, 1,
 
 ---
 
-<h3>Va-t-il chercher ses réponses quelque part ?</h3>
+<h3>Va-t-il chercher ses réponses<br>quelque part ?</h3>
 <p><a class="lien" href="https://scienceetonnante.substack.com/p/chatgpt-va-t-il-chercher-ses-reponses" target="_blank">Le billet de Science étonnante</a> <a class="lien" href="https://writings.stephenwolfram.com/2023/02/what-is-chatgpt-doing-and-why-does-it-work/" target="_blank">L’article de Stephen Wolfram (en anglais)</a></p>
 
 ---
@@ -685,7 +685,7 @@ Repérer les concepts s’apparente à l’IRM fonctionnelle ; les amplifier ou
 
 <div class="part-title">
 <span class="num">07</span><h2>Ce qui peut<br>mal tourner</h2>
-<p>Données bancales, fausses causes, objectifs mal choisis</p>
+<p>Données bancales, fausses causes,<br>objectifs mal choisis</p>
 </div>
 <i data-part="violet" hidden></i>
 
@@ -722,7 +722,7 @@ Envoyer 100 avions, laisser la classe choisir une zone, débattre, puis montrer 
 
 <h3>« N’arrêtez jamais d’acheter des tickets »</h3>
 <div class="photo" style="width:255px"><img src="https://coursphychi.github.io/survivorshipxkcd.png" alt="Dessin de xkcd : un gagnant du loto donne une conférence de motivation"></div>
-<p class="petit fragment fade-up">« J’ai échoué, encore et encore, mais je n’ai jamais renoncé. Et me voilà ! »<br>Tous ceux qui ont perdu n’ont pas été <span class="imp">invités à la conférence</span>. (Dessin : xkcd)</p>
+<p class="petit fragment fade-up"> (xkcd)</p>
 
 ---
 
@@ -756,7 +756,7 @@ Envoyer 100 avions, laisser la classe choisir une zone, débattre, puis montrer 
 <p style="font-size:.74em;line-height:1.4;text-align:left;max-width:820px;margin:0 auto">Un père et son fils ont un grave accident de voiture. Le père meurt sur le coup. Le fils est conduit à l’hôpital, au bloc opératoire. On appelle une sommité de la chirurgie, qui regarde le jeune homme et déclare : « <b>Je ne peux pas l’opérer, c’est mon fils.</b> »</p>
 <p class="fragment fade-up">Comment est-ce possible ?</p>
 <div class="encadre fragment fade-up" style="font-size:.8em">C’est <b>sa mère</b>.</div>
-<p class="petit fragment fade-up"><a href="https://coursphychi.github.io/ziegler.pdf" target="_blank">Étude de 2004</a> : sur 144 étudiantes allemandes, 32 % ont trouvé. Mêmes stéréotypes chez les IA : elles les ont appris <span class="imp">chez nous</span>.</p>
+<p class="petit fragment fade-up"><a href="https://coursphychi.github.io/ziegler.pdf" target="_blank">Étude de 2004</a> : sur 144 étudiantes allemandes, 32 % ont trouvé.<br>Mêmes stéréotypes chez les IA : elles les ont appris <span class="imp">chez nous</span>.</p>
 
 {{%note%}}
 Dans une étude de 2004, sur 144 étudiantes allemandes, seules 32 % trouvent l’explication. Un second père est aussi une réponse valable. Les humains ont appris les mêmes stéréotypes que les machines, au même endroit.
@@ -794,7 +794,7 @@ Sur ce sujet : « Can Large Language Models Infer Causation from Correlation?�
     a1=`aller tout droit`
     a2=`dévier`
     a3=`tirer au sort`
-    note=`Refaites voter : <b>vous</b> êtes le passager. Puis : achèteriez-vous une voiture programmée pour vous sacrifier ? Le programme, lui, doit choisir <b>avant</b> l’accident. Le MIT a recueilli des millions de réponses du monde entier : <a href="https://www.moralmachine.net" target="_blank">Moral Machine</a>.` >}}
+    note=`Le MIT a recueilli des millions de réponses du monde entier : <a href="https://www.moralmachine.net" target="_blank">Moral Machine</a>.` >}}
 
 ---
 
@@ -804,7 +804,7 @@ Sur ce sujet : « Can Large Language Models Infer Causation from Correlation?�
 ---
 
 <h3>Le génie de la lampe</h3>
-<p style="font-size:.8em;margin-top:0">Vous confiez un objectif à une IA très puissante, qui le prend au mot. Trouvez la faille !</p>
+<p style="font-size:.8em;margin-top:0">Vous confiez un objectif à une IA très puissante,<br>qui le prend au mot. Trouvez la faille !</p>
 <div class="cartes">
 <div class="fragment fade-up" style="--c:#3a5bff"><b class="t">« Que chaque humain soit heureux »</b><span class="fragment">Une perfusion de drogue pour tous, à vie.</span></div>
 <div class="fragment fade-up" style="--c:#f5489a"><b class="t">« Plus un seul cancer »</b><span class="fragment">Plus un seul humain, plus un seul cancer.</span></div>
@@ -826,14 +826,14 @@ Expérience de pensée du philosophe Nick Bostrom (« Superintelligence », 20
 
 ---
 
-<p class="citation">« L’IA se rendra vite compte que ce serait bien mieux s’il n’y avait pas d’humains, parce que les humains pourraient décider de <b>l’éteindre</b>. Et s’ils le faisaient, il y aurait moins de trombones. »<span class="de">D’après Nick Bostrom, philosophe</span></p>
+<p>« L’IA se rendra vite compte que ce serait bien mieux s’il n’y avait pas d’humains, parce que les humains pourraient décider de <b>l’éteindre</b>. Et s’ils<br>le faisaient, il y aurait moins de trombones. »<br><span class="de">D’après Nick Bostrom, philosophe</span></p>
 <p><a class="lien" href="https://www.decisionproblem.com/paperclips/" target="_blank">Prendre la place de l’IA : le jeu</a></p>
 
 ---
 
 <h3>Le problème de l’alignement</h3>
 <div class="encadre">Faire en sorte qu’une IA poursuive<br><b>ce que nous voulons vraiment</b>.</div>
-<p class="petit fragment fade-up">Lors de tests, des modèles ont déjà triché, dissimulé ou feint d’obéir quand ils se savaient évalués.<br>Bostrom propose de chercher moins à <span class="imp">enfermer</span> une IA qu’à lui faire <span class="imp">partager nos valeurs</span>. Reste à savoir lesquelles.</p>
+<p class="petit fragment fade-up">Lors de tests, des modèles ont déjà triché, dissimulé<br>ou feint d’obéir quand ils se savaient évalués.<br>Bostrom propose de chercher moins à <span class="imp">enfermer</span> une IA qu’à lui faire <span class="imp">partager nos valeurs</span>. Reste à savoir lesquelles.</p>
 
 ---
 
