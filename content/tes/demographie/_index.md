@@ -63,7 +63,8 @@ Compteur interpolé à partir des projections de l’ONU (World Population Prosp
 
 ---
 
-<p class="citation">« Un accroissement d’une population de 2 % par an peut sembler bien faible, il correspond pourtant à un <b>doublement en 35 ans</b>, donc à un <b>quadruplement en 70 ans</b>, à une <b>multiplication par 7 en moins d’un siècle</b>. »<span class="de">Albert Jacquard, <i>Voici le temps du monde fini</i></span></p>
+<p>« Un accroissement d’une population<br>de 2 % par an peut sembler bien faible, il correspond pourtant à un <b>doublement en 35 ans</b>, donc à un <b>quadruplement en 70 ans</b>, à une <b>multiplication par 7 en moins d’un siècle</b>. »</p>
+<p class="de" style="font-size:0.9em;">Albert Jacquard, <i>Voici le temps du monde fini</i></p>
 
 ---
 
@@ -117,7 +118,7 @@ Calcul de référence : 8,09 milliards en 2023, puis 27 années à 2 % : 8,09 ×
 ---
 
 <h3>Le même calcul en Python</h3>
-{{< runpython lang="python" mode="toggle" width="900" height="400" >}}
+{{< runpython lang="python" mode="toggle" width="900" height="400" theme="dark">}}
 r = 2/100        # taux de croissance annuel
 pop = 100        # effectif initial : le changer ne change rien au doublement
 n = 0
@@ -207,7 +208,7 @@ Questions 1, 2 et 4 de l’activité. Avant chaque clic, faire annoncer les deux
 ---
 
 <h3>Le tableau en Python</h3>
-{{< runpython lang="python" mode="toggle" width="900" height="400" >}}
+{{< runpython lang="python" mode="toggle" width="900" height="400" theme="dark">}}
 population = 11     # millions
 nourris = 11        # millions
 annee = 1798

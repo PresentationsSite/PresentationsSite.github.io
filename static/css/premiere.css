@@ -322,6 +322,13 @@ html, body { overscroll-behavior: none; }
 .reveal .on-large text { user-select: none; -webkit-user-select: none; } .reveal .on-double .le-cur span, .reveal .on-phase .le-cur span { white-space: nowrap; min-width: 0; }
 .reveal .qc.avec-img:has(.qc-img[src^="/ondes/"]) { grid-template-columns: minmax(0, 1fr) 380px; } .reveal .qc .qc-img[src^="/ondes/"] { width: 100%; height: auto; }
 /* fin Ondes mécaniques */
+/* Image (js/premiere/lentilles.js) ; suppose le bloc Lewis (.le-…) */
+.reveal .li-pli .le-svg { width: 800px; } .reveal .li-image .le-svg { width: 800px; } .reveal .li-nettete .le-svg { width: 800px; } .reveal .li-banc .le-svg { width: 780px; }
+.reveal .li-ov { text-decoration: overline; font-family: Georgia, serif; font-style: italic; } .reveal .li-reg { display: contents; } .reveal .li-large text { user-select: none; -webkit-user-select: none; }
+.reveal .li-w .le-cur span, .reveal .li-image .le-cur span, .reveal .li-nettete .le-cur span, .reveal .li-banc .le-cur span { white-space: nowrap; min-width: 0; }
+.reveal .qc.avec-img:has(.qc-img[src^="/lentilles/"]) { grid-template-columns: minmax(0, 1fr) 400px; } .reveal .qc .qc-img[src^="/lentilles/"] { width: 100%; height: auto; }
+.reveal table.li-tab { font-size: 0.78em; margin: 0 auto 0.6em; border-collapse: collapse; } .reveal table.li-tab td, .reveal table.li-tab th { padding: 0.42em 0.9em; text-align: center; border-bottom: 1px solid #ffffff2e; }
+/* fin Image */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
