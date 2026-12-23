@@ -361,7 +361,7 @@ body::after {
 #son-pop .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 6px 0; }
 #son-pop .row button { font: inherit; font-size: 16px; padding: 6px 14px; border-radius: 999px; color: #fff; background: rgba(255, 255, 255, .08); border: 1.5px solid rgba(255, 255, 255, .25); cursor: pointer; }
 #son-pop .row button:hover { border-color: var(--acc); }
-#son-pop .row button.go { background: linear-gradient(135deg, var(--acc2), var(--acc)); color: #08101f; border-color: transparent; font-weight: 800; }
+#son-pop .row button.go { background: linear-gradient(135deg, var(--acc2), var(--acc)) border-box; color: #08101f; border-color: transparent; font-weight: 800; }
 #son-pop .petit { font-size: 14px; color: var(--mut); }
 #son-pop .ring { width: 150px; height: 150px; margin: 0 auto 6px; position: relative; }
 #son-pop .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }

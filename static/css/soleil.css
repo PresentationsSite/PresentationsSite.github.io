@@ -228,7 +228,7 @@ body::after {
   transition: background .2s, box-shadow .2s, transform .15s, border-color .2s;
 }
 .reveal .sw .sw-btn:hover, .reveal .sw .sw-chip:hover { background: rgba(255, 255, 255, .15); transform: translateY(-1px); }
-.reveal .sw .sw-btn.main { background: linear-gradient(90deg, var(--acc), var(--acc2)); border-color: transparent; color: #0a0c20; box-shadow: 0 0 22px -2px var(--acc); }
+.reveal .sw .sw-btn.main { background: linear-gradient(90deg, var(--acc), var(--acc2)) border-box; border-color: transparent; color: #0a0c20; box-shadow: 0 0 22px -2px var(--acc); }
 .reveal .sw .sw-chip.on {
   color: #0a0c20; background: var(--sw-c, var(--acc)); border-color: transparent;
   box-shadow: 0 0 20px color-mix(in srgb, var(--sw-c, var(--acc)) 80%, transparent);
