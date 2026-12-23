@@ -281,6 +281,13 @@ html, body { overscroll-behavior: none; }
 .reveal .cb-duo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 40px; } .reveal .cb-duo img.cb-photo { box-sizing: border-box; height: 380px; margin: 0; padding: 16px; border-radius: 22px; background: #fff !important; }
 .reveal .qc.avec-img:has(.qc-img[src^="/combustion/"]) { grid-template-columns: minmax(0, 1fr) 320px; } .reveal .qc .qc-img[src^="/combustion/"] { width: 100%; height: auto; }
 /* fin Combustions */
+/* Interactions et champs (js/premiere/champs.js) ; suppose les blocs Lewis (.le-…) et Synthèse (.sy-t) */
+.reveal .ch-influence .le-svg { width: 800px; } .reveal .ch-coulomb .le-svg { width: 740px; } .reveal .ch-essai .le-svg { width: 720px; } .reveal .ch-lignes .le-svg { width: 740px; }
+.reveal .ch-influence .le-deuxch, .reveal .ch-essai .le-deuxch { gap: 24px; } .reveal .ch-gl { cursor: grab; touch-action: none; } .reveal .ch-gl:active { cursor: grabbing; } .reveal .ch-large text { user-select: none; -webkit-user-select: none; }
+.reveal .ch-coulomb .le-cur span { white-space: nowrap; min-width: 0; } .reveal .ch-coulomb .w-rang { gap: 26px; } .reveal .ch-coulomb .w-rang .le-cur input { width: 170px; }
+.reveal img.ch-photo { display: block; margin: .2em auto !important; max-width: 1000px; border-radius: 22px; }
+.reveal .qc.avec-img:has(.qc-img[src^="/champs/"]) { grid-template-columns: minmax(0, 1fr) 360px; } .reveal .qc .qc-img[src^="/champs/"] { width: 100%; height: auto; }
+/* fin Interactions et champs */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
