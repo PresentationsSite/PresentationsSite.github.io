@@ -23,10 +23,10 @@ html::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, .2), transparent 62%),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 -.05'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23f)'/%3E%3C/svg%3E"); }
 html::after { content: ""; position: fixed; inset: 14px; z-index: -1; pointer-events: none; border: 2px solid rgba(255, 244, 220, .28); border-radius: 26px; }
-html:has(.reveal .slides section.present:not(.stack) .part-title) { background: var(--fond); }
-html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage)) { background: var(--vote); }
-html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage))::before { opacity: .22; }
-html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage))::after { border-color: rgba(34, 32, 43, .22); }
+html.on-titre { background: var(--fond); }
+html.on-vote { background: var(--vote); }
+html.on-vote::before { opacity: .22; }
+html.on-vote::after { border-color: rgba(34, 32, 43, .22); }
 
 /* ------------------------------------------------------------------ texte */
 .reveal { color: var(--creme); font-family: var(--r-main-font); }
@@ -37,7 +37,7 @@ html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage))::after
 .reveal :is(.encadre, .cartes, .recap, .qcm, .sondage, .sw, .formule, .chat) .imp { color: inherit; background: linear-gradient(transparent 58%, var(--doux) 58% 94%, transparent 94%); }
 .reveal :is(.qcm, .sondage, .encadre, .cartes > div, .recap > div) { color: var(--encre); }
 .reveal .progress { background: rgba(0, 0, 0, .25); color: var(--acc); } .reveal .progress span { background: var(--acc); }
-.reveal .controls { color: var(--creme); } html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage)) .reveal .controls { color: var(--encre); }
+.reveal .controls { color: var(--creme); } html.on-vote .reveal .controls { color: var(--encre); }
 .reveal .H { font-weight: 700; color: var(--vrai); } .reveal .nH { font-weight: 700; color: var(--faux); }
 
 /* ------------------------------------------------------------------ titres */
@@ -72,6 +72,8 @@ html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage))::after
 
 /* ------------------------------------------------------------------ votes */
 .qcm-tag { font-family: 'Figtree', sans-serif; border-radius: 99px; } .qcm-q { font-family: 'Fraunces', serif; font-weight: 500; font-size: .86em; }
+/* la question a sa propre carte : lisible sur n'importe quel tapis (transition, vue d'ensemble) */
+.reveal .slides .qcm-q { margin: .42em 0 .55em; padding: .32em .7em .38em; color: var(--encre); background: var(--papier); border-radius: 14px; box-shadow: 0 5px 14px rgba(70, 45, 5, .28), 0 1px 2px rgba(0, 0, 0, .25); }
 .qcm-opt, .sond { background: var(--papier); border: 0; border-radius: 14px; box-shadow: 0 5px 14px rgba(70, 45, 5, .28), 0 1px 2px rgba(0, 0, 0, .25); --c: #e04a35; }
 .qcm-opt:nth-child(1), .sond:nth-child(1) { --c: #e04a35; } .qcm-opt:nth-child(2), .sond:nth-child(2) { --c: #2f73d6; } .qcm-opt:nth-child(3), .sond:nth-child(3) { --c: #1f7a55; } .qcm-opt:nth-child(4), .sond:nth-child(4) { --c: #7a4bb5; }
 .qcm-opt:hover { box-shadow: 0 2px 7px rgba(70, 45, 5, .3); } .qcm-n { border-radius: 50%; font: 800 1.15em 'Fraunces', serif; box-shadow: 0 0 0 3px var(--papier), 0 0 0 5px var(--c); }
@@ -99,3 +101,9 @@ html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage))::after
 .reveal .tableau { width: auto; margin: .3em auto; font-size: .62em; color: var(--encre); background: var(--papier); border-radius: 14px; border-collapse: separate; border-spacing: 0; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); overflow: hidden; } .reveal .tableau :is(th, td) { padding: .5em 1em; text-align: center; border: 0; border-bottom: 1.5px solid #e4d7bb; } .reveal .tableau tr:last-child > * { border-bottom: 0; }
 .reveal pre { border: 0; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); }
 @media print { html::before, html::after { display: none; } }
+
+/* capture d'écran plus haute que la diapo : elle défile dans son cadre */
+.reveal .annonce { margin: 0 0 .5em; }
+.capture { width: 820px; height: 440px; margin: 0 auto; overflow-y: auto; border: 9px solid var(--papier); border-radius: 16px; background: #212121; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); scrollbar-width: thin; scrollbar-color: #f2b632 #333; }
+.reveal .capture img { display: block; width: 100%; max-width: none; max-height: none; height: auto; margin: 0; }
+.reveal .r-stack > .photo { align-self: center; height: fit-content; }

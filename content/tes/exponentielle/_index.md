@@ -565,5 +565,5 @@ Ordres de grandeur : environ 55 milliards de barils consommés avant 1950 (produ
 <p><a class="lien" href="https://coursphychi.github.io/tes/vivant/demographie/">↩ Retour au site</a></p>
 <i data-part="intro" hidden></i>
 
-<script src="/js/soleil/core.js?v=20261223e"></script>
+<script src="/js/soleil/core.js?v=20261224a"></script>
 <script src="/js/tes/exponentielle.js?v=20261223e"></script>

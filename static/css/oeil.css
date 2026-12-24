@@ -31,8 +31,8 @@ html[data-part="encre"]  { --acc: #17173a; --plein: #c3c9e2; --sur: #fff; --fond
 html { background: var(--fond); transition: background .5s ease; }
 body, .reveal-viewport { background: transparent !important; }
 #trame { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
-html:has(.reveal .slides section.present:not(.stack) .part-title) { background: var(--plein); } /* pages de partie : teinte claire, texte à l'encre */
-html:has(.reveal .slides section.present:not(.stack) :is(.qcm, .sondage)) { background: var(--vote); }
+html.on-titre { background: var(--plein); } /* pages de partie : teinte claire, texte à l'encre */
+html.on-vote { background: var(--vote); }
 
 /* ------------------------------------------------------------------ texte */
 .reveal { font-weight: 400; color: var(--encre); }

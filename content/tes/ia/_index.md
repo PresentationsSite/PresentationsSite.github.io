@@ -888,6 +888,6 @@ Expérience de pensée du philosophe Nick Bostrom (« Superintelligence », 20
 <p><a class="lien" href="https://coursphychi.github.io/tes/vivant/ia/">↩ Retour au site</a> <a class="lien" href="https://presentationssite.github.io/tes/biais/">Revoir les biais cognitifs</a></p>
 <i data-part="bleu" hidden></i>
 
-<script src="/js/soleil/core.js?v=20261223e"></script>
+<script src="/js/soleil/core.js?v=20261224a"></script>
 <script src="/js/tes/oeil.js?v=20261223e"></script>
 <script src="/js/tes/ia.js?v=20261223e"></script>
