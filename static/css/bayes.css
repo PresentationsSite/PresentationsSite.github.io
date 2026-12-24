@@ -101,3 +101,9 @@ html.on-vote::after { border-color: rgba(34, 32, 43, .22); }
 .reveal .tableau { width: auto; margin: .3em auto; font-size: .62em; color: var(--encre); background: var(--papier); border-radius: 14px; border-collapse: separate; border-spacing: 0; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); overflow: hidden; } .reveal .tableau :is(th, td) { padding: .5em 1em; text-align: center; border: 0; border-bottom: 1.5px solid #e4d7bb; } .reveal .tableau tr:last-child > * { border-bottom: 0; }
 .reveal pre { border: 0; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); }
 @media print { html::before, html::after { display: none; } }
+
+/* capture d'écran plus haute que la diapo : elle défile dans son cadre */
+.reveal .annonce { margin: 0 0 .5em; }
+.capture { width: 820px; height: 440px; margin: 0 auto; overflow-y: auto; border: 9px solid var(--papier); border-radius: 16px; background: #212121; box-shadow: 0 10px 24px rgba(0, 0, 0, .34); scrollbar-width: thin; scrollbar-color: #f2b632 #333; }
+.reveal .capture img { display: block; width: 100%; max-width: none; max-height: none; height: auto; margin: 0; }
+.reveal .r-stack > .photo { align-self: center; height: fit-content; }
