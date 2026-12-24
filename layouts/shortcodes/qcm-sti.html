@@ -1,0 +1,24 @@
+{{- /*
+  Shortcode : qcm-sti  : question à voter (2 à 5 propositions), même fonctionnement que qcm-ciel (js/qcm-ciel.js), style css/sti2d.css.
+    {{< qcm-sti q=`Question` a1=`…` a2=`…` bonne="2" expl=`Explication` >}}
+  dessin="dossier/nom" (static/sti2d/) ou img="/image.png" à droite, largeur l="380" ; tag="À votre avis" ; col="1" : propositions en colonne.
+*/ -}}
+{{- $b := int (.Get "bonne") -}}{{- $d := or (.Get "dessin") (.Get "img") -}}
+<div class="qc{{ if $d }} avec-dessin{{ end }}{{ if .Get "col" }} col{{ end }}" data-bonne="{{ $b }}"{{ with .Get "l" }} style="--l:{{ . }}px"{{ end }}>
+<div class="qc-tag"><span class="qc-hand">☝</span> {{ with .Get "tag" }}{{ . }}{{ else }}{{ if gt $b 0 }}Question{{ else }}Vote{{ end }}{{ end }}</div>
+<div class="qc-q">{{ .Get "q" | safeHTML }}</div>
+<div class="qc-grid">
+{{- range $i, $k := slice "a1" "a2" "a3" "a4" "a5" }}{{ $m := add $i 1 }}{{- if $.Get $k }}
+<button type="button" class="qc-opt" data-n="{{ $m }}"><span class="qc-n">{{ $m }}</span><span class="qc-t">{{ $.Get $k | safeHTML }}</span></button>
+{{- end }}{{- end }}
+</div>
+{{- with .Get "dessin" }}
+<div class="qc-dessin fig">{{ readFile (printf "static/sti2d/%s.svg" .) | safeHTML }}</div>
+{{- end }}{{- with .Get "img" }}
+<div class="qc-dessin"><img class="cadre-img" src="{{ . }}" alt="{{ $.Get "alt" }}"></div>
+{{- end }}
+{{- if gt $b 0 }}
+<div class="qc-expl fragment">{{ .Get "expl" | safeHTML }}</div>
+<button type="button" class="qc-go">Voir la réponse ▸</button>
+{{- end }}
+</div>

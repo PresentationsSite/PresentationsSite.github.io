@@ -1,0 +1,5 @@
+{{- /* Shortcode : partie : diapo de début de partie, sur fond bleu de plan (la première d'une {{%section%}}).
+       {{< partie n="1" titre="Concentration" sous="…" dessin="solutions/p1" l="860" >}} */ -}}
+<section data-noprocess data-shortcode-slide data-background-color="#12304d">
+<div class="partie"><span class="num">{{ .Get "n" }}</span><div><h2>{{ .Get "titre" | safeHTML }}</h2>{{ with .Get "sous" }}<p>{{ . | safeHTML }}</p>{{ end }}</div>
+{{- with .Get "dessin" }}<div class="fig" style="width:{{ $.Get "l" | default 860 }}px">{{ readFile (printf "static/sti2d/%s.svg" .) | safeHTML }}</div>{{ end }}</div>

@@ -1,0 +1,8 @@
+{{- /*
+  Shortcode : dessin  : insère un dessin SVG de static/sti2d/ dans la page (il prend ainsi les couleurs et la police de la diapo).
+    {{< dessin "solutions/dilution" 860 >}}            nom, largeur en px (900 par défaut)
+    {{< dessin "solutions/dilution" 860 "fragment" >}} classes supplémentaires
+*/ -}}
+{{- $f := printf "static/sti2d/%s.svg" (.Get 0) -}}
+{{- if not (fileExists $f) }}{{ errorf "dessin : %s introuvable (%s)" $f .Position }}{{ end -}}
+<div class="fig {{ .Get 2 }}" style="width:{{ .Get 1 | default 900 }}px">{{ readFile $f | safeHTML }}</div>
