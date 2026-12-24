@@ -473,6 +473,22 @@ Expérience OPERA. L'erreur a été trouvée quelques mois plus tard.
 
 ---
 
+<h3>Au bac&nbsp;: données ou à connaître&nbsp;?</h3>
+<table class="sy-t">
+<tr><th>formule</th><td>dans l'énoncé</td></tr>
+<tr><th>incertitude composée</th><td><span class="corr">toujours donnée</span></td></tr>
+<tr><th><span class="nb">écart à une référence</span></th><td><span class="corr">presque toujours rappelé</span></td></tr>
+<tr><th>$\dfrac{a}{\sqrt{3}}$</th><td><span class="corr">donnée si besoin</span></td></tr>
+<tr><th>$\dfrac{s}{\sqrt{n}}$</th><td><span class="corr">souvent rappelée, sans garantie</span></td></tr>
+</table>
+<p class="fragment fade-up">À savoir par cœur&nbsp;: <span class="corr">diviser $s$ par $\sqrt{n}$</span>.</p>
+
+{{%note%}}
+Le programme ne garantit une « formule fournie » que pour les incertitudes composées. Dans les sujets de spécialité avec une série de mesures, s/√n est souvent rappelée. La calculatrice donne s, jamais u.
+{{%/note%}}
+
+---
+
 <h3>Pour en savoir plus</h3>
 <div class="ca-choix in-choix">
 <a href="/1spe/incertitudes-intervalle/"><img src="/incertitudes/p-segments.svg" alt="">Que dit l'intervalle&nbsp;?</a>
