@@ -78,6 +78,8 @@
   D.borne = function (x, a, b) { return Math.max(a, Math.min(b, x)); };
   D.mel = function (a, b, t) { return a + (b - a) * t; };
   D.rgb = function (a, b, t) { t = D.borne(t, 0, 1); return 'rgb(' + a.map(function (u, i) { return Math.round(u + (b[i] - u) * t); }).join(',') + ')'; };
+  /* couleur d'une lumière de longueur d'onde donnée (nm) ; gris hors du visible */
+  D.onde = function (l) { var q = [[380, 110, 0, 150], [420, 110, 0, 235], [450, 20, 40, 255], [490, 0, 200, 245], [510, 0, 220, 90], [550, 110, 230, 0], [580, 255, 225, 0], [610, 255, 130, 0], [650, 245, 20, 0], [750, 130, 0, 0]], i; if (l < 380 || l > 750) { return '#8a97a3'; } for (i = 1; i < q.length - 1 && l > q[i][0]; i++) { } return D.rgb(q[i - 1].slice(1), q[i].slice(1), (l - q[i - 1][0]) / (q[i][0] - q[i - 1][0])); };
   /* suite de nombres pseudo-aléatoires reproductible */
   D.alea = function (g) { return function () { g = (g * 16807) % 2147483647; return g / 2147483647; }; };
 

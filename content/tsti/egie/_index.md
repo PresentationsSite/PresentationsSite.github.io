@@ -1,36 +1,47 @@
 +++
-title = "Énergie/Puissance"
+title = "Énergie et puissance"
 outputs = ["Reveal"]
+deck_css = "css/sti2d.css"
 [reveal_hugo]
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
 highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/egie/ ; animations : static/js/sti2d/ -->
 
+{{< sti2d-scripts "egie" "energie" >}}
 
-Saurez-vous trouver les erreurs<br>dans la vidéo suivante ?
-
----
-
-{{< slide  background-video="/vidmetro.mp4" background-size="contain" background-transition="concave" background-video-loop="false">}}
+{{< titre titre="Énergie et puissance" sous="Combien, et à quel rythme" dessin="egie/hero" l="400" >}}
 
 ---
 
-{{% section %}}
-## Énergie / Puissance
+<h3>Trouvez les erreurs</h3>
+
+<video controls style="height:540px;margin:0 auto" src="/vidmetro.mp4"></video>
+
+{{%note%}}
+Récupérer l'énergie des tourniquets du métro : combien d'énergie par passage ? à quelle puissance ? L'énergie n'est pas gratuite, elle vient des passagers.
+{{%/note%}}
 
 ---
 
-L'énergie mesure la capacité à changer<br>la température ou à changer<br>le mouvement d'un corps.
+{{%section%}}
+
+{{< partie n="1" titre="Le stock et le débit" sous="Énergie, puissance, rendement" dessin="egie/p1" >}}
 
 ---
 
-L'énergie est une sorte de monnaie d'échange qui passe d'une forme à une autre sans jamais disparaître (l'énergie se conserve !).
+<h3>L'énergie</h3>
 
-[Une animation interactive pour l'illustrer.](https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_fr.html)
-
----
-
-La puissance mesure le taux de variation<br>(la vitesse de variation) de l'énergie.
+<p>Capacité à changer une température, un mouvement, une altitude…</p>
+<p class="fragment">Une sorte de monnaie : elle change de forme et de mains,<br>le total ne varie jamais.</p>
+<p class="imp fragment">L'énergie se conserve.</p>
+<p class="fragment"><a class="bouton" href="https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_fr.html">Simulation : formes d'énergie</a></p>
 
 ---
 
@@ -38,214 +49,187 @@ La puissance mesure le taux de variation<br>(la vitesse de variation) de l'éner
 
 ---
 
+<h3>La puissance</h3>
+
+{{< dessin "egie/debit" 880 >}}
+
+---
+
+<h3>Puissance moyenne</h3>
+
+<div class="deux">
+<p class="formule">$P = \dfrac{\Delta E}{\Delta t}$</p>
+<p class="formule">$\Delta E = P \times \Delta t$</p>
+</div>
+<div class="leg">
+<span>$\Delta E$</span><span>énergie échangée</span><span>J</span>
+<span>$\Delta t$</span><span>durée</span><span>s</span>
+<span>$P$</span><span>puissance moyenne</span><span>W</span>
+</div>
+<p class="fragment">Monter 10 kg de 6,0 m en 12 s : &nbsp; $P = \dfrac{10 \times 9{,}8 \times 6{,}0}{12} = \pu{49 W}$</p>
+
+---
+
+<h3>Du voyant au réacteur</h3>
+
+{{< dessin "egie/echelle" 1110 >}}
+
+---
+
 {{< youtube-slide id="S4O5voOCqAQ" ratio="16x9" >}}
 
-
-{{% /section %}}
-
----
-{{% section %}}
-**Puissance instantanée** :
-<br>
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:min-content;padding: 0px 10px 0px 10px;">
-$$p(t) = \frac{\mathrm{d}E}{\mathrm{d}t}$$
-</div></div>
-
-La puissance instantanée est la **dérivée**<br>par rapport au temps de l’énergie.
-
-<p class="fragment fade-up">C'est donc le <b>taux de variation<br>instantanée</b> de l'énergie.</p>
+{{%note%}}
+Un champion cycliste sur piste contre un grille-pain de 700 W.
+{{%/note%}}
 
 ---
 
-C'est donc aussi, par définition d'une dérivée,<br>la limite lorsque $\Delta t$ tend vers 0<br>de la puissance moyenne $P=\frac{\Delta E}{\Delta t}$,<br>comme on peut s'en convaincre dans<br>l'applet geogebra de la diapo suivante.
+<h3>Le kilowattheure</h3>
+
+{{< dessin "egie/kwh" 760 >}}
+
+<p class="fragment">$\pu{1 kW*h} = \pu{1E3 W} \times \pu{3600 s} = \pu{3,6E6 J}$</p>
 
 ---
 
-<div style=" position: relative;overflow: hidden;max-width: 758px;margin: auto; padding-bottom: min(63.19%,479px);"> 
-<iframe scrolling="no" title="Puissance" src="https://www.geogebra.org/material/iframe/id/ny4d6hy2/width/758/height/479/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/false/ctl/false" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;width: 100%;height: 100%;"> </iframe>
+{{< qcm-sti
+    q=`Un radiateur de 1 500 W fonctionne pendant 4 h. Quelle énergie consomme-t-il ?`
+    a1=`375 W·h`
+    a2=`6,0 kW·h`
+    a3=`6,0 kJ`
+    a4=`1 504 W·h`
+    bonne="2"
+    expl=`1,5 kW × 4 h = 6,0 kW·h, soit 6,0 × 3,6 = 22 MJ.` >}}
+
+---
+
+<h3>Rendement</h3>
+
+{{< dessin "egie/rendement" 800 >}}
+
+<p class="formule fragment">$\eta = \dfrac{P_\text{utile}}{P_\text{fournie}} = \dfrac{E_\text{utile}}{E_\text{fournie}}$</p>
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+{{< partie n="2" titre="De l'énergie à la puissance" sous="Lire une pente" dessin="egie/p2" >}}
+
+---
+
+<h3>À quel rythme l'énergie augmente-t-elle maintenant ?</h3>
+
+{{< anim "pente" >}}
+
+---
+
+<h3>Puissance instantanée</h3>
+
+<p class="formule">$p(t) = \dfrac{\mathrm{d}E}{\mathrm{d}t}$</p>
+<p>La puissance instantanée est la <span class="imp">dérivée</span> de l'énergie par rapport au temps :<br>la pente de la tangente à la courbe $E(t)$.</p>
+<p class="fragment petit mut">$\mathrm{d}t$ : une durée $\Delta t$ aussi petite que l'on veut. $\mathrm{d}E$ : l'énergie échangée pendant cette durée.</p>
+
+---
+
+<h3>Un cycliste pendant 20 minutes</h3>
+
+{{< dessin "egie/cycliste" 720 >}}
+
+<p>Puissance à $t = \pu{5 min}$ ? à $t = \pu{18 min}$ ? &nbsp; Tracer $p(t)$.</p>
+
+---
+
+<h3>Trois segments, trois pentes</h3>
+
+<div class="cote">
+<div class="calcul" style="font-size:.86em">
+<p>0 à 10 min : &nbsp; $\dfrac{\pu{120E3 J}}{10 \times \pu{60 s}} = \pu{200 W}$</p>
+<p>10 à 15 min : &nbsp; $\dfrac{\pu{120E3 J}}{5 \times \pu{60 s}} = \pu{400 W}$</p>
+<p>15 à 20 min : &nbsp; pente nulle, $\pu{0 W}$</p>
+</div>
+{{< dessin "egie/cycliste-p" 520 >}}
 </div>
 
 ---
 
-[Lien vers l'applet ](https://www.geogebra.org/m/wduzyd4w) (au cas où il s'affiche<br>mal sur la diapo précédente).
+<h3>Avec un relevé de mesures</h3>
+
+{{< anim "mesures" >}}
+
+{{%note%}}
+En pratique on ne dispose que de points. La pente au point i est à peu près celle du segment qui joint ses deux voisins. C'est le calcul demandé dans le TP Python.
+{{%/note%}}
+
+{{%/section%}}
 
 ---
 
-La courbe suivante représente l'évolution de l'énergie dépensée par un cycliste pendant 20 min.
+{{%section%}}
 
-- Déterminer sa puissance instantanée<br>
-à $t =\pu{5 min}$ et à  $t =\pu{18 min}$.
-
-- Tracer $p(t)$.
-
----
-{{< slide  background-image="/egieexo.png" background-size="contain" background-transition="concave">}}
+{{< partie n="3" titre="De la puissance à l'énergie" sous="Mesurer une aire" dessin="egie/p3" >}}
 
 ---
 
-Solution :
+<h3>Puissance × durée : une aire</h3>
 
-
----
-
-{{< slide  background-image="/egieexosol.png" background-size="contain" background-transition="concave">}}
+{{< anim "aire" >}}
 
 ---
 
-Lors d'une situation expérimentale réelle,<br>on ne dispose quasiment jamais des courbes continues de $p(t)$ ou de $E(t)$, car les mesures sont généralement des séries discrètes de points.
+<h3>Énergie échangée entre $t_1$ et $t_2$</h3>
+
+<p>C'est l'<span class="imp">aire sous la courbe</span> $p(t)$ entre ces deux instants.</p>
+<p class="formule fragment">$E = \displaystyle\int_{t_1}^{t_2} p(t)\,\mathrm{d}t$</p>
+<p class="fragment petit">$\int$ est un S étiré, pour « somme » : on additionne tous les petits rectangles de hauteur $p(t)$ et de largeur $\mathrm{d}t$.</p>
 
 ---
 
-Pour déterminer la puissance<br>à partir d'une série de mesures de $E$ :
+<h3>Un dispositif de chauffage</h3>
 
----
-{{< slide  background-video="/gifderpuiss.mp4" background-size="contain" background-transition="concave" background-video-loop="loop">}}
+{{< dessin "egie/chauffage" 720 >}}
 
-<!--
----
-
-Code Python pour déterminer la puissance<br>à partir d'une série de mesures de $E$ :
+<p>Énergie totale consommée entre 0 et 120 s ? &nbsp; Tracer $E(t)$.</p>
 
 ---
 
-```python
-# mesures de E(t) à différents t
-E  = [0.0, 0.226, 0.905, 2.150, 3.960, 6.676, 10.297, 15.502, 22.178, 30.552, 39.943, 49.675, 57.935, 64.611, 69.590, 73.324, 76.040, 77.850, 79.095, 79.774, 80.0]  
-n = len(E)
-dt = 0.1  # temps entre 2 mesures
+<h3>Deux rectangles</h3>
 
-P = []
-for i in range(1,n-1) :
-	### Code à déterminer
-	P.append(p)
-T = [i*dt for i in range(n)] # liste des temps
-
-import matplotlib.pyplot as plt
-fig, ax1 = plt.subplots(figsize=(15,10))
-ax2 = ax1.twinx()
-ax1.plot(T,E,'ro--')
-ax2.plot(T[1:n-1],P,'bo--')
-ax1.set_xlabel('temps (s)')
-ax1.set_ylabel('Énergie (J)',c='red')
-ax2.set_ylabel('Puissance (W)',c='blue')
-```
-
----
-
-[Lien vers Colab](https://colab.research.google.com/drive/1Spnaf9eOirMYTT5JxFcRUcGbLXnR0nuJ?usp=sharing) pour compléter les codes<br>(il faut vous connecter à un compte Google<br>pour pouvoir exécuter le code).
--->
-
-{{% /section %}}
-
----
-{{% section %}}
-
-L’**énergie** mise en jeu par un système<br>
-pendant un intervalle de temps vaut l'aire<br>
-sous la courbe représentant la puissance<br>
-en fonction du temps pendant cet intervalle.
-
----
-{{< slide  background-video="/egieaire.mp4" background-size="contain" background-transition="concave" background-video-loop="loop">}}
-
-
----
-
-Mathématiquement, l'énergie délivrée<br>entre $t_1$ et $t_2$ est donnée par l'intégrale suivante :
-<br>
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:min-content;padding: 0px 10px 0px 10px;">
-$$E = \int_{t_1}^{t_2}p(t)dt$$
-</div></div>
-
----
-
-Pas d'inquiétude, cette notation deviendra<br>plus claire lorsque vous aurez fait le cours <br>sur les intégrales en maths (pas la peine<br>de l'utiliser avant cela).
-
-<p class="fragment fade-up">Pour ce qui nous concerne, ce n'est qu'une façon évoluée de désigner l'aire sous la courbe représentative de $p(t)$.</p>
-
-
----
-
-<div style=" position: relative;overflow: hidden;max-width: 758px;margin: auto; padding-bottom: min(63.19%,479px);"> 
-<iframe scrolling="no" title="Énergie - Puissance" src="https://www.geogebra.org/material/iframe/id/zzhegfep/width/758/height/479/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/false/ctl/false" style="position: absolute;top: 0;left: 0;bottom: 0;right: 0;width: 100%;height: 100%;"> </iframe>
+<div class="cote">
+<div class="calcul">
+<p>Un rectangle : &nbsp; $50 \times 30 = \pu{1,5 kJ}$</p>
+<p>Au total : &nbsp; $E = \pu{3,0 kJ}$</p>
+<p>Entre 30 et 90 s, $E$ reste constante.</p>
+</div>
+{{< dessin "egie/chauffage-e" 540 >}}
 </div>
 
 ---
 
-[Lien vers l'applet Geogebra](https://www.geogebra.org/m/wcqnssch) (au cas où ça s'affiche mal sur la diapo précédente).
+<h3>Avec un relevé de mesures</h3>
+
+{{< anim "rect" >}}
 
 ---
 
-Le graphe suivant présente<br>la puissance instantanée consommée<br>par un dispositif de chauffage.
+<h3>Aller et retour</h3>
 
-- Quelle est l'énergie totale consommée<br>entre 0 et 120&nbsp;s&nbsp;?
-
-- Tracer $E(t)$.
+{{< dessin "egie/bilan" 980 >}}
 
 ---
 
-{{< slide  background-image="/puissexo.png" background-size="contain" background-transition="concave">}}
+{{< qcm-sti
+    q=`La puissance reçue par une batterie baisse, tout en restant positive. L'énergie stockée…`
+    a1=`diminue`
+    a2=`reste constante`
+    a3=`augmente de moins en moins vite`
+    a4=`augmente de plus en plus vite`
+    bonne="3"
+    expl=`p &gt; 0 : l'aire continue de grandir. p diminue : la pente de E(t) s'adoucit.` >}}
+
+{{%/section%}}
 
 ---
 
-Solution :
-
----
-
-{{< slide  background-image="/puissexosol.png" background-size="contain" background-transition="concave">}}
-
----
-
-Pour déterminer l'énergie<br>à partir d'une série de mesures de $P$ :
-
-
----
-{{< slide  background-video="/gifintegie.mp4" background-size="contain" background-transition="concave" background-video-loop="loop">}}
-
-<!---
-
----
-
-```python
-# mesures de p(t) à différents t
-P = [4.525, 9.62, 15.275, 22.63, 31.685, 44.13, 59.405, 75.25, 88.825, 95.615, 89.96, 74.68, 58.275, 43.565, 32.25, 22.63, 15.275, 9.62, 4.525]
-n = len(P)
-dt = 0.1  # temps entre 2 mesures
-
-Etot = 0
-E = []
-for i in range(n-1) :
-	### Code à déterminer
-	E.append(Etot)
-T = [i*dt for i in range(n)] # liste des temps
-
-import matplotlib.pyplot as plt
-fig, ax1 = plt.subplots(figsize=(15,10))
-ax2 = ax1.twinx()
-ax1.plot(T,P,'bo--',label='Puissance')
-ax2.plot(T[1:n],E,'ro--',label='Energie')
-
-ax1.set_xlabel('temps (s)')
-ax1.set_ylabel('Puissance (W)',c='blue')
-ax2.set_ylabel('Énergie (J)',c='red')
-
-print(f'E = {Etot} J')
-```
-
----
-
-[Lien vers Colab](https://colab.research.google.com/drive/1Spnaf9eOirMYTT5JxFcRUcGbLXnR0nuJ?usp=sharing) pour compléter les codes<br>(il faut vous connecter à un compte Google<br>pour pouvoir exécuter le code).
-
---->
-
-
-{{% /section %}}
-
-
-
----
-
-
-[Retour site](https://coursphychi.github.io/tsti2d/egiepuiss/)
+{{< fin "egiepuiss" >}}
