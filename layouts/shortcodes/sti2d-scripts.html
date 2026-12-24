@@ -1,0 +1,14 @@
+{{- /*
+  Shortcode : sti2d-scripts  (présentations de Terminale STI2D, style css/sti2d.css)
+  Charge le noyau commun, les votes, le kit (cartouche, dessins, animations) et fixe la couleur du chapitre.
+    {{< sti2d-scripts "solutions" "matiere" >}}
+  1er paramètre : nom du fichier d'animations js/sti2d/<nom>.js ("" s'il n'y en a pas)
+  2e paramètre  : couleur, parmi matiere | energie | ondes | mouvement | mesure
+*/ -}}
+<script>document.documentElement.setAttribute('data-theme', '{{ .Get 1 | default "energie" }}');</script>
+<script src="{{ "js/son/core.js" | relURL }}?v={{ now.Unix }}"></script>
+<script src="{{ "js/qcm-ciel.js" | relURL }}?v={{ now.Unix }}"></script>
+<script src="{{ "js/sti2d/kit.js" | relURL }}?v={{ now.Unix }}"></script>
+{{- with .Get 0 }}
+<script src="{{ printf "js/sti2d/%s.js" . | relURL }}?v={{ now.Unix }}"></script>
+{{- end }}

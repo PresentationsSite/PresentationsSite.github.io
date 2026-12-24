@@ -1,419 +1,327 @@
 +++
-title = "Acide/Base"
+title = "Acide-base"
 outputs = ["Reveal"]
+deck_css = "css/sti2d.css"
+[reveal_hugo]
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/acide/ ; animations : static/js/sti2d/acide.js -->
 
+{{< sti2d-scripts "acide" "matiere" >}}
 
-# Acide/Base
-
+{{< titre titre="Acide-base" sous="Un proton qui change de mains" dessin="acide/hero" l="460" >}}
 
 ---
 
 {{%section%}}
 
-{{< slide  background-image="/acidesptcommuns.png" background-size="contain" background-transition="concave">}}
+{{< partie n="1" titre="Donner, capter" sous="Les acides, les bases et le proton" dessin="acide/p1" >}}
 
 ---
 
-Donner les formules brutes<br>et développées de ces acides.
+<h3>Quatre acides</h3>
 
-<br>
+{{< dessin "acide/quatre" 1040 >}}
 
-<p class="fragment fade-up">Quel est le point commun de ces acides ?</p>
+<p class="ask">Quel est leur point commun ?</p>
 
 {{%note%}}
-La présence d'atome d'hydrogène ne fait pas systématiquement d'une molécule un acide !
-Exemple du méthane ou de l'éthanol.
-Il faut que la molécule puisse donner facilement cet atome d'hydrogène une fois dissoute dans l'eau.	
+Un atome d'hydrogène que la molécule cède facilement dans l'eau. La présence d'hydrogène ne suffit pas : le méthane ou l'éthanol ne sont pas des acides dans l'eau.
 {{%/note%}}
 
 ---
 
+<h3>Selon Brønsted</h3>
 
-<span style="font-size:60px;font-weight:normal">Définition d'un acide<br>selon Brönsted :</span>
-<br>
-<br>
-{{% fragment %}}
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:100%;padding: 20px 0px 30px 0px; font-size:60px">
- Une espèce chimique capable<br>
-de <span style="font-weight:bold">céder</span> un proton $\ce{H+}$ 
-</div></div>
-{{% /fragment %}}
+<div class="cases">
+<div style="width:500px;border-color:var(--rouge);border-width:4px"><h2 class="rg">Acide</h2><p>espèce chimique capable de <b>céder</b> un proton $\ce{H+}$</p></div>
+<div class="fragment" style="width:500px;border-color:var(--bleu);border-width:4px"><h2 class="bl">Base</h2><p>espèce chimique capable de <b>capter</b> un proton $\ce{H+}$</p></div>
+</div>
+<p class="fragment petit">Un atome d'hydrogène qui perd son unique électron : il ne reste que le proton du noyau.</p>
 
 ---
 
-<span style="font-size:60px;font-weight:normal">Définition d'une base<br>selon Brönsted :</span>
-<br>
-<br>
-{{% fragment %}}
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid blue 5px;width:100%;padding: 20px 0px 30px 0px; font-size:60px">
- Une espèce chimique capable<br>
-de <span style="font-weight:bold">capter</span> un proton $\ce{H+}$ 
-</div></div>
-{{% /fragment %}}
+<h3>Couple acide-base</h3>
 
+{{< dessin "acide/couple" 900 >}}
+
+<p class="formule moy fragment">$\ce{AH <=> A- + H+}$ &nbsp; couple $\ce{AH / A-}$</p>
+
+---
+
+<h3>Compléter les couples</h3>
+
+<table class="t" style="font-size:1em">
+<tr><th>acide</th><th>base</th></tr>
+<tr><td>$\ce{CH3COOH}$</td><td><span class="fragment">$\ce{CH3COO-}$</span></td></tr>
+<tr><td><span class="fragment">$\ce{NH4+}$</span></td><td>$\ce{NH3}$</td></tr>
+<tr><td>$\ce{HNO3}$</td><td><span class="fragment">$\ce{NO3-}$</span></td></tr>
+<tr><td><span class="fragment">$\ce{HCO3-}$</span></td><td>$\ce{CO3^2-}$</td></tr>
+</table>
+<p class="petit mut">On enlève ou on ajoute un H et une charge +.</p>
+
+---
+
+<h3>L'eau joue sur les deux tableaux</h3>
+
+{{< dessin "acide/eau" 1040 >}}
+
+<p class="fragment">Une espèce à la fois acide et base est dite <span class="imp">amphotère</span>.</p>
+
+---
+
+<h3>Réaction acido-basique</h3>
+
+<p>L'acide d'un couple donne son proton à la base d'un <span class="imp">autre</span> couple.</p>
+<p class="formule fragment">$\ce{AH + B- -> A- + BH}$</p>
+<p class="fragment petit">Couples $\ce{AH/A-}$ et $\ce{BH/B-}$</p>
+
+---
+
+{{< anim "proton" >}}
+
+---
+
+<h3>À écrire</h3>
+
+<table class="t" style="font-size:.78em">
+<tr><th>couples</th><th>réaction</th></tr>
+<tr><td>$\ce{NH4+/NH3}$<br>$\ce{CH3COOH/CH3COO-}$</td><td><span class="fragment">$\ce{CH3COOH + NH3 -> CH3COO- + NH4+}$</span></td></tr>
+<tr><td>$\ce{NH4+/NH3}$<br>$\ce{H2O/HO-}$</td><td><span class="fragment">$\ce{NH3 + H2O -> NH4+ + HO-}$</span></td></tr>
+<tr><td>$\ce{CH3COOH/CH3COO-}$<br>$\ce{H3O+/H2O}$</td><td><span class="fragment">$\ce{CH3COOH + H2O -> CH3COO- + H3O+}$</span></td></tr>
+</table>
+
+{{%note%}}
+Face à l'ammoniac, l'eau joue l'acide ; face à l'acide éthanoïque, elle joue la base.
+{{%/note%}}
 
 {{%/section%}}
 
 ---
 
-{{% section %}}
+{{%section%}}
 
-## Couples acide-base
-
----
-
-En cédant un <span style="color:green;font-weight:bold">proton</span>, un acide $\color{red}\ce{AH}$ se transforme en sa base conjuguée $\color{blue}\ce{A-}$&nbsp;:
-
-$\ce{\color{red}AH\color{black} --> \color{blue}A- \color{black} + \color{green}H+}$
-
+{{< partie n="2" titre="Solution acide, solution basique" sous="Qui l'emporte, H₃O⁺ ou HO⁻ ?" dessin="acide/p2" >}}
 
 ---
 
-<span style = "border:solid black 5px;width:40%;padding: 20px 20px 25px 20px;">
-$\ce{(\color{red}{AH}/\color{blue}{A-})}$ est un <span style="font-weight:bold">couple</span> <span style="color:red">acide</span>-<span style="color:blue">base</span></span>
+<h3>Trois situations</h3>
+
+{{< dessin "acide/balance" 1000 >}}
 
 ---
 
-Exemples : <br><br>
+{{< anim "ph" >}}
 
-$($$\ce{\color{red}{CH3COOH}}$$/$<span class="fragment">$\color{blue}\ce{CH3COO-}$</span>$)$<br><br>
-$($<span class="fragment">$\ce{\color{red}{NH4+}}$</span>$/$$\color{blue}\ce{NH3}$$)$
-
----
-
-L'eau est une espèce amphotère<br>car elle est à la fois la base d'un couple<br>et l'acide d'un autre couple&nbsp;!<br>
-
-
-Quels seraient son acide et sa base conjuguée ?
+{{%note%}}
+Faire remarquer que le produit $[\ce{H3O+}]\times[\ce{HO-}]$ reste égal à $10^{-14}$.
+{{%/note%}}
 
 ---
 
-$$\ce{(\color{red}{H3O+}/\color{blue}{\underline{\ce{H2O}}})}$$
-$$\ce{(\color{red}{\underline{\ce{H2O}}}/\color{blue}{OH-})}$$
+<h3>Échelle de pH</h3>
 
-$\ce{H3O+}$ est l'ion <span style="color:red;font-weight:bold">oxonium</span><br>
-et $\ce{OH-}$ (ou $\ce{HO-}$) est l'ion <span style="color:blue;font-weight:bold">hydroxyde</span>.
-
-{{% /section %}}
+{{< dessin "acide/echelle" 1080 >}}
 
 ---
 
-{{% section %}}
+<h3>Des couleurs qui changent</h3>
 
-## Réaction acido-basique
-
----
-
-C'est la réaction entre l'acide d'un couple<br> et la base d'un autre couple.
-
-Il y a alors échange de protons $\color{green}\ce{H+}$.
+<div class="deux">
+<img class="photo" src="/hortensia.png" alt="Hortensias roses, mauves et bleus" style="width:560px">
+<img src="/chourouge.png" alt="Jus de chou rouge à différents pH" style="height:380px">
+</div>
+<p>Hortensias, chou rouge : des <span class="imp">indicateurs colorés</span> naturels.</p>
 
 ---
 
-Soient les couples $\ce{(AH/\ce{A-})}$ et $\ce{(BH/\ce{B-})}$,<br>
-la réaction entre $\ce{AH}$ et $\ce{B-}$ s'écrit&nbsp;:
+<h3>Indicateurs colorés</h3>
 
-$\ce{AH + B- -->A- + BH}$
-
----
-{{< slide  background-video="/gifacidbase.mp4" background-size="content" background-transition="concave" background-video-loop="loop">}}
+{{< dessin "acide/indicateurs" 1000 >}}
 
 ---
 
-Exemple :
-
-Écrire la réaction entre l'ammoniac $\ce{NH3}$<br>
-et l'acide ethanoïque $\ce{CH3COOH}$.
-
-Les deux couples acide-base mis en jeu&nbsp;: 
-$\ce{(NH4+/NH3)}$ et $(\ce{CH3COOH}/\ce{CH3COO-})$
-<br><br>
-{{% fragment %}}$\ce{CH3COOH +NH3 --> CH3COO- + NH4+}${{% /fragment %}}
-
+{{< qcm-sti
+    q=`Une solution colorée par le bleu de bromothymol est bleue. Ajoutée d'hélianthine, elle serait jaune. Que sait-on de son pH ?`
+    a1=`il vaut 7`
+    a2=`il est supérieur à 7,6`
+    a3=`il est inférieur à 4,4`
+    a4=`il est compris entre 4,4 et 7,6`
+    bonne="2"
+    expl=`Le bleu impose pH > 7,6 ; l'hélianthine jaune (pH > 4,4) n'apprend rien de plus.` >}}
 
 ---
 
-Exemple :
+<h3>Mesurer un pH</h3>
 
-Écrire la réaction entre l'ammoniac $\ce{NH3}$<br>
-et l'eau $\ce{H2O}$.
-
-Les trois couples acide-base mis en jeu&nbsp;: 
-$\ce{(NH4+/NH3)}$, $(\ce{H3O+}/\ce{H2O})$ et $(\ce{H2O}/\ce{OH-})$
-<br><br>
-{{% fragment %}}$\ce{H2O + NH3 --> OH- + NH4+}${{% /fragment %}}
+<div class="deux" style="gap:70px">
+<div><img src="/papierph.png" alt="Papier pH et bandelettes" style="height:400px"><p>papier pH, bandelette<br><b>à 1 unité près</b></p></div>
+<div><img src="/phmetre.png" alt="pH-mètre" style="height:400px"><p>pH-mètre<br><b>à 0,1 unité près</b></p></div>
+</div>
 
 ---
 
-Exemple :
+<img class="photo" src="/royalpH.png" alt="Échelle de pH formée de photos de la reine Elizabeth II en tenues de toutes les couleurs" style="height:640px">
 
-Écrire la réaction entre l'acide éthanoïque $\ce{CH3COOH}$ et l'eau $\ce{H2O}$.
-
-<br><br>
-{{% fragment %}}$\ce{CH3COOH + H2O --> CH3COO- + H3O+}${{% /fragment %}}
-
-{{% /section %}}
+{{%/section%}}
 
 ---
 
-{{% section %}}
+{{%section%}}
 
-## Qu'est-ce qu'une solution acide&nbsp;?
-
-
+{{< partie n="3" titre="Calculer un pH" sous="Compter les puissances de dix" dessin="acide/p3" >}}
 
 ---
 
-Solution acide : 
-<br><br>
-{{% fragment%}}
-<span style = "border:solid red 5px;width:40%;padding: 20px 20px 25px 20px;">
-$\ce{[\color{red}{H3O+}]}>\ce{[\color{blue}{OH-}]}$ </span>
-{{% /fragment %}}
+<h3>Le pH compte les zéros</h3>
 
+{{< dessin "acide/zeros" 860 >}}
 
-
+<p class="fragment">Plus il y a d'ions oxonium, plus le pH est <span class="corr">petit</span></p>
 
 ---
 
-Solution basique : 
-<br><br>
-{{% fragment%}}
-<span style = "border:solid blue 5px;width:40%;padding: 20px 20px 25px 20px;">
-$\ce{[\color{red}{H3O+}]}<\ce{[\color{blue}{OH-}]}$ </span>
-{{% /fragment %}}
+<h3>Définition</h3>
 
+<p class="formule">$\text{pH} = -\log [\ce{H3O+}]$</p>
+<p>$[\ce{H3O+}]$ en $\pu{mol*L-1}$ ; le pH n'a pas d'unité.</p>
+<p class="fragment">Et dans l'autre sens :</p>
+<p class="formule fragment">$[\ce{H3O+}] = 10^{-\text{pH}}$</p>
 
----
-
-Et solution neutre : 
-<br><br>
-{{% fragment%}}
-<span style = "border:solid green 5px;width:40%;padding: 20px 20px 25px 20px;">
-$\ce{[\color{red}{H3O+}]}=\ce{[\color{blue}{OH-}]}$ </span>
-{{% /fragment %}}
+{{%note%}}
+$\log$ est la fonction qui, à $10^n$, associe $n$. Un pH se donne avec un seul chiffre après la virgule ; la concentration déduite d'un pH, avec deux chiffres significatifs.
+{{%/note%}}
 
 ---
 
+<h3>À la calculatrice : log</h3>
 
-#### Définitions équivalentes<br>utilisant le $\text{pH}$
-
----
-
-Solution acide : 
-<br><br>
-{{% fragment%}}
-<span style = "border:solid red 5px;width:40%;padding: 20px 20px 25px 20px;">
-$\text{pH}<7$</span>
-{{% /fragment %}}
+<img src="/logcalc.png" alt="Touche log sur trois calculatrices" style="width:900px;margin:0 auto">
 
 ---
 
+<h3>À la calculatrice : 10<sup>x</sup></h3>
 
-Solution basique : 
-<br><br>
-{{% fragment%}}
-<span style = "border:solid blue 5px;width:40%;padding: 20px 20px 25px 20px;">
-$\text{pH}>7$</span>
-{{% /fragment %}}
+<img src="/10puisscalc.png" alt="Touche 10 puissance x sur trois calculatrices" style="width:1000px;margin:0 auto">
 
 ---
 
-Et solution neutre : 
-<br><br>
-{{% fragment%}}
-<span style = "border:solid green 5px;width:40%;padding: 20px 20px 25px 20px;">
-$\text{pH}=7$</span>
-{{% /fragment %}}
+<h3>De la concentration au pH</h3>
 
-
-{{% /section %}}
-
-
----
-
-{{% section %}}
-
-## Comment savoir qu'une solution est acide&nbsp;?
-
+<table class="t" style="font-size:1.05em">
+<tr><th>$[\ce{H3O+}]$ ($\pu{mol*L-1}$)</th><th>pH</th></tr>
+<tr><td>$1{,}0\times10^{-8}$</td><td><span class="fragment">8,0</span></td></tr>
+<tr><td>$1{,}00\times10^{-12}$</td><td><span class="fragment">12,0</span></td></tr>
+<tr><td>$2{,}5\times10^{-2}$</td><td><span class="fragment">1,6</span></td></tr>
+<tr><td>$8{,}4\times10^{-13}$</td><td><span class="fragment">12,1</span></td></tr>
+</table>
+<p class="fragment">Un pH se donne avec <span class="imp">un chiffre après la virgule</span>.</p>
 
 ---
 
-### Indicateurs colorés
+<h3>Du pH à la concentration</h3>
 
----
-{{< slide  background-image="/papierph.png" background-size="20%" background-transition="concave">}}
-
-{{% fragment %}} papier pH<br> bandelette test {{% /fragment %}}
-<br>
-<br>
-
----
-{{< slide  background-image="/chourouge.png" background-size="50%" background-transition="concave">}}
-
-
-Chou rouge
-
-
----
-{{< slide  background-image="/hortensia.png" background-size="70%" background-transition="concave">}}
-
-Hortensias
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+<table class="t" style="font-size:1.05em">
+<tr><th>pH</th><th>$[\ce{H3O+}]$ ($\pu{mol*L-1}$)</th></tr>
+<tr><td>7,0</td><td><span class="fragment">$1{,}0\times10^{-7}$</span></td></tr>
+<tr><td>1,0</td><td><span class="fragment">$1{,}0\times10^{-1}$</span></td></tr>
+<tr><td>9,8</td><td><span class="fragment">$1{,}6\times10^{-10}$</span></td></tr>
+<tr><td>0,5</td><td><span class="fragment">$3{,}2\times10^{-1}$</span></td></tr>
+</table>
+<p class="fragment">Une concentration déduite d'un pH se donne avec <span class="imp">deux chiffres significatifs</span>.</p>
 
 ---
 
-<img src="/royalpH.png" width="60%">
-
----
-{{< slide  background-image="/phmetre.png" background-size="60%" background-transition="concave">}}
-**pH-mètre** &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<br><br><br><br><br><br><br><br>
-
-
-{{% /section %}}
-
----
-
-{{% section %}}
-
-## C'est quoi le $\text{pH}$ ?
-
----
-{{< slide  background-image="/phscale.png" background-size="60%" background-transition="concave">}}
-
-
+{{< qcm-sti
+    q=`Une solution A a un pH de 3, une solution B un pH de 5. Dans A, les ions oxonium sont…`
+    a1=`1,7 fois moins concentrés`
+    a2=`2 fois plus concentrés`
+    a3=`20 fois plus concentrés`
+    a4=`100 fois plus concentrés`
+    bonne="4"
+    expl=`10<sup>−3</sup> ÷ 10<sup>−5</sup> = 10<sup>2</sup> : deux unités de pH, un facteur 100.` >}}
 
 ---
 
-Lorsqu'une espèce acide $\ce{AH}$ est ajoutée à une solution aqueuse, l'acide cède son proton à l'eau qui forme un ion oxonium $\ce{H3O+}$.<br><br>
-ajout de $\ce{AH}$ $\Rightarrow$  $\ce{[H3O+]}$➚
-<br><br>
+<h3>Diluer une solution acide ou basique</h3>
 
-{{% fragment %}}<span style="font-weight:normal">Et on sait aussi que : <br><br>ajout de $\ce{AH}$ $\Rightarrow$  $\text{pH}$➘</span>{{% /fragment %}}
-
+{{< anim "dilue" >}}
 
 ---
 
-**Le $\text{pH}$ est lié à la concentration<br>en ions oxonium $\ce{[H3O+]}$**<br>
-Quand l'un augmente, l'autre diminue.
+<h3>Barbotage</h3>
+
+<p>On fait barboter 5,0 mmol de chlorure d'hydrogène dans $\pu{500 mL}$ d'eau. Tout réagit.<br>Que vaut le pH ?</p>
+<p>$\ce{HCl_{(g)} + H2O_{(l)} -> H3O+_{(aq)} + Cl^-_{(aq)}}$</p>
+<div class="calcul petit" style="font-size:.86em">
+<p class="fragment">Un HCl donne un $\ce{H3O+}$ : $n(\ce{H3O+}) = \pu{5,0E-3 mol}$</p>
+<p class="fragment">$[\ce{H3O+}] = \dfrac{5{,}0\times10^{-3}}{0{,}500} = \pu{1,0E-2 mol*L-1}$</p>
+<p class="fragment">$\text{pH} = -\log(1{,}0\times10^{-2}) = 2{,}0$</p>
+</div>
+
+{{%/section%}}
 
 ---
 
-Définition du pH :<br><br>
+{{%section%}}
 
-<span style = "border:solid red 5px;width:40%;padding: 20px 20px 25px 20px;">
-$\displaystyle\text{pH} = -\log\left(\ce{[H3O+]}\right)$
-</span>
+{{< partie n="4" titre="Le jet d'eau à l'ammoniac" sous="Une expérience à expliquer" >}}
 
 ---
 
-{{< slide  background-image="/logcalc.png" background-size="80%" background-transition="concave">}}
-
-
----
-
-Si  $\ce{[H3O+]}=\pu{1,0E-8 mol * L-1}$, <br>
-
-<p class="fragment fade-up">$\text{pH}=$ <span class="fragment">$8,0$</span></p>
-
-<br>
-
-<p class="fragment fade-up">Si  $\ce{[H3O+]}=\pu{1,00E-12 mol * L-1}$, </p>
-
-<p class="fragment fade-up">$\text{pH}=$ <span class="fragment">$12,0$</span></p>
-
+{{< youtube-slide id="NO7V6TMQuBs" ratio="16x9" >}}
 
 ---
 
-Si  $\ce{[H3O+]}=\pu{2,5E-2 mol * L-1}$,
+<h3>Ce que l'on voit</h3>
 
-<p class="fragment fade-up">$\text{pH}=$ <span class="fragment">$1,6$</span></p>
-
-<br>
-
-<p class="fragment fade-up">Si  $\ce{[H3O+]}=\pu{8,4E-13 mol * L-1}$,</p>
-
-<p class="fragment fade-up">$\text{pH}=$ <span class="fragment">$12,1$</span></p>
-
----
-
-Précision sur la précision :
-
-on écrit généralement le pH<br>avec un seul chiffre après la virgule.
-
+<div class="cote">
+<ul>
+<li class="fragment">Le ballon chauffe : la dissolution est <span class="corr">exothermique</span></li>
+<li class="fragment">L'indicateur change de teinte : le pH <span class="corr">augmente</span></li>
+<li class="fragment">L'ammoniac est donc <span class="corr">une base</span></li>
+<li class="fragment">$\ce{NH3 + H2O -> NH4+ + HO-}$</li>
+</ul>
+{{< dessin "acide/jet" 560 >}}
+</div>
 
 ---
 
-Pour obtenir $\ce{[H3O+]}$ à partir du $\text{pH}$, on fait&nbsp;:
-<br><br>
-
-{{% fragment %}}<span style = "border:solid red 5px;width:40%;padding: 20px 20px 25px 20px;">
-$\displaystyle\ce{[H3O+]} = 10^{-\text{pH}}$
-</span>{{% /fragment %}}
-
----
-
-{{< slide  background-image="/10puisscalc.png" background-size="80%" background-transition="concave">}}
-
+{{< qcm-sti
+    q=`Pourquoi l'eau jaillit-elle dans le ballon ?`
+    a1=`l'ammoniac attire l'eau`
+    a2=`le gaz se dissout : la pression chute dans le ballon et l'air pousse l'eau`
+    a3=`l'eau se met à bouillir`
+    a4=`le ballon se refroidit`
+    bonne="2" col="1"
+    expl=`Un litre d'eau dissout environ 700 L d'ammoniac : quelques gouttes suffisent à vider le ballon de son gaz. Pour la même raison, le ballon de baudruche se contracte.` >}}
 
 ---
 
-<p>Si  $\text{pH}=7,0$ </p>
+<h3>À explorer</h3>
 
-<p class="fragment fade-up">$\ce{[H3O+]}=$ <span class="fragment">$\pu{1,0E-7 mol * L-1}$</pan></p>
+<p><a class="bouton" href="https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_all.html?locale=fr" target="_blank" rel="noopener">Simulation : échelle de pH</a></p>
+<ol class="petit">
+<li>Quand on dilue, vers quelle valeur tend le pH ? Et le rapport $\frac{[\ce{H3O+}]}{[\ce{HO-}]}$ ?</li>
+<li>Que vaut ce rapport à pH 4 ? à pH 10 ?</li>
+<li>Que vaut le produit $K_e = [\ce{H3O+}]\times[\ce{HO-}]$ à pH 3, à pH 7, à pH 12 ?</li>
+<li>Lire $[\ce{H3O+}]$ à pH 3,5, vérifier par le calcul, en déduire $[\ce{HO-}]$.</li>
+<li>Trouver le pH pour $[\ce{H3O+}] = \pu{2E-9 mol*L-1}$, vérifier par le calcul.</li>
+</ol>
 
-<br>
+{{%note%}}
+1. 7 ; le rapport tend vers 1. 2. $10^{6}$ ; $10^{-6}$. 3. Toujours $10^{-14}$ (à 25 °C) : c'est le produit ionique de l'eau. 4. $3{,}2\times10^{-4}$ ; $3{,}2\times10^{-11}$ mol/L. 5. 8,7.
+{{%/note%}}
 
-
-<p class="fragment fade-up">Si  $\text{pH}=1,0$ </p>
-
-<p class="fragment fade-up">$\ce{[H3O+]}=$ <span class="fragment">$\pu{1,0E-1 mol * L-1}$</pan></p>
-
-
----
-
-<p>Si  $\text{pH}=9,8$ </span></p>
-
-<p class="fragment fade-up">$\ce{[H3O+]}=$ <span class="fragment">$\pu{1,6E-10 mol * L-1}$</span></p>
-
-<br>
-
-<p class="fragment fade-up">Si  $\text{pH}=0,5$ </span></p>
-
-<p class="fragment fade-up">$\ce{[H3O+]}=$ <span class="fragment">$\pu{3,2E-1 mol * L-1}$</span></p>
-
-{{% /section %}}
-
----
-{{% section %}}
-### Petit exercice
+{{%/section%}}
 
 ---
 
-On fait barboter $n=\pu{5,0E-3 mol}$<br>d'acide chlorhydrique $\ce{HCl (g)}$<br>dans $V=\pu{500 mL}$ d'eau.
-
-L'acide chlorhydrique se dissocie alors totalement et l'équation de la réaction est :
-$$\ce{HCl\_{(g)} + H2O\_{(l)} -> H3O+\_{(aq)} + Cl-\_{(aq)}} $$
-
-Que vaut le pH de la solution ?
-
-
-{{% /section %}}
-
----
-
-[Retour site](https://coursphychi.github.io/tsti2d/acide/)
+{{< fin "acide" >}}

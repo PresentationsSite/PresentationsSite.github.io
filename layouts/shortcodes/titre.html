@@ -1,0 +1,3 @@
+{{- /* Shortcode : titre : première diapo. {{< titre titre="Solutions" sous="…" dessin="solutions/hero" l="480" >}} */ -}}
+<div class="hero"><div><span class="cl">TERMINALE STI2D</span><h1>{{ .Get "titre" | safeHTML }}</h1>{{ with .Get "sous" }}<p class="sub">{{ . | safeHTML }}</p>{{ end }}</div>
+{{- with .Get "dessin" }}<div class="fig" style="width:{{ $.Get "l" | default 480 }}px">{{ readFile (printf "static/sti2d/%s.svg" .) | safeHTML }}</div>{{ end }}</div>

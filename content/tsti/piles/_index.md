@@ -1,462 +1,372 @@
 +++
-title = "Piles"
+title = "Piles et accumulateurs"
 outputs = ["Reveal"]
+deck_css = "css/sti2d.css"
+[reveal_hugo]
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/piles/ ; animations : static/js/sti2d/ -->
+
+{{< sti2d-scripts "piles" "matiere" >}}
+
+{{< titre titre="Piles et accumulateurs" sous="Des électrons à emporter" dessin="piles/hero" l="400" >}}
+
+---
 
 {{%section%}}
 
-## Rappels oxydoréduction
+{{< partie n="1" titre="Oxydoréduction" sous="Des électrons qui changent de mains" dessin="piles/p1" >}}
 
 ---
 
+<h3>Céder, capter</h3>
 
-<div style="position:relative; width:80%; margin-left: auto;margin-right: auto;">
-<video autoplay controls style="width:100% !important;height:auto !important;box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);">
-  <source src="/animoxydo.mp4" type="video/mp4">
-</video>
-</div>
+{{< dessin "piles/echange" 960 >}}
 
-
----
-
-Écrire l’équation de la réaction qui modélise<br>l’action de $\ce{Cu^2+}$ sur $\ce{Fe^2+}$.
-
-Couples d’oxydoréduction mis en jeu : $\ce{Cu^2+/Cu(s)}$ et $\ce{Fe^3+/Fe^2+}$
-
----
-
-$\ce{Cu^2+ + 2e- = Cu}$
-
-$\ce{Fe^2+ = Fe^3+ + 1 e-}$
-
-<br>
-
-<hr style="width:70%;text-align:center;border-width: 1px;color:black;">
-
-<br>
-
-$\ce{Cu^2+ +2Fe^2+ \rightarrow Cu(s) + 2Fe^3+}$
-
-
-{{%/section%}}
-
-
----
-
-## Piles, accumulateurs,<br>piles à combustible
-
----
-{{% section %}}
-
-
-Les piles et les accumulateurs<br>sont des **générateurs électrochimiques**.
-
-
----
-
-Piles et accus délivrent<br>
-**un courant et une tension continus**.
-<br>
-<br>
-Ils ont une **polarité**&nbsp;:
-
-une <span style="color:red;font-weight:bold">borne $+$</span> et une <span style="color:blue;font-weight:bold">borne $-$</span>
-
-
----
-
-À la différence d'une pile,<br>
-**un accumulateur est rechargeable**.
-
-La **décharge** est une **réaction spontanée**.
-
-La **charge** est une **réaction forcée**<br>(par un générateur continu).
-
----
-
-
-Une **batterie** est<br>
-une **association d'accumulateurs**.
-
----
-{{< slide  background-image="/asspara.png" background-size="contain" background-transition="concave">}}
-
----
-
-Une **pile à combustible** utilise<br>
-un **combustible** comme réducteur ($\ce{H2}$, $\ce{CH4}$, ...)<br>
-L'oxydant est souvent le dioxygène $\ce{O2}$.
-
-{{% /section %}}
-
----
-
-{{% section %}}
-
-### Chaîne énergétique d'une pile
-
----
-{{< slide  background-image="/chenpile.png" background-size="contain" background-transition="convexe">}}
-
-{{% /section %}}
-
----
-
-
-{{% section %}}
-
-### Chaînes énergétiques<br>d'un accumulateur
-
----
-{{< slide  background-image="/chenaccu.png" background-size="contain" background-transition="concave">}}
-
-{{% /section %}}
-
----
-
-{{% section %}}
-
-### Que se passe-t-il<br>aux électrodes ?
-
----
-
-Une pile fonctionne grâce<br>
-à une réaction d'**oxydoréduction**<br>
-mettant en œuvre **2 couples oxydant-réducteur**
-<span style="color:red">$(\text{Ox}_1/\text{Red}_1)$</span> et <span style="color:blue">$(\text{Ox}_2/\text{Red}_2)$</span>.
-
----
-
-Une pile est composée de 2 demi-piles,<br>
-contenant chacune une électrode connectée<br> 
-au circuit électrique extérieur,<br>
-la **cathode** et l'**anode**.
-
-Chaque demi-pile contient un des couple.
-
----
-
-Que cela soit lors de la charge ou de la décharge :
-<br>
-<br>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:100%;padding: 20px 0px 20px 0px;">
-La <span style="text-decoration:underline;font-weight:bold">c</span>athode est toujours le siège de la <span style="text-decoration:underline;font-weight:bold">r</span>éduction :
-$\ce{Ox_1 + n_1 e- = Red_1}$
-
-</div></div>
-<br><br>
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid blue 5px;width:100%;padding: 20px 0px 20px 0px;">
-L'<span style="text-decoration:underline;font-weight:bold">a</span>node est toujours le siège de l'<span style="text-decoration:underline;font-weight:bold">o</span>xydation.
-$\ce{Red_2 = Ox_2 + n_2 e-}$
-</div></div>
-
----
-
-Mais le rôle des bornes change :
-- la <span style="font-weight:bold;color:red">borne $+$</span> est la cathode lors de la décharge<br>et l'anode lors de la charge.
-
-
-- la <span style="font-weight:bold;color:blue">borne $-$</span> est l'anode lors de la décharge<br>et la cathode lors de la charge.
-
----
-
-{{< slide  background-image="/chargedecharge.png" background-size="contain" background-transition="concave">}}
-
-
-
-{{% /section %}}
-
----
-
-{{% section %}}
-
-### Électrolyse
-
----
-
-On parle d'**électrolyse** pour toute réaction chimique activée par un courant électrique.
-
-<br>
-
-{{%fragment%}}L'opération de charge d'un accumulateur<br>est donc une **électrolyse**.{{%/fragment%}}
-
----
-
-L'électrolyse est très utilisée dans l'industrie :
-
-- production de dihydrogène
-- production de cuivre ou d'aluminium
-- production de chlore
-- production d'ozone
-- anodisation d'aluminium ou de titane
-- placage (galvanoplastie) d'un métal
-
----
-
-{{< slide background-video="/electrolyse.mp4" background-size="contain" background-transition="concave">}}
-
-
-{{% /section %}}
-
----
-
-{{% section %}}
-
-### Bilan de matière
-
-Combien d'électrons la pile peut-elle débiter ?
-
----
-
-À la <span style="font-weight:bold;color:red">borne $+$</span> :<br>
-$\ce{Ox_1 + n_1 e- = Red_1}$<br>
-Pour chaque mole d'$\ce{Ox_1}$ consommée,<br>il y a $\ce{n_1}$ moles d'électrons échangées.
-
-<br>
-
-À la <span style="font-weight:bold;color:blue">borne $-$</span> :<br>
-$\ce{Red_2 = Ox_2 + n_2 e-}$<br>
-Pour chaque mole de $\ce{Red_2}$ consommée,<br>il y a $\ce{n_2}$ moles d'électrons échangées.
-
----
-
-Si on connaît la quantité de matière initiale<br>d'un des réactifs, on sait combien de moles d'électrons $n\_{e^{-}}$ vont pouvoir circuler.
-
----
-
-La quantité d'électricité $Q$ (**capacité**)<br>de la pile est alors donnée par&nbsp;:
-
-<br>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:50%;padding: 20px 0px 20px 0px;">
-$\displaystyle Q=n_{e^{-}}F$
-</div></div>
-<br>
-
-<style>
-ul {
-    width: 90%;
-    margin: 10%;
-    color: gray;
-}
-.court {
-    width: 60%;
-    margin: 40%;
-    color: gray;
-}
-.moyen {
-    width: 75%;
-    margin: 25%;
-    color: gray;
-}
-.long {
-    width: 100%;
-    margin: 0%;
-    color: gray;
-}
-li {
-		width:100%;
-		margin: auto;
-}
-span {
-		font-weight: bold;
-}
-</style>
-
-<ul class="court">
-<li>$Q$ en coulombs (C)</li>
-<li>$n_{e^{-}}$ en moles (mol)</li>
-<li>$F=\pu{96500 C * mol-1}$ <br>est la <span>constante de Faraday</span></li>
-</ul>
-
----
-
-Dans le cas d'une pile à combustible,<br>
-l'énergie chimique $E_{chim}$ contenue<br>
-est donnée par :
-
-<br>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid black 5px;width:50%;padding: 20px 0px 20px 0px;">
-$\displaystyle E_{chim} = m_{comb}\times \text{PCI}$
-</div></div>
-<br>
-
-
-<ul>
-<li> $m_{comb}$ est la masse<br>du combustible (en $\pu{kg}$)</li>
-<li> $\text{PCI}$ est le pouvoir calorifique inférieur<br>
-du combustible (en $\pu{J.kg-1}$)</li>
-</ul>
-
----
-
-Et dans tous les cas,<br>
-l'énergie électrique $E_{elec}$ délivrée<br>
-est donnée par :
-
-<br>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:50%;padding: 20px 0px 20px 0px;">
-$\displaystyle E_{elec} = Q\times U$
-</div></div>
-<br>
-
-
-<ul>
-<li>  $Q$ est la capacité (en $\pu{C}$)</li>
-<li> $U$ est la tension nominale de la pile (en $\pu{V}$)</li>
-</ul>
-
-
----
-
-Rendement $\eta$ de la pile à combustible :
-
-<br>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid black 5px;width:50%;padding: 20px 0px 20px 0px;">
-$\displaystyle \eta=\frac{E_{elec}}{E_{chim}}$
-</div></div>
-<br>
-
-{{% /section %}}
-
----
-
-{{% section %}}
-
-### Caractéristiques d'une pile<br>ou d'un accumulateur
-
----
-
-{{< slide  background-image="/plsrspiles.png" background-size="80%" background-transition="concave">}}
-
----
-{{< slide  background-image="/plsrsbatteries.png" background-size="80%" background-transition="concave">}}
-
----
-
-La **tension nominale** (en V) :
-
-Les piles salines et alcalines ont une tension nominale de 1,5 V environ, celle des piles<br>au lithium peut dépasser les 3 V.
-
-Les piles de tensions nominales plus élevées sont constituées d'une association en série<br>de cellules de 1,5 V.
-
-Les batteries au plomb font 12 V (12,6 V en réalité).
+<p class="fragment">Couple oxydant/réducteur : $\ce{Ox / Red}$, relié par la demi-équation</p>
+<p class="formule moy fragment">$\ce{Ox} + n\,\ce{e-} = \ce{Red}$</p>
 
 {{%note%}}
-La tension nominale est la tension à vide (en circuit ouvert) de la pile (aussi appelée f.e.m. pour force électromotrice) lorsqu'elle est neuve.
+Échange d'électrons ici ; échange de protons dans les réactions acide-base.
 {{%/note%}}
 
 ---
 
-Remarque :
+<h3>Du fer dans une solution d'ions cuivre</h3>
 
-Les piles salines et les piles alcalines<br>reposent sur l'oxydation du zinc<br>par le dioxyde de manganèse ($\ce{MnO2}$). 
-
-La différence réside dans l'électrolyte utilisé<br>(pour le pont salin). 
-
-Celui utilisé dans les piles alcalines (hydroxyde de potassium) permet de meilleures performances que celui des piles salines (chlorure d'ammonium).
-
-
+<p>Couples : $\ce{Cu^2+/Cu}$ et $\ce{Fe^2+/Fe}$. &nbsp; Les réactifs sont $\ce{Cu^2+}$ et $\ce{Fe}$.</p>
+<div class="calcul">
+<p class="fragment">$\ce{Fe = Fe^2+ + 2 e-}$ &nbsp; le fer cède : <b class="bl">oxydation</b></p>
+<p class="fragment">$\ce{Cu^2+ + 2 e- = Cu}$ &nbsp; les ions cuivre captent : <b class="rg">réduction</b></p>
+</div>
+<p class="formule moy fragment">$\ce{Fe + Cu^2+ -> Fe^2+ + Cu}$</p>
 
 ---
 
-**Énergie disponible** :
+<h3>Autant d'électrons cédés que captés</h3>
 
-<br>
+{{< anim "bilan" >}}
 
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:50%;padding: 20px 0px 20px 0px;">
-$\displaystyle E_{elec} = Q\times U$
-</div></div>
+---
 
-<br>
+<video controls style="width:1000px;margin:0 auto" src="/animoxydo.mp4"></video>
 
-<ul class="moyen">
-<li>  Si $Q$ est donnée en coulombs (C),<br>$E_{elec}$ est en joules (J).</li>
-<li> Mais le plus souvent,$Q$ est donnée
-en ampères-heures ($\pu{A*h}$) et $E_{elec}$ est alors en watts-heures ($\pu{W*h}$).</li>
+{{%note%}}
+Action du diiode sur l'aluminium.
+{{%/note%}}
+
+---
+
+<h3>Quand il y a de l'oxygène</h3>
+
+<p>Couple $\ce{MnO4- / Mn^2+}$, en milieu acide :</p>
+<ol>
+<li class="fragment">équilibrer O avec de l'eau : &nbsp; $\ce{MnO4- = Mn^2+ + 4 H2O}$</li>
+<li class="fragment">équilibrer H avec des $\ce{H+}$ : &nbsp; $\ce{MnO4- + 8 H+ = Mn^2+ + 4 H2O}$</li>
+<li class="fragment">équilibrer les charges avec des $\ce{e-}$ :</li>
+</ol>
+<p class="formule moy fragment">$\ce{MnO4- + 8 H+ + 5 e- = Mn^2+ + 4 H2O}$</p>
+
+{{%note%}}
+Dans l'écriture du couple, on ne note ni H⁺, ni HO⁻, ni H₂O : pour NiOOH + H₂O + e⁻ = Ni(OH)₂ + HO⁻, le couple est NiOOH/Ni(OH)₂.
+{{%/note%}}
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+{{< partie n="2" titre="Générateurs électrochimiques" sous="Obliger les électrons à passer par le circuit" dessin="piles/p2" >}}
+
+---
+
+<h3>L'idée de la pile</h3>
+
+<p>Zinc et ions cuivre en contact : les électrons passent directement,<br>l'énergie se perd en chaleur.</p>
+<p class="ask">Comment les forcer à traverser une lampe ?</p>
+<p class="fragment">Séparer les réactifs dans <span class="imp">deux demi-piles</span> :<br>le fil devient leur seul chemin.</p>
+
+---
+
+{{< anim "pile" >}}
+
+{{%note%}}
+Le pont salin laisse passer des ions : il ferme le circuit et garde les solutions neutres. En décharge, la lame de zinc s'amincit, celle de cuivre s'épaissit.
+{{%/note%}}
+
+---
+
+{{< youtube-slide id="GT4yJjJ9OKE" ratio="16x9" >}}
+
+---
+
+<h3>Aux électrodes</h3>
+
+<div class="cases">
+<div style="width:500px"><h2 class="rg"><u>c</u>athode</h2><p><b><u>r</u>éduction</b></p><p>$\ce{Ox_1} + n_1\,\ce{e-} = \ce{Red_1}$</p></div>
+<div style="width:500px"><h2 class="bl"><u>a</u>node</h2><p><b><u>o</u>xydation</b></p><p>$\ce{Red_2} = \ce{Ox_2} + n_2\,\ce{e-}$</p></div>
+</div>
+<p class="fragment">En charge comme en décharge. Seules les <span class="imp">bornes</span> s'échangent :</p>
+<table class="t fragment">
+<tr><th></th><th>décharge</th><th>charge</th></tr>
+<tr><td>borne <b class="rg">+</b></td><td>cathode</td><td>anode</td></tr>
+<tr><td>borne <b class="bl">−</b></td><td>anode</td><td>cathode</td></tr>
+</table>
+
+---
+
+{{< qcm-sti
+    q=`Dans une pile qui débite, les électrons sortent de…`
+    a1=`la borne +, siège d'une oxydation`
+    a2=`la borne −, siège d'une oxydation`
+    a3=`la borne +, siège d'une réduction`
+    a4=`la borne −, siège d'une réduction`
+    bonne="2"
+    expl=`Le réducteur cède ses électrons à la borne − : c'est l'anode. Le courant, lui, sort par la borne +.` >}}
+
+---
+
+<h3>Pile, accumulateur, batterie, pile à combustible</h3>
+
+<table class="t">
+<tr><td><b>pile</b></td><td style="text-align:left">décharge spontanée, non rechargeable</td></tr>
+<tr class="fragment"><td><b>accumulateur</b></td><td style="text-align:left">rechargeable : un générateur force la réaction inverse</td></tr>
+<tr class="fragment"><td><b>batterie</b></td><td style="text-align:left">association d'accumulateurs</td></tr>
+<tr class="fragment"><td><b>pile à combustible</b></td><td style="text-align:left">réactifs apportés en continu : un combustible ($\ce{H2}$, $\ce{CH3OH}$…) et le plus souvent $\ce{O2}$</td></tr>
+</table>
+<p class="fragment">Tous délivrent un courant et une tension <span class="imp">continus</span>.</p>
+
+---
+
+<h3>Chaîne énergétique d'une pile</h3>
+
+{{< dessin "piles/chaine" 1080 >}}
+
+---
+
+<h3>Un accumulateur fonctionne dans les deux sens</h3>
+
+{{< dessin "piles/chaines" 980 >}}
+
+---
+
+{{< anim "assoc" >}}
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+{{< partie n="3" titre="Électrolyse" sous="Le courant force la réaction" dessin="piles/p3" >}}
+
+---
+
+<h3>Une réaction qui ne se ferait pas seule</h3>
+
+<div class="cote">
+<div>
+<p>L'<span class="imp">électrolyse</span> est une réaction chimique imposée par un courant électrique.</p>
+<p class="fragment">Charger un accumulateur, c'est faire une électrolyse.</p>
+<ul class="petit fragment">
+<li>dihydrogène, dichlore, ozone</li>
+<li>aluminium, cuivre de haute pureté</li>
+<li>anodisation de l'aluminium ou du titane</li>
+<li>galvanoplastie : déposer une couche de métal</li>
 </ul>
-
----
-
-**Durée $t$ de décharge** (ou de charge)<br>
-dépend de l'intensité $I$ du courant débité :
-
-<br>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:30%;padding: 20px 0px 20px 0px;">
-$\displaystyle t = \frac{Q}{I}$
-</div></div>
-
-<br>
-
-<ul class="long">
-<li> $I$ est l'intensité du courant dans le circuit (en A)
-<li> <ul><li>Si $Q$ est donnée en coulombs (C),<br>$t$ est en secondes (s).</li>
-<li>Si $Q$ est donnée en ampère-heures ($\pu{A*h})$,<br>$t$ est en heures (h).</li></li>
-</ul></ul>
-
----
-
-
-L'**énergie massique**<br>ou densité massique d'énergie<br>
-
-
-généralement donnée<br>en watts-heures par kilogramme ($\pu{W * h * kg-1}$)
-
-<br>
-
-{{% fragment index="1"%}}Plus elle est grande,{{%/fragment%}} {{% fragment index="2"%}}mieux c'est.{{%/fragment%}}
-
----
-
-Lorsqu'un réactif est gazeux comme<br>dans une pile à combustible au dihydrogène,<br>
-l'**énergie volumique** ou densité<br>volumique d'énergie (en $\pu{W * h * L-1}$)<br>peut avoir son importance...
-
----
-
-Enfin, le **nombre de cycles de charges<br>et de décharges** permet de prédire<br>la durée de vie de l'accumulateur ou la batterie.
-
-
-
-{{% /section %}}
-
----
-
-{{< youtube-slide id="AFZZoMc8PjU" ratio="16x9" >}}
+</div>
+<video controls muted loop data-autoplay style="height:540px" src="/electrolyse.mp4"></video>
+</div>
 
 ---
 
 {{< youtube-slide id="-OspFfT3GrY" ratio="16x9" >}}
 
+---
+
+{{< youtube-slide id="AFZZoMc8PjU" ratio="16x9" >}}
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+{{< partie n="4" titre="Bilan de matière et d'énergie" sous="Combien d'électrons la pile peut-elle débiter ?" dessin="piles/p4" >}}
+
+---
+
+<h3>La demi-équation est une recette</h3>
+
+{{< dessin "piles/recette" 1080 >}}
+
+<p class="fragment">Une mole d'électrons transporte toujours la même charge :<br>$F = \pu{96500 C*mol-1}$, la <span class="imp">constante de Faraday</span>.</p>
+
 {{%note%}}
+$F = N_A \times e = 6{,}02\times10^{23} \times 1{,}60\times10^{-19}$.
 {{%/note%}}
 
 ---
 
-{{< slide  background-image="/decryptbattery.png" background-size="50%" background-transition="concave">}}
+<h3>Capacité</h3>
+
+<div class="deux">
+<p class="formule">$Q = n_{\ce{e-}} \times F$</p>
+<div class="leg">
+<span>$Q$</span><span>quantité d'électricité</span><span>C</span>
+<span>$n_{\ce{e-}}$</span><span>quantité d'électrons</span><span>mol</span>
+<span>$F$</span><span>constante de Faraday</span><span>C·mol<sup>−1</sup></span>
+</div>
+</div>
+<div class="calcul fragment">
+<p>6,5 g de zinc : &nbsp; $n(\ce{Zn}) = \dfrac{6{,}5}{65{,}4} = \pu{0,10 mol}$</p>
+<p>2 électrons par atome : &nbsp; $n_{\ce{e-}} = \pu{0,20 mol}$</p>
+<p>$Q = 0{,}20 \times 96500 = \pu{1,9E4 C}$</p>
+</div>
+
+---
+
+<h3>Ampères-heures et coulombs</h3>
+
+<p>Un ampère, c'est un coulomb par seconde.</p>
+<p class="formule moy fragment">$\pu{1,0 A*h} = \pu{1 C*s-1} \times \pu{3600 s} = \pu{3,6E3 C}$</p>
+<p class="fragment">$\pu{1,0 mA*h} = \pu{3,6 C}$</p>
+
+---
+
+{{< qcm-sti
+    q=`Une batterie de téléphone indique 4 000 mA·h. Quelle charge peut-elle faire circuler ?`
+    a1=`1,1 C`
+    a2=`4,0 C`
+    a3=`1 400 C`
+    a4=`14 400 C`
+    bonne="4"
+    expl=`4,0 A × 3 600 s = 14 400 C.` >}}
+
+---
+
+<h3>Durée de décharge</h3>
+
+{{< dessin "piles/reservoir" 860 >}}
+
+---
+
+{{< anim "duree" >}}
+
+---
+
+<h3>Énergie disponible</h3>
+
+<div class="deux">
+<p class="formule">$E = Q \times U$</p>
+<table class="t">
+<tr><th>$Q$</th><th>$U$</th><th>$E$</th></tr>
+<tr><td>C</td><td>V</td><td>J</td></tr>
+<tr><td>A·h</td><td>V</td><td>W·h</td></tr>
+</table>
+</div>
+<p class="fragment">Téléphone : $4{,}0 \times 3{,}8 = \pu{15 W*h}$</p>
+<p class="fragment">Voiture électrique : environ $\pu{50 kW*h}$, soit <span class="corr">3 300 téléphones</span></p>
+
+---
+
+<h3>Pile à combustible : rendement</h3>
+
+<div class="deux">
+<div><p>Énergie du combustible</p><p class="formule moy">$E_\text{chim} = m_\text{comb} \times PCI$</p></div>
+<div><p>Énergie électrique</p><p class="formule moy">$E_\text{élec} = Q \times U$</p></div>
+</div>
+<p class="formule fragment">$\eta = \dfrac{E_\text{élec}}{E_\text{chim}}$</p>
+<p class="petit fragment">$m_\text{comb}$ en kg, $PCI$ (pouvoir calorifique inférieur) en $\pu{J*kg-1}$, $\eta$ sans unité.</p>
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+{{< partie n="5" titre="Choisir un accumulateur" sous="Lire une étiquette" dessin="piles/p5" >}}
+
+---
+
+<h3>Des piles</h3>
+
+<img src="/plsrspiles.png" alt="Piles de formats et de tensions différents" style="height:470px;margin:0 auto">
+
+---
+
+<h3>Des batteries</h3>
+
+<img src="/plsrsbatteries.png" alt="Batteries d'outillage, de voiture et de téléphone" style="height:470px;margin:0 auto">
+
+---
+
+<h3>Tension nominale</h3>
+
+<p>Tension à vide d'une pile neuve.</p>
+<table class="t">
+<tr><td>pile saline, alcaline</td><td>1,5 V</td></tr>
+<tr><td>accumulateur NiMH</td><td>1,2 V</td></tr>
+<tr><td>élément au plomb</td><td>2,1 V</td></tr>
+<tr><td>pile ou accumulateur au lithium</td><td>3 à 3,7 V</td></tr>
+</table>
+<p class="ask">Combien d'éléments dans une pile de 9 V ? une batterie de voiture ?</p>
+<p class="fragment">6 × 1,5 V &nbsp; et &nbsp; 6 × 2,1 V = 12,6 V</p>
+
+{{%note%}}
+Aussi appelée f.é.m. (force électromotrice). Piles salines et alcalines : même oxydation du zinc par MnO₂ ; seul l'électrolyte change (chlorure d'ammonium ou hydroxyde de potassium), l'alcaline est plus performante.
+{{%/note%}}
+
+---
+
+<h3>Énergie massique</h3>
+
+{{< dessin "piles/massique" 820 >}}
+
+<p>$\dfrac{\text{énergie stockée}}{\text{masse}}$ : plus elle est grande, plus la batterie est légère.</p>
+
+---
+
+<h3>Et encore…</h3>
+
+<ul>
+<li><b>Énergie volumique</b> (W·h·L<sup>−1</sup>), décisive quand le réactif est un gaz, comme $\ce{H2}$</li>
+<li class="fragment"><b>Nombre de cycles</b> de charge et de décharge : durée de vie de l'accumulateur</li>
+<li class="fragment"><b>Courant maximal</b> : un démarreur demande plusieurs centaines d'ampères</li>
+</ul>
+
+---
+
+<h3>L'étiquette d'une batterie de voiture</h3>
+
+<img class="cadre-img" src="/decryptbattery.png" alt="Signification des inscriptions d'une batterie de voiture" style="height:560px">
 
 ---
 
 {{< youtube-slide id="LwfPaUd274E" ratio="4x3" >}}
 
+{{%note%}}
+Court-circuit d'une batterie de voiture : l'intensité n'est limitée que par la très faible résistance interne.
+{{%/note%}}
 
 ---
 
 {{< youtube-slide id="tKki89sq0XY" ratio="16x9" >}}
 
+{{%note%}}
+Démarrer une voiture avec des supercondensateurs.
+{{%/note%}}
+
+{{%/section%}}
+
 ---
 
-[Retour site](https://coursphychi.github.io/tsti2d/piles/)
+{{< fin "piles" >}}

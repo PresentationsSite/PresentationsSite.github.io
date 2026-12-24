@@ -1,25 +1,45 @@
 +++
-title = "Son"
+title = "Ondes sonores"
 outputs = ["Reveal"]
+deck_css = "css/sti2d.css"
 [reveal_hugo]
-theme = "black"
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/son/ ; animations : static/js/sti2d/ -->
 
+{{< sti2d-scripts "son" "ondes" >}}
 
-# Ondes sonores
-
----
-{{% section %}}
-## Rappels
+{{< titre titre="Ondes sonores" sous="Hauteur, timbre et décibels" dessin="son/hero" l="400" >}}
 
 ---
 
-Le son est une vibration **mécanique**<br>dans un **milieu matériel**, qui se propage<br>sous forme d'ondes **longitudinales** grâce à<br>la déformation élastique de ce milieu.
+{{%section%}}
+
+{{< partie n="1" titre="Qu'est-ce qu'un son ?" sous="Une vibration qui se propage" dessin="son/p1" >}}
 
 ---
 
-{{< slide  background-image="/ondesonore.gif" background-size="contain" background-transition="concave">}}
+<h3>L'air se comprime et se détend</h3>
+
+<img src="/ondesonore.gif" alt="Tranches d'air comprimées et dilatées" style="height:480px;margin:0 auto">
+<p>Les points rouges oscillent sur place : l'onde avance, pas l'air.</p>
+
+---
+
+<h3>Onde mécanique</h3>
+
+<ul>
+<li>Il lui faut un <span class="imp">milieu matériel</span> : pas de son dans le vide.</li>
+<li class="fragment">Elle est <span class="imp">longitudinale</span> : la matière oscille dans la direction de propagation.</li>
+<li class="fragment">Elle avance grâce à l'élasticité du milieu : 340 m·s<sup>−1</sup> dans l'air, 1 500 m·s<sup>−1</sup> dans l'eau.</li>
+</ul>
 
 ---
 
@@ -31,73 +51,51 @@ Le son est une vibration **mécanique**<br>dans un **milieu matériel**, qui se 
 
 ---
 
-{{< slide background-video="/note.mp4" background-size="contain" background-transition="concave">}}
-
-
-{{% /section %}}
-
----
-
-{{% section %}}
-
-## Son périodique ou non
-
----
-
-On peut les distinguer par leurs spectres d'amplitude.
-
----
-
-{{< slide  background-video="/compspecperfort.mp4" background-size="contain" background-transition="concave" background-video-loop="true">}}
-
----
-
-{{< slide  background-video="/pernonper.mp4" background-size="contain" background-transition="concave" background-video-loop="true">}}
-
----
-
-**<span style="color: #43AFFA">Son périodique</span>** $\Leftrightarrow$ **<span style="color: #43AFFA">spectre discret</span>**<br>{{%fragment%}}= **présence de pics**{{%/fragment%}}<br><br>
-
-**<span style="color: #1DB100">Son non périodique</span>** $\Leftrightarrow$ **<span style="color: #1DB100">spectre continu</span>**<br>{{%fragment%}}= **pas de pic**{{%/fragment%}}
+<video controls style="height:600px;margin:0 auto" src="/note.mp4"></video>
 
 {{%/section%}}
 
 ---
 
-{{% section %}}
+{{%section%}}
 
-## Son pur et son complexe
-
----
-
-<iframe class="embed" src="https://teropa.info/harmonics-explorer/" frameborder="0" width="60%" height="600px" style="background: #AAAAAA;border:solid #3EA0E4 10px"></iframe>
+{{< partie n="2" titre="Le spectre d'un son" sous="Voir les fréquences" dessin="son/p2" >}}
 
 ---
 
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid #43AFFA 10px;padding: 20px 20px 30px 20px; font-size:60px">
-Un <b>son pur</b> est associé<br>à un signal sinusoïdal<br>$\Leftrightarrow$  son spectre d'amplitude est composé d'une seule fréquence.
-</div></div>
+<h3>Sons périodiques</h3>
+
+<video controls loop style="width:1080px;margin:0 auto" src="/compspecperfort.mp4"></video>
 
 ---
 
+<h3>Note ou claquement ?</h3>
 
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid #43AFFA 10px;padding: 20px 20px 30px 20px; font-size:60px">
-Un <b>son complexe</b> est une somme<br>de signaux sinusoïdaux<br>de fréquences différentes<br>$\Leftrightarrow$ son spectre d'amplitude est composé de plusieurs fréquences.
-</div></div>
+<video controls loop style="width:1060px;margin:0 auto" src="/pernonper.mp4"></video>
 
 ---
 
-{{< slide  background-image="/purcomplexe.png" background-size="contain" background-transition="concave">}}
+<h3>Deux familles de spectres</h3>
+
+{{< dessin "son/periodique" 1000 >}}
 
 ---
 
-{{< slide background-video="/analysefreq.mp4" background-size="contain" background-transition="concave">}}
+<h3>Son pur, son complexe</h3>
 
+{{< dessin "son/purcomplexe" 1000 >}}
+
+<p class="fragment petit">Un son pur n'a qu'une fréquence. Un son complexe est une somme de sons purs.</p>
 
 ---
 
+<iframe data-src="https://teropa.info/harmonics-explorer/" style="display:block;margin:0 auto;width:1000px;height:600px;border:2px solid var(--encre);background:#fff"></iframe>
+
+---
+
+<video controls style="height:600px;margin:0 auto" src="/analysefreq.mp4"></video>
+
+---
 
 {{< youtube-slide id="UrBZsUBibtk" ratio="16x9" >}}
 
@@ -107,89 +105,74 @@ Un <b>son complexe</b> est une somme<br>de signaux sinusoïdaux<br>de fréquence
 
 {{%section%}}
 
-
-## Hauteur d'un son
-
+{{< partie n="3" titre="Hauteur et timbre" sous="La note et l'instrument" dessin="son/p3" >}}
 
 ---
 
-{{< slide  background-video="/hauteursfilm.mp4" background-size="contain" background-transition="concave" background-video-loop="true">}}
+<video controls loop style="height:600px;margin:0 auto" src="/hauteursfilm.mp4"></video>
 
 ---
 
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid #43AFFA 10px;padding: 20px 20px 30px 20px; font-size:60px">
-La <b>hauteur</b> d'un son est la <b>fréquence</b> de son <b>fondamental</b>.
-</div></div>
+<h3>Hauteur</h3>
+
+{{< dessin "son/hauteur" 860 >}}
+
+<p>La hauteur d'un son est la <span class="imp">fréquence de son fondamental</span>.</p>
 
 ---
 
-{{< slide  background-image="/hauteurson.png" background-size="contain" background-transition="concave">}}
+<h3>Une même note, quatre instruments</h3>
 
-{{%/section%}}
-
----
-
-
-{{%section%}}
-
-
-## Timbre d'un son
-
+<div class="cases" style="font-size:1.05em">
+<div style="width:235px;cursor:pointer" onclick="this.querySelector('audio').play()"><audio src="/trumpet-G5.wav" preload="auto"></audio><p style="font-size:2.6em;margin:0">🎺</p><p>trompette</p></div>
+<div style="width:235px;cursor:pointer" onclick="this.querySelector('audio').play()"><audio src="/piano-G5.wav" preload="auto"></audio><p style="font-size:2.6em;margin:0">🎹</p><p>piano</p></div>
+<div style="width:235px;cursor:pointer" onclick="this.querySelector('audio').play()"><audio src="/violin-G5.wav" preload="auto"></audio><p style="font-size:2.6em;margin:0">🎻</p><p>violon</p></div>
+<div style="width:235px;cursor:pointer" onclick="this.querySelector('audio').play()"><audio src="/flute-G5.wav" preload="auto"></audio><p style="font-size:2.6em;margin:0">🪈</p><p>flûte</p></div>
+</div>
+<p class="ask">Qu'est-ce qui reste identique ? Qu'est-ce qui change ?</p>
 
 ---
 
-Le timbre est ce qui distingue des sons<br>de la même hauteur (même note) jouées<br>sur des instruments différents.
-
-<audio id="sound1" src="/trumpet-G5.wav" preload="auto"></audio><a onclick="document.getElementById('sound1').play();" style="font-size:100px;cursor: pointer">🎺 </a>
-<audio id="sound2" src="/piano-G5.wav" preload="auto"></audio><a onclick="document.getElementById('sound2').play();" style="font-size:100px;cursor: pointer">🎹 </a>
-<audio id="sound3" src="/violin-G5.wav" preload="auto"></audio><a onclick="document.getElementById('sound3').play();" style="font-size:100px;cursor: pointer">🎻 </a>
-<audio id="sound4" src="/flute-G5.wav" preload="auto"></audio><a onclick="document.getElementById('sound4').play();" style="font-size:100px;cursor: pointer">🥂 </a>
-
-
+<video controls loop style="width:1080px;margin:0 auto" src="/comptimbrefort.mp4"></video>
 
 ---
 
-{{< slide  background-video="/comptimbrefort.mp4" background-size="contain" background-transition="concave" background-video-loop="true">}}
+<h3>Leurs spectres</h3>
 
-
----
-
-{{< slide  background-image="/differentspectres.png" background-size="contain" background-transition="concave">}}
+<img class="cadre-img" src="/differentspectres.png" alt="Signaux et spectres d'un sol joué par plusieurs instruments" style="height:560px">
 
 ---
 
-Qu'est-ce qui reste identique entre les sons ?
+<h3>Timbre</h3>
+
+<table class="t">
+<tr><td><b>même note</b></td><td style="text-align:left">même fréquence du fondamental, mêmes positions des pics</td></tr>
+<tr class="fragment"><td><b>timbre différent</b></td><td style="text-align:left">nombre d'harmoniques et amplitudes relatives</td></tr>
+</table>
+<p class="fragment">Le <span class="imp">timbre</span> distingue deux sons de même hauteur.</p>
 
 ---
 
-- Ils sont périodiques (pics)
-- Même hauteur (fréquence du fondamental)<br> = même note jouée
-
+{{< anim "timbre" >}}
 
 ---
 
-Qu'est-ce qui change ?
+<h3>L'enveloppe compte aussi</h3>
 
-{{%fragment%}}Le reste du spectre d'amplitude<br>(pas le même nombre d'harmoniques <br>et/ou pas les mêmes amplitudes relatives){{%/fragment%}}
+{{< dessin "son/enveloppe" 960 >}}
 
-
----
-
-
-<iframe width=550 height=440 src="https://www.edumedia-sciences.com/fr/media/frame/320/?auth=8c1ba56b82bdf81fef2eb4ff1c4b50c7/27824" frameborder=0></iframe>
-
+<p>Deux sons de même spectre peuvent sonner différemment : l'<span class="imp">attaque</span>, au début du son, signe l'instrument.</p>
 
 ---
 
-- [Synthétiseur simplifié permettant<br>de modifier le timbre](https://vagabond-grove-brook.glitch.me)
-- [Appliquette geogebra à télécharger](https://www.geogebra.org/material/download/format/file/id/cyqhtffn) :<br>infuence des harmoniques et de l'enveloppe<br>sur le timbre
-
----
-
-Deux même spectres peuvent sonner différemment.
-
-C'est alors l'enveloppe (la variation de l'amplitude globale du son en fonction du temps) et en particulier l'attaque (le début de l'enveloppe)<br>qui change le timbre.
+{{< qcm-sti
+    q=`Deux sons ont leurs premiers pics à 220 Hz et 440 Hz. On peut affirmer qu'ils n'ont pas…`
+    a1=`la même hauteur`
+    a2=`le même timbre`
+    a3=`le même niveau sonore`
+    a4=`la même durée`
+    bonne="1"
+    expl=`Le premier pic est le fondamental, qui fixe la hauteur : le second son est plus aigu, d'une octave.` >}}
 
 {{%/section%}}
 
@@ -197,134 +180,153 @@ C'est alors l'enveloppe (la variation de l'amplitude globale du son en fonction 
 
 {{%section%}}
 
-
-## Intensité et niveau sonore
-
----
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid #43AFFA 10px;padding: 20px 20px 30px 20px; font-size:60px">
-L'intensité acoustique $I$ est la<br>puissance par unité de surface d'une onde sonore.<br>
-Elle se mesure en watts<br>par mètre carré ($\pu{W*m-2}$).
-</div></div>
+{{< partie n="4" titre="Intensité et niveau sonore" sous="Des watts aux décibels" dessin="son/p4" >}}
 
 ---
 
-{{< slide  background-image="/trompettesint.png" background-size="contain" background-transition="concave">}}
+<h3>Intensité acoustique</h3>
 
-L'intensité acoustique $I$<br>(en watt par mètre carré)<br>est additive&nbsp;:
-
-s'il y a 2 ou 10 fois plus de sources sonores,<br>l'intensité est multipliée par 2 ou 10.
-
----
-
-Mais notre sensation auditive ne semble pas, elle, proportionnelle au nombre de sources.<br>
-
-C'est cette non proportionnalité qui permet<br>d'avoir une plage de sensibilité si étendue <br>(de $\pu{1E-12 W\*m-2}$ à $\pu{10 W\*m-2}$).
-
-Notre sensibilité est logarithmique.
+<p>Puissance sonore reçue par <span class="imp">mètre carré</span>.</p>
+<p class="formule fragment">$I = \dfrac{P}{S}$ &nbsp; en $\pu{W*m-2}$</p>
+<p class="fragment">Les intensités s'ajoutent : dix sources identiques, dix fois plus d'intensité.</p>
 
 ---
 
-Pour quantifier notre sensation,<br>on utilise le **niveau sonore** $L$.
+<h3>Une plage vertigineuse</h3>
 
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid #43AFFA 10px;padding: 30px 20px 30px 20px; font-size:60px">
-$L=10\log\left(\frac{I}{I_0}\right)$
-</div></div>
-
-<br>
-
-- $L$ en $\pu dB$
-- $I$ en $\pu{W\*m-2}$
-- $I_0 = \pu{1E-12 W*m-2}$ seuil d'audibilité<br>pour une fréquence de $\pu{1000 Hz}$
+<p>Son le plus faible audible : &nbsp; $I_0 = \pu{1E-12 W*m-2}$</p>
+<p>Son douloureux : &nbsp; $I = \pu{1 W*m-2}$</p>
+<p class="ask fragment">Mille milliards de fois plus !</p>
+<p class="fragment">L'oreille ne compte pas les watts, elle compte les <b>zéros</b> :<br>multiplier l'intensité par 10 donne toujours la même impression d'augmentation.</p>
 
 ---
 
-{{< slide  background-image="/trompettesdb.png" background-size="contain" background-transition="concave">}}
+<h3>De une à cent trompettes</h3>
 
-Doubler l'intensité acoustique revient ainsi<br>à ajouter 3 dB au niveau sonore<br>et **<span style="color:#43AFFA">multiplier</span>** l'intensité par 10<br>**<span style="color:#43AFFA">ajoute</span>** 10 dB.
-
-
+{{< anim "niveau" >}}
 
 ---
 
+<h3>Niveau sonore</h3>
 
-Pour passer de $L$ à $I$ :
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid #43AFFA 10px;padding: 30px 20px 30px 20px; font-size:60px">
-$\displaystyle I = I_0\times 10^{\left(\frac{L}{10}\right)}$
-</div></div>
-
-
----
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid #43AFFA 10px;padding: 30px 20px 30px 20px; ">
-<b>L'intensité acoustique varie<br>comme le carré inverse<br>de la distance à la source</b>
-</div></div>
-
-(sauf si la source est fortement directionnelle).
-
-Prouvons-le grâce à [cette appliquette geogebra](https://www.geogebra.org/m/v22fbv4v).
+<div class="deux">
+<p class="formule">$L = 10 \log\left(\dfrac{I}{I_0}\right)$</p>
+<div class="leg">
+<span>$L$</span><span>niveau sonore</span><span>dB</span>
+<span>$I$</span><span>intensité acoustique</span><span>W·m<sup>−2</sup></span>
+<span>$I_0$</span><span>seuil d'audibilité</span><span>10<sup>−12</sup> W·m<sup>−2</sup></span>
+</div>
+</div>
+<p class="fragment petit">$\log$ compte les puissances de 10 : &nbsp; $\log(1000) = 3$. &nbsp; $I = 10^{-4}$ donne $I/I_0 = 10^{8}$, donc $L = 10 \times 8 = \pu{80 dB}$.</p>
+<p class="formule moy fragment">$I = I_0 \times 10^{\,L/10}$</p>
 
 ---
 
-<iframe scrolling="no" title="inversesquarelaw" src="https://www.geogebra.org/material/iframe/id/fbyk36y6/width/704/height/526/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/true/ctl/false" width="704px" height="526px" style="border:0px;"> </iframe>
+<h3>Multiplier, ajouter</h3>
 
+<table class="t">
+<tr><th>intensité $I$</th><th>niveau $L$</th></tr>
+<tr><td>× 2</td><td><span class="fragment">+ 3 dB</span></td></tr>
+<tr><td>× 10</td><td><span class="fragment">+ 10 dB</span></td></tr>
+<tr><td>× 100</td><td><span class="fragment">+ 20 dB</span></td></tr>
+<tr><td>× 1 000</td><td><span class="fragment">+ 30 dB</span></td></tr>
+</table>
 
 ---
 
-Conséquences : 
-- doubler la distance divise l'intensité acoustique par 4, ce qui correspond à une baisse de 6 dB<br>du niveau sonore.<br>$d\rightarrow 2d\Rightarrow I\rightarrow I/4 \Leftrightarrow L\rightarrow L-6$
-- décupler la distance divise l'intensité acoustique par 100, ce qui correspond à une baisse de 20 dB du niveau sonore.<br>$d\rightarrow 10d\Rightarrow I\rightarrow I/100 \Leftrightarrow L\rightarrow L-20$
+{{< qcm-sti
+    q=`Une machine produit 70 dB. On en installe une seconde, identique, à côté. Le niveau sonore devient…`
+    a1=`70 dB`
+    a2=`73 dB`
+    a3=`80 dB`
+    a4=`140 dB`
+    bonne="2"
+    expl=`Les intensités s'ajoutent, pas les décibels : I double, L augmente de 10 log 2 = 3 dB.` >}}
+
+---
+
+<h3>En s'éloignant</h3>
+
+{{< dessin "son/inverse" 760 >}}
+
+<p>La même puissance s'étale sur une surface qui croît comme $d^2$.</p>
+
+---
+
+<h3>Au sonomètre</h3>
+
+{{< anim "distance" >}}
+
+---
+
+<h3>Loi de l'inverse du carré</h3>
+
+<table class="t">
+<tr><th>distance</th><th>intensité</th><th>niveau</th></tr>
+<tr><td>× 2</td><td><span class="fragment">÷ 4</span></td><td><span class="fragment">− 6 dB</span></td></tr>
+<tr><td>× 10</td><td><span class="fragment">÷ 100</span></td><td><span class="fragment">− 20 dB</span></td></tr>
+</table>
+<p class="petit mut">Pour une source qui rayonne dans toutes les directions, loin des murs.</p>
 
 {{%/section%}}
-
 
 ---
 
 {{%section%}}
 
-
-## Sensibilité de<br>l'oreille humaine
-
----
-
-{{< slide  background-image="/sensibiliteson.png" background-size="80%" background-transition="concave">}}
+{{< partie n="5" titre="L'oreille humaine" sous="Tout n'est pas audible" dessin="son/p5" >}}
 
 ---
 
-{{< slide  background-image="/loudness.png" background-size="30%" background-transition="concave">}}
+<h3>Le champ auditif</h3>
+
+{{< dessin "son/audition" 960 >}}
 
 ---
 
-<iframe width=550 height=440 src="https://www.edumedia.com/media/frame/fr/155/?auth=51a8d1c53ced40fce13e3b1dccd9e62d/27824" frameborder=0></iframe>
+<h3>Repères</h3>
+
+{{< dessin "son/echelle" 1100 >}}
+
+---
+
+{{< qcm-sti
+    q=`D'après le diagramme, quelle fréquence l'oreille perçoit-elle le mieux ?`
+    a1=`30 Hz`
+    a2=`300 Hz`
+    a3=`3 000 Hz`
+    a4=`30 000 Hz`
+    bonne="3"
+    expl=`Le seuil d'audibilité y est au plus bas. À 30 Hz, il faut environ 60 dB pour commencer à entendre.` >}}
 
 {{%/section%}}
 
-
 ---
-
 
 {{%section%}}
 
-
-## Absorption et transmission
+{{< partie n="6" titre="Absorption et transmission" sous="Quand le son rencontre un mur" dessin="son/p6" >}}
 
 ---
 
+<h3>Trois destins</h3>
+
+{{< dessin "son/paroi" 860 >}}
+
+<p class="fragment petit">Paroi lourde : transmet peu, isole le voisin. &nbsp; Matériau poreux : absorbe, supprime l'écho dans la pièce.</p>
+
+---
 
 {{< youtube-slide id="mVLKQWImJH8" ratio="16x9" >}}
 
 ---
 
-{{< slide  background-video="/anechoique.mp4" background-size="contain" background-transition="concave" background-video-loop="true">}}
+<h3>Un ballon qui éclate en chambre anéchoïque</h3>
 
+<video controls style="width:960px;margin:0 auto" src="/anechoique.mp4"></video>
 
 {{%/section%}}
 
 ---
 
-[Retour site](https://coursphychi.github.io/tsti2d/son/)
+{{< fin "son" >}}

@@ -1,76 +1,62 @@
 +++
-title = "Puissance électrique"
+title = "Puissance en régime sinusoïdal"
 outputs = ["Reveal"]
+deck_css = "css/sti2d.css"
+[reveal_hugo]
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/puisselec/ ; animations : static/js/sti2d/ -->
 
+{{< sti2d-scripts "puisselec" "energie" >}}
 
-# Puissance<br>en régime sinusoïdal
-
-
-
+{{< titre titre="Puissance en régime sinusoïdal" sous="Quand le courant et la tension ne sont pas d'accord" dessin="puisselec/hero" l="430" >}}
 
 ---
 
 {{%section%}}
 
-Une **bobine** et un **condensateur** sont deux dipôles ayant la particularité de **déphaser** l'intensité par rapport à la tension.
+{{< partie n="1" titre="Valeurs efficaces" sous="Résumer une tension qui change sans cesse" dessin="puisselec/p1" >}}
 
 ---
 
-{{< slide  background-image="/bobines.png" background-size="50%" background-transition="concave">}}
+<h3>Que mesure le voltmètre ?</h3>
+
+<p class="ask">On branche un voltmètre sur une prise de courant.</p>
+<div class="fragment">
+{{< dessin "puisselec/multimetre" 960 >}}
+</div>
+
+{{%note%}}
+En continu : la valeur moyenne, nulle pour une sinusoïde. En alternatif : la valeur efficace. De même pour l'ampèremètre.
+{{%/note%}}
 
 ---
 
-{{< slide  background-image="/condensateurs.png" background-size="80%" background-transition="concave">}}
+<h3>La tension efficace</h3>
+
+{{< anim "efficace" >}}
+
+{{%note%}}
+La puissance dissipée par une résistance vaut u²/R : c'est u² qui compte, et sa moyenne vaut Umax²/2. D'où U² = Umax²/2.
+{{%/note%}}
 
 ---
 
-{{< slide  background-image="/symbolecl.png" background-size="80%" background-transition="concave">}}
+<h3>En régime sinusoïdal</h3>
 
-{{%/section%}}
-
----
-
-
-{{%section%}}
-C'est quoi le déphasage ?
-
----
-
-<iframe scrolling="no" title="déphasage" src="https://www.geogebra.org/material/iframe/id/peckc7yr/width/933/height/446/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/false/ctl/false" width="933px" height="436px" style="border:0px;"> </iframe>
-
-
-
-
----
-
-- Lorsque le déphasage est positif on dit que $u_2$ est **en avance** de phase par rapport à $u_1$.
-- Lorsque le déphasage est négatif on dit que $u_2$ est **en retard** de phase par rapport à $u_1$.
-
-
----
-
-[déphasage par une bobine](https://www.geogebra.org/m/tm5cx5qh)
-
----
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid black 5px;width:max-content;padding: 10px 10px 10px 10px;">
-La bobine retarde le courant<br>par rapport à la tension du générateur.
-</div></div>
-
----
-
-[déphasage par un condensateur](https://www.geogebra.org/m/dbkh3amr)
-
----
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid black 5px;width:max-content;padding: 10px 10px 10px 10px;">
-Le condensateur retarde la tension<br>par rapport au courant du générateur.
-</div></div>
-
+<div class="deux">
+<p class="formule">$U = \dfrac{U_{\text{max}}}{\sqrt{2}}$</p>
+<p class="formule">$I = \dfrac{I_{\text{max}}}{\sqrt{2}}$</p>
+</div>
+<p>$U$ et $I$ : valeurs efficaces, celles qu'indiquent les étiquettes et les appareils.</p>
+<p class="fragment">Prise de courant : $U = \pu{230 V}$, donc $U_{\text{max}} = 230 \times \sqrt{2} = \pu{325 V}$</p>
 
 {{%/section%}}
 
@@ -78,41 +64,45 @@ Le condensateur retarde la tension<br>par rapport au courant du générateur.
 
 {{%section%}}
 
-La **puissance électrique instantanée** est<br>le produit de la tension par l'intensité : 
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:min-content;padding: 0px 10px 0px 10px;">
-$$p(t)=u(t)\times i(t)$$
-</div></div>
+{{< partie n="2" titre="Déphasage" sous="Bobines et condensateurs" dessin="puisselec/p2" >}}
 
 ---
 
-La **puissance électrique moyenne**<br>est la moyenne de la puissance instantanée<br>sur une période.
+<h3>Des bobines</h3>
+
+<img class="cadre-img" src="/bobines.png" alt="Bobines sur un circuit et dans un moteur" style="height:530px">
 
 ---
 
-Mathématiquement, on l'obtient<br>grâce à l'intégrale suivante :
+<h3>Des condensateurs</h3>
 
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:min-content;padding: 0px 10px 0px 10px;">
-$$P=\frac{1}{T}\int_{t}^{t+T}\!\!\!\!\!p(t)dt$$
-</div></div>
-
-Aire (algébrique) sous la courbe pendant<br>une période, divisée par la période.
+<img class="cadre-img" src="/condensateurs.png" alt="Condensateurs de tailles variées" style="height:530px">
 
 ---
 
-Mais en pratique, le petit calcul suivant suffit :<br><br>
+<h3>Leurs symboles</h3>
 
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:min-content;padding: 0px 10px 0px 10px;">
-$$\textcolor{Fuchsia}{P}=\frac{\textcolor{green}{p_{max}}+\textcolor{orange}{p_{min}}}{2}$$
-</div></div>
+{{< dessin "puisselec/symboles" 960 >}}
+
+<p class="fragment">Leur particularité : ils <span class="imp">déphasent</span> l'intensité par rapport à la tension.</p>
 
 ---
-{{< slide  background-image="/pmoy.png" background-size="70%" background-transition="concave">}}
 
+<h3>Le déphasage</h3>
 
+{{< anim "phase" >}}
+
+---
+
+<h3>Qui est en retard ?</h3>
+
+{{< dessin "puisselec/avance" 960 >}}
+
+<p class="petit fragment"><b>Bobine</b> : comme un volant lourd, le courant met du temps à s'établir.<br><b>Condensateur</b> : comme un réservoir, il faut que le courant l'ait rempli pour que la tension monte.</p>
+
+{{%note%}}
+Simulations : https://www.geogebra.org/m/tm5cx5qh (bobine), https://www.geogebra.org/m/dbkh3amr (condensateur).
+{{%/note%}}
 
 {{%/section%}}
 
@@ -120,40 +110,27 @@ $$\textcolor{Fuchsia}{P}=\frac{\textcolor{green}{p_{max}}+\textcolor{orange}{p_{
 
 {{%section%}}
 
-Le <span style="font-weight:bold;color:red">facteur de puissance</span><br>caractérise un récepteur électrique. 
-
-Il rend compte de son efficacité<br>
-pour consommer de la puissance<br>lorsqu'il est traversé par un courant.
+{{< partie n="3" titre="Puissance instantanée, puissance moyenne" sous="Ce qui entre et ce qui ressort" dessin="puisselec/p3" >}}
 
 ---
 
-La pédale d'embrayage est une bonne analogie<br>pour comprendre le facteur de puissance :
+<h3>À chaque instant</h3>
 
-- lorsque la pédale est relâchée, toute la puissance du moteur est délivrée aux roues. Le facteur de puissance vaut 1.
-
----
-
-- Lorsque la pédale est enfoncée, la puissance du moteur n'est plus du tout transmise aux roues. Le facteur de puissance vaut 0.
+<p class="formule">$p(t) = u(t) \times i(t)$</p>
+<p class="fragment">$u$ et $i$ de même signe : &nbsp; $p > 0$, le dipôle <b class="oc">reçoit</b> de l'énergie.</p>
+<p class="fragment">$u$ et $i$ de signes contraires : &nbsp; $p < 0$, il en <b class="bl">rend</b>.</p>
 
 ---
 
-- Pour les positions intermédiaires de la pédale, seule une fraction de la puissance est transmise, le facteur varie alors entre 0 et 1.
+{{< anim "puiss" >}}
 
 ---
 
-C'est le **déphasage entre la tension et l'intensité** dans un dipôle qui fait varier<br>le facteur de puissance.
+<h3>Puissance moyenne</h3>
 
----
-
-<iframe scrolling="no" title="puissance et déphasage" src="https://www.geogebra.org/material/iframe/id/qrgcnkcm/width/964/height/446/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/false/ctl/false" width="964px" height="422px" style="border:0px;"> </iframe>
-
----
-
-- Si le déphasage est nul ($u(t)$ et $i(t)$ sont en phase), le facteur de puissance vaut 1 ;<br>toute la puissance délivrée est consommée. C'est le cas si le dipôle récepteur est purement résistif. La puissance est alors entièrement perdue par effet Joule.
-
----
-
-- Si le déphasage vaut $\pi/2$ ($u(t)$ et $i(t)$ sont en quadrature de phase), le facteur de puissance vaut 0.<br>C'est le cas si le dipôle récepteur est purement réactif (une bobine ou un condensateur parfait).<br>La puissance n'est alors pas consommée<br>mais renvoyée au générateur.
+<p class="formule">$P = \dfrac{p_{\text{max}} + p_{\text{min}}}{2}$</p>
+<p>$p(t)$ est une sinusoïde : sa moyenne est à mi-hauteur.</p>
+<p class="petit mut fragment">En général : aire (algébrique) sous la courbe pendant une période, divisée par la période, $P = \dfrac{1}{T}\displaystyle\int_{t}^{t+T} p(t)\,\mathrm{d}t$</p>
 
 {{%/section%}}
 
@@ -161,69 +138,64 @@ C'est le **déphasage entre la tension et l'intensité** dans un dipôle qui fai
 
 {{%section%}}
 
-## Puissance active et puissance apparente 
+{{< partie n="4" titre="Puissance active, puissance apparente" sous="Ce qui sert, ce qui circule" dessin="puisselec/p4" >}}
 
 ---
 
-La **puissance active** est le nom qu'on donne<br>à la  moyenne $P$ de la puissance instantanée.
+<h3>Puissance apparente $S$</h3>
 
-<br>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:max-content;padding: 10px 30px 10px 30px;">
-$$P = k\cdot U\cdot I$$
-</div></div>
-
-<br>
-
-- $P$ : puissance active (en W)
-- $U$ : tension efficace (en V), 
-- $I$ : intensité efficace (en A),
-- $k$ : facteur de puissance (sans unité, $\in[0;1]$)
+<p>La puissance que recevrait le dipôle si $u$ et $i$ étaient en phase.</p>
+<div class="deux">
+<p class="formule">$S = U \times I$</p>
+<div class="leg">
+<span>$S$</span><span>puissance apparente</span><span>V·A</span>
+<span>$U$</span><span>tension efficace</span><span>V</span>
+<span>$I$</span><span>intensité efficace</span><span>A</span>
+</div>
+</div>
+<p class="fragment">Elle fixe la taille des câbles, des transformateurs, des disjoncteurs :<br>c'est la <span class="imp">grandeur de dimensionnement</span>.</p>
 
 ---
 
-La puissance active est la puissance servant réellement à produire de la chaleur ou du travail.
+<h3>Puissance active $P$</h3>
+
+<p>La puissance moyenne : celle qui produit chaleur et travail.</p>
+<div class="deux">
+<p class="formule">$P = k \times U \times I$</p>
+<div class="leg">
+<span>$P$</span><span>puissance active</span><span>W</span>
+<span>$k$</span><span>facteur de puissance</span><span class="unite">entre 0 et 1</span>
+</div>
+</div>
+<p class="formule fragment">$k = \dfrac{P}{S}$</p>
 
 ---
 
-La **puissance apparente** $S$ est la puissance qui serait dépensée si le dipôle était purement résistif (lorsque $u(t)$ et $i(t)$ sont en phase) :
+<h3>Comme un embrayage</h3>
 
-<br>
+{{< dessin "puisselec/embrayage" 1060 >}}
 
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:max-content;padding: 10px 30px 10px 30px;">
-$$S = U\cdot I$$
-</div></div>
-
-<br>
-
-- $S$ : en voltampères (**V.A.**)
-- $U$ : tension efficace (en V), 
-- $I$ : intensité efficace (en A)
+<p class="petit">Le moteur tourne dans les trois cas. $k$ dit quelle part arrive aux roues.</p>
 
 ---
 
-Le **facteur de puissance** s'obtient donc comme<br>le rapport de la puissance active<br>sur la puissance apparente :
+<h3>Deux cas extrêmes</h3>
 
-<br>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:max-content;padding: 10px 30px 10px 30px;">
-$$k = \frac{P}{S}$$
-</div></div>
+<div class="cases">
+<div style="width:500px"><h2>$k = 1$</h2><p>$u$ et $i$ en phase</p><p class="petit">dipôle purement résistif :<br>radiateur, bouilloire</p></div>
+<div style="width:500px"><h2>$k = 0$</h2><p>$u$ et $i$ en quadrature</p><p class="petit">dipôle purement réactif :<br>bobine ou condensateur parfaits</p></div>
+</div>
 
 ---
 
-Vu autrement, la <span style="color:red">puissance active</span> est la <span style="color:red">*puissance réellement consommée*</span> et elle vaut la <span style="color:blue">*puissance maximale théorique*</span> (<span style="color:blue">puissance apparente</span>) multipliée par le facteur de puissance :
-
-<br>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:max-content;padding: 10px 30px 10px 30px;">
-$$\color{red}{P}\color{black} = k\cdot \color{blue}{S}$$
-</div></div>
-
+{{< qcm-sti
+    q=`Un moteur traversé par 5,0 A sous 230 V consomme 920 W. Son facteur de puissance vaut…`
+    a1=`0,20`
+    a2=`0,80`
+    a3=`1,25`
+    a4=`4,0`
+    bonne="2"
+    expl=`S = 230 × 5,0 = 1 150 V·A, k = 920 / 1 150 = 0,80. Il ne peut pas dépasser 1.` >}}
 
 {{%/section%}}
 
@@ -231,100 +203,77 @@ $$\color{red}{P}\color{black} = k\cdot \color{blue}{S}$$
 
 {{%section%}}
 
-{{< slide  background-image="/consoedf.png" background-size="50%" background-transition="concave">}}
+{{< partie n="5" titre="Pourquoi s'en soucier ?" sous="Le point de vue du réseau" dessin="puisselec/p5" >}}
 
 ---
 
-À quelle type de puissance correspond le contrat souscrit avec le fournisseur d'électricité ?
+<h3>Sur la facture</h3>
+
+<div class="cote inv">
+<img src="/consoedf.png" alt="Contrat et consommation d'un foyer" style="height:530px;background:#fff" class="cadre-img">
+<div>
+<p>Puissance souscrite : 6 <b>kVA</b></p>
+<p class="fragment">Énergie facturée : 2 003 <b>kWh</b></p>
+<p class="ask fragment">Laquelle vient de $S$ ?<br>laquelle vient de $P$ ?</p>
+</div>
+</div>
+
+{{%note%}}
+Contrat : puissance apparente (dimensionnement). Énergie consommée : puissance active.
+{{%/note%}}
 
 ---
 
-Quelle puissance est-elle utilisée pour facturer l'énergie consommée ?
+<h3>Même puissance utile, deux courants</h3>
+
+{{< dessin "puisselec/ligne" 1000 >}}
+
+<p class="fragment">Courant doublé : pertes $R\,I^2$ <span class="corr">quatre fois plus grandes</span></p>
 
 ---
 
-Pourquoi un trop faible<br>facteur de puissance peut-il s'avérer problématique pour le transporteur d'électricité ?
+<h3>Cas limite : un condensateur seul</h3>
+
+<p>1,0 A sous 230 V, déphasage de 90°.</p>
+<table class="t">
+<tr class="fragment"><td>facteur de puissance</td><td>0</td></tr>
+<tr class="fragment"><td>puissance active, facturée</td><td>0 W</td></tr>
+<tr class="fragment"><td>puissance apparente</td><td>230 V·A</td></tr>
+</table>
+<p class="fragment">Comme un ressort, il rend à chaque quart de période ce qu'il vient de recevoir. Mais 1,0 A circule bel et bien dans la ligne et la chauffe.</p>
 
 ---
 
-Les pertes dans les lignes (pertes par **effet Joule** dues à l'intensité qui y circule) dépendent<br>de la **puissance apparente** appelée<br>par les consommateurs. 
+<h3>Redresser le facteur de puissance</h3>
+
+<p class="petit">Moteurs et bobines retardent le courant. Au-dessous de $k = 0{,}93$, une entreprise paie un supplément.</p>
+
+{{< anim "comp" >}}
+
+{{%note%}}
+Comment compenser ce retard ? Avec des condensateurs, qui donnent de l'avance au courant.
+{{%/note%}}
 
 ---
 
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid black 5px;width:max-content;padding: 10px 30px 15px 30px;">
-Si le facteur de puissance d'une installation<br>est faible, l'intensité appelée est grande<br>mais la puissance consommée est faible !
-</div></div>
+<h3>Exercice</h3>
+
+{{< dessin "puisselec/exo" 940 >}}
+
+<p>Puissance active ? Puissance apparente ? Facteur de puissance ?</p>
 
 ---
 
-<u>Exemple :</u>  
+<h3>Correction</h3>
 
-Supposons qu'une installation consiste uniquement en un dipôle purement réactif (un condensateur par exemple) traversé par<br>un courant alternatif sinusoïdal<br>d'intensité 1 A sous 230 V. 
-
-
----
-
-Ce dipôle introduit un déphasage<br>de $\pi/2$  entre la tension et le courant
-
-Le facteur de puissance vaut alors ... 
-
----
-
-Que vaut la **puissance active**,<br>facturée par le distributeur ? 
-
-{{%fragment%}}<span style="font-weight:normal">0 W</span>{{%/fragment%}}
-
-{{%fragment%}}<span style="font-weight:normal">Pourtant, la</span>puissance apparente<span style="font-weight:normal"> vaut ...</span>{{%/fragment%}}
-
-{{%fragment%}}<span style="font-weight:normal">230 VA</span>{{%/fragment%}}
-
-{{%fragment%}}<span style="font-weight:normal">Et il passe réellement 1A dans la ligne, ce qui implique des pertes par effet joule et oblige le distributeur à </span>dimensionner son matériel<span style="font-weight:normal"> (transformateurs, lignes, etc.) en conséquence.</span>{{%/fragment%}}
-
-
----
-
-Pour le consommateur, la puissance active ainsi «&nbsp;consommée&nbsp;» n'est qu'un échange de charges électriques entre le générateur et le dipôle,<br>de puissance moyenne nulle sur la période.
-
-Ici, le condensateur agit comme une sorte de ressort à électricité qui n'est donc pas utilisée<br>(pour chauffer ou faire un travail)...
-
----
-
-C'est pourquoi, pour les gros consommateurs,<br>la facturation ne tient pas uniquement compte<br>de la puissance active consommée.
-
-Une entreprise devra avoir un facteur de puissance **supérieur à 0,93** si elle ne veut pas<br>que sa facture augmente.
-
----
-
-L'industrie utilise majoritairement des machines inductives (des moteurs contenant des bobines) impliquant un déphasage positif de l'intensité<br>par rapport à la tension.
-
-Comment l'entreprise pourrait faire en sorte de redresser son facteur de puissance ?
-
-{{%fragment%}}<span style="font-weight:normal">Elle peut utiliser des batteries de condensateurs pour compenser le déphasage des bobines !</span>{{%/fragment%}}
+<div class="calcul">
+<p>$P = \dfrac{p_{\text{max}} + p_{\text{min}}}{2} = \dfrac{2{,}8 - 1{,}2}{2} = \pu{0,80 W}$</p>
+<p class="fragment">$S = U \times I = \dfrac{4{,}0}{\sqrt{2}} \times \dfrac{1{,}0}{\sqrt{2}} = \pu{2,0 V*A}$</p>
+<p class="fragment">$k = \dfrac{P}{S} = 0{,}40$</p>
+</div>
 
 {{%/section%}}
 
 ---
 
-{{%section%}}
-
-## Exercice
-
----
-
-{{< slide  background-image="/exopuiss.png" background-size="80%" background-transition="concave">}}
-
----
-
-
-1. Que vaut la puissance active ?
-
-2. Que vaut la puissance apparente ?
-
-3. Que vaut le facteur de puissance ? 
-
-{{%/section%}}
-
----
-
-[Retour site](https://coursphychi.github.io/tsti2d/puisselec/)
+{{< fin "puisselec" >}}

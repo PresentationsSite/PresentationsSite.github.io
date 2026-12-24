@@ -1,258 +1,294 @@
 +++
 title = "Signaux"
 outputs = ["Reveal"]
-
+deck_css = "css/sti2d.css"
+[reveal_hugo]
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/signaux/ ; animations : static/js/sti2d/ -->
 
+{{< sti2d-scripts "signaux" "ondes" >}}
 
-## Décomposition d'un signal et transmission
-
-
----
-
-{{% section %}}
-
-
-### Spectre d'amplitude<br>d'un signal périodique
+{{< titre titre="Signaux" sous="Les décomposer, les transmettre" dessin="signaux/hero" l="420" >}}
 
 ---
 
-{{< slide  background-image="/decomp.gif" background-size="contain" background-transition="concave">}}
+{{%section%}}
+
+{{< partie n="1" titre="Signal périodique" sous="Un motif qui revient" dessin="signaux/p1" >}}
 
 ---
 
-Tout signal périodique (comme un son musical) peut se **décomposer** en une<br>**série de signaux sinusoïdaux**.
+<h3>Période</h3>
 
-{{%fragment%}}<span style="font-weight:normal">En représentant l'</span>amplitude<span style="font-weight:normal"><br>de chacun de ces signaux sinusoïdaux</span><br>en fonction de leur fréquence<span style="font-weight:normal">, on obtient<br>le </span>spectre d'amplitude<span style="font-weight:normal"> du signal.</span>{{%/fragment%}}
+{{< dessin "signaux/periode" 960 >}}
 
----
+<p>Un <span class="imp">signal</span> est une grandeur qui dépend du temps. La <span class="imp">période</span> $T$ est la durée d'un motif.</p>
 
-
-Exemple : https://www.compadre.org/osp/pwa/soundanalyzer/
-
-
----
-
-{{< slide  background-image="/spectreweb.png" background-size="contain" background-transition="concave">}}
+{{%note%}}
+En langage mathématique : f(t + T) = f(t) pour tout t.
+{{%/note%}}
 
 ---
 
-- Le premier pic du spectre d'amplitude de fréquence non nulle se trouve à quelle fréquence particulière ?<br>
+<h3>Fréquence</h3>
 
-<br><br>
+<p>Nombre de motifs par seconde.</p>
+<div class="deux">
+<p class="formule">$f = \dfrac{1}{T}$</p>
+<div class="leg">
+<span>$f$</span><span>fréquence</span><span>Hz</span>
+<span>$T$</span><span>période</span><span>s</span>
+</div>
+</div>
+<p class="fragment">Un motif de 2,5 ms : &nbsp; $f = \dfrac{1}{2{,}5\times10^{-3}} = \pu{400 Hz}$</p>
 
-{{%fragment%}}<span style="font-weight:normal">Ce premier pic où $f>0$<br>est appelé le </span>fondamental<span style="font-weight:normal">.<br>Il se trouve à la </span>fréquence du signal.{{%/fragment%}}
-
----
-
-- Que remarque-ton sur la fréquence des autres pics ?<br>
-
-<br><br>
-
-
-{{%fragment%}}<span style="font-weight:normal">Leur fréquence est un multiple de la fréquence<br>du fondamental. On  appelle ces autres pics<br>les </span>harmoniques<span style="font-weight:normal"> du signal.</span>{{%/fragment%}}
-
----
-
-Dans [cet applet Geogebra](https://www.geogebra.org/m/s4jhpvt2), on voit qu'en plus<br>du **fondamental** et des **harmoniques**,<br>il peut y avoir une composante continue<br>(un signal continu ou "offset" qui décale le zéro).
+{{%/section%}}
 
 ---
 
-[Une autre appliquette pour la route](https://www.geogebra.org/m/cgqfparq)
+{{%section%}}
+
+{{< partie n="2" titre="Spectre d'amplitude" sous="La recette d'un signal" dessin="signaux/p2" >}}
 
 ---
 
-Le **rang** d'un harmonique correspond<br>à son multiple de la fréquence.
+<img class="cadre-img" src="/decomp.gif" alt="Un signal carré tracé par des cercles tournants" style="width:1000px">
 
-- Le fondamental est ainsi aussi l'harmonique de rang 1 car $f_1=1\times f$
-- L'harmonique de rang $n$ correspond à la fréquence $f_n=n\times f$
-
-
----
-
-<u>Remarque</u> :
-
-Il se peut très bien que l'harmonique d'un certain rang ait une amplitude nulle (pas de pic)<br>sans que cela empèche des harmoniques<br>de rang supérieur d'exister.
+{{%note%}}
+Chaque cercle qui tourne donne une sinusoïde ; mis bout à bout, ils dessinent un signal presque carré.
+{{%/note%}}
 
 ---
 
-{{< slide  background-image="/spectramp.png" background-size="contain" background-transition="concave">}}
+<h3>L'idée de Fourier</h3>
+
+<p>Tout signal périodique est une <span class="imp">somme de sinusoïdes</span>.</p>
+<p class="ask fragment">Combien de sinusoïdes ? de quelles fréquences ?<br>avec quelles amplitudes ?</p>
 
 ---
 
-Le spectre d'amplitude est une recette donnant<br>les ingrédients élémentaires d'un signal<br>et leurs proportions.
+<h3>Fabriquer un signal</h3>
 
-- les ingrédients élémentaires sont les sinusoïdes dont la fréquence est donnée<br>par la position horizontale des pics.
-- leur proportion dans le mélange correspond<br>à la hauteur du pic.
-
-{{% /section %}}
+{{< anim "synth" >}}
 
 ---
 
-{{% section %}}
+<h3>Lire un spectre d'amplitude</h3>
 
-### Transmission d'un signal :<br>bande passante
-
----
-
-Les canaux de transmission d'un signal ne laissent généralement pas passer toutes les fréquences mais seulement celles comprises entre deux fréquences limites : $f_{min}$ et $f_{max}$.
-
-{{%fragment%}}<span style="font-weight:normal">On appelle l'intervalle $[f\_{min},f\_{max}]$<br>la </span>**bande passante**.{{%/fragment%}}
+{{< dessin "signaux/lecture" 960 >}}
 
 ---
 
-Le spectre d'amplitude du signal à transmettre nous permet de déterminer la bande passante dont on a besoin.
+<h3>Le vocabulaire</h3>
+
+<table class="t" style="font-size:.88em">
+<tr><td><b class="rg">fondamental</b></td><td style="text-align:left">premier pic de fréquence non nulle ; c'est la fréquence $f$ du signal</td></tr>
+<tr class="fragment"><td><b class="vt">harmoniques</b></td><td style="text-align:left">pics aux multiples de $f$</td></tr>
+<tr class="fragment"><td><b>rang</b> $n$</td><td style="text-align:left">harmonique de fréquence $f_n = n \times f$ ; le fondamental a le rang 1</td></tr>
+<tr class="fragment"><td><b class="bl">composante continue</b></td><td style="text-align:left">pic en $f = 0$ : hauteur dont tout le signal est décalé</td></tr>
+</table>
+<p class="petit fragment">Un harmonique peut manquer sans que les suivants disparaissent.</p>
 
 ---
 
-Si le rang le plus haut d'un harmonique notable<br>du signal est $n$, alors la bande passante<br>du canal de transmission doit être :
+<h3>Sur un vrai son</h3>
 
-- $[f,f_n]$ si le signal ne possède pas de composante continue 
-- et $[0,f_n]$ s'il y a une composante continue.
-
+<img class="cadre-img" src="/spectreweb.png" alt="Spectre et signal d'un son enregistré" style="height:450px">
+<p><a class="bouton" href="https://www.compadre.org/osp/pwa/soundanalyzer/">Analyseur de sons</a></p>
 
 ---
-{{< slide  background-image="/exspectre.png" background-size="contain" background-transition="concave">}}
 
-Exemple : quelle devra être la bande passante pour transmettre fidèlement le signal de fréquence 200&nbsp;Hz dont le spectre est donné ci-dessous ?
-<br><br><br><br>
+{{< qcm-sti
+    q=`Un signal a pour période 5,0 ms. Quelle est la fréquence de son harmonique de rang 3 ?`
+    a1=`15 Hz`
+    a2=`200 Hz`
+    a3=`600 Hz`
+    a4=`1 500 Hz`
+    bonne="3"
+    expl=`f = 1 / 0,0050 = 200 Hz, et f<sub>3</sub> = 3 × 200 = 600 Hz.` >}}
+
+---
+
+{{< qcm-sti
+    q=`Sur un spectre, on lit des pics à 0, 440, 880 et 1 760 Hz. Quelle est la fréquence du signal ?`
+    a1=`0 Hz`
+    a2=`440 Hz`
+    a3=`880 Hz`
+    a4=`1 760 Hz`
+    bonne="2"
+    expl=`Le pic en 0 est la composante continue. Le fondamental est à 440 Hz ; l'harmonique de rang 3 est absent.` >}}
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+{{< partie n="3" titre="Bande passante" sous="Ce que le canal laisse passer" dessin="signaux/p3" >}}
+
+---
+
+<h3>Un canal ne transmet pas tout</h3>
+
+{{< anim "bande" >}}
+
+---
+
+<h3>Bande passante nécessaire</h3>
+
+<p>Intervalle de fréquences $[f_{\text{min}}\,;f_{\text{max}}]$ transmis par le canal.</p>
+<p class="fragment">Si le dernier harmonique notable a le rang $n$ :</p>
+<table class="t fragment">
+<tr><td>sans composante continue</td><td>$[f\,;\,n \times f]$</td></tr>
+<tr><td>avec composante continue</td><td>$[0\,;\,n \times f]$</td></tr>
+</table>
+
+---
+
+<h3>Un signal de 200 Hz</h3>
+
+{{< dessin "signaux/exo" 900 >}}
+
+<p class="ask">Quelle bande passante faut-il ?</p>
+
+---
+
+<h3>Du premier au dernier pic</h3>
+
+{{< dessin "signaux/exocorr" 900 >}}
 
 ---
 
 {{< youtube-slide id="w7y-1eY0mcE" ratio="16x9" >}}
 
+---
+
+<h3>L'espace hertzien se partage</h3>
+
+<img class="cadre-img" src="/freqcom.png" alt="Répartition des fréquences radio en France" style="width:1110px">
+<p><a class="bouton" href="/freqcom.pdf">Affiche de l'ANFR (pdf)</a></p>
 
 ---
 
+<h3>Voyager à une autre fréquence</h3>
 
-{{< slide  background-image="/freqcom.png" background-size="contain" background-transition="concave">}}
+{{< dessin "signaux/transpo" 980 >}}
 
-
-[Lien vers pdf de l'ANFR](/freqcom.pdf)
-<br><br><br><br><br><br><br><br><br><br>
-
----
-
-Pour transmettre un signal dont les fréquences du spectre ne sont pas compatibles avec la bande passante, on le **transpose en fréquence**.
-
+<p class="fragment">On <span class="imp">transpose</span> chaque signal dans une bande qui lui est réservée.</p>
 
 ---
 
-{{< slide  background-image="/transpfreq.png" background-size="80%" background-transition="concave">}}
+<h3>Moduler une porteuse</h3>
 
+{{< anim "modul" >}}
 
----
-
-Pour y parvenir, on utilise une **onde porteuse** dont la fréquence est dans la bande passante et on la **module** avec le signal qu'on veut transmettre<br>(en amplitude,  en fréquence, ou en phase).
-
-
-
-{{% /section %}}
+{{%/section%}}
 
 ---
 
-{{% section %}}
+{{%section%}}
 
-### Transmission d'un signal :<br>antennes
+{{< partie n="4" titre="Antennes" sous="Une taille accordée à l'onde" dessin="signaux/p4" >}}
 
 ---
 
-Pour émettre ou recevoir un signal électromagnétique, on utilise des **antennes**<br>dont les dimensions sont proches des<br>longueurs d'onde émises ou reçues<br>
+<h3>La bonne longueur</h3>
 
-<br>
+{{< dessin "signaux/antennes" 980 >}}
 
-<div style="border: solid 5px black;display: inline-block;padding:20px">
-Taille antenne $\approx$ $\lambda$
+<p class="fragment">Trop courte ou trop longue, l'antenne perd en efficacité.</p>
+
+---
+
+<h3>De la radio au wifi</h3>
+
+{{< anim "ant" >}}
+
+---
+
+<h3>Adaptées ?</h3>
+
+<div class="deux">
+<img class="cadre-img" src="/antennehelico.png" alt="Antenne le long de la queue d'un hélicoptère" style="height:270px">
+<img class="cadre-img" src="/antennebateau.png" alt="Antenne fouet d'un bateau" style="height:270px">
 </div>
+<p>Hélicoptère : 2 à 23 MHz. &nbsp; Bateau : 2 à 26 MHz.</p>
+<p class="fragment">À 2 MHz : &nbsp; $\lambda = \dfrac{3{,}0\times10^{8}}{2\times10^{6}} = \pu{150 m}$, &nbsp; $\dfrac{\lambda}{4} \approx \pu{38 m}$. &nbsp; <span class="corr">Bien trop courtes</span></p>
 
 ---
 
-Pour une réception ou émission optimale,<br>la taille de l'antenne vaut :
-- $\lambda/2$ dans le cas d'une antenne demi-onde 
-- $\lambda/4$ dans le cas d'une antenne quart-d'onde.
+<h3>Rallonger sans allonger</h3>
 
-
-Plus l'antenne est petite ou grande par rapport<br>à sa taille optimale, plus elle perd en efficacité.
+<img class="cadre-img" src="/couplageantenne.png" alt="Coupleur relié à l'antenne long-fil d'un bateau" style="height:460px">
+<p>Un <span class="imp">coupleur</span> « rallonge » électriquement l'antenne et l'accorde sur la fréquence voulue.</p>
 
 ---
 
-{{< slide  background-image="/antennehelico.png" background-size="contain" background-transition="concave">}}
+<h3>Une antenne 4G</h3>
 
----
-
-
-{{< slide  background-image="/antennebateau.png" background-size="contain" background-transition="concave">}}
-
----
-
-L'antenne de l'hélico est une antenne 2 à 23 MHz<br>et celle du bateau, 2 à 26 MHz.
-
-La longueur est-elle adaptée ?
-
----
-
-C'est pour ça que ces antennes sont reliées à des coupleurs qui permettent des les "rallonger" électriquement pour les adapter<br>à la fréquence reçue.
-
-Image qui suit : coupleur reliée<br>à l'antenne long-fil d'un bateau
-
----
-
-{{< slide  background-image="/couplageantenne.png" background-size="contain" background-transition="concave">}}
-
----
-
-Cette antenne 4G doit capter de 700 à 2700 MHz.
-
-Sa taille d'environ 30 cm est-elle adaptée ?
-
----
-
-{{< slide  background-image="/antenne4g.png" background-size="10%" background-transition="concave">}}
-
+<div class="cote">
+<div>
+<p>Longueur : environ 30 cm. Fréquences : 700 à 2 700 MHz.</p>
+<div class="calcul fragment" style="font-size:.86em">
+<p>700 MHz : &nbsp; $\lambda = \pu{43 cm}$, &nbsp; $\lambda/2 = \pu{21 cm}$</p>
+<p>2 700 MHz : &nbsp; $\lambda = \pu{11 cm}$, &nbsp; $\lambda/2 = \pu{5,6 cm}$</p>
+</div>
+<p class="fragment">Du bon ordre de grandeur, sans pouvoir être idéale pour toute la bande.</p>
+</div>
+<img src="/antenne4g.png" alt="Antenne 4G" style="height:530px">
+</div>
 
 ---
 
 {{< youtube-slide id="g3aETl-9dfw" ratio="16x9" >}}
 
-
-{{% /section %}}
-
----
-
-{{% section %}}
-
-### Transmission d'un signal :<br>onde, cable, fibre optique
+{{%/section%}}
 
 ---
 
-Les télécommunications (transmission d'informations à distance) entre un émetteur<br>et un récepteur utilisent 3 principaux médias :
+{{%section%}}
 
-- l'espace entre les deux antennes<br>pour les **radiocommunications**<br>(on parle d'espace hertzien)
-- le **câble coaxial**
-- la **fibre optique**
+{{< partie n="5" titre="Supports de transmission" sous="Air, cuivre ou verre" dessin="signaux/p5" >}}
 
 ---
 
-#### Câble coaxial
+<h3>Trois supports</h3>
 
-
-![](/cablecoax.png)
-
+{{< dessin "signaux/medias" 1040 >}}
 
 ---
 
-Il ne sont quasiment plus aujourd'hui utilisés que pour des transmission de petites distances entre l'antenne et l'appareil car ils ont été supplantés<br>par les fibres optiques.
+<h3>Câble coaxial</h3>
+
+<div class="cote">
+<div>
+<p>A : gaine protectrice<br>B : blindage<br>C : isolant<br>D : âme en cuivre</p>
+<p class="fragment">Réservé aux courtes distances, entre l'antenne et l'appareil : la fibre l'a remplacé ailleurs.</p>
+</div>
+<img class="cadre-img" src="/cablecoax.png" alt="Câble coaxial dénudé" style="width:600px">
+</div>
 
 ---
 
+<h3>Fibre optique</h3>
 
-#### Fibre optique
-
-<img src="/fibreoptic.png" width="100%">
+<img class="cadre-img" src="/fibreoptic.png" alt="Constitution d'une fibre optique" style="width:1040px">
 
 ---
 
+<h3>Pourquoi la lumière ne sort-elle pas ?</h3>
+
+{{< anim "fibre" >}}
+
+---
 
 {{< youtube-slide id="aFRnXB8DUm8" ratio="16x9" >}}
 
@@ -262,23 +298,16 @@ Il ne sont quasiment plus aujourd'hui utilisés que pour des transmission de pet
 
 ---
 
-
-
-C'est à la fois le média des câbles sous-marins<br>et celui des raccords des particuliers.
-
----
-
 {{< youtube-slide id="LEM_I3HbIU8" ratio="16x9" >}}
 
 ---
 
-{{< slide  background-image="/sacnoeudsfibre.png" background-size="contain" background-transition="concave">}}
+<h3>Au coin de la rue</h3>
 
+<img class="cadre-img" src="/sacnoeudsfibre.png" alt="Armoire de raccordement de la fibre" style="height:560px">
 
-
-
-{{% /section %}}
+{{%/section%}}
 
 ---
 
-[Retour site](https://coursphychi.github.io/tsti2d/signaux/)
+{{< fin "signaux" >}}

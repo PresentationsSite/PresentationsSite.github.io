@@ -1,160 +1,99 @@
 +++
-title = "Expérience radioactivité"
+title = "La classe se désintègre"
 outputs = ["Reveal"]
+deck_css = "css/sti2d.css"
 [reveal_hugo]
-theme = "black"
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
 highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/expradioact/ ; animations : static/js/sti2d/ -->
 
+{{< sti2d-scripts "expradioact" "matiere" >}}
 
-
-
-{{% section %}}
-# Désintégration radioactive<br>de la classe
-
----
-
-### Expérience
-
-Tout le monde commence debout<br>et à chaque tour, on a 1 chance sur 4 de s'assoir.<br>
-
-Quelle sera l'allure de la courbe donnant<br>l'évolution du nombre d'élèves debouts<br>en fonction du nombre de tours ?
+{{< titre titre="La classe<br>se désintègre" sous="Expérience" dessin="radioact/hero" l="430" >}}
 
 ---
 
-{{< slide  background-image="/pileface.png" background-size="30%" background-transition="concave">}}
+<h3>La règle</h3>
 
-
----
-
-<style>
-.bouton {
-background-color: #56C1FF;
-border: none;
-color: white;
-padding: 15px 32px;
-text-align: center;
-text-decoration: none;
-display: inline-block;
-font-size: 16px;
-margin: 0px 0px 20px 0px;
-border-radius: 8px;
-cursor: pointer;
-box-shadow: 0 8px 16px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
-transition-duration: 0.4s;
-}
-
-.bouton:hover {
-background-color: #0076BA;
-color: white;
-}
-
-.bouton:active {
-box-shadow: none;
-</style>
-
-<div>
-<div id="resultat" name="resultat" style="border-radius:50%;font-size:80px;background-color:gray;width:200px;height:200px;margin:auto;display:flex;justify-content:center;align-items:center;"></div><br><button class="bouton" onclick="pileface()" style="margin:auto;display:flex;justify-content:center;">Jouer son sort</button>
+<div class="etapes">
+<div><span class="no">1</span><p>Tout le monde commence debout.</p></div>
+<div><span class="no">2</span><p>À chaque tour, chacun lance deux pièces.</p></div>
+<div><span class="no">3</span><p>Pile et pile : on s'assoit, définitivement.</p></div>
 </div>
-
-<script>
-function pileface() {
-    var res = document.getElementById("resultat");
-		if (Math.random() < 0.25){
-    res.textContent = "💀";
-    res.style.backgroundColor = "red";}
-    else{
-    res.textContent = "😃";
-    res.style.backgroundColor = "green";
-    }
-    setTimeout(() => {res.textContent = "";res.style.backgroundColor = "gray"; }, 1000); 
-    }
-</script>
+<p class="ask">Combien de personnes debout au fil des tours ?<br>Tracer la courbe attendue.</p>
 
 ---
 
+<h3>Pièces virtuelles</h3>
 
-<iframe src="https://www.desmos.com/calculator/titas84izy?embed" width="500" height="500" style="border: 5px solid #ccc" frameborder=0></iframe>
-
----
-
-Si on répète l'expérience<br>avec toutes les terminales,<br>puis avec tout La Rochelle,<br>combien faudra-t-il de tours<br>pour diviser la population par 2 ?
+{{< anim "sort" >}}
 
 ---
 
-{{< runpython lang="python" height="600" mode="toggle" >}}
+<h3>Une classe virtuelle</h3>
+
+{{< anim "classe" >}}
+
+---
+
+<p class="ask">Et avec toutes les terminales ?<br>Et avec tout La Rochelle ?</p>
+<p>Combien de tours pour que la moitié soit assise ?</p>
+
+---
+
+<h3>De la classe à la ville</h3>
+
+{{< anim "tailles" >}}
+
+---
+
+<h3>En Python</h3>
+
+{{< runpython lang="python" height="540" mode="toggle" >}}
 from random import random
 
 N0 = 2000
 N = N0
 t = 0
-
-f = open('out.csv', 'w')
-
-print("\n|{:^10}|{:^15}|{:^15}|".format("tour","survivants","proportion"))
+print("|{:^10}|{:^15}|{:^15}|".format("tour", "survivants", "proportion"))
 print("-"*44)
-
-while N :
-    f.write("{}\t{:.4f}\n".format(t,N/N0*100))
-    print("|{:^10}|{:^15}|{:^15.1f}|".format(t,N,N/N0*100))
-    for i in range(N) :
+while N != 0 :            # tant qu'il y a des survivants
+    print("|{:^10}|{:^15}|{:^15.1f}|".format(t, N, N/N0*100))
+    for i in range(N) :   # pour chaque survivant
         if random() < 0.5 and random() < 0.5 :
-            N -= 1
-    t += 1
-
-f.write("{}\t{:.2f}\n".format(t,0))
-print("|{:^10}|{:^15}|{:^15.1f}|".format(t,0,0))  
-f.close()
+            N = N - 1     # pile et pile
+    t = t + 1             # tour suivant
+print("|{:^10}|{:^15}|{:^15.1f}|".format(t, 0, 0))
 {{< /runpython >}}
 
 ---
 
-```python{3-6|8|9|10|11|12|}
-from random import random
+<h3>Combien de tours pour perdre la moitié ?</h3>
 
-# initialisation des variables
-N0 = 2000
-N = N0
-t = 0
-
-while N != 0 :            # Tant qu'il y a des survivants
-    for i in range(N) :   # pour chaque survivant
-        if random() < 0.5 and random() < 0.5 :
-            N = N - 1     # le survivant meurt
-    t = t + 1             # on ajoute un tour
-```
+{{< anim "moitie" >}}
 
 ---
 
-Que peut-on conclure des 3 graphes ?
+<h3>De la classe au noyau</h3>
 
-<iframe src="https://www.desmos.com/calculator/2uaww5ek4k?embed" width="500" height="500" style="border: 5px solid #ccc" frameborder=0></iframe>
-
----
-
-<div style="display: flex;justify-content: center;">
-<div style="background-color:rgb(0,0,255,0.2);border:solid blue 20px;padding:20px 50px 30px 50px;width:contain">
-L'évolution de la population<br>ne dépend pas de la<br>population de départ.
-</div>
-
----
-
-Et que peut-on conclure de ce graphe ?
-
-<iframe src="https://www.desmos.com/calculator/f425jmrshz?embed" width="500" height="500" style="border: 5px solid #ccc" frameborder=0></iframe>
+<table class="t">
+<tr><th>la classe</th><th>un échantillon radioactif</th></tr>
+<tr><td>élève debout</td><td>noyau instable</td></tr>
+<tr class="fragment"><td>s'asseoir</td><td>se désintégrer</td></tr>
+<tr class="fragment"><td>1 chance sur 4 à chaque tour</td><td>probabilité $\lambda$ chaque seconde</td></tr>
+<tr class="fragment"><td>2,4 tours</td><td>demi-vie $t_{1/2}$</td></tr>
+</table>
+<p class="fragment">Impossible de prévoir <b>qui</b> ; facile de prévoir <b>combien</b>.</p>
 
 ---
 
-<div style="display: flex;justify-content: center;">
-<div style="background-color:rgb(0,0,255,0.2);border:solid blue 20px;padding:20px 50px 30px 50px;width:contain">
-L'écart en tours (= en temps)<br>entre chaque division<br>par 2 de la population<br>est le même.
-</div></div>
-{{% /section %}}
+<p><a class="bouton" href="/tsti/radioact/#/2">Décroissance radioactive</a></p>
 
-
-
----
-
-
-[Retour site](https://coursphychi.github.io/tsti2d/radioact/)
+{{< fin "radioact" >}}
