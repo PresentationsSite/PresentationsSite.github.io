@@ -1,289 +1,163 @@
 +++
 title = "Mécanique"
 outputs = ["Reveal"]
+deck_css = "css/sti2d.css"
 [reveal_hugo]
-theme = "black"
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
-<style>
-img {border: none !important}
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/mecanique/ ; animations : static/js/sti2d/ -->
 
-.imp {font-weight:bold;color:#00A2FF;}
+{{< sti2d-scripts "mecanique" "mouvement" >}}
 
-span {font-weight:normal;color:white;}
-
-ul {
-margin-left: auto;
-margin-right: auto;
-text-align: left;
-width: fit-content;
-list-style-position: inside;
-}
-
-ul li {
-text-indent: -1em;
-padding-left: 1em;
-}
-
-td {
-text-align: center !important;
-}
-
-th:not(:last-child), td:not(:last-child) { border-right: 1px solid #00A2FF; }
-</style>
-
-
-# Mécanique
-
----
-
-{{% section %}}
-
-## Principe fondamental<br>de la dynamique
-
----
-
-Rappel sur le principe d'inertie :
-
-
----
-
-
-{{< slide  background-video="/inertietramp.mp4" background-size="contain" background-transition="concave" background-video-loop="true">}}
-
-
----
-
-Explication ?
-
----
-
-
-Que provoque une **force** ?
-
-
----
-
-{{< slide  background-image="/normpeople.png" background-size="contain" background-transition="concave">}}
-
----
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid white 5px;padding: 20px 20px 30px 20px; font-size:60px">
-$\sum \vec{F}_{ext} = m\vec{a}$
-</div></div>
-
-où $\sum \vec{F}_{ext}$ est la somme des forces extérieures<br>qui s'appliquent sur le système.
-
-Le vecteur correspondant à cette somme s'appelle<br>la **résultante des forces** extérieures.
-
----
-
-En appelant $\vec{F}$ la résultante des forces extérieures,<br>la relation devient :
-
-
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid #43AFFA 5px;padding: 20px 20px 30px 20px; font-size:60px">
-$F = ma$
-</div></div>
-
-
-
-C'est le **<span style="color:#43AFFA">principe fondamental de la dynamique (pfd)</span>**.
-
-- $F$ : résultante des forces en $\pu{N}$
-- $m$ : masse en $\pu{kg}$
-- $a$ : accélération en $\pu{m*s-2}$
-
----
-
-<u>Rq</u> :
-
-plus besoin de vecteur dans la relation puisque<br>la résultante des forces et l'accélération<br>sont forcément colinéaires.
-
-
-{{%/section%}}
-
----
-
-## Exercices PFD
-
-[Lien vers les exos](https://presentationssite.github.io/tsti/tdpfd/#/)
-
+{{< titre titre="Mécanique" sous="Des forces au mouvement" dessin="mecanique/hero" l="450" >}}
 
 ---
 
 {{%section%}}
 
-## Modèle de<br>la chute libre
+{{< partie n="1" titre="Principe fondamental de la dynamique" sous="Ce que fait une force" dessin="mecanique/p1" >}}
 
 ---
 
-En physique, on dit qu'il y a chute libre lorsque<br>la **seule force** qui agit sur le système est
+<video controls loop data-autoplay muted style="height:610px;margin:0 auto" src="/inertietramp.mp4"></video>
 
-{{%fragment%}}le poids{{%/fragment%}}
-
----
-
-{{< slide  background-video="/ballon.mp4" background-size="contain" background-transition="concave">}}
+{{%note%}}
+Pourquoi retombent-ils sur le trampoline alors que le camion avance ?
+{{%/note%}}
 
 ---
 
-Contrairement au nom qu'on lui donne,<br>la chute du parachutiste n'est pas libre.
+<h3>Pourquoi retombent-ils au bon endroit ?</h3>
 
-<br>
+{{< dessin "mecanique/inertie" 1000 >}}
 
-<p class="fragment fade-up">Par contre, le mouvement du ballon est bien approximativement une chute libre !</p>
-
----
-
-{{< slide  background-video="/dinochutelibre.mp4" background-size="contain" background-transition="concave">}}
+<p class="fragment">Rien ne les pousse vers l'avant… et rien ne les freine. <span class="imp">Sans force horizontale, la vitesse horizontale ne change pas.</span></p>
 
 ---
 
-{{< slide  background-image="https://pa1.narvii.com/7606/d0686d80f1dd3a1916fcf997b2e3e016262dd155r1-469-361_hq.gif" background-size="contain" background-transition="concave">}}
-
-
+{{< youtube-slide id="j1URC2G2qnc" ratio="16x9" >}}
 
 ---
 
-Retrouver le nombre d'images par seconde de la caméra grâce aux informations suivantes :
+<h3>À quoi sert alors une force ?</h3>
+
+<p class="ask">Entretenir la vitesse ?</p>
+<p class="ask fragment">Non : la <b>modifier</b> !</p>
+
+{{< dessin "mecanique/trois" 960 "fragment" >}}
 
 ---
 
+<h3>Trois accélérateurs dans une voiture</h3>
 
-{{< slide  background-image="/dinochutelibre.png" background-size="contain" background-transition="concave">}}
-
----
-
-
-Retrouver la hauteur de laquelle a été lâchée la boule de ciment grâce aux informations suivantes :
+<img class="cadre-img" src="/normpeople.png" alt="Volant, frein et accélérateur sont tous des accélérateurs pour un physicien" style="height:530px">
 
 ---
 
+<h3>Pousser, laisser aller, freiner</h3>
 
-{{< slide  background-image="/dinochutelibre2.png" background-size="contain" background-transition="concave">}}
-
-
----
-
-{{< slide  background-video="/sauttwitter.mp4" background-size="contain" background-transition="concave">}}
+{{< anim "pousser" >}}
 
 ---
 
-Informations sur DK Metcalf<br>(issues des mesures précédant la draft 2019) :
+<h3>Plusieurs forces : une résultante</h3>
 
-![](/mesurespredraft.png)
+{{< dessin "mecanique/resultante" 1000 >}}
 
----
-
-On analyse la vidéo grâce à [Tracker](https://physlets.org/tracker/trackerJS/).
+<p class="fragment">Seule compte la somme $\sum \vec{F}_{ext}$ des forces <b>extérieures</b> : la <span class="imp">résultante</span> $\vec{F}$.</p>
 
 ---
 
-{{< slide  background-video="/analysesaut.mp4" background-size="contain" background-transition="concave">}}
+<h3>Principe fondamental de la dynamique</h3>
 
----
-
-Analyse de la partie chute libre :
-
-
----
-
-{{< slide  background-image="/resulsaut.png" background-size="contain" background-transition="concave">}}
-
----
-
-- La physique semble-t-elle de prime abord<br>respectée ? (allure de la courbe obtenue)
-
----
-
-Rappel :
-
-l'évolution de la position d'un mouvement uniformément accéléré est donnée par :
-
->$y(t) = \frac{1}{2}at^2 + v_{0}t + y_0$
-
-
-<div style="text-align:left;color:gray">
-<div style="width:50%;margin-left:auto;margin-right:auto;">
-où :
-<ul>
-<li>$v_{0} = v_y(t=0)$</li>
-<li>$y_0 = y(t=0)$</li>
-</ul>
+<p class="formule">$\vec{F} = m\,\vec{a}$</p>
+<div class="leg">
+<span>$F$</span><span>résultante des forces</span><span>N</span>
+<span>$m$</span><span>masse</span><span>kg</span>
+<span>$a$</span><span>accélération</span><span>m·s<sup>−2</sup></span>
 </div>
+<p class="fragment">$\vec{F}$ et $\vec{a}$ ont même direction et même sens. En ligne droite, on écrit simplement $F = ma$.</p>
+
+---
+
+<h3>Dans les deux sens</h3>
+
+<div class="cases" style="font-size:.84em">
+<div style="width:530px"><h2>Des forces au mouvement</h2><p>Une voiture de 1 200 kg reçoit une résultante de 3,0 kN.</p><p class="fragment">$a = \dfrac{F}{m} = \dfrac{3000}{1200} = \pu{2,5 m*s-2}$</p></div>
+<div style="width:530px"><h2>Du mouvement aux forces</h2><p>Un train de 400 t gagne 0,50 m·s<sup>−1</sup> chaque seconde.</p><p class="fragment">$F = 4{,}0\times10^{5}\times 0{,}50 = \pu{2,0E5 N}$</p></div>
 </div>
 
 ---
 
-- Quelle valeur l'ajustement parabolique donne-til pour la pesanteur $g$ ?
-
-- Que pourrait indiquer la valeur de $g$ trouvée ?<br> Que devrait-on modifier dans le logiciel et dans<br>quel sens pour retrouver une pesanteur correct ?
-
----
-
-{{< slide  background-image="/resulsaut4.png" background-size="contain" background-transition="concave">}}
-
----
-
-{{< slide  background-image="/consemmeca.png" background-size="contain" background-transition="concave">}}
-Rappel :
-
->si on néglige les frottements,<br>l'énergie mécanique<br>$E_m = E_c + E_{pp}$<br>se conserve.<br>
-($E_{pp} = mgh$ est<br>l'énergie potentielle<br>de pesanteur)
+{{< qcm-sti
+    q=`Un cycliste roule en ligne droite à vitesse constante. La résultante des forces qui s'exercent sur lui est…`
+    a1=`dirigée vers l'avant`
+    a2=`dirigée vers l'arrière`
+    a3=`nulle`
+    a4=`égale à son poids`
+    bonne="3"
+    expl=`La vitesse ne change pas : a = 0, donc F = 0. La poussée de la route compense exactement les frottements.` >}}
 
 ---
 
+<p class="ask">À vous</p>
+<p><a class="bouton" href="/tsti/tdpfd/">TD : parachutiste, coup de poing, skieur</a></p>
 
-{{< slide  background-image="/resulsaut3.png" background-size="contain" background-transition="concave">}}
-
-----
-
-
-- La vitesse initiale mesurée permet-elle<br>d'aller jusqu'à la hauteur du saut ?
+{{%/section%}}
 
 ---
 
+{{%section%}}
 
-- La hauteur de son saut est-elle compatible<br>avec les mesures pré-draft ?
-
-
----
-
-Analyse de la préparation du saut :
+{{< partie n="2" titre="Chute libre" sous="Quand le poids est seul" dessin="mecanique/p2" >}}
 
 ---
 
-{{< slide  background-image="/resulsaut2.png" background-size="contain" background-transition="concave">}}
+<h3>Laquelle est une chute libre ?</h3>
+
+<video controls loop style="height:520px;margin:0 auto" src="/ballon.mp4"></video>
+
+{{%note%}}
+Le parachutiste, malgré l'expression, n'est pas en chute libre : l'air le freine. Le ballon, lui, l'est presque, y compris quand il monte.
+{{%/note%}}
 
 ---
 
-- Que vaut la force responsable de son saut ?
+<h3>Chute libre</h3>
+
+<p>Mouvement d'un système soumis à <span class="imp">son seul poids</span>.</p>
+<table class="t">
+<tr class="fragment"><td>ballon de basket, en montant comme en descendant</td><td><b class="vt">presque libre</b></td></tr>
+<tr class="fragment"><td>parachutiste, même avant l'ouverture</td><td><b class="rg">pas libre</b> : l'air freine</td></tr>
+<tr class="fragment"><td>station spatiale en orbite</td><td><b class="vt">libre</b></td></tr>
+</table>
 
 ---
 
-- Quelles sont les principales sources d'erreur ?
+<h3>Boule et plume</h3>
 
-{{%fragment%}}<span style="font-weight:normal">le pointage : le suivi du centre de gravité<br>est particulièrement délicat à cause<br>du mouvement des bras et des jambes{{%/fragment%}}
-
-{{%fragment%}}<span style="font-weight:normal">l'étalonnage de la taille de DK{{%/fragment%}}
-
-{{%fragment%}}<span style="font-weight:normal">les frottements{{%/fragment%}}
+{{< anim "chute" >}}
 
 ---
 
-- L'incertitude vous semble-t-elle suffisante pour expliquer la différence de hauteur entre ce saut<br>et la valeur pré-draft ?
+<h3>Pourquoi ensemble ?</h3>
 
-<u>Rq</u> : le record du monde d'un saut vertical<br>sans élan est de 117 cm.
+{{< dessin "mecanique/masses" 820 >}}
 
-
+<p class="fragment">Dix fois plus attiré, dix fois plus dur à mettre en mouvement. &nbsp; $a = \dfrac{mg}{m} = g$</p>
 
 ---
 
+<h3>Et si on le lance ?</h3>
 
-Petites expériences sur l'apesanteur :
+{{< anim "lancer" >}}
 
 ---
 
@@ -295,244 +169,171 @@ Petites expériences sur l'apesanteur :
 
 {{%section%}}
 
-## Énergie
+{{< partie n="3" titre="La chute, preuves en images" sous="Un dinosaure, une boule et un athlète" dessin="mecanique/p5" >}}
 
 ---
 
-L'énergie de mouvement d'un objet s'appelle :
-
-<p class="imp fragment fade-up" style="color:#FF968D">l'énergie cinétique $E_c$</p>
-
-<div class="fragment fade-up" style="display: flex;justify-content: center;">
-<div style = "border:solid #FF968D 5px;padding: 20px 20px 30px 20px; font-size:60px">
-$E_c = \frac{1}{2}mv^2$
-</div></div>
-
-<br>
-
-<ul class="fragment">
-<li>$E_c$ en <span class="fragment">J</span></li>
-<li>$m$ en <span class="fragment">kg</span></li>
-<li>$v$ en <span class="fragment">$\pu{m*s-1}$</span></li>
-</ul>
+<video controls loop data-autoplay muted style="width:1080px;margin:0 auto" src="/dinochutelibre.mp4"></video>
 
 ---
 
-Exemples : 
+<h3>Combien d'images par seconde ?</h3>
+
+<img class="cadre-img" src="/dinochutelibre.png" alt="Chute de la figurine : 113 points en 140 images, la figurine mesure 20 cm soit 527 points" style="height:560px">
+
+---
+
+<h3>La caméra</h3>
+
+<div class="calcul">
+<p class="fragment">Hauteur de chute : &nbsp; $h = \dfrac{113}{527}\times 20 = \pu{4,3 cm}$</p>
+<p class="fragment">Durée : &nbsp; $\Delta t = \sqrt{\dfrac{2h}{g}} = \sqrt{\dfrac{2\times0{,}043}{9{,}8}} = \pu{0,094 s}$</p>
+<p class="fragment">Cadence : &nbsp; $\dfrac{140}{0{,}094} \approx$ <b>1 500 images par seconde</b></p>
+</div>
+
+---
+
+<h3>De quelle hauteur tombe la boule ?</h3>
+
+<img class="cadre-img" src="/dinochutelibre2.png" alt="Chute de la boule : 246 points en 8 images, la boule mesure 30 cm soit 511 points" style="height:560px">
+
+---
+
+<h3>La boule</h3>
+
+<div class="calcul">
+<p class="fragment">Distance parcourue : &nbsp; $d = \dfrac{246}{511}\times 30 = \pu{14 cm}$</p>
+<p class="fragment">Durée : &nbsp; $\dfrac{8}{1500} = \pu{5,3 ms}$</p>
+<p class="fragment">Vitesse : &nbsp; $v = \dfrac{0{,}144}{5{,}3\times10^{-3}} = \pu{27 m*s-1}$</p>
+<p class="fragment">Hauteur : &nbsp; $h = \dfrac{v^2}{2g} = \dfrac{27^2}{2\times 9{,}8} \approx$ <b>37 m</b></p>
+</div>
+
+---
+
+<h3>Le saut de DK Metcalf</h3>
+
+<div class="cote">
+<div>
+<p>Joueur de football américain :<br>103 kg, 1,91 m.</p>
+<p>Saut vertical mesuré lors de son recrutement : <b>1,03 m</b>.</p>
+<p class="ask">Que vaut le saut<br>de cette vidéo ?</p>
+</div>
+<video controls loop style="height:560px" src="/sauttwitter.mp4"></video>
+</div>
+
+---
+
+<h3>Pointage image par image</h3>
+
+<video controls loop data-autoplay muted style="height:440px;margin:0 auto" src="/analysesaut.mp4"></video>
+<p><a class="bouton" href="https://physlets.org/tracker/trackerJS/">Tracker en ligne</a></p>
+
+---
+
+<h3>Est-ce bien une chute libre ?</h3>
+
+<img class="cadre-img" src="/resulsaut.png" alt="Hauteur en fonction du temps et ajustement parabolique" style="width:900px">
+<p class="fragment">Pendant le vol, les points suivent une parabole : l'accélération est constante.</p>
+
+---
+
+<h3>Quelle valeur de g ?</h3>
+
+<p>Accélération constante : &nbsp; $y(t) = \dfrac{1}{2}a\,t^2 + v_0\,t + y_0$</p>
+<div class="calcul">
+<p class="fragment">Ajustement : &nbsp; $y = -5{,}27\,t^2 + 8{,}8\,t - 3{,}55$</p>
+<p class="fragment">$\dfrac{1}{2}a = -5{,}27$, &nbsp; donc &nbsp; $g = \pu{10,5 m*s-2}$</p>
+</div>
+<p class="ask fragment">7 % de trop : que faut-il corriger ?</p>
+
+---
+
+<h3>L'échelle !</h3>
+
+<img class="cadre-img" src="/resulsaut4.png" alt="Même ajustement avec une échelle de 1,78 m" style="width:880px">
+<p>Le joueur n'est pas bien droit : avec 1,78 m au lieu de 1,91 m, &nbsp; $g = 2\times4{,}91 = \pu{9,82 m*s-2}$.</p>
+
+---
+
+<h3>L'énergie mécanique se conserve</h3>
+
+{{< dessin "mecanique/barres" 940 >}}
+
+<p class="fragment">Sans frottement : &nbsp; $\dfrac{1}{2}mv_0^2 = mgh$, &nbsp; donc &nbsp; $h = \dfrac{v_0^2}{2g}$</p>
+
+---
+
+<h3>Un saut de 1,4 m ?</h3>
+
+<img class="cadre-img" src="/resulsaut3.png" alt="Vitesse initiale 5,6 m/s et hauteur 1,4 m lues sur le pointage" style="width:1090px">
+<p class="fragment">$h = \dfrac{5{,}6^2}{2\times9{,}8} = \pu{1,6 m}$ : l'énergie suffit… mais le record du monde sans élan est de 1,17 m !</p>
+
+---
+
+<h3>D'où vient l'erreur ?</h3>
 
 <ul>
-<li>une balle de tennis de 58,5&nbsp;g partant de la raquette<br>à 200&nbsp;km/h a une énergie cinétique de <span class="fragment">90 J</span></li>
-<li>un ballon de foot de 450&nbsp;g partant du pied<br>à 100&nbsp;km/h a une énergie cinétique de <span class="fragment">174 J</span></li>
-<li>une balle de 8,10&nbsp;g sortant à 400&nbsp;m/s du canon<br>d'un pistolet a une  énergie cinétique de <span class="fragment">650 J</span></li>
-<li>un rugbyman de 100&nbsp;kg courant à 25&nbsp;km/h a une énergie cinétique de <span class="fragment">2,4 kJ</span></li>
+<li class="fragment">Le centre de gravité est difficile à suivre : les bras et les jambes bougent.</li>
+<li class="fragment">L'échelle dépend de la posture.</li>
+<li class="fragment">À l'instant choisi, les pieds touchaient encore le sol : le vol n'avait pas commencé.</li>
 </ul>
-
-
----
-
-Pour modifier l'énergie cinétique d'un système,<br>il faut qu'au moins <span class="imp">une force travaille</span>.
-
-<p class="fragment fade-up">Le <span class="imp">travail d'une force $W$</span> est l'énergie<br>liée au déplacement d'une force. </p>
+<p class="fragment">La durée du vol, elle, ne dépend d'aucune échelle. Parabole de 0,37 s à 1,30 s :</p>
+<p class="fragment corr">$h = \dfrac{1}{2}g\left(\dfrac{0{,}93}{2}\right)^2 = \pu{1,06 m}$</p>
 
 ---
 
-{{< slide  background-image="/schemtrav.png" background-size="contain" background-transition="concave">}}
+<h3>La poussée des jambes</h3>
 
-
----
-
-Pour une force $\vec{F}$ constante<br>sur un déplacement entre les points A et B :
-
-<div class="fragment fade-up" style="display: flex;justify-content: center;">
-<div style = "border:solid #00A2FF 5px;padding: 20px 20px 30px 20px; font-size:60px">
-$W = \overrightarrow{F}\cdot\overrightarrow{AB} = F\times AB\times \cos(\alpha)$
-</div></div>
-
-<br>
-
-<ul class="fragment">
-<li>$W$ en <span class="fragment">J</span></li>
-<li>$F$ en <span class="fragment">N</span></li>
-<li>$AB$ en <span class="fragment">m</span></li>
-</ul>
-
----
-
-<ul>
-<li>Si $W>0$<br>$\Leftrightarrow \cos\alpha > 0$<br>$\Leftrightarrow$ force dans le sens du déplacement,<br>le travail est dit <span class="imp fragment">moteur</span></li>
-<li class="fragment fade-up">Si $W<0$<br>$\Leftrightarrow \cos\alpha < 0$<br>$\Leftrightarrow$ force dans le sens opposé au déplacement,<br> le travail est dit <span class="imp fragment">résistant</span></li>
-</ul>
-
----
-
-Cas particuliers :
-
-La <span class="imp">réaction normale au support</span> (force du support sur le système en l'absence de frottement) est toujours perpendiculaire au déplacement. 
-
-<p class="fragment fade-up">Comme $\cos 90^\circ = $ <span class="imp fragment">$0$</span>, son travail est donc <span class="imp fragment">nul.</span></p>
-
-<p class="fragment fade-up">On dit que <span class="imp fragment">la réaction normale ne travaille pas.</span></p>
-
----
-
-Le <span class="imp">poids</span> étant vertical, il ne travaille pas <br>si le déplacement est horizontal.</p>
-
-<p class="fragment fade-up">Et pour un déplacement entre les points A et B d'altitudes $z_A$ et $z_B$, on a :</p>
-
-<p class="fragment fade-up">
-$$
-W = \overrightarrow{P}\cdot\overrightarrow{AB} = -mg(z_B-z_A)
-$$
-</p>
-
----
-
-{{< slide  background-image="/projp.png" background-size="contain" background-transition="concave">}}
-
-
----
-
-
-<p class="imp" style="color:#FF968D">Théorème de l'énergie cinétique (TEC) :</p>
-
-<div class="fragment fade-up" style="display: flex;justify-content: center;">
-<div style = "border:solid #FF968D 5px;padding: 20px 20px 30px 20px; font-size:60px">
-$\Delta E_c = E_{c\,finale} - E_{c\,initiale} = \sum W$
-</div></div>
-
-<br>
-
-<p class="fragment fade-up">
-La variation d'énergie cinétique d'un système<br>entre un point de départ et un point d'arrivée vaut<br>la somme des travaux des forces extérieures.</p>
-
----
-
-Conséquence : 
-
-si aucune force ne travaille sur un trajet AB (ou si<br>des travaux moteurs et résistants se compensent),<br>alors l'énergie cinétique est la même en B qu'en A<br>($\Rightarrow$ même vitesse).
-
----
-
-{{< slide  background-image="/camionfreinage.png" background-size="contain" background-transition="concave">}}
-
----
-
-<span style="color:#ffff66;font-weight:bold">Exercice : freinage d'un camion</span>
-
-Un camion de 20 tonnes dévale une pente à 8%<br>à  la vitesse de 72 km/h avant d’actionner ses freins.
-
-Il met 500 m pour s’arrêter. 
-
-Que vaut la force de freinage (supposée constante) ?<br>
-
-
-On négligera les frottements autres que ceux des freins et on prendra $g=\pu{10 m*s-2}$
-
----
-
-<p style="color:green">
-Énergie cinétique initiale :
-$$
-\begin{aligned}
-E_{c\,initiale} & = \frac{1}{2}mv^2_{initiale}\\\\
-& = \frac{1}{2}\times 20\times 10^3 \times \left(\frac{72}{3,6}\right)^2\\\\
-& = \pu{4E6 J}
-\end{aligned}
-$$
-</p>
-
----
-
-<p style="color:green">
-Énergie cinétique finale : 
-<br>
-0 J (le camion s'arrête)
-</p>
-
----
-
-<p style="color:green">
-Bilan des forces :
-</p>
-<ul style="color:green">
-<li>poids $\vec{P}$ </li>
-<li>force de freinage $\vec{F}$</li>
-<li>réaction normale de la route $\vec{N}$</li>
-</ul>
-
-
----
-
-<p style="color:green">
-Calcul du travail de chacune de ces forces<br>sur le déplacement AB de 500 m :
-</p>
-
-
-<br>
-
-<ul style="color:green">
-<li>la réaction normale ne travaille pas puisqu'elle est perpendiculaire au déplacement : $W_{\!\vec{R}} = \pu{0 J}$</li>
-</ul>
-
----
-
-<ul style="color:green">
-<li>le travail du poids dépend de la différence d'altitude entre le point de départ A et le point d'arrivée B : $W_{\!\vec{P}} = -mg(z_B-z_A)$<br>
-Ici, le dénivelé est de $\pu{500 m}\times 8\% = \pu{40 m}$, d'où $W_{\!\vec{P}} = -20\times 10^3\times 10 \times (-40) = \pu{8E6 J}$<br>
-Le travail du poids est positif $\Rightarrow$ il est moteur (normal : le poids aide à descendre).</li>
-</ul>
-
-
-
----
-
-<ul style="color:green">
-<li>travail de la force de freinage : $W_{\!\vec{F}} = F\times AB\times \cos(180^\circ) = -500\times F$<br>
-le travail de la force de freinage est négatif<br>$\Rightarrow$ il est résistant (c'est son rôle !)
-</li>
-</ul>
-
----
-
-<p style="color:green">
-Plus qu'à appliquer le TEC pour relier<br>tout ce petit monde en une équation :
-$$
-\Delta E_c = W_{\!\vec{R}} + W_{\!\vec{P}} + W_{\!\vec{F}}
-$$
-</p>
-
-<p style="color:green" class="fragment fade-up">
-D'où
-$$
--\pu{4E6} = 0 + \pu{8E6} - 500\times F
-$$
-$$
-\Rightarrow F = \frac{\pu{-12E6}}{-500} = \pu{24 kN}
-$$
-
-</p>
-
-
-
+<div class="cote inv">
+<img class="cadre-img" src="/resulsaut2.png" alt="Ajustement parabolique pendant l'impulsion" style="width:560px">
+<div style="font-size:.88em">
+<p>Pendant l'impulsion : &nbsp; $y = 11{,}7\,t^2 + \ldots$</p>
+<p class="fragment">$a = 2 \times 11{,}7 = \pu{23 m*s-2}$</p>
+<p class="fragment">PFD : &nbsp; $F_{sol} - mg = ma$</p>
+<p class="fragment corr">$F_{sol} = 103 \times (9{,}8 + 23)$<br>$F_{sol} = \pu{3,4 kN}$</p>
+<p class="fragment petit">Plus de trois fois son poids.</p>
+</div>
+</div>
 
 {{%/section%}}
 
 ---
 
+{{%section%}}
 
-## Forces de frottement
-
-[Lien vers TD](https://presentationssite.github.io/tsti/tpmecafrott/#/)
-
+{{< partie n="4" titre="Énergie cinétique et travail" sous="Ce qu'il faut pour lancer ou arrêter" dessin="mecanique/p3" >}}
 
 ---
 
+<h3>Freiner deux fois plus vite</h3>
 
-{{%section%}}
+{{< anim "frein" >}}
 
+---
 
+<h3>Énergie cinétique</h3>
 
-## Pour les curieux
+<div class="deux">
+<p class="formule">$E_c = \dfrac{1}{2}\,m\,v^2$</p>
+<div class="leg">
+<span>$E_c$</span><span>énergie cinétique</span><span>J</span>
+<span>$m$</span><span>masse</span><span>kg</span>
+<span>$v$</span><span>vitesse</span><span>m·s<sup>−1</sup></span>
+</div>
+</div>
+<p class="fragment petit">Convertir la vitesse : &nbsp; $\pu{1 m*s-1} = \pu{3,6 km*h-1}$</p>
+
+---
+
+<h3>Du court au stade</h3>
+
+<table class="t">
+<tr><th></th><th>masse</th><th>vitesse</th><th>énergie cinétique</th></tr>
+<tr><td>balle de tennis</td><td>58,5 g</td><td>200 km/h</td><td><span class="fragment">90 J</span></td></tr>
+<tr><td>ballon de foot</td><td>450 g</td><td>100 km/h</td><td><span class="fragment">174 J</span></td></tr>
+<tr><td>balle de pistolet</td><td>8,10 g</td><td>400 m/s</td><td><span class="fragment">650 J</span></td></tr>
+<tr><td>rugbyman</td><td>100 kg</td><td>25 km/h</td><td><span class="fragment">2,4 kJ</span></td></tr>
+</table>
 
 ---
 
@@ -540,12 +341,153 @@ $$
 
 ---
 
-{{< youtube-slide id="ivc3-Tt56Uo" ratio="16x9" >}}
+<h3>Le travail d'une force</h3>
 
-{{%/section%}}
-
+{{< anim "travail" >}}
 
 ---
 
+<h3>Travail d'une force constante</h3>
 
-[Retour site](https://coursphychi.github.io/tsti2d/mecanique/)
+<div class="cote">
+<div>
+<p class="formule moy">$W = \vec{F}\cdot\overrightarrow{AB} = F \times AB \times \cos\alpha$</p>
+<div class="leg">
+<span>$W$</span><span>travail</span><span>J</span>
+<span>$F$</span><span>force</span><span>N</span>
+<span>$AB$</span><span>déplacement</span><span>m</span>
+</div>
+</div>
+<div class="fig" style="width:520px">{{< dessin "mecanique/alpha" 520 >}}</div>
+</div>
+
+---
+
+<h3>Le signe du travail</h3>
+
+{{< dessin "mecanique/cas" 1000 >}}
+
+---
+
+<h3>La réaction normale ne travaille pas</h3>
+
+<p>La force d'un support, sans frottement, est toujours <span class="imp">perpendiculaire</span> au déplacement.</p>
+<p class="formule moy fragment">$\cos 90^\circ = 0 \quad\Rightarrow\quad W(\vec{N}) = 0$</p>
+
+---
+
+<h3>Le travail du poids</h3>
+
+{{< dessin "mecanique/poids" 900 >}}
+
+<p class="formule moy">$W(\vec{P}) = mg\,(z_A - z_B)$</p>
+<p class="fragment petit">Seul le dénivelé compte, pas le chemin. Moteur en descente, résistant en montée, nul à plat.</p>
+
+---
+
+<h3>Théorème de l'énergie cinétique</h3>
+
+{{< dessin "mecanique/tec" 820 >}}
+
+<p class="formule moy">$E_{c,\,finale} - E_{c,\,initiale} = \sum W$</p>
+<p class="fragment petit">Sans travail, ou si les travaux se compensent, la vitesse est la même à l'arrivée qu'au départ.</p>
+
+---
+
+{{< youtube-slide id="ivc3-Tt56Uo" ratio="16x9" >}}
+
+---
+
+{{< qcm-sti
+    q=`Une voiture freine avec la même force à 100 km/h qu'à 50 km/h. Sa distance de freinage est…`
+    a1=`la même`
+    a2=`2 fois plus grande`
+    a3=`4 fois plus grande`
+    a4=`50 fois plus grande`
+    bonne="3"
+    expl=`F × d = ½ m v² : la vitesse double, l'énergie quadruple, la distance aussi.` >}}
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+{{< slide class="plein" background-image="/camionfreinage.png" background-size="cover" >}}
+
+---
+
+<h3>Freinage d'un camion</h3>
+
+<p>Un camion de 20 tonnes descend une pente à 8 % à la vitesse de 72 km/h. Il freine et met 500 m pour s'arrêter.</p>
+<p class="ask">Que vaut la force de freinage,<br>supposée constante ?</p>
+<p class="petit mut">On néglige les autres frottements ; $g = \pu{10 m*s-2}$.</p>
+
+---
+
+<h3>Le schéma</h3>
+
+{{< dessin "mecanique/camion" 900 >}}
+
+<p class="petit">Dénivelé : $500 \times 8\,\% = \pu{40 m}$ &nbsp; (pente exagérée sur le dessin)</p>
+
+---
+
+<h3>Les énergies</h3>
+
+<div class="calcul">
+<p>Au départ : &nbsp; $E_{c,i} = \dfrac{1}{2}\times 20\times10^{3}\times\left(\dfrac{72}{3{,}6}\right)^2 = \pu{4,0E6 J}$</p>
+<p class="fragment">À l'arrivée : &nbsp; $E_{c,f} = \pu{0 J}$</p>
+</div>
+
+---
+
+<h3>Les travaux</h3>
+
+<div class="calcul">
+<p>Réaction de la route : &nbsp; $W(\vec{N}) = 0$ &nbsp; (perpendiculaire)</p>
+<p class="fragment">Poids : &nbsp; $W(\vec{P}) = 20\times10^{3}\times 10\times 40 = \pu{8,0E6 J}$ &nbsp; (moteur)</p>
+<p class="fragment">Freins : &nbsp; $W(\vec{F}) = F\times 500\times\cos180^\circ = -500\,F$ &nbsp; (résistant)</p>
+</div>
+
+---
+
+<h3>Le théorème</h3>
+
+<div class="calcul">
+<p>$0 - 4{,}0\times10^{6} = 0 + 8{,}0\times10^{6} - 500\,F$</p>
+<p class="fragment">$F = \dfrac{12\times10^{6}}{500}$</p>
+</div>
+<p class="corr fragment">$F = \pu{2,4E4 N} = \pu{24 kN}$</p>
+<p class="fragment petit">Les freins absorbent l'énergie cinétique, et deux fois plus encore à cause de la descente : 12 MJ de chaleur.</p>
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+{{< partie n="5" titre="Forces de frottement" sous="Dans un fluide ou entre solides" dessin="mecanique/p4" >}}
+
+---
+
+<h3>Deux familles</h3>
+
+<table class="t">
+<tr><th></th><th>solide sur solide</th><th>solide dans un fluide</th></tr>
+<tr><td>exemples</td><td>freins, semelle, ski</td><td>parachute, voiture, bateau</td></tr>
+<tr class="fragment"><td>selon la vitesse</td><td>à peu près constant</td><td>augmente comme $v^2$ dans l'air</td></tr>
+<tr class="fragment"><td>selon la surface</td><td>presque aucun effet</td><td>proportionnel à la surface de face</td></tr>
+</table>
+<p class="fragment"><a class="bouton" href="/tsti/tdfrotte/">TD : goutte d'huile, pièce de monnaie, TGV</a></p>
+
+{{%/section%}}
+
+---
+
+<p class="ask">Et pour faire tourner ?</p>
+<p><a class="bouton" href="/tsti/mecarot/">Forces et rotation</a></p>
+
+---
+
+{{< fin "mecanique" >}}
