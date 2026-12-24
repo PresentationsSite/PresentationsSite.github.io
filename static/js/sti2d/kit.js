@@ -157,11 +157,11 @@
   };
 
   /* ------------------------------------------------------------ cadre et cartouche */
-  /* espace insécable avant : ; ? ! » et après « (hors formules) */
+  /* espace insécable avant : ; ? ! » et après « et entre un nombre et son unité (hors formules) */
   function espaces() {
     document.querySelectorAll('.reveal .slides section').forEach(function (e) {
       if (e.classList.contains('stack')) { return; } var w = document.createTreeWalker(e, 4), t;
-      while ((t = w.nextNode())) { if (/ [:;?!»]|« /.test(t.data) && !t.parentElement.closest('svg, script, style')) { t.data = t.data.split(/(\$[^$]*\$)/).map(function (m, i) { return i % 2 ? m : m.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }).join(''); } }
+      while ((t = w.nextNode())) { if (/ [:;?!»]|« |\d /.test(t.data) && !t.parentElement.closest('svg, script, style')) { t.data = t.data.split(/(\$[^$]*\$)/).map(function (m, i) { return i % 2 ? m : m.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202f').replace(/(\d) (?=(?:[%°µΩ]|[a-zA-Z]{1,3}(?![a-zà-ÿ])))/g, '$1\u00a0'); }).join(''); } }
     });
   }
 
