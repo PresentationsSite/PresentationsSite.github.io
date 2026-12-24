@@ -173,11 +173,16 @@ Expérience de Tversky et Kahneman, dans « Système 1 / Système 2 ». Steve a 
 ---
 
 <h3>Steve, au travail ?</h3>
-<div class="photo" style="width:820px"><img src="/bayes-steve.jpg" alt="Un bibliothécaire les bras chargés de livres, un agriculteur devant son tracteur"></div>
-<p class="petit">ChatGPT 3.5 s’y est laissé prendre aussi : « il semble plus probable qu’il exerce<br>le métier de bibliothécaire plutôt que celui d’agriculteur ».</p>
+<div class="r-stack">
+<div class="photo fragment fade-out" data-fragment-index="1" style="width:820px"><img src="/bayes-steve.jpg" alt="Un bibliothécaire les bras chargés de livres, un agriculteur devant son tracteur"></div>
+<div class="fragment" data-fragment-index="1">
+<p class="annonce">ChatGPT 3.5 s’y est laissé prendre aussi :</p>
+<div class="capture" data-prevent-swipe tabindex="0"><img src="/bayes-chatgpt.png" alt="Conversation avec ChatGPT 3.5. Question : le métier de Steve est-il plus probablement bibliothécaire ou agriculteur ? Réponse : « il semble plus probable qu’il exerce le métier de bibliothécaire », suivie de quatre arguments tirés du portrait."></div>
+</div>
+</div>
 
 {{%note%}}
-Rappeler qu’il s’agissait d’une IA qui produit un texte plausible, donc sensible aux mêmes stéréotypes que nous.
+La capture défile à la molette : ChatGPT justifie sa réponse trait par trait, sans jamais parler du nombre d’agriculteurs. Rappeler qu’il s’agissait d’une IA qui produit un texte plausible, donc sensible aux mêmes stéréotypes que nous.
 {{%/note%}}
 
 ---
