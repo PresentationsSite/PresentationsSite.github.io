@@ -482,6 +482,10 @@ Université de Constance. La raie jaune du sodium est double : deux niveaux trè
 <p class="ask">Pourquoi le cornichon <span class="nb">présente-t-il</span> <span class="nb">le spectre du sodium&nbsp;?</span></p>
 <p class="fragment fade-up">Il a trempé dans une <span class="corr">eau salée</span>.<br>Elle contient des ions $\ce{Na+}$.</p>
 
+{{%note%}}
+Dans la décharge, des ions Na⁺ captent un électron : ce sont les atomes de sodium formés qui émettent la lumière jaune.
+{{%/note%}}
+
 ---
 
 {{< slide background-image="/photon/sodium.webp" background-size="contain" background="#000" >}}
