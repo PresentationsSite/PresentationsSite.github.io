@@ -202,7 +202,7 @@ Courbe pour le zinc. On mesure l'énergie cinétique en cherchant la tension qui
 <h3>De quelle couleur est ce photon ?</h3>
 
 <div class="cote inv">
-{{< dessin "lumiere/exoniveaux" 540 >}}
+{{< dessin "lumiere/exoniveaux" 500 >}}
 <div class="calcul" style="font-size:.64em">
 <p class="fragment">$\Delta E = -1{,}21 - (-3{,}47) = \pu{2,26 eV}$</p>
 <p class="fragment">$\phantom{\Delta E} = 2{,}26 \times 1{,}60\times10^{-19} = \pu{3,62E-19 J}$</p>

@@ -91,7 +91,7 @@ Pourquoi retombent-ils sur le trampoline alors que le camion avance ?
 
 <div class="cases" style="font-size:.84em">
 <div style="width:530px"><h2>Des forces au mouvement</h2><p>Une voiture de 1 200 kg reçoit une résultante de 3,0 kN.</p><p class="fragment">$a = \dfrac{F}{m} = \dfrac{3000}{1200} = \pu{2,5 m*s-2}$</p></div>
-<div style="width:530px"><h2>Du mouvement aux forces</h2><p>Un train de 400 t gagne 0,50 m·s<sup>−1</sup> chaque seconde.</p><p class="fragment">$F = 4{,}0\times10^{5}\times 0{,}50 = \pu{2,0E5 N}$</p></div>
+<div style="width:530px"><h2>Du mouvement aux forces</h2><p>Un train de 400 t gagne 0,50 m·s<sup>−1</sup> chaque seconde.</p><p class="fragment">$F = 4{,}0\times10^{5}\times 0{,}50$<br>$\phantom{F} = \pu{2,0E5 N}$</p></div>
 </div>
 
 ---

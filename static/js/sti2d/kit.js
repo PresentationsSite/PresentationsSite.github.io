@@ -160,10 +160,19 @@
 
   /* ------------------------------------------------------------ cadre et cartouche */
   /* espace insécable avant : ; ? ! » et après « et entre un nombre et son unité (hors formules) */
+  /* Appelée avant MathJax (voir body.html) : remanier le texte pendant la composition des formules la casserait. */
+  var faits = false;
   function espaces() {
+    if (faits) { return; } faits = true;
     document.querySelectorAll('.reveal .slides section').forEach(function (e) {
       if (e.classList.contains('stack')) { return; } var w = document.createTreeWalker(e, 4), t;
       while ((t = w.nextNode())) { if (/ [:;?!»]|« |\d /.test(t.data) && !t.parentElement.closest('svg, script, style')) { t.data = t.data.split(/(\$[^$]*\$)/).map(function (m, i) { return i % 2 ? m : m.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0').replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u202f').replace(/(\d) (?=(?:[%°µΩ]|[a-zA-Z]{1,3}(?![a-zà-ÿ])))/g, '$1\u00a0'); }).join(''); } }
+      /* une formule et la ponctuation qui la suit restent sur la même ligne */
+      var l = []; w = document.createTreeWalker(e, 4); while ((t = w.nextNode())) { l.push(t); }
+      l.forEach(function (n) {
+        var m = n.data.split(/(\$[^$]+\$[ \u00a0]*[,.;:?!)»…]+)/); if (m.length < 2 || /\$\$/.test(n.data) || n.parentElement.closest('svg, script, style') || /flex|grid/.test(getComputedStyle(n.parentElement).display)) { return; }
+        var f = document.createDocumentFragment(); m.forEach(function (x, i) { if (i % 2) { var s = document.createElement('span'); s.className = 'nb'; s.textContent = x; f.appendChild(s); } else if (x) { f.appendChild(document.createTextNode(x)); } }); n.parentNode.replaceChild(f, n);
+      });
     });
   }
 
@@ -180,5 +189,6 @@
     }
     Reveal.on('ready', maj); Reveal.on('slidechanged', maj); setTimeout(maj, 300); if (Reveal.isReady && Reveal.isReady()) { maj(); }
   }
+  racine.stiEspaces = espaces;
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { espaces(); lancer(); }); } else { espaces(); lancer(); }
 })(typeof window !== 'undefined' ? window : this);

@@ -16,7 +16,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 {{< sti2d-scripts "transport" "energie" >}}
 
-{{< titre titre="Transport de l'électricité" sous="Pourquoi 400 000 volts au-dessus de nos têtes ?" dessin="transport/hero" l="430" >}}
+{{< titre titre="Transport de l'électricité" sous="Pourquoi 400 000 volts au&#8209;dessus de nos têtes ?" dessin="transport/hero" l="430" >}}
 
 ---
 
