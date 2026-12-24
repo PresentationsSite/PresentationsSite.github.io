@@ -18,7 +18,7 @@
  *   grains        compter des grains de riz avec une balance
  *   aire          aire d'un rectangle dont les côtés sont mal connus
  *
- * Le même noyau anime la page de cours (coursphychi.github.io, content/1spe/cours/incertitudes.md).
+ * Le même noyau anime la page de cours (coursphychi.github.io, content/Tspe/cours/incertitudes.md).
  */
 (function () {
   'use strict';
