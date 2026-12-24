@@ -353,6 +353,17 @@ html, body { overscroll-behavior: none; }
 .reveal .ca-symb { font-size: .9em; }
 .reveal .ca-releve svg { display: block; width: 960px; margin: 0 auto; } .reveal .ca-val { display: flex; justify-content: center; gap: 44px; font-size: .8em; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; } .reveal .ca-releve [data-p="0"] { padding: 9px 22px; border-radius: 999px; background: var(--fond2); color: var(--txt); font-size: .9em; } .reveal .ca-releve button:disabled { opacity: .4; } .reveal .ca-m { margin: .3em 0 0; font-size: .74em; }
 /* fin Calculette */
+
+/* Incertitudes (js/premiere/incertitudes.js) ; suppose les blocs Lewis (.le-…), Synthèse (.sy-t) et Calculette (.ca-choix) */
+.reveal .in-w .le-svg { width: 960px; } .reveal .in-w text { user-select: none; -webkit-user-select: none; }
+.reveal :is(.in-moyennes, .in-spirale, .in-centre, .in-population, .in-grains) .le-svg { width: 860px; } .reveal .in-aire .le-svg, .reveal .in-multimetre .le-svg { width: 920px; }
+.reveal .in-w .in-nom { margin-right: 14px; color: var(--txt); } .reveal .in-w .in-nom + .w-seg { display: inline-flex; vertical-align: middle; }
+.reveal .in-w .in-deux { display: flex; justify-content: center; align-items: center; gap: 14px; margin-bottom: 6px; } .reveal .in-w .in-deux .w-seg { margin: 0; }
+.reveal .in-w .le-cur span { min-width: 0; white-space: nowrap; } .reveal .in-w .w-rang { gap: 24px; } .reveal .in-w .w-rang .le-cur input { width: 240px; flex: none; } .reveal .in-w:is(.in-spirale, .in-grains, .in-multimetre) .w-rang .le-cur input { width: 440px; }
+.reveal .in-w button:disabled { opacity: .4; }
+.reveal .in-choix a { font-size: .74em; line-height: 1.2; } .reveal .in-choix img { width: 100%; height: auto; } .reveal .in-choix a { padding: .8em .6em .9em; }
+.reveal .in-w.in-cible .w-rang .le-cur input { width: 170px; } .reveal .corr.in-fr { display: inline-block; padding: .22em .4em; line-height: 1.1; } .reveal .formule.in-long { font-size: 1em; }
+/* fin Incertitudes */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
