@@ -345,6 +345,14 @@ html, body { overscroll-behavior: none; }
 .reveal .le-w[class*="ph-"] .le-cur span { white-space: nowrap; min-width: 0; } .reveal .le-w[class*="ph-"] .le-cur input { width: 420px; flex: none; }
 .reveal .qc.avec-img:has(.qc-img[src^="/photon/"]) { grid-template-columns: minmax(0, 1fr) 400px; } .reveal .qc .qc-img[src^="/photon/"] { width: 100%; height: auto; }
 /* fin Photon */
+
+/* Calculette (js/premiere/calculette.js) ; suppose le bloc Synthèse (.sy-t) */
+.reveal .ca-pas > * { font-size: .72em; } .reveal .ca-pas img { height: auto; width: 100%; max-width: 330px; }
+.reveal .ca-suite { margin: .7em 0 0; font-size: .62em; } .reveal .ca-suite a { padding: .3em 1.1em .4em; border-radius: 999px; background: var(--fond2); }
+.reveal .ca-choix { display: flex; justify-content: center; gap: 34px; margin-top: .6em; } .reveal .ca-choix a { width: 250px; padding: .6em .4em .5em; border-radius: 28px; background: var(--fond2); color: var(--txt); font-weight: 800; transition: transform .25s var(--ease); } .reveal .ca-choix a:is(:hover, :focus-visible) { transform: translateY(-8px); } .reveal .ca-choix img { display: block; height: 320px; margin: 0 auto .4em; }
+.reveal .ca-symb { font-size: .9em; }
+.reveal .ca-releve svg { display: block; width: 960px; margin: 0 auto; } .reveal .ca-val { display: flex; justify-content: center; gap: 44px; font-size: .8em; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; } .reveal .ca-releve [data-p="0"] { padding: 9px 22px; border-radius: 999px; background: var(--fond2); color: var(--txt); font-size: .9em; } .reveal .ca-releve button:disabled { opacity: .4; } .reveal .ca-m { margin: .3em 0 0; font-size: .74em; }
+/* fin Calculette */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
