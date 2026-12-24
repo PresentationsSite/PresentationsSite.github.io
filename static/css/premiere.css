@@ -337,6 +337,14 @@ html, body { overscroll-behavior: none; }
 .reveal .co-imite .le-cur span, .reveal .co-spots .le-cur span, .reveal .co-ombres .le-cur span { white-space: nowrap; min-width: 0; }
 .reveal .qc.avec-img:has(.qc-img[src^="/couleurs/"]) { grid-template-columns: minmax(0, 1fr) 400px; } .reveal .qc .qc-img[src^="/couleurs/"] { width: 100%; height: auto; }
 /* fin Couleurs */
+/* Photon (js/premiere/photon.js) ; suppose les blocs Lewis (.le-…) et Couleurs (.co-vide) */
+.reveal .ph-echelle .le-svg { width: 980px; } .reveal .ph-plaque .le-svg { width: 940px; } .reveal .ph-niveaux .le-svg { width: 900px; } .reveal .ph-mercure .le-svg { width: 900px; } .reveal .ph-grains .le-svg { width: 960px; }
+.reveal .ph-grains .w-rang { display: flex; justify-content: center; align-items: center; gap: 28px; }
+.reveal .le-w.ph-grains .w-rang .w-seg { margin: 0; }
+.reveal .ph-large text { user-select: none; -webkit-user-select: none; }
+.reveal .le-w[class*="ph-"] .le-cur span { white-space: nowrap; min-width: 0; } .reveal .le-w[class*="ph-"] .le-cur input { width: 420px; flex: none; }
+.reveal .qc.avec-img:has(.qc-img[src^="/photon/"]) { grid-template-columns: minmax(0, 1fr) 400px; } .reveal .qc .qc-img[src^="/photon/"] { width: 100%; height: auto; }
+/* fin Photon */
 .reveal .w-horloge > svg { display: block; width: 1060px; max-width: 100%; margin: 0 auto; }
 .reveal .w-horloge .w-seg { align-items: center; } .reveal .w-horloge .w-seg em { margin: 0 6px 0 12px; font-style: normal; font-size: .86em; }
 .reveal .w-horloge .w-go { min-width: 9em; } .reveal .w-horloge .w-essais { min-height: 1.4em; margin: .5em 0 0; }
