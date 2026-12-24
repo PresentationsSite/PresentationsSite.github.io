@@ -19,7 +19,7 @@
   var D = { E: 'var(--encre)', G: 'var(--gris)', A: 'var(--acc)', A2: 'var(--acc2)', R: 'var(--rouge)', B: 'var(--bleu)', V: 'var(--vert)', O: 'var(--ocre)', M: 'var(--violet)', C: 'var(--cyan)', W: 'var(--blanc)', P: 'var(--papier)', L: 'var(--clair)', EAU: 'var(--eau)', MU: 'var(--mut)' };
   function n(x) { return typeof x === 'number' ? +x.toFixed(2) : x; }
   D.n = n;
-  D.fr = function (x, d) { return Number(x).toFixed(d || 0).replace('.', ',').replace('-', '\u2212').replace(/\B(?=(\d{3})+(?!\d))(?=[^,]*(,|$))/g, function (m, a, i, s) { return s.indexOf(',') >= 0 && i > s.indexOf(',') ? '' : '\u202f'; }); };
+  D.fr = function (x, d) { var p = Number(x).toFixed(d || 0).split('.'); return (p[0].replace(/\B(?=(\d{3})+$)/g, '\u202f') + (p[1] ? ',' + p[1] : '')).replace('-', '\u2212'); };
   D.sci = function (x, d) { if (!x) { return '0'; } var e = Math.floor(Math.log10(Math.abs(x))), m = x / Math.pow(10, e); if (+m.toFixed(d || 0) >= 10) { m /= 10; e++; } return D.fr(m, d || 0) + ' × 10<sup>' + String(e).replace('-', '\u2212') + '</sup>'; };
   function riche(s, z) {
     var it = false;
@@ -57,10 +57,10 @@
   /* hachures (sol, solide) */
   D.hach = function (x, y, w, h, c, p) { p = p || 12; var s = '', i, id; for (i = -h; i < w; i += p) { var a = Math.max(i, 0), b = Math.min(i + h, w); if (b > a) { s += 'M' + n(x + a) + ' ' + n(y + h - (a - i)) + 'L' + n(x + b) + ' ' + n(y + h - (b - i)); } } return '<path d="' + s + '" stroke="' + (c || D.G) + '" stroke-width="1.5" fill="none"/>'; };
   D.sol = function (x, y, w) { return D.hach(x, y, w, 13, D.E, 14) + D.l(x, y, x + w, y, D.E, 3); };
-  /* repère : D.axes(x, y, w, h, {x:[a,b], y:[a,b], tx:[…], ty:[…], lx, ly, fx, fy}) ; (x, y) coin bas gauche ; .X() .Y() convertissent, .s est le dessin */
+  /* repère : D.axes(x, y, w, h, {x:[a,b], y:[a,b], tx:[…], ty:[…], lx, ly, fx, fy, bas (axe horizontal en bas même si 0 est dans le cadre)}) ; (x, y) coin bas gauche ; .X() .Y() convertissent, .s est le dessin */
   D.axes = function (x, y, w, h, o) {
     var a = o.x, b = o.y, R = { X: function (v) { return x + (v - a[0]) / (a[1] - a[0]) * w; }, Y: function (v) { return y - (v - b[0]) / (b[1] - b[0]) * h; } }, z = o.z || 17, s = '', fx = o.fx || function (v) { return String(v).replace('.', ',').replace('-', '\u2212'); }, fy = o.fy || fx;
-    var y0 = b[0] < 0 && b[1] > 0 ? R.Y(0) : y;
+    var y0 = !o.bas && b[0] < 0 && b[1] > 0 ? R.Y(0) : y;
     (o.tx || []).forEach(function (v) { s += D.l(R.X(v), y, R.X(v), y - h, 'var(--quad2)', 1.2) + D.t(R.X(v), y + z * 1.25, fx(v), { z: z, c: D.MU }); });
     (o.ty || []).forEach(function (v) { s += D.l(x, R.Y(v), x + w, R.Y(v), 'var(--quad2)', 1.2) + D.t(x - 9, R.Y(v) + z * .35, fy(v), { z: z, c: D.MU, a: 'end' }); });
     s += D.f(x, y, x, y - h - 22, D.E, 2) + D.f(x, y0, x + w + 22, y0, D.E, 2);
@@ -157,12 +157,20 @@
   };
 
   /* ------------------------------------------------------------ cadre et cartouche */
+  /* espace insécable avant : ; ? ! » et après « (hors formules) */
+  function espaces() {
+    document.querySelectorAll('.reveal .slides section').forEach(function (e) {
+      if (e.classList.contains('stack')) { return; } var w = document.createTreeWalker(e, 4), t;
+      while ((t = w.nextNode())) { if (/ [:;?!»]|« /.test(t.data) && !t.parentElement.closest('svg, script, style')) { t.data = t.data.split(/(\$[^$]*\$)/).map(function (m, i) { return i % 2 ? m : m.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); }).join(''); } }
+    });
+  }
+
   function lancer() {
     if (!racine.Reveal) { setTimeout(lancer, 100); return; }
     var hote = document.querySelector('.reveal-viewport') || document.body, c = document.createElement('div'), k = document.createElement('div'), i, h = '';
     c.id = 'sti-cadre'; for (i = 1; i < 8; i++) { h += '<i class="h" style="left:' + i * 12.5 + '%;top:0"></i><i class="h" style="left:' + i * 12.5 + '%;bottom:0"></i>'; } for (i = 1; i < 4; i++) { h += '<i class="v" style="top:' + i * 25 + '%;left:0"></i><i class="v" style="top:' + i * 25 + '%;right:0"></i>'; }
     c.innerHTML = h; k.id = 'sti-cart'; k.innerHTML = '<span class="cl">Tle STI2D</span><span class="ch"></span><span class="pa"></span><span class="fo"></span>'; hote.appendChild(c); hote.appendChild(k);
-    var h1 = document.querySelector('.reveal .hero h1'); k.children[1].textContent = h1 ? h1.textContent : document.title;
+    var h1 = document.querySelector('.reveal .hero h1'); k.children[1].textContent = h1 ? h1.innerHTML.replace(/<br>/g, ' ').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ') : document.title;
     var tops = Array.prototype.slice.call(document.querySelectorAll('.reveal .slides > section'));
     function maj() {
       var d = Reveal.getIndices(), p = '', j; for (j = 0; j <= d.h && j < tops.length; j++) { if (tops[j].querySelector('.hero')) { p = ''; } var q = tops[j].querySelector('.partie'); if (q) { p = q.querySelector('.num').textContent + ' · ' + q.querySelector('h2').textContent; } if (tops[j].querySelector('.fin')) { p = ''; } }
@@ -170,5 +178,5 @@
     }
     Reveal.on('ready', maj); Reveal.on('slidechanged', maj); setTimeout(maj, 300); if (Reveal.isReady && Reveal.isReady()) { maj(); }
   }
-  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', lancer); } else { lancer(); }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', function () { espaces(); lancer(); }); } else { espaces(); lancer(); }
 })(typeof window !== 'undefined' ? window : this);
