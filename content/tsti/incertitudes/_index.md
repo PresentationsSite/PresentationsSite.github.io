@@ -252,7 +252,7 @@ Faire au moins 10 mesures, les noter dans un tableau. Comparer ensuite les résu
 
 <h3>L'écart, compté en incertitudes</h3>
 
-<p class="formule">$z = \dfrac{|x_{mes} - x_{ref}|}{u(x)}$</p>
+<p class="formule">$z = \dfrac{|x_{\text{mes}} - x_{\text{ref}}|}{u(x)}$</p>
 <table class="t fragment">
 <tr><td>$z \leqslant 2$</td><td style="text-align:left">mesure <b class="vt">compatible</b> avec la référence</td></tr>
 <tr><td>$z > 2$</td><td style="text-align:left"><b class="rg">désaccord</b> : erreur de protocole, incertitude sous-estimée ou référence inadaptée</td></tr>

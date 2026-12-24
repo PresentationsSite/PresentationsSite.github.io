@@ -1,223 +1,122 @@
 +++
-title = "Correction exo robot"
+title = "Correction : robot"
 outputs = ["Reveal"]
+deck_css = "css/sti2d.css"
+[reveal_hugo]
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/correc-pile/ ; animations : static/js/sti2d/ -->
 
-## Correc exo robot
+{{< sti2d-scripts "" "energie" >}}
 
-Extrait d'un sujet de 2022
-
-
----
-{{%section%}}
-
-1. Nombre d'accus à placer en série et en parallèle.
-
-On sait que pour 1 accu :
-
-$\pu{U = 3,2 V}$ et $\pu{Q = 1100 mA*h}$
-
-Et on veut $\pu{U = 48 V}$ et $\pu{Q = 3300 mA*h}$
+{{< titre titre="Batterie<br>d'un robot" sous="Correction, extrait d'un sujet de 2022" dessin="correc/hero" l="380" >}}
 
 ---
 
+<h3>1. Le pack</h3>
 
-{{< slide  background-image="/batterieserie.png" background-size="100%" background-transition="concave">}}
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-2. Masse du pack : $\pu{45 \times 38,8 g}$
-
-Combien de chiffres significatifs ?
+<p class="petit">Un accumulateur : 3,2 V et 1 100 mA·h. On veut 48 V et 3 300 mA·h.</p>
+<div class="calcul">
+<p class="fragment">En série, les tensions s'ajoutent : &nbsp; $\dfrac{48}{3{,}2} = 15$ accumulateurs</p>
+<p class="fragment">En parallèle, les capacités s'ajoutent : &nbsp; $\dfrac{3300}{1100} = 3$ branches</p>
+</div>
 
 ---
 
-$\pu{1,75 kg}$
+<h3>15 en série, 3 en parallèle</h3>
 
-{{%/section%}}
-
-
----
-{{%section%}}
-
-3. Énergie du pack :
-
-<br>
-<br>
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:30%;padding: 20px 0px 20px 0px;">
-$E = Q\times U$
-</div></div>
-
-On connaît les valeurs des deux grandeurs : 
-
-$\pu{Q = 3300 mA*h}$ et $\pu{U = 48 V}$
-
-$\pu{E = Q\times U = 3,300 \times 48 = \ldots}$
-
-chiffres significatifs ? Unité ?
+{{< dessin "correc/pack" 1100 >}}
 
 ---
 
-$\begin{aligned}
-U &= \pu{1,6E2 W*h}\\\\
-&= \pu{5,7E5 J}
-\end{aligned}$
+<h3>2. Masse</h3>
 
-{{%/section%}}
-
----
-
-4. N'importe quelle phrase qui dit que c'est mieux d'avoir une meilleure énergie massique et un plus grand nombre de charges/décharges pour un robot.
-
+<div class="calcul"><p>$m = 45 \times 38{,}8$</p></div>
+<p class="ask">Combien de chiffres significatifs ?</p>
+<p class="corr fragment">$m = \pu{1,75 kg}$ : trois, comme 38,8. Le nombre 45 est exact.</p>
 
 ---
 
-{{%section%}}
+<h3>3. Énergie</h3>
 
-5. 
-
-Autonomie :
-
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid red 5px;width:30%;padding: 20px 0px 20px 0px;">
-$\displaystyle t = \frac{Q}{I}$
-</div></div>
-
-$\displaystyle t=\frac{3,300}{2,8}=\ldots$
-
-Chiffres significatifs ? Unité ?
+<p class="formule moy">$E = Q \times U$</p>
+<div class="calcul">
+<p class="fragment">$E = 3{,}300 \times 48 = \pu{1,6E2 W*h}$ &nbsp; avec $Q$ en A·h</p>
+<p class="fragment">$E = 158 \times 3600 = \pu{5,7E5 J}$</p>
+</div>
 
 ---
 
-$t=\pu{1,2 h}=\pu{1,2\times 60 min}=\pu{72 min}$
+<h3>4. Quel accumulateur choisir ?</h3>
 
-Commentaire : pas terrible...<br>Doit se recharger souvent dans la journée.<br>Ne peut pas aider une personne en continu<br>sur plusieurs heures.
-
-{{%/section%}}
+<p>Celui qui a la plus grande <span class="imp">énergie massique</span>, pour un robot léger, et le plus grand nombre de <span class="imp">cycles</span>, pour un robot durable.</p>
 
 ---
 
-6. Équation de la décharge :
-<br><br>
-- $\ce{FePO4(s) + Li+ + e- -> LiFePO4(s)}$
-- $\ce{LiC6(s) -> 6 C(s) + Li+ + e-}$
+<h3>5. Autonomie</h3>
 
-$\ce{FePO4(s) +LiC6(s) -> LiFePO4(s) + 6 C(s)}$
-
-
----
-
-7. 
-
-À la borne -, les électrons sont libérées<br>par l'**oxydation** du réducteur. 
+<div class="calcul">
+<p>$t = \dfrac{Q}{I} = \dfrac{3{,}300}{2{,}8}$</p>
+</div>
+<p class="corr fragment">$t = \pu{1,2 h}$, environ 70 minutes.</p>
+<p class="fragment petit">C'est peu : le robot ne peut pas aider une personne plusieurs heures de suite.</p>
 
 ---
 
-{{%section%}}
+<h3>6. Équation de la décharge</h3>
 
-8. Quantité de matière d'électrons<br>(= nombre de moles) :
-
-$Q = n(\ce{e-}) F$
-
-$\displaystyle \Rightarrow n(\ce{e-})=\frac{Q}{F}$
-
----
-
-$Q$ doit être en Coulombs !
-
-$Q = \pu{1100 mA*h} = \pu{1,100 A} \times \pu{3600 s} = \pu{3960 C}$
-
-$\displaystyle 
-\begin{aligned}
-n(\ce{e-})&=\frac{Q}{F}\\\\
-&=\frac{3960}{\pu{9,65E4}}\\\\
-&=\pu{4,10E-2 mol}
-\end{aligned}
-$
-
-
-{{%/section%}}
+<div class="calcul">
+<p>$\ce{FePO4(s) + Li+ + e- -> LiFePO4(s)}$</p>
+<p>$\ce{LiC6(s) -> 6 C(s) + Li+ + e-}$</p>
+</div>
+<p class="corr fragment">$\ce{FePO4(s) + LiC6(s) -> LiFePO4(s) + 6 C(s)}$</p>
 
 ---
 
-{{%section%}}
+<h3>7. À la borne négative</h3>
 
-9. Masse des électrodes
-
-D'après les demi-équations électroniques, pour chaque mole de $\ce{FePO4}$ et pour chaque mole de $\ce{LiC6}$, il y a une mole d'électrons échangée.
-
-Donc pour pouvoir échanger $n(\ce{e-})$ moles d'électrons, il faut au minimum :
-
-$n(\ce{FePO4})=n(\ce{LiC6})=n(\ce{e-})$
+<p>Les électrons en sortent, libérés par l'<span class="imp">oxydation</span> du réducteur.</p>
 
 ---
 
-On sait que :
+<h3>8. Quantité d'électrons</h3>
 
-<div style="display: flex;justify-content: center;">
-<div style = "border:solid black 5px;width:30%;padding: 20px 0px 20px 0px;">
-$\displaystyle n = \frac{m}{M}$
-</div></div>
-
-
-On a déterminé les quantités de matière minimales nécessaires, il nous reste à obtenir les masses molaires pour en déduire<br>les masses des électrodes.
-
----
-
-$\begin{aligned} 
-M(\ce{FePO4}) &= M(\ce{Fe}) + M(\ce{P}) + 4\times M(\ce{O}) \\\\
-& = 55,8 + 31,0 + 4\times 16,0\\\\
-& = \pu{150,8 g*mol-1}
-\end{aligned}$
-
-Pourquoi autant de chiffres significatifs ?
+<p class="formule moy">$Q = n(\ce{e-}) \times F$</p>
+<div class="calcul">
+<p class="fragment">$Q$ en coulombs ! &nbsp; $Q = 1{,}100 \times 3600 = \pu{3960 C}$</p>
+<p class="fragment">$n(\ce{e-}) = \dfrac{Q}{F} = \dfrac{3960}{9{,}65\times10^{4}}$</p>
+</div>
+<p class="corr fragment">$n(\ce{e-}) = \pu{4,10E-2 mol}$</p>
 
 ---
 
-$\begin{aligned} 
-M(\ce{LiC6}) &= M(\ce{Li}) + 6\times M(\ce{C}) \\\\
-& = 6,9 + 6\times 12,0\\\\
-& = \ldots
-\end{aligned}$
+<h3>9. Masses des électrodes</h3>
+
+<p>Une mole de $\ce{FePO4}$ et une mole de $\ce{LiC6}$ pour chaque mole d'électrons :</p>
+<p class="formule moy">$n(\ce{FePO4}) = n(\ce{LiC6}) = \pu{4,10E-2 mol}$</p>
+<div class="calcul fragment" style="font-size:.9em">
+<p>$M(\ce{FePO4}) = 55{,}8 + 31{,}0 + 4\times16{,}0 = \pu{150,8 g*mol-1}$</p>
+<p>$M(\ce{LiC6}) = 6{,}9 + 6\times12{,}0 = \pu{78,9 g*mol-1}$</p>
+</div>
 
 ---
 
-$\begin{aligned} 
-M(\ce{LiC6}) &= M(\ce{Li}) + 6\times M(\ce{C}) \\\\
-& = 6,9 + 6\times 12,0\\\\
-& = \pu{78,9 g*mol-1}
-\end{aligned}$
+<h3>9. Masses minimales</h3>
+
+<div class="calcul">
+<p>$m = n \times M$</p>
+<p class="fragment">$m(\ce{FePO4}) = 4{,}10\times10^{-2}\times150{,}8 = \pu{6,18 g}$</p>
+<p class="fragment">$m(\ce{LiC6}) = 4{,}10\times10^{-2}\times78{,}9 = \pu{3,23 g}$</p>
+</div>
+<p class="fragment petit">Moins de 10 g sur les 38,8 g de l'accumulateur : le reste, c'est l'enveloppe, l'électrolyte et les conducteurs.</p>
 
 ---
 
-Masses minimales des électrodes :
-
-<br>
-
-$\begin{aligned}
-m(\ce{FePO4}) &= n(\ce{e-})\times M(\ce{FePO4}) \\\\
-&= 4,10\cdot 10^{-2}\times 150,8\\\\
-&= \pu{6,18 g}
-\end{aligned}$
-
-<br>
-
-$\begin{aligned}
-m(\ce{LiC6}) &= n(\ce{e-})\times M(\ce{LiC6}) \\\\
-&= 4,10\cdot 10^{-2}\times 78,9\\\\
-&= \pu{3,23 g}
-\end{aligned}$
-
-{{%/section%}}
-
-
----
-
-[Retour site](https://coursphychi.github.io/tsti2d/piles/)
+{{< fin "piles" >}}

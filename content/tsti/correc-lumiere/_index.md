@@ -1,133 +1,74 @@
 +++
-title = "Correction"
+title = "Correction : refuge"
 outputs = ["Reveal"]
+deck_css = "css/sti2d.css"
+[reveal_hugo]
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/correc-lumiere/ ; animations : static/js/sti2d/ -->
 
+{{< sti2d-scripts "" "energie" >}}
 
-{{%section%}}
-## 1.1.
-
-On sait que : 
-
-$\Delta E = h\times f$
-
-
-$$ \Rightarrow f=\frac{\Delta E}{h}$$
-
----
-Valeur de $\Delta E$ en joules :
-
-$$
-\begin{aligned}
-\Delta E &= \pu{1,1 \color{green}eV}\\\\
-&= 1,1\times\color{green}\pu{1,60E-19 J}\\\\
-&=\pu{1,8E-19 J}
-\end{aligned}
-$$
+{{< titre titre="Refuge<br>de montagne" sous="Correction, panneaux hybrides, bac 2022" dessin="correc/hero" l="380" >}}
 
 ---
 
-On sait aussi que :
+<h3>1.1. Longueur d'onde du photon</h3>
 
-$$
-\begin{aligned}
-\lambda &= \frac{c}{f}\\\\
-&= \frac{c}{\Delta E / h}\\\\
-&= \frac{ch}{\Delta E}
-\end{aligned}
-$$
-
----
-
-On a donc : 
-
-$$
-\begin{aligned}
-\lambda &= \frac{\pu{3,0E8}\times \pu{6,63E-34}}{\pu{1,8E-19}}\\\\
-&=\pu{1,1E-6 m}\\\\
-&=\pu{1,1E3 nm}
-\end{aligned}
-$$
-
-Cette valeur est supérieure à 800 nm,<br>
-on est donc dans l'**infrarouge**.
-
-{{%/section%}}
-
+<div class="calcul">
+<p>$\Delta E = h f$ &nbsp; et &nbsp; $\lambda = \dfrac{c}{f}$, &nbsp; donc &nbsp; $\lambda = \dfrac{h\,c}{\Delta E}$</p>
+<p class="fragment">$\Delta E = 1{,}1 \times 1{,}60\times10^{-19} = \pu{1,8E-19 J}$</p>
+<p class="fragment">$\lambda = \dfrac{6{,}63\times10^{-34}\times 3{,}0\times10^{8}}{1{,}8\times10^{-19}} = \pu{1,1E-6 m}$</p>
+</div>
+<p class="corr fragment">1 100 nm, plus que 800 nm : <b>infrarouge</b>.</p>
 
 ---
 
-## 1.2.1.
+<h3>1.2.1. Puissance maximale</h3>
 
-On a les valeurs de la tension et de<br>l'intensité pour la puissance maximale,<br>et comme en régime continu, $P=U\times I$,<br>la puissance électrique maximale vaut :
-
-$$
-\begin{aligned}
-P_{max} &= \pu{30,7 V}\times\pu{8,15 A}\\\\
-&=\pu{250 W}
-\end{aligned}
-$$
-
----
-{{%section%}}
-## 1.2.2.
-
-Le rendement est le ratio de la<br>puissance utile par la puissance reçue. 
-
-La puissance radiative reçue est donnée par :
-
-$P_{reçue} = I\times S$
-
-Et la surface $S$ vaut :
-
-$S = \pu{1,677 m} \times \pu{0,990 m} = \pu{1,66 m2}$
+<div class="calcul">
+<p>$P_{\text{max}} = U \times I = 30{,}7 \times 8{,}15$</p>
+</div>
+<p class="corr fragment">$P_{\text{max}} = \pu{250 W}$</p>
 
 ---
 
-La puissance radiative reçue<br>par un panneau vaut donc :
+<h3>1.2.2. Rendement</h3>
 
-$$
-\begin{aligned}
-P_{reçue} & =  \pu{1000 W*m-2}\times \pu{1,66 m^2} \\\\
-&= \pu{1,66E3 W}
-\end{aligned}
-$$
-
----
-
-
-En se restreignant à la partie électrique<br>du panneau solaire, on obtient pour le rendement :
-
-$$
-\begin{aligned}
-\eta &= \frac{P_{max}}{P_{reçue}}\\\\
-&= \frac{\pu 250 W}{\pu{1,66E3 W}}\\\\
-&=15,1\\%
-\end{aligned}
-$$
-
-{{%/section%}}
-
+<div class="calcul">
+<p>Surface : &nbsp; $S = 1{,}677 \times 0{,}990 = \pu{1,66 m2}$</p>
+<p class="fragment">Puissance reçue : &nbsp; $1000 \times 1{,}66 = \pu{1,66E3 W}$</p>
+<p class="fragment">$\eta = \dfrac{P_{\text{max}}}{P_{\text{reçue}}} = \dfrac{250}{1{,}66\times10^{3}}$</p>
+</div>
+<p class="corr fragment">$\eta = 15{,}1\ \%$ pour la seule partie électrique.</p>
 
 ---
 
-## 1.2.3.
+<h3>1.2.3. Énergie d'une journée</h3>
 
-
-$\underbrace{8\times \pu{7 h} \times P\_{max}}\_{\text{S-E}} + \underbrace{4\times \pu{6 h} \times P\_{max}}\_{\text{O}} $
-
-$= (\pu{56+24})\times  P_{max} $
-
-$=\pu{2,0E4 Wh} = \pu{20 kWh} $
-
----
-
-## 1.2.4.
-
-La partie photovoltaïque des panneaux est a priori suffisante pour la consommation électrique d'un refuge de 70 personnes mais les 5 kW de la partie thermique ne suffiront pas à le chauffer.<br>Un bon ordre de grandeur est d'avoir au moins<br>100 W par m<sup>2</sup>, et pour loger 70 personnes,<br>il faut sûrement plus de 50 m<sup>2</sup>.
-
+<div class="calcul">
+<p>Sud-est : 8 panneaux pendant 7 h</p>
+<p>Ouest : 4 panneaux pendant 6 h</p>
+<p class="fragment">$E = (8\times7 + 4\times6)\times 250 = 80 \times 250$</p>
+</div>
+<p class="corr fragment">$E = \pu{2,0E4 W*h} = \pu{20 kW*h}$</p>
 
 ---
 
-[Retour site](https://coursphychi.github.io/tsti2d/lumiere/)
+<h3>1.2.4. Est-ce suffisant ?</h3>
+
+<ul>
+<li>Électricité : a priori oui, pour un refuge de 70 personnes.</li>
+<li class="fragment">Chauffage : non. Il faut au moins 100 W par m² ; les 5 kW thermiques chauffent 50 m², bien trop peu pour loger 70 personnes.</li>
+</ul>
+
+---
+
+{{< fin "lumiere" >}}

@@ -71,7 +71,7 @@ Pourquoi retombent-ils sur le trampoline alors que le camion avance ?
 
 {{< dessin "mecanique/resultante" 1000 >}}
 
-<p class="fragment">Seule compte la somme $\sum \vec{F}_{ext}$ des forces <b>extérieures</b> : la <span class="imp">résultante</span> $\vec{F}$.</p>
+<p class="fragment">Seule compte la somme $\sum \vec{F}_{\text{ext}}$ des forces <b>extérieures</b> : la <span class="imp">résultante</span> $\vec{F}$.</p>
 
 ---
 
@@ -289,8 +289,8 @@ Le parachutiste, malgré l'expression, n'est pas en chute libre : l'air le frein
 <div style="font-size:.88em">
 <p>Pendant l'impulsion : &nbsp; $y = 11{,}7\,t^2 + \ldots$</p>
 <p class="fragment">$a = 2 \times 11{,}7 = \pu{23 m*s-2}$</p>
-<p class="fragment">PFD : &nbsp; $F_{sol} - mg = ma$</p>
-<p class="fragment corr">$F_{sol} = 103 \times (9{,}8 + 23)$<br>$F_{sol} = \pu{3,4 kN}$</p>
+<p class="fragment">PFD : &nbsp; $F_{\text{sol}} - mg = ma$</p>
+<p class="fragment corr">$F_{\text{sol}} = 103 \times (9{,}8 + 23)$<br>$F_{\text{sol}} = \pu{3,4 kN}$</p>
 <p class="fragment petit">Plus de trois fois son poids.</p>
 </div>
 </div>

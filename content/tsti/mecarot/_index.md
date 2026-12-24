@@ -152,8 +152,8 @@ Dans quel sens cherchent-ils à faire pivoter le bateau ? Pourquoi s'éloigner a
 {{< dessin "mecarot/bobcorr" 760 >}}
 
 <div class="calcul" style="font-size:.86em">
-<p class="fragment">Rotation : &nbsp; $F_{Bob}\times 3 = F_{Jack}\times 2$ &nbsp;&nbsp;&nbsp; Translation : &nbsp; $F_{Bob} + F_{Jack} = 1000$</p>
-<p class="fragment">$F_{Bob} = \pu{400 N}$ &nbsp; et &nbsp; $F_{Jack} = \pu{600 N}$ : le plus près de G porte le plus.</p>
+<p class="fragment">Rotation : &nbsp; $F_{\text{Bob}}\times 3 = F_{\text{Jack}}\times 2$ &nbsp;&nbsp;&nbsp; Translation : &nbsp; $F_{\text{Bob}} + F_{\text{Jack}} = 1000$</p>
+<p class="fragment">$F_{\text{Bob}} = \pu{400 N}$ &nbsp; et &nbsp; $F_{\text{Jack}} = \pu{600 N}$ : le plus près de G porte le plus.</p>
 </div>
 
 ---
@@ -254,8 +254,8 @@ Le centre de masse doit rester au-dessus des pieds. Contre le mur, impossible de
 
 <div class="calcul" style="font-size:.84em">
 <p>Forces verticales : &nbsp; $F_N = (80 + 10)\,g = 90\,g$</p>
-<p class="fragment">Forces horizontales : &nbsp; $F_T = F_{mur}$</p>
-<p class="fragment">Moments par rapport au pied, Bob à la distance $x\,L$ :<br>$F_{mur}\,L\sin\theta = 80\,g\,xL\cos\theta + 10\,g\,\dfrac{L}{2}\cos\theta$ &nbsp;⇒&nbsp; $F_T = \dfrac{(80x + 5)\,g}{\tan\theta}$</p>
+<p class="fragment">Forces horizontales : &nbsp; $F_T = F_{\text{mur}}$</p>
+<p class="fragment">Moments par rapport au pied, Bob à la distance $x\,L$ :<br>$F_{\text{mur}}\,L\sin\theta = 80\,g\,xL\cos\theta + 10\,g\,\dfrac{L}{2}\cos\theta$ &nbsp;⇒&nbsp; $F_T = \dfrac{(80x + 5)\,g}{\tan\theta}$</p>
 <p class="fragment">Pas de glissement tant que $F_T \leqslant \mu F_N$ : &nbsp; $80x + 5 \leqslant 0{,}6\times 90\times\tan50^\circ = 64$</p>
 </div>
 <p class="corr fragment">$x \leqslant 0{,}74$ : le pied glisse avant le septième barreau.</p>
@@ -312,8 +312,8 @@ Le centre de masse doit rester au-dessus des pieds. Contre le mur, impossible de
 </div>
 <div class="fig" style="width:480px">{{< dessin "mecarot/caisse" 480 >}}</div>
 </div>
-<p class="corr fragment">$a_{max} = \dfrac{gD}{2H}$</p>
-<p class="petit fragment">Caisse de 1 m de large et 2 m de haut : G est à $H = \pu{1 m}$, donc $a_{max} = \pu{4,9 m*s-2}$.</p>
+<p class="corr fragment">$a_{\text{max}} = \dfrac{gD}{2H}$</p>
+<p class="petit fragment">Caisse de 1 m de large et 2 m de haut : G est à $H = \pu{1 m}$, donc $a_{\text{max}} = \pu{4,9 m*s-2}$.</p>
 
 ---
 

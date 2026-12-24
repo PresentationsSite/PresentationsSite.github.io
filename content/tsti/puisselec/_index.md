@@ -52,11 +52,11 @@ La puissance dissipée par une résistance vaut u²/R : c'est u² qui compte, et
 <h3>En régime sinusoïdal</h3>
 
 <div class="deux">
-<p class="formule">$U = \dfrac{U_{max}}{\sqrt{2}}$</p>
-<p class="formule">$I = \dfrac{I_{max}}{\sqrt{2}}$</p>
+<p class="formule">$U = \dfrac{U_{\text{max}}}{\sqrt{2}}$</p>
+<p class="formule">$I = \dfrac{I_{\text{max}}}{\sqrt{2}}$</p>
 </div>
 <p>$U$ et $I$ : valeurs efficaces, celles qu'indiquent les étiquettes et les appareils.</p>
-<p class="fragment">Prise de courant : $U = \pu{230 V}$, donc $U_{max} = 230 \times \sqrt{2} = \pu{325 V}$</p>
+<p class="fragment">Prise de courant : $U = \pu{230 V}$, donc $U_{\text{max}} = 230 \times \sqrt{2} = \pu{325 V}$</p>
 
 {{%/section%}}
 
@@ -128,7 +128,7 @@ Simulations : https://www.geogebra.org/m/tm5cx5qh (bobine), https://www.geogebra
 
 <h3>Puissance moyenne</h3>
 
-<p class="formule">$P = \dfrac{p_{max} + p_{min}}{2}$</p>
+<p class="formule">$P = \dfrac{p_{\text{max}} + p_{\text{min}}}{2}$</p>
 <p>$p(t)$ est une sinusoïde : sa moyenne est à mi-hauteur.</p>
 <p class="petit mut fragment">En général : aire (algébrique) sous la courbe pendant une période, divisée par la période, $P = \dfrac{1}{T}\displaystyle\int_{t}^{t+T} p(t)\,\mathrm{d}t$</p>
 
@@ -267,7 +267,7 @@ Comment compenser ce retard ? Avec des condensateurs, qui donnent de l'avance au
 <h3>Correction</h3>
 
 <div class="calcul">
-<p>$P = \dfrac{p_{max} + p_{min}}{2} = \dfrac{2{,}8 - 1{,}2}{2} = \pu{0,80 W}$</p>
+<p>$P = \dfrac{p_{\text{max}} + p_{\text{min}}}{2} = \dfrac{2{,}8 - 1{,}2}{2} = \pu{0,80 W}$</p>
 <p class="fragment">$S = U \times I = \dfrac{4{,}0}{\sqrt{2}} \times \dfrac{1{,}0}{\sqrt{2}} = \pu{2,0 V*A}$</p>
 <p class="fragment">$k = \dfrac{P}{S} = 0{,}40$</p>
 </div>

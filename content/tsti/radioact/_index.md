@@ -377,7 +377,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 <h3>La masse qui manque</h3>
 
-<p class="formule moy">$|\Delta m| = |m_{produits} - m_{réactifs}|$</p>
+<p class="formule moy">$|\Delta m| = |m_{\text{produits}} - m_{\text{réactifs}}|$</p>
 <div class="deux fragment">
 <p class="formule">$E = |\Delta m|\,c^2$</p>
 <div class="leg">

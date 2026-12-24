@@ -125,7 +125,7 @@ highlight_theme = "atom-one-dark-reasonable"
 
 {{< dessin "pression/relative" 1040 >}}
 
-<p class="formule moy">$P_{relative} = P_{absolue} - P_{atm}$</p>
+<p class="formule moy">$P_{\text{relative}} = P_{\text{absolue}} - P_{\text{atm}}$</p>
 
 ---
 
@@ -169,10 +169,10 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>Le calcul</h3>
 
 <div class="calcul">
-<p>Équilibre : &nbsp; $P_{bas}\,S = P_{haut}\,S + \rho\,S\,h\,g$</p>
+<p>Équilibre : &nbsp; $P_{\text{bas}}\,S = P_{\text{haut}}\,S + \rho\,S\,h\,g$</p>
 <p class="fragment">On divise par $S$ : la surface de la colonne disparaît.</p>
 </div>
-<p class="formule fragment">$P_{bas} - P_{haut} = \rho\,g\,h$</p>
+<p class="formule fragment">$P_{\text{bas}} - P_{\text{haut}} = \rho\,g\,h$</p>
 <div class="leg fragment">
 <span>$\rho$</span><span>masse volumique du fluide</span><span>kg·m<sup>−3</sup></span>
 <span>$g$</span><span>pesanteur</span><span>9,8 N·kg<sup>−1</sup></span>

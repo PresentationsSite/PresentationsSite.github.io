@@ -1,154 +1,101 @@
 +++
-title = "Correction"
+title = "Correction : réchaud"
 outputs = ["Reveal"]
+deck_css = "css/sti2d.css"
+[reveal_hugo]
+theme = "white"
+width = 1120
+height = 700
+margin = 0.09
+center = false
+transition = "slide"
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
+<!-- Style de Terminale STI2D : briques, couleurs et shortcodes décrits en tête de static/css/sti2d.css ; dessins : static/sti2d/correc-chgt/ ; animations : static/js/sti2d/ -->
 
+{{< sti2d-scripts "" "matiere" >}}
 
-{{%section%}}
-## Question 1
-
----
-
-- hexamine :
-
-$$
-\ce{C6H12N4 + 9 O2 -> 2 N2 + 6 H2O + 6 CO2}
-$$
-
-- éthanol :
-
-$$
-\ce{C2H6O + 3 O2 ->  3 H2O + 2 CO2}
-$$
-
-{{%/section%}}
+{{< titre titre="Randonner léger" sous="Correction, bac 2021, exercice 4A" dessin="correc/hero" l="380" >}}
 
 ---
 
-{{%section%}}
-## Question 2
+<h3>1. Équations de combustion</h3>
+
+<div class="calcul">
+<p>Hexamine : &nbsp; $\ce{C6H12N4 + 9 O2 -> 2 N2 + 6 H2O + 6 CO2}$</p>
+<p class="fragment">Éthanol : &nbsp; $\ce{C2H6O + 3 O2 -> 3 H2O + 2 CO2}$</p>
+</div>
 
 ---
 
-Énergie liérée par la combustion des deux tablettes
+<h3>2. Énergie libérée par deux tablettes</h3>
 
-$$
-\begin{aligned}
-\Delta E_{comb} &= \color{green}m\color{black}\times \color{red}\text{PC} \\\\
-&= \color{green}2\times 4\cdot 10^{-3}\color{black} \times \color{red}30\cdot 10^6 \\\\
-&= \pu{2,4E5 J} \\\\
-&= \pu{2,4E2 kJ}
-\end{aligned}
-$$
-
-Rq : la masse n'est donnée qu'avec un seul c.s. dans l'énoncé, mais vu la question 4,<br>ils attendent plutôt 2 c.s. pour la réponse...
-
-
-{{%/section%}}
+<div class="calcul">
+<p>$E_{\text{comb}} = m \times PC = 2\times 4\times10^{-3}\times 30\times10^{6}$</p>
+</div>
+<p class="corr fragment">$E_{\text{comb}} = \pu{2,4E5 J} = \pu{2,4E2 kJ}$</p>
+<p class="petit mut fragment">La masse n'est donnée qu'avec un chiffre significatif, mais la question 4 en demande plutôt deux.</p>
 
 ---
 
-{{%section%}}
-## Question 3.1
+<h3>3.1. Chauffer l'eau</h3>
+
+<div class="calcul">
+<p>$E_{\text{chauff}} = m\,c_{\text{eau}}\,(T_2 - T_1)$ &nbsp; avec &nbsp; $m = \mu_{\text{eau}}V = 1{,}0\times0{,}25 = \pu{0,25 kg}$</p>
+<p class="fragment">$E_{\text{chauff}} = 0{,}25 \times 4{,}2\times10^{3}\times(100 - 20)$</p>
+</div>
+<p class="corr fragment">$E_{\text{chauff}} = \pu{8,4E4 J} = \pu{84 kJ}$</p>
 
 ---
 
-Énergie nécessaire pour chauffer l'eau :
-$$
-\begin{aligned}
-\Delta E_{chauff} &= \color{green}m \color{black} \times c_{eau} \times (T_2-T_1) \\\\
-&=  \color{green}\mu_{eau} \times V\color{black} \times c_{eau} \times (T_2-T_1)\\\\
-&= \color{green}1,0 \times 0,25\color{black} \times 4,2\cdot 10^3 \times (100-20)\\\\
-&= \pu{8,4E4 J}\\\\
-&= \pu{84 kJ}
-\end{aligned}
-$$
+<h3>3.2. Avec une bouilloire</h3>
 
-
-
-{{%/section%}}
+<div class="calcul">
+<p>$E = P\,\Delta t$, &nbsp; donc &nbsp; $\Delta t = \dfrac{E}{P} = \dfrac{8{,}4\times10^{4}}{1500}$</p>
+</div>
+<p class="corr fragment">$\Delta t = \pu{56 s}$, contre 5 minutes sur le réchaud.</p>
 
 ---
 
-{{%section%}}
-## Question 3.2
+<h3>4. Rendement</h3>
+
+<div class="calcul">
+<p>$\eta = \dfrac{E_{\text{utile}}}{E_{\text{totale}}} = \dfrac{E_{\text{chauff}}}{E_{\text{comb}}} = \dfrac{8{,}4\times10^{4}}{2{,}4\times10^{5}}$</p>
+</div>
+<p class="corr fragment">$\eta = 35\ \%$ : les deux tiers de l'énergie partent dans l'air.</p>
 
 ---
 
-Temps nécessaire pour obtenir la même énergie avec une bouilloire de 1500 W :
+<h3>5. Peut-on oublier le récipient ?</h3>
 
-$$
-\begin{aligned}
-\Delta E_{chauff} &= P \times \Delta t \\\\
-\Rightarrow \Delta t &=  \frac{\Delta E}{P}\\\\
-&= \frac{8,4\cdot 10^4}{1500}\\\\
-&= \pu{56 s}\\\\
-\end{aligned}
-$$
-
-Il faut quasi une minute.
-
-{{%/section%}}
+<div class="calcul">
+<p>$E_{\text{inox}} = 0{,}223 \times 502 \times 80 = \pu{9,0E3 J} = \pu{9,0 kJ}$</p>
+<p class="fragment">$\dfrac{9{,}0}{84} = 11\ \%$ de l'énergie reçue par l'eau</p>
+</div>
+<p class="corr fragment">Pas tout à fait négligeable, mais acceptable pour un ordre de grandeur.</p>
 
 ---
 
-{{%section%}}
-## Question 4
+<h3>6. Vaporiser l'eau</h3>
+
+<div class="calcul">
+<p>$E = m\,\ell_v$, &nbsp; donc &nbsp; $m = \dfrac{84}{2{,}3\times10^{3}} = \pu{3,7E-2 kg}$</p>
+</div>
+<p class="corr fragment">37 g d'eau, soit 37 mL.</p>
+<p class="fragment">Ce qui porte 250 mL de 20 °C à 100 °C n'en vaporise même pas un sixième : vaporiser coûte bien plus cher que chauffer.</p>
 
 ---
 
-Rendement :
+<h3>7. Pictogrammes</h3>
 
-$$
-\begin{aligned}
-\eta &= \frac{\color{red}\Delta E_{utile}}{\color{blue}\Delta E_{totale}} \\\\
-  &=  \frac{\color{red}\Delta E_{chauff}}{\color{blue}\Delta E_{comb}}\\\\
-& = \frac{\color{red}8,4\cdot 10^4}{\color{blue}2,4\cdot 10^5}\\\\
-&= 35 \\% \\\\
-\end{aligned}
-$$
-
-
-{{%/section%}}
+<table class="t">
+<tr><th>hexamine</th><th>éthanol</th></tr>
+<tr><td>inflammable</td><td>inflammable</td></tr>
+<tr><td>nocif, irritant ou allergisant</td><td>—</td></tr>
+</table>
+<p class="fragment">À pouvoirs calorifiques voisins, le gel éthanol présente moins de danger pour la santé.</p>
 
 ---
 
-{{%section%}}
-## Question 5
-
----
-
-Masse vaporisable avec $\Delta E_{chauff}$ :
-
-$$
-\begin{aligned}
-\Delta E_{chauff} &= \Delta E_{vap} = m \times {l_v}_{eau}\\\\
-\Rightarrow m &= \frac{\Delta E_{chauff}}{{l_v}_{eau}}\\\\
-m &= \frac{\pu{84 kJ}}{\pu{2,3E3 kJ.kg-1}}\\\\
-m & = \pu{3,7E-2 kg}\\\\
-m & = \pu{37 g}
-\end{aligned}
-$$
-
----
-
-Commentaire ?
-
-
-
-{{%/section%}}
-
----
-
-{{%section%}}
-
-## Question 7
-
-
-
-{{%/section%}}
-
----
-
-[Retour site](https://coursphychi.github.io/tsti2d/chgmtetat/)
+{{< fin "chgmtetat" >}}

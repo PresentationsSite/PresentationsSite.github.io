@@ -144,7 +144,7 @@ Chaque cercle qui tourne donne une sinusoïde ; mis bout à bout, ils dessinent 
 
 <h3>Bande passante nécessaire</h3>
 
-<p>Intervalle de fréquences $[f_{min}\,;f_{max}]$ transmis par le canal.</p>
+<p>Intervalle de fréquences $[f_{\text{min}}\,;f_{\text{max}}]$ transmis par le canal.</p>
 <p class="fragment">Si le dernier harmonique notable a le rang $n$ :</p>
 <table class="t fragment">
 <tr><td>sans composante continue</td><td>$[f\,;\,n \times f]$</td></tr>
