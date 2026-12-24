@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire calibrage</title>
+<meta name="description" content="Quarante affirmations, vraies ou fausses, pour comparer sa confiance à ses réussites.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
+{{- $v := now.Unix }}
+<link rel="stylesheet" href="{{ "css/calibrage.css" | relURL }}?v={{ $v }}">
+</head>
+<body data-theme="accueil">
+
+<main id="accueil" class="ecran">
+<div class="intro">
+<h1>Sait-on ce que l’on sait&nbsp;?</h1>
+<p class="chapo">Quarante affirmations, vraies ou fausses.<br>Et pour chacune, un degré de confiance.</p>
+<ul class="echelle" id="echelle"></ul>
+<p>Un point plein, c’est une réponse juste sur six. Avec cinq points, on s’attend à se tromper une fois sur six.</p>
+<p class="actions"><button type="button" class="gros" id="go">Commencer</button> <button type="button" class="lien" id="zero" hidden>Tout effacer</button></p>
+<p class="source">D’après <i>The Scout Mindset</i>, de Julia Galef. <a href="https://coursphychi.github.io/tes/">Retour au cours</a></p>
+</div>
+<figure class="qr"><img src="{{ "qrcodecalibrage.png" | relURL }}" alt="QR code vers le questionnaire"><figcaption>À scanner pour répondre sur son téléphone</figcaption></figure>
+</main>
+
+<main id="question" class="ecran" hidden>
+<header><span id="theme"></span><span id="num"></span></header>
+<div id="barre" aria-hidden="true"></div>
+<h2 id="enonce" tabindex="-1"></h2>
+<div class="vf"><button type="button" data-rep="1">Vrai</button><button type="button" data-rep="0">Faux</button></div>
+<div id="sur" inert><p>Et j’en suis sûr à&nbsp;:</p><div id="degres"></div></div>
+<nav><button type="button" class="lien" id="retour">◂ Précédente</button><button type="button" class="lien" id="saut">Passer ▸</button><button type="button" class="lien" id="fin">Voir le bilan</button></nav>
+</main>
+
+<main id="bilan" class="ecran" hidden>
+<h1 id="verdict" tabindex="-1"></h1>
+<p class="chapo" id="detail"></p>
+<div class="deux">
+<svg id="courbe" viewBox="0 0 560 480" role="img" aria-label="Part de bonnes réponses selon la confiance annoncée"></svg>
+<div id="lignes"></div>
+</div>
+<section id="correction"></section>
+<p class="actions"><button type="button" class="gros" id="reprendre">Revenir aux questions</button> <button type="button" class="lien" id="refaire">Tout effacer et recommencer</button> <a href="https://coursphychi.github.io/tes/">Retour au cours</a></p>
+</main>
+
+<script src="{{ "js/calibrage-questions.js" | relURL }}?v={{ $v }}"></script>
+<script src="{{ "js/calibrage.js" | relURL }}?v={{ $v }}"></script>
+</body>
+</html>
