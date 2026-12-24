@@ -514,6 +514,8 @@
     }
     document.documentElement.setAttribute('data-part', part);
     document.documentElement.classList.toggle('on-qcm', !!(cur && cur.querySelector('.qcm')));
+    document.documentElement.classList.toggle('on-vote', !!(cur && cur.querySelector('.qcm, .sondage'))); /* fond des diapos de vote et de titre (oeil.css, bayes.css) */
+    document.documentElement.classList.toggle('on-titre', !!(cur && cur.querySelector('.part-title')));
   }
 
   /* ----------------------------------------------------------------------- QCM */

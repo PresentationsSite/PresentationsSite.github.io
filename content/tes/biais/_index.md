@@ -572,6 +572,6 @@ Prendre les propositions de la classe à tour de rôle, et exiger une règle éc
 <p><a class="lien" href="https://coursphychi.github.io/tes/vivant/ia/">↩ Retour au site</a></p>
 <i data-part="corail" hidden></i>
 
-<script src="/js/soleil/core.js?v=20261223e"></script>
+<script src="/js/soleil/core.js?v=20261224a"></script>
 <script src="/js/tes/oeil.js?v=20261223e"></script>
 <script src="/js/tes/biais.js?v=20261223e"></script>
