@@ -40,6 +40,16 @@ Faire voter avant chaque série de jours : « que va faire la main demain ? ». 
 
 ---
 
+Mais...
+
+<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
+<img src="/pouletroti.png" style="box-shadow:none;background:none;">
+</div>
+
+
+
+---
+
 <h3>Une boîte et un tirage</h3>
 <div class="sw" data-w="boites" data-prevent-swipe></div>
 
@@ -51,7 +61,7 @@ Déduire : on connaît la boîte, on calcule le tirage. Induire : on voit le tir
 
 <h3>Descendre ou monter</h3>
 <div class="cartes deux">
-<div class="fragment fade-up" style="--c:#1f7a55"><b class="t">▼ Raisonnement déductif</b>Du général au particulier.<br>Il part d’énoncés supposés vrais, les <b>prémisses</b>, et en tire les conséquences.<br><span class="imp">Si les prémisses sont vraies, la conclusion l’est aussi.</span></div>
+<div class="fragment fade-up" style="--c:#1f7a55"><b class="t">▼ Raisonnement déductif</b>Du général au particulier.<br>Il part d’énoncés supposés vrais, les <b>prémisses</b>, et en tire les conséquences.<br><span class="imp">Si les prémisses sont vraies,<br>la conclusion l’est aussi.</span></div>
 <div class="fragment fade-up" style="--c:#f2b632"><b class="t">▲ Raisonnement inductif</b>Du particulier au général.<br>Il part de quelques observations et en tire une loi, une cause, un coupable.<br><span class="imp">La conclusion peut être fausse, même si tout ce qu’on a vu est vrai.</span></div>
 </div>
 
@@ -67,7 +77,7 @@ Déduire : on connaît la boîte, on calcule le tirage. Induire : on voit le tir
 ---
 
 <h3>Une déduction un peu plus longue</h3>
-<div class="photo"><img src="https://sciencesilencieuse.github.io/preuvehartshorne.png" alt="Une page de démonstration mathématique" style="max-height:470px"></div>
+<div class="photo"><img src="/preuvehartshorne.png" alt="Une page de démonstration mathématique" style="max-height:470px"></div>
 <p class="petit">Les mathématiques sont faites de cela : des axiomes, puis des conséquences.</p>
 
 ---
