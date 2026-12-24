@@ -316,7 +316,7 @@ Demander à chacun, avant de lancer, à partir de quel pourcentage il oserait pa
 ---
 
 {{< sondage
-    q=`Un autre couple a deux enfants. Vous passez devant chez eux et <b>vous apercevez une fille dans le jardin</b>. Quelle est la probabilité que les deux enfants soient des filles ?`
+    q=`Un autre couple a deux enfants. <b>Vous apercevez<br>une fille dans le jardin</b>. Quelle est la probabilité<br>que les deux enfants soient des filles ?`
     a1=`1/2`
     a2=`1/3`
     a3=`1/4`
@@ -585,7 +585,7 @@ Les fréquences des mots sont inventées pour l’exemple. Le premier filtre bay
 ---
 
 {{< qcm
-    q=`On appelle ce filtre « bayésien <b>naïf</b> ». Qu’a-t-il de naïf ?`
+    q=`On appelle ce filtre « bayésien <b>naïf</b> ».<br>Qu’a-t-il de naïf ?`
     a1=`il croit ce que dit le message`
     a2=`il prend les mots pour<br>des indices séparés`
     a3=`il ne lit que le premier mot`
@@ -656,7 +656,7 @@ Revue récente des mécanismes neuronaux possibles : Hansem Sohn et Devika Narai
 ---
 
 {{< sondage
-    q=`Cent personnes, chacune enfermée dans une boîte. L’extérieur de 90 boîtes est bleu, celui des 10 autres est rouge. <b>De quelle couleur est la vôtre ?</b>`
+    q=`Cent personnes, chacune enfermée dans une boîte.<br>Dehors, 90 boîtes sont bleues et 10 sont rouges.<br><b>De quelle couleur est la vôtre ?</b>`
     a1=`bleue, à 90 %`
     a2=`une chance sur deux`
     a3=`impossible à dire`
@@ -755,6 +755,6 @@ Se considérer comme un habitant au hasard de son univers : SSA, et l’Apocalyp
 <p><a class="lien" href="https://coursphychi.github.io/tes/vivant/bayes/">↩ Retour au site</a></p>
 <i data-part="vert" hidden></i>
 
-<script src="/js/soleil/core.js?v=20261223e"></script>
+<script src="/js/soleil/core.js?v=20261224a"></script>
 <script src="/js/tes/oeil.js?v=20261223e"></script>
 <script src="/js/tes/bayes.js?v=20261223e"></script>
