@@ -191,6 +191,11 @@ $$\theta\approx\frac{\lambda}{a}$$
 <li>$\theta$ en <span class="imp fragment">$\pu{rad}$</span></li>
 </ul>
 
+
+---
+
+{{< anim-cours page="diffint" anim="lab-fente" q="On <b>rétrécit</b> la fente. Que devient la tache centrale&nbsp;?" >}}
+
 ---
 
 
@@ -263,6 +268,11 @@ Exemples de conséquences concrètes :
 
 
 La figure de diffraction nous renseigne sur la forme géométrique de l'obstacle qu'a rencontré l'onde !
+
+
+---
+
+{{< anim-cours page="diffint" anim="lab-formes" q="Quelle figure donne une ouverture <b>carrée</b>&nbsp;? <b>hexagonale</b>&nbsp;?" >}}
 
 ---
 
@@ -410,6 +420,11 @@ Deux signaux sont dit <span class="imp">en opposition de phase</span><br>si les 
 
 <p class="fragment fade-up">Si en un point, les signaux des deux ondes sont<br>en opposition de phase, on dit que<br><span class="imp">l'interférence est destructive</span>.
 
+
+---
+
+{{< anim-cours page="diffint" anim="lab-signaux" >}}
+
 ---
 
 Supposons que les oscillations issues<br>de deux sources <span style="color:#56C1FF;">S<sub>1</sub></span> et <span style="color:#FF968D;">S<sub>2</sub></span> soient en phase.
@@ -473,6 +488,11 @@ $$ \frac{\delta}{\lambda} = \left(k+\frac12\right) \;,\; k\in \mathbb{Z}$$
 <p class="fragment fade-up">
 La distance supplémentaire doit valoir<br>un nombre impair de demi-longueurs d'onde.
 </p>
+
+
+---
+
+{{< anim-cours page="diffint" anim="lab-sources" q="Deux sources vibrent ensemble. Y a-t-il des endroits où l'eau reste <b>immobile</b>&nbsp;?" >}}
 
 ---
 
@@ -573,6 +593,11 @@ D'après le programme :
 Prévoir les lieux d’interférences constructives et les lieux d’interférences destructives dans le cas des trous d’Young, l’expression linéarisée de la différence de chemin optique étant donnée. 
 Établir l’expression de l’interfrange.
 {{%/note%}}
+
+
+---
+
+{{< anim-cours page="diffint" anim="lab-young" q="On éloigne l'écran, puis on passe du rouge au bleu. Les franges s'<b>écartent</b> ou se <b>resserrent</b>&nbsp;?" >}}
 
 ---
 

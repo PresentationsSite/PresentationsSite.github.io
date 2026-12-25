@@ -138,6 +138,11 @@ On constate que les noyaux <span class="imp">stables</span><br>sont très minori
 <p class="fragment fade-up">À partir du bismuth ($\ce{Z=83}$),<br>il n'y a plus d'isotopes stables.</p>
 
 
+
+---
+
+{{< anim-cours page="nucleaire" anim="lab-nz" q="Un noyau a <b>trop de neutrons</b>. Comment peut-il s'en sortir&nbsp;?" >}}
+
 ---
 
 {{< youtube-slide id="VZHpAwSGYZE" ratio="16x9" >}}
@@ -372,6 +377,11 @@ $$N(t)=N_0\,\mathrm{e}^{-\lambda  t} $$
 <li class="fragment fade-up">$t$ en $\pu{s}$ (ou l'inverse de l'unité de $\lambda)$</li>
 </ul>
 
+
+---
+
+{{< anim-cours page="nucleaire" anim="lab-decay" q="Peut-on prévoir <b>quel</b> noyau va se désintégrer&nbsp;? Et <b>combien</b> le feront&nbsp;?" >}}
+
 ---
 
 [Appliquette geogebra](https://www.geogebra.org/m/Yg8fGWdm)
@@ -592,6 +602,15 @@ On utilise la loi de décroissance radioactive<br>pour déterminer une date.
 <li class="fragment fade-up">Datation de roche au rubidium-strontium</li>
 </ul>
 
+
+---
+
+{{< anim-cours page="nucleaire" anim="lab-datation" q="Il reste un quart du carbone 14. Quel est l'<b>âge</b> de l'échantillon&nbsp;?" >}}
+
+---
+
+{{< anim-cours page="nucleaire" anim="lab-isochrone" q="Pour une roche, on ne connaît pas la composition <b>de départ</b>. Comment la dater quand même&nbsp;?" >}}
+
 ---
 
 ### Domaine médical
@@ -646,6 +665,11 @@ En bref
 	•	SPECT : indispensable car moins coûteux, ultra-disponible, énorme palette de traceurs (dont longs T½), logistique simple, et suffisant (voire optimal) pour quantité d’indications clinique courantes—et crucial en dosimétrie thérapeutique.
 {{%/note%}}
 
+
+
+---
+
+{{< anim-cours page="nucleaire" anim="lab-tep" >}}
 
 ---
 

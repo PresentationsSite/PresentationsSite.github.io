@@ -113,6 +113,11 @@ L'état gazeux est <span class="imp fragment">dispersé</span> et <span class="i
 <li class="fragment fade-up">la <span class="imp">température $T$</span> qui correspond à l'énergie cinétique moyenne des entités (traduisant<br>leur <span class="imp">agitation</span>)</li>
 </ul>
 
+
+---
+
+{{< anim-cours page="thermo" anim="lab-gaz" q="On chauffe un gaz enfermé. Pourquoi la <b>pression</b> augmente-t-elle&nbsp;?" >}}
+
 ---
 
 Ces trois grandeurs sont liées entre elles<br>dans la <span class="imp">loi des gaz parfaits</span> :
@@ -252,6 +257,11 @@ $$\Delta U = m\times c \times \Delta T$$
 
 
 Plus la capacité thermique d'un corps est grande,<br>plus il est <span class="fragment strike" data-fragment-index="1" >facile</span> / <span class="fragment highlight-red" data-fragment-index="1" >difficile</span> de modifier sa température.
+
+
+---
+
+{{< anim-cours page="thermo" anim="lab-cap" q="Un kilo d'eau, un kilo d'aluminium, la même plaque chauffante. Lequel chauffe <b>le plus vite</b>&nbsp;?" >}}
 
 ---
 
@@ -634,6 +644,11 @@ Des résistances en série s'additionnent.
 </div>
 
 
+
+---
+
+{{< anim-cours page="thermo" anim="lab-mur" q="Dans quelle couche du mur la température chute-t-elle <b>le plus</b>&nbsp;?" >}}
+
 {{%/section%}}
 
 ---
@@ -822,12 +837,22 @@ On obtient logiquement que :
 <li class="fragment fade-up" data-fragment-index="3">Si <b style="color:#FF968D">$T_0 > T_\mathrm{ext}$</b>,  $T(t)$ est <b class="fragment" data-fragment-index="4" style="color:#56C1FF">décroissante</b>,<br>le système se <b class="fragment" data-fragment-index="4" style="color:#56C1FF">refroidit</b>.</li>
 </ul>
 
+
+---
+
+{{< anim-cours page="thermo" anim="lab-newton" >}}
+
 ---
 
 Et dans tous les cas, lorsque $t\to\infty$<br>(en pratique pour $t>5\tau$), le système est<br>à la température du thermostat $T_\mathrm{ext}$. 
 
 <p class="fragment fade-up">On appelle cela l'<b style="color:#61D836">équilibre thermique</b>.</p>
 
+
+
+---
+
+{{< anim-cours page="thermo" anim="lab-equadiff" q="Condensateur, noyaux radioactifs, thé qui refroidit&nbsp;: quel <b>point commun</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -1022,6 +1047,11 @@ $$\varphi_E = \frac{2\left(1-A\right)}{(2-\alpha)}\varphi_S$$
 <div class="fragment fade-up">
 $$T_\mathrm{eq} = \left(\frac{2\left(1-A\right)}{\sigma(2-\alpha)}\varphi_S\right)^{\!1/4}$$
 </div>
+
+
+---
+
+{{< anim-cours page="thermo" anim="lab-terre" q="Sans effet de serre, quelle serait la <b>température moyenne</b> sur Terre&nbsp;?" >}}
 
 ---
 

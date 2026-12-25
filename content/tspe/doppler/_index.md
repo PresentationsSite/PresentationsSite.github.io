@@ -77,6 +77,11 @@ L'effet Doppler correspond au <span class="imp">décalage</span> de la fréquenc
 
  <p class="fragment fade-up">Le <span class="imp">décalage Doppler</span> <span class="imp">$\Delta f$</span> est lié à la vitesse <span class="imp">$v$</span><br>de l'émetteur par rapport au récepteur.</p>
 
+
+---
+
+{{< anim-cours page="doppler" anim="lab-fronts" q="La source avance vers A. De quel côté les crêtes se <b>resserrent</b>-elles&nbsp;?" >}}
+
 ---
 
 <p>Si l'émetteur se rapproche du récepteur :</p>
@@ -184,6 +189,11 @@ L'échographie Doppler est souvent un examen de première intention. En effet, i
 $$v=H_0\times d$$
 </div>
 
+
+---
+
+{{< anim-cours page="doppler" anim="lab-spectre" q="Une étoile s'éloigne de nous. Vers quelle <b>couleur</b> ses raies se décalent-elles&nbsp;?" >}}
+
 ---
 
 {{< slide  background-image="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Redshift.svg/1920px-Redshift.svg.png" background-size="contain" background-transition="concave">}}
@@ -210,6 +220,11 @@ En physique, on parle de tension...
 <ul>
 <li>Détection d'exoplanètes</li>
 </ul>
+
+
+---
+
+{{< anim-cours page="doppler" anim="lab-exo" q="On ne voit pas la planète. Que peut-on observer sur <b>l'étoile</b>&nbsp;?" >}}
 
 ---
 

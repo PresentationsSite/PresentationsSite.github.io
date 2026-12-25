@@ -76,6 +76,11 @@ L'onde sonore est<br>une onde <span class="imp fragment">longitudinale</span><br
 
 {{< slide  background-image="/animsonrond.gif" background-size="contain" background-transition="concave" background-color="#191919">}}
 
+
+---
+
+{{< anim-cours page="son" anim="lab-onde" q="Le son va vers la droite. Une particule d'air part-elle <b>avec lui</b>&nbsp;?" >}}
+
 ---
 
 Un son musical est un signal<br><span class="imp fragment">périodique</span> caractérisé par :
@@ -240,6 +245,11 @@ $$L=10\log\left(\frac{I}{I_0}\right)$$
 
 <p class="fragment fade-up">$I_0=\pu{1,0E-12 W*m-2}$<br>est l'<span class="imp">intensité sonore de référence</span></p>
 
+
+---
+
+{{< anim-cours page="son" anim="lab-src" q="Une trompette&nbsp;: 60 dB. Combien pour <b>deux</b> trompettes&nbsp;? Et pour <b>dix</b>&nbsp;?" >}}
+
 ---
 
 {{< slide  background-image="/trompettesdb.png" background-size="contain" background-transition="concave">}}
@@ -277,6 +287,11 @@ $$
 
 </div>
 
+
+
+---
+
+{{< anim-cours page="son" anim="lab-niveaux" q="Une machine à 80 dB, une autre à 83 dB. Et <b>ensemble</b>&nbsp;?" >}}
 
 ---
 
@@ -346,6 +361,11 @@ Si la source est omnidirectionnelle (même intensité sonore dans toutes les dir
 <p class="fragment fade-up">
 $$I=\frac{P}{\color{#FFD932}4\pi d^2}$$
 </p>
+
+
+---
+
+{{< anim-cours page="son" anim="lab-dist" q="On s'éloigne deux fois plus de la source. Le niveau en décibels est-il <b>divisé par deux</b>&nbsp;?" >}}
 
 ---
 

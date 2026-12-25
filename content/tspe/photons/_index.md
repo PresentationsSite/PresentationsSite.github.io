@@ -252,6 +252,11 @@ Autre simulation qui a inspiré celle du site :
 https://applets.kcvs.ca/photoelectricEffect/PhotoElectric.html
 {{%/note%}}
 
+
+---
+
+{{< anim-cours page="photons" anim="lab-pe" q="Rien ne se passe en lumière rouge. Et avec une lampe rouge <b>dix fois plus puissante</b>&nbsp;?" >}}
+
 ---
 
 {{< slide  background-image="/einsteinlangue.png" background-size="contain" background-transition="concave">}}
@@ -475,6 +480,11 @@ U_{BE} = U_{pile}*R_{LDR}/(R_{LDR}+R_{pot})
 En échangeant de place la LDR et la diode, on a une lampe de tiroir.
 {{%/note%}}
 
+
+---
+
+{{< anim-cours page="photons" anim="lab-ldr" >}}
+
 ---
 
 ### Conversion d'énergie en lumière (Émission)
@@ -609,6 +619,11 @@ Dans notre modélisation,<br>on trouve $\eta=$<span class="fragment">$18,\\!5\\%
 
 <p class="fragment fade-up"><u>Rq 2</u> : Les rendements typiques sont inférieurs à 25%.</p>
 
+
+
+---
+
+{{< anim-cours page="photons" anim="lab-pv" >}}
 
 {{%/section%}}
 

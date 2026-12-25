@@ -30,3 +30,8 @@ scroll_activation_width = 0
 
 [security]
   allowContent = ['.*']
+
+[params]
+# Site de cours d'où viennent les animations du raccourci « anim-cours ».
+# Pour travailler en local avec les deux sites ouverts : cours_url = "http://localhost:1414"
+cours_url = "https://coursphychi.github.io"

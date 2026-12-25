@@ -502,6 +502,11 @@ Exemple 2 :
 
 {{% /section %}}
 
+
+---
+
+{{< anim-cours page="molecules" anim="lab-familles" >}}
+
 ---
 
 {{% section %}}

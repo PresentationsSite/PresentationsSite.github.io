@@ -511,6 +511,11 @@ Sur le schéma d'une pile, il faut savoir indiquer :
 
 Le schéma suivant indique ces déplacements<br>dans le cas de la pile Daniell.
 
+
+---
+
+{{< anim-cours page="piles" anim="lab-pile" q="On ferme le circuit. Par où passent les <b>électrons</b>&nbsp;? Et les <b>ions</b>&nbsp;?" >}}
+
 ---
 
 {{< slide  background-image="/schemapilecomplet.png" background-size="contain" background-transition="concave">}}
@@ -694,6 +699,11 @@ $
 
 {{% /section %}}
 
+
+
+---
+
+{{< anim-cours page="piles" anim="lab-capa" >}}
 
 ---
 

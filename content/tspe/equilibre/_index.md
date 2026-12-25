@@ -241,6 +241,11 @@ C'est pour cela qu'on parle d'<span class="imp">équilibre dynamique</span> :
 Microscopiquement, les deux réactions opposées continuent à se faire mais macroscopiquement,<br>les effets se compensent.
 </p>
 
+
+---
+
+{{< anim-cours page="equilibre" anim="lab-dyn" q="Une fois l'équilibre atteint, les réactions sont-elles <b>arrêtées</b>&nbsp;?" >}}
+
 {{%/section%}}
 
 ---
@@ -466,6 +471,11 @@ Dans quel sens évoluera la réaction si $Q_r<K(T)$ ?
 <br>
 
 - Si <b style="color:#56C1FF">$Q_r > K(T)$</b>, la réaction évolue spontanément dans le <b style="color:#56C1FF">sens indirect</b> (consommation des produits<br>et formation des réactifs)
+
+
+---
+
+{{< anim-cours page="equilibre" anim="lab-sens" >}}
 
 ---
 

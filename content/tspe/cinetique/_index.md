@@ -99,6 +99,11 @@ Si l’espèce est <b style="color:#56C1FF">consommée (réactif)</b>,<br>sa <b 
 
 Graphiquement, la valeur de la vitesse d'apparition<br><span style="color:#FFF056;">à un instant $t$</span> est donnée par la valeur de la <span class="imp">pente de<br>la tangente</span> à la courbe représentant l'évolution<br>de la concentration <span style="color:#FFF056;">à cette date</span>.
 
+
+---
+
+{{< anim-cours page="cinetique" anim="lab-tangente" q="À quel moment la réaction est-elle la plus <b>rapide</b>&nbsp;? Comment le voit-on sur la courbe&nbsp;?" >}}
+
 ---
 
 {{< slide  background-image="/cinetch1.png" background-size="contain" background-transition="concave">}}
@@ -324,6 +329,11 @@ $\ln\left(\ce{[A]}(t)\right) = \ln(\ce{[A]}_0) -k\times t$
 
 <p class="imp fragment fade-up">Donc si $\ln\left(\ce{[A]}(t)\right)$ est modélisable par une<br>fonction affine, la loi de vitesse est d'ordre 1 !</p>
 
+
+---
+
+{{< anim-cours page="cinetique" anim="lab-ordre1" q="On part d'une concentration <b>deux fois plus grande</b>. Le temps de demi-réaction double-t-il&nbsp;?" >}}
+
 ---
 
 {{< slide  background-image="/loidordre1.png" background-size="contain" background-transition="concave">}}
@@ -431,6 +441,11 @@ Si la concentration initiale est nulle, $t_{1/2}$ est la durée au bout de laque
 
 
 {{% /section %}}
+
+
+---
+
+{{< anim-cours page="cinetique" anim="lab-tdemi" >}}
 
 ---
 
@@ -603,6 +618,15 @@ Pour qu'un acte élémentaire ait lieu,<br>il faut un <span class="imp">choc ent
 ---
 
 Cela explique pourquoi la <b style="color:#56C1FF">concentration</b> et la <b style="color:#FFF056">température</b> sont des <span class="imp">facteurs cinétiques</span>.
+
+
+---
+
+{{< anim-cours page="cinetique" anim="lab-chocs" q="Qu'est-ce qui accélère le plus la réaction&nbsp;: <b>ajouter</b> des molécules, ou les <b>chauffer</b>&nbsp;?" >}}
+
+---
+
+{{< anim-cours page="cinetique" anim="lab-boltz" q="Avec 10 °C de plus, les molécules ne vont que 2 % plus vite. Pourquoi la vitesse de réaction <b>double</b>-t-elle&nbsp;?" >}}
 
 ---
 

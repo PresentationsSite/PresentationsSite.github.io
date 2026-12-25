@@ -158,6 +158,11 @@ Sur le <span class="imp">plan focal objet</span>.
 $$F \xrightarrow{(L)} +\infty$$
 </p>
 
+
+---
+
+{{< anim-cours page="lunette" anim="lab-lentille" q="J'incline le faisceau qui arrive de l'infini. Où se déplace le <b>point image</b>&nbsp;?" >}}
+
 ---
 
 Où doit-être l'objet pour que nos yeux<br>puissent le voir sans accommoder ?
@@ -376,6 +381,11 @@ $$
 <p class="fragment fade-up">⚠️ À savoir redémontrer ⚠️</p>
 
 
+
+---
+
+{{< anim-cours page="lunette" anim="lab-tuto" >}}
+
 ---
 
 À quelle condition sur $f'\_\mathrm{ob}$ et $f'_\mathrm{oc}$ a-t-on un grossissement supérieur à 1 ?
@@ -388,6 +398,11 @@ $$G>1\Rightarrow f'_\mathrm{ob}> f'_\mathrm{oc}$$
 
 
 
+
+
+---
+
+{{< anim-cours page="lunette" anim="lab-separ" q="À partir de quel grossissement Saturne cesse-t-elle d'être <b>un simple point</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -428,6 +443,11 @@ Avec œil :
 <div style="position:relative;margin-left:auto;margin-right:auto;width:900px;max-width:100%;">
 <img src="/lunette10.png" style="box-shadow:none;background:none;">
 </div>
+
+
+---
+
+{{< anim-cours page="lunette" anim="lab-oeil" >}}
 
 ---
 

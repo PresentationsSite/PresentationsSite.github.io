@@ -420,6 +420,11 @@ $$
 <p class="fragment fade-up">
 Le mouvement de chute libre est <span class="imp">parabolique</span><br>(la trajectoire est une portion de parabole).</p>
 
+
+---
+
+{{< anim-cours page="champuni" anim="lab-chute" q="Pour lancer le plus <b>loin</b> possible depuis 2 m de haut, faut-il viser à 45°&nbsp;?" >}}
+
 ---
 
 <div class="anim-pe" data-anim="chute-libre"></div>
@@ -441,6 +446,11 @@ Le mouvement de chute libre est <span class="imp">parabolique</span><br>(la traj
 Le mouvement de chute libre<br><span class="imp">ne dépend pas de la masse</span> !
 
 <p class="fragment fade-up">En effet, la masse a disparu dès le départ<br>(2<sup>e</sup> loi de Newton).</p>
+
+
+---
+
+{{< anim-cours page="champuni" anim="lab-tours" q="La balle rouge tombe à l'instant où je tire la bleue. Où faut-il <b>viser</b> pour la toucher&nbsp;?" >}}
 
 ---
 
@@ -680,6 +690,11 @@ Et comme la seule force agissant sur le système est conservative, le <span clas
 
 <p class="fragment fade-up">nous assure que l'<span class="imp">énergie mécanique<br>est conservée</span> pendant le mouvement.
 
+
+---
+
+{{< anim-cours page="champuni" anim="lab-energie" q="À quel moment l'énergie cinétique du ballon est-elle <b>minimale</b>&nbsp;? Vaut-elle zéro&nbsp;?" >}}
+
 ---
 
 L'<b style="color:#FFF056">énergie cinétique</b> est ainsi convertie en <b style="color:#56C1FF">énergie potentielle de pesanteur</b> et inversement.
@@ -747,6 +762,11 @@ $$E=\frac U d$$
 </ul>
 
 
+
+
+---
+
+{{< anim-cours page="champuni" anim="lab-condo" q="On écarte les plaques sans changer la tension. Le champ devient-il plus <b>fort</b> ou plus <b>faible</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -1009,6 +1029,11 @@ $$
 <u>Rq</u>&nbsp;: le terme en facteur est bien sans dimension car $qEL$ a la dimension d'une énergie (charge $\times$ champ $\times$ distance $=$ charge $\times$ tension = énergie) et $mv_0^2$ aussi . 
 </p>
 
+
+---
+
+{{< anim-cours page="champuni" anim="lab-jet" q="Une goutte deux fois plus rapide est-elle déviée <b>deux fois moins</b>&nbsp;?" >}}
+
 ---
 
 <p style="color:#56C1FF;">
@@ -1106,6 +1131,11 @@ v_B &= \sqrt{\frac{-2\times (\pu{-1,60E-19 C})\times(\pu{20,0E3 V})}{\pu{9,11E-3
 $$
 </div>
 
+
+---
+
+{{< anim-cours page="champuni" anim="lab-accel" q="On multiplie la tension par 100. La vitesse de l'électron est-elle multipliée par <b>10</b>&nbsp;?" >}}
+
 ---
 
 La diapo suivante présente le principe<br>de l'accélérateur linéaire décrit <br>dans l'exercice <span class="imp">LINAC</span>.
@@ -1120,6 +1150,11 @@ Les tubes reliés à la borne + du générateur sont en rouge, ceux reliés à l
 La tension bascule toutes les T/2, exactement quand le proton sort d'un tube : il est donc accéléré dans chaque cavité (+2,00 MeV), et les tubes doivent être de plus en plus longs (19,2 cm ; 43,7 cm ; 56,8 cm).
 Les points roses (une position par nanoseconde) montrent que le mouvement est accéléré dans les cavités et uniforme dans les tubes.
 {{% /note %}}
+
+
+---
+
+{{< anim-cours page="champuni" anim="lab-cyclo" q="Et si on faisait repasser la particule plusieurs fois dans le <b>même</b> champ&nbsp;?" >}}
 
 {{%/section%}}
 

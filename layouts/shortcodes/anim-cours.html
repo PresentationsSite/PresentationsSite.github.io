@@ -1,0 +1,30 @@
+{{- /*
+  Shortcode : anim-cours  (pour reveal-hugo)
+  ------------------------------------------
+  Place dans une diapositive une animation des pages de cours (coursphychi.github.io/tspe/cours/…), sans la recopier.
+
+    {{< anim-cours page="fluide" anim="lab-venturi" >}}
+    {{< anim-cours page="fluide" anim="lab-venturi" q="Dans quel tube l'eau monte-t-elle le moins haut&nbsp;?" >}}
+
+  - page : nom de la page de cours (après /tspe/cours/) ; niveau="1spe" pour une page de première
+  - anim : identifiant de l'animation dans cette page (id="lab-…", visible dans le fichier Markdown du cours)
+  - q    : question à poser avant de montrer l'animation ; une pression sur → la dévoile
+  - h    : hauteur en unités de diapo (610 par défaut)
+
+  L'animation se met d'elle-même à la taille du cadre, et reste nette. Les flèches, Page suivante / Page précédente
+  (télécommande) continuent de commander la présentation même après un clic dans l'animation.
+  L'adresse du site de cours est réglable dans config.toml : [params] cours_url = "…" (utile pour travailler en local).
+*/ -}}
+{{- $base := site.Params.cours_url | default "https://coursphychi.github.io" -}}
+{{- $n := .Get "niveau" | default "tspe" -}}
+<div class="ac" style="--ac-h:{{ .Get "h" | default "610" }}px" data-prevent-swipe>
+<iframe class="ac-f" data-ac="{{ $base }}/{{ $n }}/cours/{{ .Get "page" }}/?anim={{ .Get "anim" }}" title="Animation interactive" allow="fullscreen; autoplay" allowfullscreen></iframe>
+{{- with .Get "q" }}
+<div class="ac-q fragment fade-out" data-fragment-index="0"><span class="ac-tag">Votre prédiction&nbsp;?</span><p>{{ . | safeHTML }}</p></div>
+{{- end }}
+<button type="button" class="ac-pe" aria-label="Plein écran" title="Plein écran">⛶</button>
+</div>
+{{- if not (.Page.Store.Get "anim-cours") }}{{ .Page.Store.Set "anim-cours" true }}
+<link rel="stylesheet" href="{{ "css/anim-cours.css" | relURL }}">
+<script src="{{ "js/anim-cours.js" | relURL }}" defer></script>
+{{- end }}

@@ -106,6 +106,11 @@ où A est le réactif titré et B est le réactif titrant.
 
 Comment évoluent les quantités de matière<br>dans le mélange réactionnel en fonction<br>du volume de titrant ajouté ?
 
+
+---
+
+{{< anim-cours page="titrages" anim="lab-evol" >}}
+
 ---
 
 {{< slide  background-image="/evtitrage.png" background-size="contain" background-transition="concave">}}
@@ -173,6 +178,11 @@ Le passage par l'équivalence correspond à<br>un <span class="imp">saut de pH</
 L'utilisation d'un indicateur coloré d'acidité peut permettre de repérer le saut sur un premier<br>titrage rapide. On recommence ensuite le titrage<br>en augmentant la précision autour du saut.
 {{%/note%}}
 
+
+---
+
+{{< anim-cours page="titrages" anim="lab-ph" q="Acide fort ou acide faible&nbsp;: quelle courbe part du pH <b>le plus bas</b>&nbsp;?" >}}
+
 ---
 
 {{< slide  background-image="/differentstitrages.png" background-size="contain" background-transition="concave">}}
@@ -202,6 +212,11 @@ La dérivée de $\mathrm{pH}(V_B)$ passe par un maximum<br>au niveau du saut (po
 
 ### Méthode des tangentes
 
+
+---
+
+{{< anim-cours page="titrages" anim="lab-tang" >}}
+
 ---
 
 {{< slide  background-video="/tangentes.mp4" background-size="contain" background-transition="concave" background-color="#091F34">}}
@@ -228,6 +243,11 @@ Comme son nom l'indique, un tel titrage<br>est suivi par conductimétrie.
 <u>Principe</u> :
 
 Si les conductivités du titrant et du titré sont différentes, l'équivalence sera repérable par une <span class="imp">rupture de pente</span> dans la courbe $\sigma=f(V_B)$.
+
+
+---
+
+{{< anim-cours page="titrages" anim="lab-cond" q="On remplace peu à peu les ions H₃O⁺ par des ions Na⁺. La conductivité <b>monte</b> ou <b>descend</b>&nbsp;?" >}}
 
 ---
 

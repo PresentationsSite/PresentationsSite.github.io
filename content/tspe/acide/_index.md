@@ -240,6 +240,11 @@ Que peut-on dire de l'eau ?
 
 {{% /section %}}
 
+
+---
+
+{{< anim-cours page="acide" anim="lab-couples" q="Acide, base, ou <b>les deux</b>&nbsp;?" >}}
+
 ---
 
 {{% section %}}
@@ -264,6 +269,11 @@ $$\ce{\color{#EE220}A\color{#D41876}H\color{black} + \color{#0076BA}B^- \color{b
 </div>
 
 
+
+
+---
+
+{{< anim-cours page="acide" anim="lab-transfert" >}}
 
 ---
 {{< slide  background-video="/vidacidebase.mp4" background-size="content" background-transition="concave" background-video-loop="loop">}}
@@ -438,6 +448,11 @@ $$\ce{[H3O+]} = c^\circ\times10^{-\text{pH}}$$
 <p class="fragment fade-up">Si  $\text{pH}=0,5$ </span></p>
 
 <p class="fragment fade-up" style="color:#017100;">$\ce{[H3O+]}=$ <span class="fragment">$\pu{3,2E-1 mol * L-1}$</span></p>
+
+
+---
+
+{{< anim-cours page="acide" anim="lab-ph" q="Le pH baisse d'<b>une</b> unité. Par combien la concentration en ions oxonium est-elle multipliée&nbsp;?" >}}
 
 ---
 

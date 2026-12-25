@@ -118,6 +118,11 @@ Référentiels usuels :
 </ul>
 
 
+
+---
+
+{{< anim-cours page="mouvement" anim="lab-ref" q="Une balle tombe dans un train qui roule. Quelle trajectoire voit-on <b>depuis le quai</b>&nbsp;?" >}}
+
 {{%/section%}}
 
 ---
@@ -229,6 +234,11 @@ On obtient le vecteur vitesse $\vec{v}(t)$<br>en faisant tendre $\Delta t$ vers 
 
 <p class="fragment fade-up">On obtient alors la <span class="imp">dérivée</span> du vecteur position.</p>
 
+
+
+---
+
+{{< anim-cours page="mouvement" anim="lab-vmoy" >}}
 
 ---
 
@@ -421,6 +431,11 @@ La <span class="imp">norme</span> $a$(t) du vecteur accélération vaut :
 <p class="fragment fade-up">$a(t)=||\vec{a}(t)||=\sqrt{a_x(t)^2+a_y(t)^2+a_z(t)^2}$</p>
 
 <p class="fragment fade-up">Unité : <span class="fragment imp">$\pu{m*s-2}$</span></p>
+
+
+---
+
+{{< anim-cours page="mouvement" anim="lab-chrono" q="Dans un virage à vitesse constante, où pointe le vecteur <b>variation de vitesse</b>&nbsp;?" >}}
 
 ---
 
@@ -659,6 +674,11 @@ $\vec{a}(t)= \frac{v^2}{R}\,\vec{u}_N$
 L'accélération est <span class="imp fragment">centripète</span> (dirigée<br>vers le centre) et de <span class="imp">norme constante</span>.
 
 
+
+
+---
+
+{{< anim-cours page="mouvement" anim="lab-hodo" q="La vitesse sur le cercle <b>double</b>. Par combien l'accélération est-elle multipliée&nbsp;?" >}}
 
 {{%/section%}}
 

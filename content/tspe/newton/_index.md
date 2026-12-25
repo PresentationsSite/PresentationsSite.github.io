@@ -72,6 +72,11 @@ On situera le point matériel au <span class="imp">centre de masse</span><br>du 
 <p class="fragment fade-up"><u>Rq</u> : on parle aussi de centre d'inertie, ou de centre de gravité dans le cas d'un champ de pesanteur uniforme.</p>
 
 
+
+---
+
+{{< anim-cours page="newton" anim="lab-cdm" q="On lance un marteau en le faisant tournoyer. Un seul de ses points décrit une <b>parabole</b>. Lequel&nbsp;?" >}}
+
 {{%/section%}}
 
 ---
@@ -110,6 +115,11 @@ Il existe une famille de référentiels,<br>appelés <b style="color:#56C1FF">r�
 <u>Rq</u> :
 
 Sur des <span class="imp">durées suffisamment courtes</span> pour pouvoir négliger les effets de la rotation de la Terre, le <b style="color:#56C1FF">référentiel terrestre</b> peut être<br>considéré comme <b style="color:#56C1FF">galiléen</b>.
+
+
+---
+
+{{< anim-cours page="newton" anim="lab-gal" q="Un palet glisse sans frottement sur un manège qui tourne. Quelle trajectoire voit-on <b>depuis le sol</b>&nbsp;? Et <b>depuis le manège</b>&nbsp;?" >}}
 
 ---
 
@@ -198,6 +208,11 @@ $${\color{#FF968D}\sum \vec{F}_\mathrm{ext}} =  m\,\color{#FFF056}{\vec{a}}$$
 <li class="fragment fade-up">$a$ en <span class="fragment fade-up imp">$\pu{m*s-2}$</span></li>
 </ul>
 
+
+---
+
+{{< anim-cours page="newton" anim="lab-force" q="Un palet file vers la droite. On exerce sur lui une force <b>constante, vers le haut</b>. Dessinez sa trajectoire." >}}
+
 ---
 
 <!-- Animation : ΣF = m a, graphe v(t) (static/js/anim-newton.js) -->
@@ -244,6 +259,11 @@ On pourrait croire alors que la 2<sup>e</sup> loi rend la 1<sup>re</sup> inutile
 
 On appelle aussi la 2<sup>e</sup> loi de Newton<br>le <span class="imp">principe fondamental de la dynamique (PFD)</span>.
 
+
+---
+
+{{< anim-cours page="newton" anim="lab-visco" q="On lâche une bille dans du glycérol. Sa vitesse augmente-t-elle <b>sans fin</b>&nbsp;? Que devient la somme des forces&nbsp;?" >}}
+
 {{%/section%}}
 
 ---
@@ -269,6 +289,11 @@ $$\vec{F}_{B/A} = -\vec{F}_{A/B}$$
 Pour déduire la 3ᵉ loi à partir de la 2ᵉ, il faut ajouter au moins une hypothèse globale : la conservation de la quantité de mouvement pour un système isolé entier, ou l’homogénéité de l’espace (théorème de Noether).
 Les trois lois forment ainsi un triptyque minimal : cadre, outil, symétrie. Supprimer l’une ou prétendre la déduire des deux autres ferait perdre soit la définition du référentiel, soit la conservation de la quantité de mouvement, deux piliers de la mécanique classique.
 {{%/note%}}
+
+
+---
+
+{{< anim-cours page="newton" anim="lab-react" q="Un patineur en pousse un autre, deux fois plus lourd. Lequel exerce la plus grande <b>force</b>&nbsp;? Lequel part le plus <b>vite</b>&nbsp;?" >}}
 
 ---
 

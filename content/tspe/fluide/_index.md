@@ -171,6 +171,11 @@ $$\vec{\pi}_A = - \rho \\,  V \\, \vec{g}$$
 Si le corps flotte, <b style="color:#56C1FF">$V$</b> désigne seulement<br>le volume de la partie immergée du corps !
 
 
+
+---
+
+{{< anim-cours page="fluide" anim="lab-dyna" q="On plonge dans l'eau un objet suspendu à un dynamomètre. Quel lien entre ce que «&nbsp;perd&nbsp;» le dynamomètre et <b>l'eau qui déborde</b>&nbsp;?" >}}
+
 ---
 
 
@@ -576,6 +581,11 @@ Pas la même chose que la trajectoire dans le sens où on ne suit pas une partic
 
 En régime permanent, les lignes de courant se confondent avec la trajectoire des particules.
 
+
+---
+
+{{< anim-cours page="fluide" anim="lab-lignes" q="Un fluide contourne un cylindre. Où va-t-il le plus <b>vite</b>&nbsp;?" >}}
+
 {{%/section%}}
 
 ---
@@ -654,6 +664,11 @@ On déduit donc que la pression <span class="fragment">$\color{#56C1FF}\searrow$
 <div  class="fragment fade-up" style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;">
 <img src="/illventuri.png" style="box-shadow:none;background:none;">
 </div>
+
+
+---
+
+{{< anim-cours page="fluide" anim="lab-venturi" q="L'eau traverse un étranglement. Dans quel tube vertical monte-t-elle le <b>moins haut</b>&nbsp;?" >}}
 
 ---
 

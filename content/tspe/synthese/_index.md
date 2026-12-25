@@ -313,6 +313,11 @@ Dans le cas d'une estérification où l'eau est un produit non soluble avec le s
 
 <p class="fragment fade-up">Il permet de retirer au fur et à mesure l'eau du milieu réactionnel et d'améliorer ainsi le rendement.</p>
 
+
+---
+
+{{< anim-cours page="synthese" anim="lab-rdt" q="On double la quantité d'alcool. Le rendement <b>double</b>-t-il&nbsp;?" >}}
+
 ---
 
 {{< youtube-slide id="_zbHeEtRTZw" ratio="16x9" >}}
@@ -491,6 +496,11 @@ Ces 5 grands types de réaction peuvent<br><span class="imp">modifier un groupe 
 
 {{% /section %}}
 
+
+
+---
+
+{{< anim-cours page="synthese" anim="lab-types" >}}
 
 ---
 

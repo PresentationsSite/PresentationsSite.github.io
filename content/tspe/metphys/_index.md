@@ -110,6 +110,11 @@ Quel devrait être le spectre d'un colorant vert ?
 
 <p class="fragment fade-up">Il doit absorber le magenta<br>donc à la fois le rouge et le bleu.</p>
 
+
+---
+
+{{< anim-cours page="metphys" anim="lab-couleur" q="Une solution absorbe le <b>bleu</b>. De quelle couleur est-elle&nbsp;?" >}}
+
 ---
 
 {{< slide  background-image="/spectrechlorophylle.png" background-size="contain" background-transition="concave" background="#002400">}}
@@ -193,6 +198,11 @@ L'axe des abscisses<br>
 
 
 {{% /section %}}
+
+
+---
+
+{{< anim-cours page="metphys" anim="lab-ir" q="Alcool ou cétone&nbsp;? Quelle <b>bande</b> permet de trancher&nbsp;?" >}}
 
 ---
 
@@ -323,6 +333,11 @@ Le domaine de validité de la loi de Beer-Lambert suppose que l'absorbance et do
 ---
 
 <b style="color:#56C1FF;">Protocole du dosage</b> :
+
+
+---
+
+{{< anim-cours page="metphys" anim="lab-etal" >}}
 
 ---
 
@@ -479,6 +494,11 @@ $
 <p class="fragment fade-up">
 Si la loi s'applique, on doit obtenir une <span style="color:#FFF056 ;">conductivité proportionnelle à la concentration</span> apportée.
 </p>
+
+
+---
+
+{{< anim-cours page="metphys" anim="lab-kohl" >}}
 
 ---
 

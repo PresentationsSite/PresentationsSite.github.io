@@ -198,6 +198,11 @@ Ces lois ne sont qu'approximatives. Leur validité supposerait que la masse du S
 
 <p class="fragment fade-up">En réalité, le petit astre ne tourne pas autour du gros mais les deux astres tournent autour<br>de leur centre de masse.</p>
 
+
+---
+
+{{< anim-cours page="gravitation" anim="lab-kepler3" q="Comment <b>peser</b> le Soleil sans quitter la Terre&nbsp;?" >}}
+
 {{%/section%}}
 
 ---
@@ -404,6 +409,11 @@ $$
 
 <p class="fragment fade-up">On constate que la période de révolution est d'autant plus grande que la distance à l'astre est grande.</p> 
 
+
+---
+
+{{< anim-cours page="gravitation" anim="lab-circ" q="Un satellite plus <b>haut</b> va-t-il plus vite ou plus lentement&nbsp;?" >}}
+
 ---
 
 On peut en déduire l'altitude<br>d'un <span class="imp">satellite géostationnaire</span>.
@@ -557,6 +567,11 @@ Et si Obelix lance le javelot plus fort ?
 {{%note%}}
 Bien comprendre qu'une orbite circulaire à un rayon R donné correspond à une et une seule vitesse !!!
 {{%/note%}}
+
+
+---
+
+{{< anim-cours page="gravitation" anim="lab-canon" q="On lance le javelot de plus en plus fort. Que devient sa <b>trajectoire</b>&nbsp;?" >}}
 
 {{%/section%}}
 
