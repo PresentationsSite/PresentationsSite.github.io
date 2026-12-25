@@ -585,7 +585,7 @@ Semoule dans l'huile, électrodes reliées à une machine de Wimshurst. Expérie
 ---
 
 <p class="ask">Deux charges se déplacent. Que devient le champ&nbsp;?</p>
-<img class="ch-photo" data-src="/depcharges.gif" alt="Champ de deux charges opposées qui se déplacent" style="height:430px">
+<div class="sw" data-w="mobiles"></div>
 
 ---
 
