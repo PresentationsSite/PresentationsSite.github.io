@@ -285,7 +285,13 @@ Conception visée : le schéma de Lewis montre la forme. Il ne montre que les do
 
 ---
 
-<div><img class="dessin" style="width:870px" src="/lewis/geometries.svg" alt="Cinq géométries : linéaire, triangulaire, tétraédrique, pyramidale à base triangulaire, coudée"></div>
+<div class="sw" data-w="formes">
+<figure><p>CO<sub>2</sub></p><canvas width="420" height="380" role="img" aria-label="Molécule CO₂ en trois dimensions, linéaire ; faire glisser pour tourner"></canvas><figcaption><b>linéaire</b><span>2 groupes&ensp;180°</span></figcaption></figure>
+<figure><p>CH<sub>2</sub>O</p><canvas width="420" height="380" role="img" aria-label="Molécule CH₂O en trois dimensions, triangulaire ; faire glisser pour tourner"></canvas><figcaption><b>triangulaire</b><span>3 groupes&ensp;≈&nbsp;120°</span></figcaption></figure>
+<figure><p>CH<sub>4</sub></p><canvas width="420" height="380" role="img" aria-label="Molécule CH₄ en trois dimensions, tétraédrique ; faire glisser pour tourner"></canvas><figcaption><b>tétraédrique</b><span>4 doublets liants&ensp;109,5°</span></figcaption></figure>
+<figure><p>NH<sub>3</sub></p><canvas width="420" height="380" role="img" aria-label="Molécule NH₃ en trois dimensions, pyramidale à base triangulaire ; faire glisser pour tourner"></canvas><figcaption><b>pyramidale à base triangulaire</b><span>3 liants, 1 non liant&ensp;≈&nbsp;107°</span></figcaption></figure>
+<figure><p>H<sub>2</sub>O</p><canvas width="420" height="380" role="img" aria-label="Molécule H₂O en trois dimensions, coudée ; faire glisser pour tourner"></canvas><figcaption><b>coudée</b><span>2 liants, 2 non liants&ensp;≈&nbsp;104,5°</span></figcaption></figure>
+</div>
 
 {{%note%}}
 Les doublets non liants, retenus par un seul noyau, s'étalent davantage : ils resserrent les liaisons, de 109,5° à 107° puis 104,5°.

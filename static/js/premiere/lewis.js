@@ -4,7 +4,8 @@
  *
  *   schema    construire un schéma de Lewis : liaisons, doublets non liants, décompte des électrons, charges formelles
  *   nuages    doublets qui se repoussent autour d'un atome (simulation à trois dimensions)
- *   corde     nuage d'électrons d'une liaison selon les électronégativités
+ *   formes    les cinq géométries, en trois dimensions (canevas placés dans la page)
+ *   corde     nuage d'électrons d'une liaison selon les électronégativités, coloré du rouge (+) au bleu (−)
  *   plier     molécule à trois atomes que l'on plie, et son comportement dans un champ électrique alternatif
  *
  * Le même noyau anime la page de cours (coursphychi.github.io, content/1spe/cours/lewis.md).
@@ -113,45 +114,47 @@
 
   /* ------------------------------------------------------------------ des doublets qui se repoussent (sphère, forces en 1/d²) */
   var GEO = [['CO2', 'C', [['O', 2], ['O', 2]], 0, 'linéaire'], ['CH2O', 'C', [['O', 2], ['H', 1], ['H', 1]], 0, 'triangulaire'], ['CH4', 'C', [['H', 1], ['H', 1], ['H', 1], ['H', 1]], 0, 'tétraédrique'], ['NH3', 'N', [['H', 1], ['H', 1], ['H', 1]], 1, 'pyramidale à base triangulaire'], ['H2O', 'O', [['H', 1], ['H', 1]], 2, 'coudée']];
+  function produit(A, B) { return A.map(function (l) { return [0, 1, 2].map(function (j) { return l[0] * B[0][j] + l[1] * B[1][j] + l[2] * B[2][j]; }); }); }
+  function rot(ax, ay) { var c = Math.cos(ax), s = Math.sin(ax), C = Math.cos(ay), S = Math.sin(ay); return produit([[1, 0, 0], [0, c, -s], [0, s, c]], [[C, 0, S], [0, 1, 0], [-S, 0, C]]); }
+  function app(M, p) { return M.map(function (l) { return l[0] * p[0] + l[1] * p[1] + l[2] * p[2]; }); }
+  /* une entité en trois dimensions, à peindre avec /js/mol3d.js. D : directions des doublets (les liants d'abord) ; e : échelle ; vus : 0 sans nuage, 1 nuages non liants, 2 tous */
+  function entite(T, G, D, W, H, e, vus) {
+    var S = [], L = [], N = [], nl = G[2].length;
+    function pt(d, l) { var k = 1 + d[2] * .16 * l / 104; l *= e; return [W / 2 + d[0] * l * k, H / 2 + d[1] * l * k, d[2] * l]; }   /* légère perspective */
+    function atome(p, r, s) { var a = T.at[s]; S.push({ p: p, r: r * e, c: a[0], bord: a[1], ep: T.ep, t: s, ct: a[2] }); }
+    atome(pt([0, 0, 0], 0), 21, G[1]);
+    D.forEach(function (d, i) {
+      var k = 1 + d[2] * .16, li = i < nl, s = Math.hypot(d[0], d[1]) || 1, x = -d[1] / s, y = d[0] / s, n, j, q, a, b;
+      if (vus > (li ? 1 : 0)) {
+        a = pt(d, 12); b = pt(d, 98); q = [b[0] - a[0], b[1] - a[1], b[2] - a[2]]; n = Math.hypot(q[0], q[1], q[2]);
+        N.push({ p: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2], u: [q[0] / n, q[1] / n, q[2] / n], a: n / 2, b: (li ? 25 : 30) * e * (1 + d[2] * .08), c: li ? T.L : T.N, o: T.nua3 });
+        if (!li) { b = pt(d, 62); [-6, 6].forEach(function (t) { S.push({ p: [b[0] + x * t * e, b[1] + y * t * e, b[2]], r: 3.6 * e, c: T.txt }); }); }
+      }
+      if (!li) { return; }
+      n = G[2][i][1]; b = pt(d, 104); atome(b, (G[2][i][0] === 'H' ? 14 : 19) * k, G[2][i][0]);
+      for (j = 0; j < n; j++) { q = (j - (n - 1) / 2) * 11 * e; L.push({ a: [W / 2 + x * q, H / 2 + y * q, 0], b: [b[0] + x * q, b[1] + y * q, b[2]], r: (n > 1 ? 2.7 : 3.6) * e, c: T.tige }); }
+    });
+    return { l: W, h: H, spheres: S, tiges: L, nuages: N };
+  }
   Le.nuages = function (el, T, debut) {
     var g = debut === undefined ? 2 : debut, P = [], R, vus = true, vit = 0, W = 330, H = 300, der = '', prise = null, auto = 0;
-    el.innerHTML = '<div class="' + T.seg + '">' + GEO.map(function (x, i) { return bouton('', 'data-g="' + i + '"', fh(x[0])); }).join('') + '</div><svg class="le-svg le-3d" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Doublets d’électrons qui se repoussent autour d’un atome ; faire glisser pour tourner"></svg><p class="' + T.msg + '" aria-live="polite"></p><div class="' + T.rang + '">' + bouton(T.go, 'data-choc', 'Bousculer') + bouton(T.bt, 'data-vus', 'Cacher les nuages') + '</div>';
-    var svg = $(el, 'svg'), msg = $(el, '.le-m');
+    el.innerHTML = '<div class="' + T.seg + '">' + GEO.map(function (x, i) { return bouton('', 'data-g="' + i + '"', fh(x[0])); }).join('') + '</div><canvas class="le-svg le-3d" role="img" aria-label="Doublets d’électrons qui se repoussent autour d’un atome ; faire glisser pour tourner"></canvas><p class="' + T.msg + '" aria-live="polite"></p><div class="' + T.rang + '">' + bouton(T.go, 'data-choc', 'Bousculer') + bouton(T.bt, 'data-vus', 'Cacher les nuages') + '</div>';
+    var cv = $(el, 'canvas'), msg = $(el, '.le-m');
     function unite(a) { var r = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / r, a[1] / r, a[2] / r]; }
-    function produit(A, B) { return A.map(function (l) { return [0, 1, 2].map(function (j) { return l[0] * B[0][j] + l[1] * B[1][j] + l[2] * B[2][j]; }); }); }
-    function rot(ax, ay) { var c = Math.cos(ax), s = Math.sin(ax), C = Math.cos(ay), S = Math.sin(ay); return produit([[1, 0, 0], [0, c, -s], [0, s, c]], [[C, 0, S], [0, 1, 0], [-S, 0, C]]); }
-    function app(M, p) { return M.map(function (l) { return l[0] * p[0] + l[1] * p[1] + l[2] * p[2]; }); }
     function choc() { var n = GEO[g][2].length + GEO[g][3], i, a = unite([Math.random() - .5, Math.random() - .5, Math.random() - .5]); P = []; for (i = 0; i < n; i++) { P.push(unite([a[0] + (Math.random() - .5) * .9, a[1] + (Math.random() - .5) * .9, a[2] + (Math.random() - .5) * .9])); } vit = 1; der = ''; }
     function relax(h) {
       var nl = GEO[g][2].length, F = P.map(function (a, i) { var s = [0, 0, 0]; P.forEach(function (b, j) { if (i === j) { return; } var d = [a[0] - b[0], a[1] - b[1], a[2] - b[2]], r = Math.max(.35, Math.hypot(d[0], d[1], d[2])), q = (i < nl ? 1 : 1.24) * (j < nl ? 1 : 1.24) / (r * r * r); s[0] += q * d[0]; s[1] += q * d[1]; s[2] += q * d[2]; }); return s; });
       vit = 0; P = P.map(function (a, i) { var k = F[i][0] * a[0] + F[i][1] * a[1] + F[i][2] * a[2], t = [F[i][0] - k * a[0], F[i][1] - k * a[1], F[i][2] - k * a[2]]; vit = Math.max(vit, Math.hypot(t[0], t[1], t[2])); return unite([a[0] + h * t[0], a[1] + h * t[1], a[2] + h * t[2]]); });
     }
-    function petale(d, c) {   /* nuage allongé dans la direction d, vu en perspective */
-      var L = 92, w = 25, s = Math.hypot(d[0], d[1]), a = Math.atan2(d[1], d[0]) * 180 / Math.PI, k = 1 + d[2] * .16, l = L * s, e = w * (1 - s) * .9;
-      return '<g transform="translate(' + W / 2 + ' ' + H / 2 + ') rotate(' + f1(a) + ') scale(' + k.toFixed(3) + ')" fill="' + c + '" fill-opacity="' + T.nua + '" stroke="' + c + '" stroke-width="' + T.ep + '"><path d="M' + f1(-e) + ' 0C' + f1(l * .28 - e) + ' ' + f1(-w * 1.05) + ' ' + f1(l * 1.02 + e) + ' ' + f1(-w * 1.5) + ' ' + f1(l + e) + ' 0C' + f1(l * 1.02 + e) + ' ' + f1(w * 1.5) + ' ' + f1(l * .28 - e) + ' ' + f1(w * 1.05) + ' ' + f1(-e) + ' 0Z"/></g>';
-    }
     function dessin() {
-      var G = GEO[g], nl = G[2].length, L = [], cx = W / 2, cy = H / 2;
-      L.push([0, boule(T, cx, cy, 21, G[1])]);
-      P.forEach(function (p, i) {
-        var d = app(R, p), k = 1 + d[2] * .16, x = cx + d[0] * 104 * k, y = cy + d[1] * 104 * k, at = i < nl, b = '', n, j, e, px, py, s;
-        if (vus) { L.push([d[2] * .55, petale(d, at ? T.L : T.N)]); }
-        if (!at) { if (vus) { s = Math.hypot(d[0], d[1]) || 1; px = -d[1] / s; py = d[0] / s; [-1, 1].forEach(function (q) { b += '<circle cx="' + f1(cx + d[0] * 66 * k + px * q * 6) + '" cy="' + f1(cy + d[1] * 66 * k + py * q * 6) + '" r="3.2" fill="' + T.txt + '"/>'; }); L.push([d[2] * .6, b]); } return; }
-        n = G[2][i][1]; s = Math.hypot(d[0], d[1]) || 1; px = -d[1] / s; py = d[0] / s;
-        var D = Math.hypot(x - cx, y - cy) || 1, a0 = 21 / D, a1 = (D - (G[2][i][0] === 'H' ? 14 : 19) * k) / D;   /* la tige s'arrête au bord des boules */
-        if (a1 - a0 > .04) { for (j = 0; j < n; j++) { e = (j - (n - 1) / 2) * 8; b += trait(cx + (x - cx) * a0 + px * e, cy + (y - cy) * a0 + py * e, cx + (x - cx) * a1 + px * e, cy + (y - cy) * a1 + py * e, T.tige, T.epd); } }
-        L.push([d[2] * .5, b]); L.push([d[2] + .01, boule(T, x, y, (G[2][i][0] === 'H' ? 14 : 19) * k, G[2][i][0])]);
-      });
-      if (vus) { L.push([9, txt(T, cx, cy + 7, G[1], 20, T.at[G[1]][2])]); }
-      L.sort(function (a, b) { return a[0] - b[0]; }); svg.innerHTML = L.map(function (x) { return x[1]; }).join('');
+      var G = GEO[g], nl = G[2].length;
+      Mol3D.peindre(cv, entite(T, G, P.map(function (p) { return app(R, p); }), W, H, 1, vus ? 2 : 0));
       var i1 = g === 1 ? 1 : 0, a = Math.acos(Math.max(-1, Math.min(1, P[i1][0] * P[i1 + 1][0] + P[i1][1] * P[i1 + 1][1] + P[i1][2] * P[i1 + 1][2]))) * 180 / Math.PI, cal = vit < .012, n = P.length, m = n + (n > nl ? '&nbsp;doublets, dont ' + G[3] + '&nbsp;non liant' + (G[3] > 1 ? 's' : '') : g < 2 ? '&nbsp;groupes d\u2019électrons' : '&nbsp;doublets liants') + '. Angle ' + G[2][i1][0] + '\u2013' + G[1] + '\u2013' + G[2][i1 + 1][0] + '&nbsp;: <b class="nb">' + (cal ? dec(Math.round(a * 2) / 2, 1).replace(',0', '') : Math.round(a)) + '°</b>.' + (cal ? ' ' + fh(G[0]) + ' est <b>' + G[4] + '</b>.' : ' Les électrons se repoussent…');
       if (m !== der) { der = m; msg.innerHTML = m; }
     }
     function choix() { $$(el, '[data-g]').forEach(function (x) { x.classList.toggle('on', +x.dataset.g === g); x.setAttribute('aria-pressed', +x.dataset.g === g); }); }
     function pas(dt) { var i; dt = Math.min(dt, .05); for (i = 0; i < 4; i++) { relax(dt * (vit < .3 ? 1.8 : .55)); } if (!prise && !CALME) { auto += dt; R = produit(rot(0, dt * .35), R); } dessin(); }
-    svg.addEventListener('pointerdown', function (e) { prise = [e.clientX, e.clientY]; svg.setPointerCapture(e.pointerId); });
-    svg.addEventListener('pointermove', function (e) { if (!prise) { return; } R = produit(rot(-(e.clientY - prise[1]) * .01, (e.clientX - prise[0]) * .01), R); prise = [e.clientX, e.clientY]; dessin(); });
-    ['pointerup', 'pointercancel'].forEach(function (n) { svg.addEventListener(n, function () { prise = null; }); });
+    Mol3D.tourner(cv, function (x, y) { R = produit(rot(-y * .01, x * .01), R); dessin(); }, function (p) { prise = p; });
     el.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); }
       if (b.dataset.g) { g = +b.dataset.g; choix(); choc(); } if (b.hasAttribute('data-choc')) { choc(); }
@@ -160,25 +163,67 @@
     R = rot(.45, .5); choix(); choc(); for (var i = 0; i < 4000; i++) { relax(.02); } dessin(); return { pas: pas };
   };
 
+  /* ------------------------------------------------------------------ les cinq formes, qui se balancent doucement */
+  Le.formes = function (el, T) {
+    var W = 210, H = 190, D2 = Math.PI / 180, cv = $$(el, 'canvas');
+    function cone(n, a, y) { var L = [], i, s = Math.sin(a), c = Math.cos(a); for (i = 0; i < n; i++) { L.push([s * Math.cos(i * 2 * Math.PI / n + y), c, s * Math.sin(i * 2 * Math.PI / n + y)]); } return L; }   /* n directions régulières autour de la verticale, à l'angle a du bas */
+    var t = 109.47 * D2, b = 107 * D2, p = Math.asin(2 / Math.sqrt(3) * Math.sin(b / 2)), h = 104.5 / 2 * D2, l = 57 * D2;
+    var F = [   /* directions (y vers le bas), inclinaison et orientation de départ */
+      [[[-1, 0, 0], [1, 0, 0]], .12, .35],
+      [[[0, -1, 0], [-Math.sin(Math.PI / 3), .5, 0], [Math.sin(Math.PI / 3), .5, 0]], -.3, .4],
+      [[[0, -1, 0]].concat(cone(3, Math.PI - t, 1.15)), -.3, 0],
+      [cone(3, p, 1.15).concat([[0, -1, 0]]), -.3, 0],
+      [[[-Math.sin(h), Math.cos(h), 0], [Math.sin(h), Math.cos(h), 0], [0, -Math.cos(l), Math.sin(l)], [0, -Math.cos(l), -Math.sin(l)]], -.2, .75]];
+    var E = F.map(function (f, i) { var o = { x: f[1], y: f[2], t: i * .8, p: false }; Mol3D.tourner(cv[i], function (x, y) { o.y += x * .01; o.x -= y * .01; un(i); }, function (p) { o.p = p; }); return o; });
+    function un(i) { var o = E[i], M = produit(rot(o.x, 0), rot(0, o.y + .35 * Math.sin(o.t))); var e = entite(T, GEO[i], F[i][0].map(function (d) { return app(M, d); }), W, H + [0, 34, 30, 16, 0][i], .78, 1); e.h = H; Mol3D.peindre(cv[i], e); }   /* molécule un peu descendue si elle pointe vers le haut */
+    function tous() { E.forEach(function (o, i) { un(i); }); }
+    tous(); window.addEventListener('resize', tous);
+    return { tous: tous, pas: function (dt) { if (CALME) { return false; } E.forEach(function (o, i) { if (!o.p) { o.t += dt * .7; un(i); } }); return true; } };
+  };
+
   /* ------------------------------------------------------------------ tirer sur un doublet liant */
+  /* carte de charge d'une liaison : contour du nuage, rouge où la charge positive l'emporte, bleu où ce sont les électrons, blanc où elles se compensent.
+     p : place du doublet, de 0 (sur A) à 1 (sur B) ; u : échelle ; id : nom du dégradé */
+  function carte(xa, xb, y, p, u, id) {
+    var q = 2 * p - 1, RA = 42 * u * (1 - (q > 0 ? .42 : .14) * q), RB = 42 * u * (1 + (q > 0 ? .14 : .42) * q), c = 1.1 * Math.min(1, 4.6 * p * (1 - p)), xm = (xa + xb) / 2 + q * 12 * u, t = Math.sqrt(Math.abs(q)), x, h, m, k, D = [], S = '', a = xa - RA * 1.3, b = xb + RB * 1.3;
+    function n(v) { return v.toFixed(1); }
+    function f(X, Y) { return Math.exp(-((X - xa) * (X - xa) + Y * Y) / RA / RA) + Math.exp(-((X - xb) * (X - xb) + Y * Y) / RB / RB) + c * Math.exp(-(X - xm) * (X - xm) / 1500 / u / u - Y * Y / 1300 / u / u); }
+    function fin() { if (D.length > 2) { S += 'M' + D.concat(D.slice().reverse().map(function (o) { return [o[0], -o[1]]; })).map(function (o) { return n(o[0]) + ' ' + n(y - o[1]); }).join('L') + 'Z'; } D = []; }
+    function bord(X, Z) { for (k = 0; k < 14; k++) { m = (X + Z) / 2; if (f(m, 0) > .25) { Z = m; } else { X = m; } } return Z; }   /* abscisse où le contour coupe l'axe */
+    for (x = a; x <= b + 2; x += 1.5 * u) {
+      if (f(x, 0) <= .25) { if (D.length) { D.push([bord(x, D[D.length - 1][0]), 0]); fin(); } continue; }
+      if (!D.length) { D.push([bord(x - 1.5 * u, x), 0]); }
+      for (h = 0, m = 80 * u, k = 0; k < 12; k++) { if (f(x, (h + m) / 2) > .25) { h = (h + m) / 2; } else { m = (h + m) / 2; } }
+      D.push([x, h]);
+    }
+    fin();
+    function teinte(v) { var z = v > 0 ? [226, 74, 74] : [74, 144, 217]; v = Math.abs(v); return 'rgb(' + z.map(function (o) { return Math.round(255 + (o - 255) * v); }).join(',') + ')'; }
+    var g = q < 0 ? -1 : 1, z = Math.max(0, Math.abs(q) - .55) * 1.04;   /* ions séparés : chacun d'une seule couleur */
+    return '<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + n(xa) + '" y1="0" x2="' + n(xb) + '" y2="0"><stop offset="' + z.toFixed(3) + '" stop-color="' + teinte(g * t) + '"/><stop offset=".5" stop-color="#fff"/><stop offset="' + (1 - z).toFixed(3) + '" stop-color="' + teinte(-g * t) + '"/></linearGradient><path d="' + S + '" fill="url(#' + id + ')" fill-opacity="1" stroke="#94A3B8" stroke-width="1.1"/>';
+  }
+  function echelle(x, y, w, z, gris, id) {   /* légende : du rouge au bleu */
+    return '<linearGradient id="' + id + '"><stop offset="0" stop-color="#E24A4A"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#4A90D9"/></linearGradient><rect x="' + (x - w / 2) + '" y="' + (y - 5) + '" width="' + w + '" height="10" rx="5" fill="url(#' + id + ')" fill-opacity="1" stroke="#94A3B8" stroke-width=".8"/>'
+      + [[x - w / 2 - 9, 'end', 'charge positive'], [x + w / 2 + 9, 'start', 'charge négative']].map(function (o) { return '<text x="' + o[0] + '" y="' + (y + z * .35) + '" font-size="' + z + '" fill="' + gris + '" text-anchor="' + o[1] + '">' + o[2] + '</text>'; }).join('');
+  }
   Le.corde = function (el, T) {
     var L = ['H', 'C', 'N', 'O', 'Cl', 'F'], A = 'H', B = 'H', p = .5, W, PT = [], i;
     for (i = 0; i < 190; i++) { PT.push([Math.random(), Math.sqrt(-2 * Math.log(1 - Math.random() * .97)) * .5, Math.random() * 6.283, Math.random()]); }
     function rang(n, c) { return '<div class="' + T.seg + ' le-ch">' + (n === 'a' ? L.concat('Na') : L).map(function (s) { return bouton('', 'data-' + n + '="' + s + '"', (s)); }).join('') + '</div>'; }
-    el.innerHTML = '<div class="le-deuxch">' + rang('a') + rang('b') + '</div><svg class="le-svg" role="img" aria-label="Nuage d’électrons d’une liaison entre deux atomes"></svg><p class="' + T.msg + '" aria-live="polite"></p>';
+    el.innerHTML = '<div class="le-deuxch">' + rang('a') + rang('b') + '</div><svg class="le-svg" role="img" aria-label="Nuage d’électrons d’une liaison entre deux atomes, coloré du rouge (charge positive) au bleu (charge négative)"></svg><p class="' + T.msg + '" aria-live="polite"></p>';
     var svg = $(el, 'svg'), msg = $(el, '.le-m');
     function cible() { var d = AT[B][1] - AT[A][1]; if (A === 'Na') { return 1; } return .5 + (d < 0 ? -.5 : .5) * (1 - Math.exp(-d * d / 4)); }
     function dessin() {
-      var H = 258, cx = W / 2, y = 88, e = 66, xa = cx - e, xb = cx + e, d = AT[B][1] - AT[A][1], ad = Math.abs(d), b = '', q = p - .5, k, x0 = 26, w = W - 52, zt = W < 420 ? 13 : 14.5, yj = 214;
+      var H = 304, cx = W / 2, y = 122, e = 66, xa = cx - e, xb = cx + e, d = AT[B][1] - AT[A][1], ad = Math.abs(d), b = '', q = p - .5, k, x0 = 26, w = W - 52, zt = W < 420 ? 13 : 14.5, yj = 260;
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      b += echelle(cx, 16, W < 420 ? 64 : 110, zt, T.gris, 'le-ech') + carte(xa, xb, y, p, 1, 'le-carte');
       PT.forEach(function (o) {   /* chaque point : une position possible d'un électron du doublet */
-        var vb = Math.max(0, Math.min(1, (p - o[0]) * 9 + .5)), m = o[3] < .4 ? .5 + q * (1.1 + ad) * .8 : vb, x = xa + (xb - xa) * Math.max(0, Math.min(1, m)) + Math.cos(o[2]) * o[1] * 34, yy = y + Math.sin(o[2]) * o[1] * 38;
-        b += '<circle cx="' + f1(x) + '" cy="' + f1(yy) + '" r="' + T.pt + '" fill="' + T.L + '" fill-opacity="' + T.pto + '"/>';
+        var vb = Math.max(0, Math.min(1, (p + q * .12 - o[0]) * 9 + .5)), m = Math.max(0, Math.min(1, o[3] < .4 ? .5 + q * (1.1 + ad) * .8 : vb)), v = o[1] * (1 - .42 * Math.abs(q) * 2 * (q > 0 ? 1 - m : m)), x = xa + (xb - xa) * m + Math.cos(o[2]) * v * 34, yy = y + Math.sin(o[2]) * v * 38;
+        b += '<circle cx="' + f1(x) + '" cy="' + f1(yy) + '" r="' + T.pt + '" fill="' + T.e + '" fill-opacity="' + T.pto + '"/>';
       });
       b += boule(T, xa, y, 21, A) + boule(T, xb, y, 21, B);
-      if (A === 'Na') { b += signe(T, d > 0 ? xa - 32 : xb + 32, y - 40, 11, true) + signe(T, d > 0 ? xb + 32 : xa - 32, y - 40, 11, false); }
-      else if (ad >= .5) { b += txt(T, d > 0 ? xa - 34 : xb + 34, y - 34, '\u03b4+', 23, T.plus) + txt(T, d > 0 ? xb + 34 : xa - 34, y - 34, '\u03b4\u2212', 23, T.moins); }
-      b += txt(T, xa, y + 66, dec(AT[A][1], 2), 17, T.gris) + txt(T, xb, y + 66, dec(AT[B][1], 2), 17, T.gris);
+      if (A === 'Na') { b += signe(T, d > 0 ? xa - 34 : xb + 34, y - 42, 11, true) + signe(T, d > 0 ? xb + 50 : xa - 50, y - 50, 11, false); }
+      else if (ad >= .5) { b += txt(T, d > 0 ? xa - 44 : xb + 44, y - 46, '\u03b4+', 23, T.plus) + txt(T, d > 0 ? xb + 50 : xa - 50, y - 46, '\u03b4\u2212', 23, T.moins); }
+      b += txt(T, xa, y + 74, dec(AT[A][1], 2), 17, T.gris) + txt(T, xb, y + 74, dec(AT[B][1], 2), 17, T.gris);
       function X(v) { return x0 + w * v / 3.2; }
       [[0, .5, T.zone[0], 'apolaire'], [.5, 1.7, T.zone[1], 'polarisée'], [1.7, 3.2, T.zone[2], 'ionique']].forEach(function (z) { b += '<rect x="' + f1(X(z[0])) + '" y="' + (yj - 7) + '" width="' + f1(X(z[1]) - X(z[0]) - 2) + '" height="14" rx="4" fill="' + z[2] + '"/>' + txt(T, z[0] ? (X(z[0]) + X(z[1])) / 2 : X(0) - (W < 420 ? 18 : 2), yj + 27, z[3], zt, T.txt, z[0] ? 'middle' : 'start'); });
       [.5, 1.7].forEach(function (v) { b += txt(T, X(v) - 1, yj - 13, dec(v, 1), 14, T.gris); });
@@ -195,7 +240,7 @@
       msg.innerHTML = s;
       [['a', A], ['b', B]].forEach(function (z) { $$(el, '[data-' + z[0] + ']').forEach(function (x) { x.classList.toggle('on', x.dataset[z[0]] === z[1]); x.setAttribute('aria-pressed', x.dataset[z[0]] === z[1]); x.disabled = z[0] === 'b' && A === 'Na' && 'HCN'.indexOf(x.dataset.b) >= 0; }); });
     }
-    function pas(dt) { var c = cible(), a = Math.abs(c - p) < .002; if (!a) { p += (c - p) * (CALME ? 1 : Math.min(1, dt * 5)); dessin(); } return !a; }
+    function pas(dt) { var c = cible(), a = Math.abs(c - p) < .002; if (p !== c) { p = a ? c : p + (c - p) * (CALME ? 1 : Math.min(1, dt * 5)); dessin(); } return !a; }
     function raz(a, b) { A = a || 'H'; B = b || 'H'; W = T.W(el); p = CALME ? cible() : p; dessin(); maj(); if (T.reveil) { T.reveil(); } }
     el.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) { return; } if (T.blur) { b.blur(); } var a = b.dataset.a || A; raz(a, b.dataset.b || (a === 'Na' && 'HCN'.indexOf(B) >= 0 ? 'Cl' : B)); });
     if (T.redim) { window.addEventListener('resize', function () { W = T.W(el); dessin(); }); }
@@ -238,11 +283,11 @@
     maj(); dessinChamp(); return { pas: pas };
   };
 
-  /* habillage : aplats, traits épais. Doublets liants en jaune, non liants en bleu, lacunes en rose */
-  var T = { W: function () { return 620; }, txt: '#fff8e8', gris: '#c9d3d8', fantome: '#c9d3d8', L: '#ffd84d', N: '#62baff', V: '#ff95ca', ok: '#9be86a', plus: '#ff8f7d', moins: '#8fcdff', champ: '#ffd84d', fond: '#17242b', tige: '#dff1fa', nua: .42, pto: .85, pt: 2.3, ep: 1.8, epd: 4.4, gras: 800,
+  /* habillage : aplats, traits épais. Doublets liants en jaune, non liants en bleu, lacunes en rose ; e : électrons des cartes de charge */
+  var T = { W: function () { return 620; }, txt: '#fff8e8', gris: '#c9d3d8', fantome: '#c9d3d8', L: '#ffd84d', N: '#62baff', e: '#124a86', V: '#ff95ca', ok: '#9be86a', plus: '#ff8f7d', moins: '#8fcdff', champ: '#ffd84d', fond: '#17242b', tige: '#dff1fa', nua3: .6, pto: .8, pt: 1.9, ep: 1.8, epd: 4.4, gras: 800,
     zone: ['#5c6e73', '#c98a2b', '#b9457f'],
     at: { H: ['#fff8e8', '#17242b', '#17242b'], C: ['#5c6e73', '#17242b', '#fff8e8'], N: ['#62baff', '#17242b', '#17242b'], O: ['#ff7a66', '#17242b', '#17242b'], B: ['#ffba73', '#17242b', '#17242b'], Cl: ['#7fd38a', '#17242b', '#17242b'], F: ['#c6ef8a', '#17242b', '#17242b'], Na: ['#d3b8ff', '#17242b', '#17242b'] },
     go: 'w-go', bt: 'w-ann', seg: 'w-seg', rang: 'w-rang', msg: 'w-bilan le-m', blur: true };
-  function def(nom, anime, debut) { SonW.def(nom, { build: function (el, inst) { el.classList.add('le-w', 'le-' + nom); inst.s.a = Le[nom](el, T, debut); }, tick: anime ? function (el, inst, t, dt) { inst.s.a.pas(Math.min(dt, .05)); } : undefined }); }
-  def('schema'); def('nuages', true, 0); def('corde', true); def('plier', true);
+  function def(nom, anime, debut) { SonW.def(nom, { build: function (el, inst) { el.classList.add('le-w', 'le-' + nom); inst.s.a = Le[nom](el, T, debut); }, enter: function (el, inst) { if (inst.s.a.tous) { inst.s.a.tous(); } }, tick: anime ? function (el, inst, t, dt) { inst.s.a.pas(Math.min(dt, .05)); } : undefined }); }
+  def('schema'); def('nuages', true, 0); def('formes', true); def('corde', true); def('plier', true);
 })();

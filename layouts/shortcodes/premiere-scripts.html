@@ -5,9 +5,13 @@
     {{< premiere-scripts >}}
   Avec un nom, charge aussi les animations propres à la présentation (js/premiere/nom.js) :
     {{< premiere-scripts "spectro" >}}
+  Les molécules en trois dimensions (lewis, orga) utilisent en plus js/mol3d.js, identique à celui du site de cours.
 */ -}}
 <script src="{{ "js/son/core.js" | relURL }}?v={{ now.Unix }}"></script>
 <script src="{{ "js/qcm-ciel.js" | relURL }}?v={{ now.Unix }}"></script>
 {{- with .Get 0 }}
+{{- if in (slice "lewis" "orga") . }}
+<script src="{{ "js/mol3d.js" | relURL }}?v={{ now.Unix }}"></script>
+{{- end }}
 <script src="{{ printf "js/premiere/%s.js" . | relURL }}?v={{ now.Unix }}"></script>
 {{- end }}

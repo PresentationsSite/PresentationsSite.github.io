@@ -244,6 +244,8 @@ html, body { overscroll-behavior: none; }
 .reveal .le-w .le-m { min-height: 2.7em; margin: .5em 0 0; line-height: 1.35; } .reveal .le-w .le-m b { color: var(--acc); }
 .reveal .le-w .le-cpt { margin: .2em 0; } .reveal .le-clic { fill: #fff; fill-opacity: 0; cursor: pointer; outline: none; } .reveal .le-clic:hover { fill-opacity: .16; }
 .reveal .le-schema .le-svg { width: 670px; }
+.reveal .le-formes { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: 900px; margin: 0 auto; } .reveal .le-formes figure { display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: 290px; height: 306px; margin: 0; padding: 8px 4px; border-radius: 20px; background: #ffffff1c; }
+.reveal .le-formes figure p { margin: 0; font-weight: 800; line-height: 1.2; } .reveal .le-formes canvas { width: 194px; height: 176px; margin: 0; touch-action: none; } .reveal .le-formes figcaption { margin: auto 0; line-height: 1.12; } .reveal .le-formes figcaption b { display: block; color: var(--acc); font-weight: 800; font-size: .92em; line-height: 1.05; } .reveal .le-formes figcaption span { display: block; margin-top: 5px; font-size: .76em; opacity: .85; white-space: nowrap; }
 .reveal .le-w .le-3d { width: 455px; cursor: grab; touch-action: none; } .reveal .le-w .le-3d:active { cursor: grabbing; }
 .reveal .le-deuxch { display: flex; justify-content: center; gap: 40px; } .reveal .le-w .le-deuxch .w-seg { margin: 0 0 10px; } .reveal .le-w .le-deuxch .w-seg button { min-width: 54px; }
 .reveal .le-deux { display: grid; grid-template-columns: 450px 450px; gap: 40px; justify-content: center; } .reveal .le-w .le-deux .le-svg { width: 450px; border-radius: 24px; background: color-mix(in srgb, var(--fond2) 60%, transparent); }
