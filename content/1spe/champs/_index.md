@@ -384,10 +384,11 @@ Image de la bouée sur l'étang : pour prévoir son mouvement, il suffit de rega
 ---
 
 <p class="ask">Et celle-ci&nbsp;?</p>
-<img class="ch-photo" data-src="/wind_speed_caribbean.png" alt="Vitesse du vent sur les Caraïbes pendant un ouragan" style="height:430px">
+<img class="ch-photo" data-src="/champs/vent.webp" alt="Carte du vent pendant la tempête Ciarán : des flèches tournent autour de la dépression, au large de la Bretagne" style="height:430px">
 <p class="fragment fade-up">Une vitesse de vent en chaque point&nbsp;: un champ <span class="corr">vectoriel</span>.</p>
 
 {{%note%}}
+Tempête Ciarán, 2 novembre 2023 vers 4 h (heure de Paris), vent à 10 m du sol. La longueur des flèches est proportionnelle à la vitesse. Données : modèle GFS de la NOAA.
 En direct : https://earth.nullschool.net/fr/
 {{%/note%}}
 
