@@ -1,6 +1,10 @@
 <link rel="stylesheet" href="/css/styles.css">
 
-<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+{{- /* Plotly (3,5 Mo) : seulement pour une présentation qui trace elle-même un graphique, avec « Plotly = true » dans son en-tête (même réglage que sur le site de cours).
+       Inutile pour un graphique placé dans un <iframe> : son fichier .html charge déjà sa propre version. */ -}}
+{{- if .Param "Plotly" }}
+<script src="https://cdn.plot.ly/plotly-1.58.5.min.js"></script>
+{{- end }}
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 {{- /* Feuille de style propre à une présentation (paramètre « son_css » du front matter) :
