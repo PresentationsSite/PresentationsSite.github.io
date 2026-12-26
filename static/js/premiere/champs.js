@@ -189,24 +189,33 @@
     go: 'w-go', bt: 'w-ann', seg: 'w-seg', rang: 'w-rang', msg: 'w-bilan le-m', blur: true };
   ['influence', 'coulomb', 'essai', 'lignes'].forEach(function (nom) { SonW.def(nom, { build: function (el, inst) { el.classList.add('le-w', 'ch-' + nom); T.zt = 1.1; inst.s.a = Ch[nom](el, Object.assign({}, T)); }, tick: function (el, inst, t, dt) { inst.s.a.pas(Math.min(dt, .05)); } }); });
 
-  /* ------------------------------------------------------------------ deux charges opposées en mouvement : le vecteur champ part de chaque point, sa longueur suit E (plafonnée) */
+  /* ------------------------------------------------------------------ deux charges opposées en mouvement : une flèche du champ en chaque point, posée directement sur le fond de la diapo.
+     Direction et sens exacts ; la longueur et la couleur (du mauve au jaune) suivent la valeur du champ, sur une échelle resserrée pour que les flèches lointaines restent visibles. */
   SonW.def('mobiles', { build: function (el, inst) {
-    var W = 1080, H = 608, C = 304, N = 2800, K = 3e5, LM = 17.5, DEMI = 2.16, cv = document.createElement('canvas'), x, P = [], i, r, a, e = 0; el.classList.add('ch-mobiles');
-    cv.className = 'ch-photo'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Vecteurs champ autour de deux charges opposées qui s\u2019approchent puis s\u2019éloignent'); cv.style.cssText = 'width:' + (430 * W / H).toFixed(0) + 'px;height:430px;display:block;margin:.2em auto;border-radius:22px;background:#012b36'; el.appendChild(cv);
-    for (i = 0; i < N; i++) { r = C * Math.sqrt(Math.random()); a = 6.283185 * Math.random(); P.push([W / 2 + r * Math.cos(a), C + r * Math.sin(a)]); }
+    var W = 1240, H = 530, CY = H / 2, R = 21, PAS = 29, DEMI = 3, LOIN = 440, PRES = 34, NC = 12, cv = document.createElement('canvas'), x, P = [], C = [], i, j, e = 0; el.classList.add('ch-mobiles');
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Vecteurs champ autour de deux charges opposées qui s\u2019approchent puis s\u2019éloignent'); el.appendChild(cv);
+    for (j = 0; j * PAS * .866 < H + PAS; j++) { for (i = 0; i * PAS < W + PAS; i++) { P.push([(i + (j % 2) / 2) * PAS + (Math.random() - .5) * 9, j * PAS * .866 + (Math.random() - .5) * 9]); } }   /* réseau régulier, un peu bousculé */
+    [[0, 158, 128, 214], [.35, 214, 190, 255], [.65, 255, 248, 232], [1, 255, 216, 77]].forEach(function (c, k, T) { if (!k) { return; } var a = T[k - 1]; for (i = 0; i < NC; i++) { var u = i / (NC - 1), v = (u - a[0]) / (c[0] - a[0]); if (v >= 0 && v <= 1) { C[i] = 'rgb(' + [1, 2, 3].map(function (z) { return Math.round(a[z] + (c[z] - a[z]) * v); }).join(',') + ')'; } } });
     function dessin(d) {   /* d : distance de chaque charge au centre */
-      var k = Math.min(3, Math.max(1.5, cv.getBoundingClientRect().width / W * (window.devicePixelRatio || 1))), xa = W / 2 - d, xb = W / 2 + d, T = [[], [], []], j, u, v, p, q, n, L, f; if (Math.abs(cv.width - W * k) > 2) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); x = cv.getContext('2d'); }
-      x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, W, H); x.save(); x.beginPath(); x.rect(W / 2 - C, 0, 2 * C, H); x.clip(); x.lineWidth = 1; x.lineCap = 'butt';
-      for (j = 0; j < N; j++) {
-        p = P[j]; u = p[0] - xa; v = p[1] - C; n = Math.pow(u * u + v * v + 1, -1.5); q = p[0] - xb; f = Math.pow(q * q + v * v + 1, -1.5); u = u * n - q * f; v = v * n - v * f; n = Math.sqrt(u * u + v * v) || 1e-12; L = Math.min(LM, K * n);
-        T[L < 1 ? 0 : L < 2 ? 1 : 2].push(p[0], p[1], p[0] + u / n * Math.max(1, L), p[1] + v / n * Math.max(1, L), u / n, v / n);
+      var k = Math.min(3, Math.max(1, cv.getBoundingClientRect().width / W * (window.devicePixelRatio || 1))), xa = W / 2 - d, xb = W / 2 + d, T = [], p, q, u, v, n, m, t, L, g; if (!x || Math.abs(cv.width - W * k) > 2) { cv.width = Math.round(W * k); cv.height = Math.round(H * k); x = cv.getContext('2d'); }
+      x.setTransform(k, 0, 0, k, 0, 0); x.clearRect(0, 0, W, H); for (i = 0; i < NC; i++) { T.push([]); }
+      for (i = 0; i < P.length; i++) {
+        p = P[i]; u = p[0] - xa; q = p[0] - xb; v = p[1] - CY; n = u * u + v * v; m = q * q + v * v; if (n < 1100 || m < 1100) { continue; }   /* pas de flèche sous les charges */
+        n = Math.pow(n, -1.5); m = Math.pow(m, -1.5); u = u * n - q * m; v = v * n - v * m; n = Math.sqrt(u * u + v * v) || 1e-12; t = borne((Math.log(n) / Math.LN10 + 5.7) / 2);
+        T[Math.round(t * (NC - 1))].push(p[0], p[1], u / n, v / n, 9 + 19 * t);
       }
-      T.forEach(function (t, z) {
-        x.strokeStyle = '#ff92cf'; x.globalAlpha = [.3, .6, .7][z]; x.lineWidth = z ? 1.2 : 1; x.beginPath(); for (j = 0; j < t.length; j += 6) { x.moveTo(t[j], t[j + 1]); x.lineTo(t[j + 2], t[j + 3]); } x.stroke();
-        if (z) { x.globalAlpha = z > 1 ? 1 : .6; x.lineWidth = 1.5; x.beginPath(); for (j = 0; j < t.length; j += 6) { x.moveTo(t[j + 2] - t[j + 4] * 1.4, t[j + 3] - t[j + 5] * 1.4); x.lineTo(t[j + 2], t[j + 3]); } x.stroke(); x.lineWidth = 1; }
+      x.lineCap = 'round';
+      T.forEach(function (a, z) {
+        var w = 1.7 + 1.5 * z / (NC - 1); x.strokeStyle = x.fillStyle = C[z]; x.lineWidth = w;
+        x.beginPath(); for (j = 0; j < a.length; j += 5) { L = a[j + 4] / 2; g = L - 2.2 * w; x.moveTo(a[j] - a[j + 2] * L, a[j + 1] - a[j + 3] * L); x.lineTo(a[j] + a[j + 2] * g, a[j + 1] + a[j + 3] * g); } x.stroke();
+        x.beginPath(); for (j = 0; j < a.length; j += 5) { L = a[j + 4] / 2 + 1; g = L - 3.6 * w; u = a[j + 2]; v = a[j + 3]; n = 1.8 * w; x.moveTo(a[j] + u * L, a[j + 1] + v * L); x.lineTo(a[j] + u * g - v * n, a[j + 1] + v * g + u * n); x.lineTo(a[j] + u * g + v * n, a[j + 1] + v * g - u * n); x.closePath(); } x.fill();
       });
-      x.globalAlpha = 1; [[xa, '#ff6250'], [xb, '#58c4ff']].forEach(function (c) { x.fillStyle = c[1]; x.beginPath(); x.arc(c[0], C, 5.7, 0, 7); x.fill(); }); x.restore();
+      [[xa, T0.cp, 1], [xb, T0.cm, 0]].forEach(function (c) {
+        x.fillStyle = c[1]; x.strokeStyle = '#fff8e8'; x.lineWidth = 3; x.beginPath(); x.arc(c[0], CY, R, 0, 7); x.fill(); x.stroke();
+        x.lineWidth = 4.5; x.strokeStyle = '#fff'; x.beginPath(); x.moveTo(c[0] - 10, CY); x.lineTo(c[0] + 10, CY); if (c[2]) { x.moveTo(c[0], CY - 10); x.lineTo(c[0], CY + 10); } x.stroke();
+      });
     }
-    inst.s.pas = function (dt) { e = (e + dt) % (2 * DEMI); dessin(456 * Math.abs(1 - e / DEMI)); }; inst.s.dessin = dessin; dessin(150);
-  }, enter: function (el, inst) { inst.s.pas(0); }, tick: function (el, inst, t, dt) { if (!CALME) { inst.s.pas(Math.min(dt, .05)); } else { inst.s.dessin(150); } } });
+    var T0 = T;
+    inst.s.pas = function (dt) { e = (e + dt) % (2 * DEMI); dessin(PRES + (LOIN - PRES) * (1 + Math.cos(Math.PI * e / DEMI)) / 2); }; inst.s.dessin = dessin; dessin(190);
+  }, enter: function (el, inst) { inst.s.pas(0); }, tick: function (el, inst, t, dt) { if (!CALME) { inst.s.pas(Math.min(dt, .05)); } else { inst.s.dessin(190); } } });
 })();

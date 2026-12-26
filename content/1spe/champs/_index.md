@@ -588,6 +588,10 @@ Semoule dans l'huile, électrodes reliées à une machine de Wimshurst. Expérie
 <p class="ask">Deux charges se déplacent. Que devient le champ&nbsp;?</p>
 <div class="sw" data-w="mobiles"></div>
 
+{{%note%}}
+Plus une flèche est longue et jaune, plus le champ est intense. Quand les deux charges se rapprochent, leurs champs se compensent presque au loin.
+{{%/note%}}
+
 ---
 
 {{< youtube-slide id="DFIyXz6lO74" ratio="16x9" >}}
