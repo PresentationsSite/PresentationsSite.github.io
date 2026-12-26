@@ -79,6 +79,15 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
+<h3>L'énoncé de Newton</h3>
+
+<div class="regle">
+<span class="rb"><i>«&nbsp;Tout corps persévère dans l'état de repos ou de mouvement uniforme en ligne droite dans lequel il se trouve, à moins que quelque force n'agisse sur lui, et ne le contraigne à changer d'état.&nbsp;»</i></span>
+<span class="rw">Principes mathématiques de la philosophie naturelle, 1687<br>traduction d'Émilie du Châtelet, 1759</span>
+</div>
+
+---
+
 C'est une équivalence qu'on peut réexprimer ainsi :
 
 <div class="carte savoir fragment fade-up">
