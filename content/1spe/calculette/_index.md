@@ -243,15 +243,45 @@ S. Roques. Exemple : quinze mesures d'une distance focale.
 <p class="ca-suite"><a href="#/6">Exploiter les résultats</a></p>
 
 {{%note%}}
-Si n est faux ou si une erreur s'affiche : CALC (F2), SET (F6), et régler « 1Var XList » sur List 1 et « 1Var Freq » sur 1. CALC absent en bas de l'écran : appuyer sur F6 pour changer de page.
+Si n est faux ou si une erreur s'affiche : voir le piège de 1Var Freq, deux diapos plus loin. CALC absent en bas de l'écran : appuyer sur F6 pour changer de page.
 {{%/note%}}
 
 ---
 
-<video class="ch-photo" data-src="/calculette/casio.mp4" controls muted playsinline preload="metadata" style="width:1000px" aria-label="Saisie des quatre mesures et lecture des résultats sur une Casio Graph 35+E II"></video>
+<div class="sw ca-film" data-w="film">
+<div class="cf-v">
+<video data-src="/calculette/casio.mp4" poster="/calculette/casio-poster.webp" controls muted playsinline preload="metadata" aria-label="Saisie des quatre mesures et lecture des résultats sur une Casio Graph 35+E II"></video>
+<button type="button" class="cf-play" aria-label="Lire la vidéo"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M38 28L74 50L38 72Z"/></svg></button>
+</div>
+<div class="cf-e">
+<button type="button" data-t="3"><kbd>MENU</kbd><span>Choisir <b>STAT</b></span></button>
+<button type="button" data-t="8.7"><kbd>EXE</kbd><span>Entrer chaque mesure dans <b>List 1</b></span></button>
+<button type="button" data-t="26.8"><kbd>F2</kbd><span><b>CALC</b></span></button>
+<button type="button" data-t="30.4"><kbd>F1</kbd><span><b>1VAR</b></span></button>
+<button type="button" data-t="36.7" style="--k:#ffe94d"><kbd>x̄</kbd><span>moyenne</span></button>
+<button type="button" data-t="38.2" style="--k:#7dff5a"><kbd>sx</kbd><span>écart-type expérimental</span></button>
+</div>
+</div>
 
 {{%note%}}
-Graph 35+E II, avec les quatre mesures de l'exemple. 44 secondes.
+Graph 35+E II, avec les quatre mesures de l'exemple. 44 secondes. Un clic sur une étape y mène directement dans la vidéo.
+{{%/note%}}
+
+---
+
+<h3>Le piège de <span class="nb">1Var Freq</span></h3>
+<p class="ca-freq">Combien de fois compter chaque valeur&nbsp;? <span class="nb">Pour des mesures&nbsp;: <span class="corr">1</span>.</span></p>
+<div class="etapes ca-pas">
+<div class="fragment fade-up"><img src="/calculette/cp1.svg" alt="Quatre valeurs dans List 1, deux dans List 2 ; message Erreur dimension"><span>Réglé sur <b>List 2</b>, plus courte&nbsp;: une <b>erreur</b>.</span></div>
+<div class="fragment fade-up"><img src="/calculette/cp2.svg" alt="Résultats avec quatre valeurs dans chaque liste ; n vaut 50"><span>Même longueur&nbsp;: des <b>résultats faux</b>.</span></div>
+<div class="fragment fade-up"><img src="/calculette/cp3.svg" alt="Touches F2, F6, flèche vers le bas, puis F1 ; écran SET, ligne 1Var Freq réglée sur 1"><span>Dans <b>SET</b>, régler <b>1Var Freq</b> sur <b>1</b>.</span></div>
+</div>
+
+{{%note%}}
+Le réglage reste en mémoire d'une utilisation à l'autre : il a pu être changé en cours de maths, pour une série avec effectifs dans List 2.
+Première carte : l'erreur apparaît dès que les deux listes n'ont pas la même longueur. Sur une calculatrice en anglais, le message est « Dimension ERROR ». AC/ON pour en sortir.
+Deuxième carte : 100,2 est compté 12 fois, 99,8 quinze fois, etc. La moyenne (100,1) et sx (0,92) restent vraisemblables ; seul n = 50, au lieu de 4, trahit l'erreur.
+Troisième carte : dans SET, descendre sur la ligne 1Var Freq, F1 pour choisir 1, puis EXIT.
 {{%/note%}}
 
 ---

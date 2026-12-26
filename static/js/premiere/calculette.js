@@ -4,6 +4,7 @@
  *
  *   releve   des mesures simulées s'empilent sur un axe ; moyenne et écart-type expérimental se mettent à jour
  *            data-m="u" : affiche l'incertitude-type s/√n à la place de la bande d'écart-type
+ *   film     vidéo et étapes cliquables : data-t = instant (s) où l'étape commence ; celle en cours est mise en valeur
  */
 (function () {
   'use strict';
@@ -57,6 +58,24 @@
         maj();
       });
       maj();
+    }
+  });
+
+  SonW.def('film', {
+    build: function (el) {
+      var v = el.querySelector('video'), play = el.querySelector('.cf-play'), E = [].slice.call(el.querySelectorAll('[data-t]'));
+      function lire() { var p = v.play(); if (p && p.catch) { p.catch(function () {}); } }
+      function maj() {
+        var k = -1;
+        if (el.classList.contains('vu')) { E.forEach(function (b, i) { if (v.currentTime >= +b.getAttribute('data-t') - .05) { k = i; } }); }
+        E.forEach(function (b, i) { b.classList.toggle('on', i === k); });
+      }
+      v.controls = false; // les commandes n'apparaissent qu'une fois la lecture lancée
+      play.addEventListener('click', lire);
+      E.forEach(function (b) { b.addEventListener('click', function () { v.currentTime = +b.getAttribute('data-t'); lire(); }); });
+      v.addEventListener('play', function () { el.classList.add('vu'); v.controls = true; maj(); });
+      v.addEventListener('timeupdate', maj);
+      v.addEventListener('seeked', maj);
     }
   });
 })();

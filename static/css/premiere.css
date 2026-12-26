@@ -356,6 +356,20 @@ html, body { overscroll-behavior: none; }
 .reveal .ca-suite { margin: .7em 0 0; font-size: .62em; } .reveal .ca-suite a { padding: .3em 1.1em .4em; border-radius: 999px; background: var(--fond2); }
 .reveal .ca-choix { display: flex; justify-content: center; gap: 34px; margin-top: .6em; } .reveal .ca-choix a { width: 250px; padding: .6em .4em .5em; border-radius: 28px; background: var(--fond2); color: var(--txt); font-weight: 800; transition: transform .25s var(--ease); } .reveal .ca-choix a:is(:hover, :focus-visible) { transform: translateY(-8px); } .reveal .ca-choix img { display: block; height: 320px; margin: 0 auto .4em; }
 .reveal .ca-symb { font-size: .9em; }
+.reveal .ca-freq { max-width: none; margin: 0 0 .7em; font-size: .78em; }
+/* la vidéo est en 16/9 avec la calculatrice au centre : le cadre n'en montre que la bande centrale */
+.reveal .ca-film { display: flex; align-items: center; justify-content: center; gap: 56px; }
+.reveal .cf-v { position: relative; flex: none; width: 342px; height: 618px; border-radius: 26px; overflow: hidden; background: #0e171c; }
+.reveal .cf-v video { display: block; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; object-fit: cover; }
+.reveal .cf-play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; background: rgba(14, 23, 28, .28); cursor: pointer; }
+.reveal .cf-play svg { width: 118px; height: 118px; border-radius: 50%; background: var(--acc); transition: transform .2s; }
+.reveal .cf-play path { fill: #17242b; } .reveal .cf-play:hover svg { transform: scale(1.08); }
+.reveal .ca-film.vu .cf-play { display: none; }
+.reveal .cf-e { display: flex; flex-direction: column; gap: 12px; width: 560px; }
+.reveal .cf-e button { display: flex; align-items: center; gap: 20px; padding: 13px 22px; border: 0; border-radius: 20px; background: var(--fond2); color: var(--txt); font: inherit; font-size: .74em; text-align: left; cursor: pointer; transition: background .25s, color .25s, transform .25s; }
+.reveal .cf-e kbd { flex: none; min-width: 112px; padding: .1em .35em; border-radius: 10px; background: var(--k, #fff8e8); color: #17242b; font: inherit; font-weight: 800; text-align: center; }
+.reveal .cf-e button.on { background: var(--acc); color: #17242b; transform: translateX(10px); }
+.reveal .cf-e button.on b { color: inherit; }
 .reveal .ca-releve svg { display: block; width: 960px; margin: 0 auto; } .reveal .ca-val { display: flex; justify-content: center; gap: 44px; font-size: .8em; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; } .reveal .ca-releve [data-p="0"] { padding: 9px 22px; border-radius: 999px; background: var(--fond2); color: var(--txt); font-size: .9em; } .reveal .ca-releve button:disabled { opacity: .4; } .reveal .ca-m { margin: .3em 0 0; font-size: .74em; }
 /* fin Calculette */
 
