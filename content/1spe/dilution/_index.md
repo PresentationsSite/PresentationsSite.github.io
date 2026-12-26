@@ -78,14 +78,17 @@ Conception visée : toute verrerie graduée donne un volume précis.
 
 <h3>Protocole</h3>
 <div class="etapes">
-<div><img src="/dilution/etape1.svg" alt="La pipette plonge dans le bécher et se remplit jusqu'au trait de jauge"><span class="no">1</span>prélever la solution mère</div>
-<div class="fragment fade-up"><img src="/dilution/etape2.svg" alt="La pipette, verticale, se vide le long de la paroi de la fiole penchée"><span class="no">2</span>verser dans la fiole</div>
-<div class="fragment fade-up"><img src="/dilution/etape3.svg" alt="La fiole bouchée est agitée"><span class="no">3</span>ajouter de l'eau et agiter à mi-chemin</div>
-<div class="fragment fade-up"><img src="/dilution/etape4.svg" alt="On complète avec la pissette, l'œil à la hauteur du trait de jauge : le bas du ménisque touche le trait"><span class="no">4</span>compléter jusqu'au trait de jauge</div>
+<div><img src="/dilution/etape1.svg" alt="La pipette plonge dans le bécher et se remplit jusqu'au trait de jauge" style="height:278px"><span class="no">1</span>prélever la solution mère</div>
+<div class="fragment fade-up"><img src="/dilution/etape2.svg" alt="La pipette, verticale, se vide le long de la paroi de la fiole penchée" style="height:278px"><span class="no">2</span>verser dans la fiole</div>
+<div class="fragment fade-up"><img src="/dilution/etape3.svg" alt="La fiole bouchée est agitée" style="height:278px"><span class="no">3</span>ajouter de l'eau et agiter à mi-chemin</div>
+<div class="fragment fade-up"><img src="/dilution/etape4.svg" alt="On complète avec la pissette, l'œil à la hauteur du trait de jauge : le bas du ménisque touche le trait" style="height:278px"><span class="no">4</span>compléter jusqu'au trait de jauge</div>
+<div class="fragment fade-up"><img src="/dilution/etape5.svg" alt="La fiole pleine, bouchée, est retournée puis redressée" style="height:278px"><span class="no">5</span>reboucher et retourner plusieurs fois</div>
 </div>
 
 {{%note%}}
-À l'étape 4, l'œil est à la hauteur du trait de jauge et le bas du ménisque doit toucher le trait. On bouche et on agite une dernière fois.
+À l'étape 4, l'œil est à la hauteur du trait de jauge et le bas du ménisque doit toucher le trait.
+
+À l'étape 5, demander pourquoi agiter encore : l'eau ajoutée en dernier est restée dans le col, la solution n'est pas encore homogène. Tenir le bouchon avec la paume.
 {{%/note%}}
 
 ---
