@@ -307,6 +307,10 @@ La gamme étalon contient la même espèce colorée que la solution inconnue. Fa
 
 ---
 
+{{< youtube-slide id="aTcJy2S1eCs" ratio="16x9" >}}
+
+---
+
 <h3>Mesurer</h3>
 <div class="etapes">
 <div><img src="/spectro/p4.svg" alt="Quatre cuves et un spectrophotomètre" style="height:265px;padding:25px 0"><span class="no">4</span>on mesure $A$ pour chaque<br>solution de la gamme</div>
