@@ -1,6 +1,7 @@
 /* Animations des pages de cours dans une présentation (shortcode anim-cours) :
    - chargement seulement quand la diapo approche, à la bonne définition ;
-   - touches transmises par l'animation (télécommande, flèches) ; bouton plein écran. */
+   - cadre transparent étendu à tout l'écran, question d'abord ;
+   - touches transmises par l'animation (télécommande, flèches). */
 (function () {
   'use strict';
   function pret() {
@@ -30,9 +31,16 @@
       else if (t === 'ArrowDown') { Reveal.down(); } else if (t === 'ArrowUp') { Reveal.up(); } else if (t === 'Escape' && !document.fullscreenElement) { Reveal.toggleOverview(); }
       window.focus();
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.ac-pe'), function (b) {
-      b.addEventListener('click', function () { var f = b.parentNode.querySelector('iframe'); if (document.fullscreenElement) { document.exitFullscreen(); } else if (f.requestFullscreen) { f.requestFullscreen(); } });
-    });
+    /* le cadre couvre tout l'écran, quelle que soit l'échelle de la présentation */
+    var acs = Array.prototype.slice.call(document.querySelectorAll('.ac')), R = Reveal.getRevealElement ? Reveal.getRevealElement() : document.querySelector('.reveal');
+    acs.forEach(function (a) { var x = a.closest('section'); if (!x.hasAttribute('data-transition')) { x.setAttribute('data-transition', 'fade'); } });
+    function etendre() { var k = Reveal.getScale() || 1, w = R.offsetWidth / k + 'px', h = R.offsetHeight / k + 'px'; acs.forEach(function (a) { a.style.setProperty('--ac-w', w); a.style.setProperty('--ac-h', h); }); }
+    function ici() {
+      var c = Reveal.getCurrentSlide(), a = c && c.querySelector('.ac'); R.classList.toggle('ac-ici', !!a);
+      if (a) { var q = a.querySelector('.ac-q'); a.classList.toggle('ac-vue', !q || q.classList.contains('visible')); }
+    }
+    etendre(); ici(); Reveal.on('resize', etendre); window.addEventListener('resize', function () { setTimeout(etendre, 60); });
+    ['slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(function (n) { Reveal.on(n, ici); });
   }
   pret();
 })();

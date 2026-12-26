@@ -201,7 +201,7 @@ Ces lois ne sont qu'approximatives. Leur validité supposerait que la masse du S
 
 ---
 
-{{< anim-cours page="gravitation" anim="lab-kepler3" q="Comment <b>peser</b> le Soleil sans quitter la Terre&nbsp;?" >}}
+{{< anim-cours page="gravitation" anim="lab-kepler3" sans="masse" titre="Vérifier la troisième loi de Kepler" q="Les planètes sont à des distances très différentes du Soleil. Comment voir <b>d'un coup d'œil</b> que T²/a³ est la même pour toutes&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -399,6 +399,10 @@ Comme $\frac{T^2}{R^3}$ ne dépend pas de la masse $m$ du système, on vient de 
 
 ---
 
+{{< anim-cours page="gravitation" anim="lab-kepler3" q="Comment <b>peser</b> le Soleil sans quitter la Terre&nbsp;?" titre="Peser l'astre central" >}}
+
+---
+
 Isolons $T$ :
 
 <div class="fragment fade-up">
@@ -408,11 +412,6 @@ $$
 </div>
 
 <p class="fragment fade-up">On constate que la période de révolution est d'autant plus grande que la distance à l'astre est grande.</p> 
-
-
----
-
-{{< anim-cours page="gravitation" anim="lab-circ" q="Un satellite plus <b>haut</b> va-t-il plus vite ou plus lentement&nbsp;?" >}}
 
 ---
 
@@ -472,6 +471,9 @@ $$
 
 <p class="fragment fade-up">Les satellites géostationnaires<br>orbitent à une altitude de 36 000 km.</p>
 
+---
+
+{{< anim-cours page="gravitation" anim="lab-circ" q="Un satellite plus <b>haut</b> va-t-il plus vite ou plus lentement&nbsp;?" >}}
 
 ---
 

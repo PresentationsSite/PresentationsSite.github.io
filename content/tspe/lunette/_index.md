@@ -402,7 +402,7 @@ $$G>1\Rightarrow f'_\mathrm{ob}> f'_\mathrm{oc}$$
 
 ---
 
-{{< anim-cours page="lunette" anim="lab-separ" q="À partir de quel grossissement Saturne cesse-t-elle d'être <b>un simple point</b>&nbsp;?" >}}
+{{< anim-cours page="lunette" anim="lab-separ" q="L'œil ne sépare deux points que si l'angle entre eux dépasse 3&nbsp;×&nbsp;10<sup>−4</sup>&nbsp;rad. À partir de quel grossissement Saturne cesse-t-elle d'être un <b>simple point</b>&nbsp;?" >}}
 
 {{%/section%}}
 

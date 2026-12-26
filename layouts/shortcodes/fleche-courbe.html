@@ -1,0 +1,24 @@
+{{- /* Shortcode : fleche-courbe : un acte élémentaire, étape par étape (static/cinetique/fcN.svg).
+     Réactifs en schémas de Lewis ; puis, à chaque clic : sites donneur et accepteur, flèche(s) courbe(s), produits.
+     {{< fleche-courbe n="3" titre="…" f1="commentaire de la 1re flèche" f2="…de la 2e" fin="…" >}} */ -}}
+{{- $n := .Get "n" -}}{{- $f2 := .Get "f2" -}}
+<h4 class="fc-t">{{ .Get "titre" | safeHTML }}</h4>
+{{ readFile (printf "static/cinetique/fc%s.svg" $n) | safeHTML }}
+<div class="fc-c">
+{{- with .Get "q" }}<p class="fragment fade-out" data-fragment-index="0">{{ . | safeHTML }}</p>{{ end }}
+{{- with .Get "f1" }}<p class="fragment {{ if $f2 }}fade-in-then-out{{ else }}fade-in{{ end }}" data-fragment-index="1">{{ . | safeHTML }}</p>{{ end }}
+{{- with $f2 }}<p class="fragment" data-fragment-index="2">{{ . | safeHTML }}</p>{{ end }}
+</div>
+{{- if not (.Page.Store.Get "fleche-courbe") }}{{ .Page.Store.Set "fleche-courbe" true }}
+<style>
+.reveal .fc-t { margin: 0 0 .3em; text-transform: none; font-size: 1.25em; }
+.reveal svg.fc { display: block; width: 1080px; margin: 0 -60px; overflow: visible; }
+.reveal svg.fc .at { font-family: Georgia, "Times New Roman", serif; }
+.reveal .fc .arc { stroke-width: 3.4; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.reveal .fc polygon { opacity: 0; }
+.reveal .fc-f.visible .arc { stroke-dashoffset: 0; transition: stroke-dashoffset .8s ease-in-out; }
+.reveal .fc-f.visible polygon { opacity: 1; transition: opacity .15s linear .65s; }
+.reveal .fc-c { position: relative; min-height: 3em; margin-top: .5em; font-size: .88em; }
+.reveal .fc-c p { position: absolute; inset: 0 0 auto; margin: 0; line-height: 1.35; text-wrap: balance; }
+</style>
+{{- end }}

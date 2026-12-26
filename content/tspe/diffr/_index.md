@@ -489,11 +489,6 @@ $$ \frac{\delta}{\lambda} = \left(k+\frac12\right) \;,\; k\in \mathbb{Z}$$
 La distance supplémentaire doit valoir<br>un nombre impair de demi-longueurs d'onde.
 </p>
 
-
----
-
-{{< anim-cours page="diffint" anim="lab-sources" q="Deux sources vibrent ensemble. Y a-t-il des endroits où l'eau reste <b>immobile</b>&nbsp;?" >}}
-
 ---
 
 {{< geogebra-slide id="p97kmweq" maxheight="580" rounded="true" shadow="true" >}}
@@ -506,6 +501,10 @@ L'entier $k$ est appelé <span class="imp">ordre d'interférence</span>.
 <div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;">
 <img src="/ordreinterf.png" style="box-shadow:none;background:none;">
 </div>
+
+---
+
+{{< anim-cours page="diffint" anim="lab-sources" q="Deux sources vibrent ensemble. Y a-t-il des endroits où l'eau reste <b>immobile</b>&nbsp;?" >}}
 
 ---
 

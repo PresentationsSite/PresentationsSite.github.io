@@ -264,7 +264,7 @@ On appelle aussi la 2<sup>e</sup> loi de Newton<br>le <span class="imp">principe
 
 ---
 
-{{< anim-cours page="newton" anim="lab-visco" q="On lâche une bille dans du glycérol. Sa vitesse augmente-t-elle <b>sans fin</b>&nbsp;? Que devient la somme des forces&nbsp;?" >}}
+{{< anim-cours page="newton" anim="lab-visco" sans="tau" q="On lâche une bille dans du glycérol. Trois forces agissent&nbsp;: son poids, la poussée d'Archimède (vers le haut) et le frottement du liquide. Sa vitesse augmente-t-elle <b>sans fin</b>&nbsp;?" >}}
 
 {{%/section%}}
 

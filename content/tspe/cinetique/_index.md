@@ -312,7 +312,7 @@ $\ln\left(\ce{[A]}(t)\right) = \ln(\ce{[A]}_0) -k\times t$
 
 ---
 
-{{< anim-cours page="cinetique" anim="lab-ordre1" q="On part d'une concentration <b>deux fois plus grande</b>. Le temps de demi-réaction double-t-il&nbsp;?" >}}
+{{< anim-cours page="cinetique" anim="lab-ordre1" sans="tdemi" q="On part d'une concentration <b>deux fois plus grande</b>. Qu'est-ce qui change pour la droite <i>ln</i>([A])&nbsp;: sa hauteur, sa pente, ou les deux&nbsp;?" >}}
 
 ---
 
@@ -404,6 +404,9 @@ Et pour un produit :
 
 Si la concentration initiale est nulle, $t_{1/2}$ est la durée au bout de laquelle la concentration atteint la moitié<br>de sa valeur limite finale $\mathrm{[P]}_f$.
 
+---
+
+{{< anim-cours page="cinetique" anim="lab-tdemi" >}}
 
 ---
 
@@ -419,13 +422,11 @@ Si la concentration initiale est nulle, $t_{1/2}$ est la durée au bout de laque
 <li class="fragment fade-up">Le temps de demi-réaction permet d'évaluer la durée de la transformation chimique (quelques $t_{1/2}$)<br>et donc de comparer entre elles la rapidité<br>des transformations.</li>
 </ul>
 
-
-{{% /section %}}
-
-
 ---
 
-{{< anim-cours page="cinetique" anim="lab-tdemi" >}}
+{{< anim-cours page="cinetique" anim="lab-ordre1" titre="Loi d'ordre 1 : le temps de demi-réaction" q="Pour une loi d'ordre 1, on part d'une concentration <b>deux fois plus grande</b>. Le temps de demi-réaction double-t-il&nbsp;?" >}}
+
+{{% /section %}}
 
 ---
 
@@ -519,14 +520,59 @@ Pour représenter ces mouvements de doublets,<br>il faut partir des schémas de 
 
 ---
 
-Prenons l'exemple du 2<sup>e</sup> acte élémentaire<br>de l'exemple précédent :
+{{< fleche-courbe n="1" titre=`1. Un doublet non liant comble une lacune`
+    q=`Où est le <b style="color:#7CC7FF">site donneur</b>&nbsp;? Où est le <b style="color:#FF968D">site accepteur</b>&nbsp;?`
+    f1=`Le doublet non liant devient le doublet liant de la nouvelle liaison <span style="white-space:nowrap">C–O</span>.<br>Une liaison se forme, aucune ne se rompt&nbsp;: <b>une seule flèche</b>.` >}}
 
-<br>
+{{%note%}}
+C'est le 2e acte élémentaire du mécanisme précédent.
+{{%/note%}}
 
+---
 
-<div  class="fragment fade-up"style="position:relative;margin-left:auto;margin-right:auto;width:90%;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/actelem2.png" style="box-shadow:none;background:none;">
-</div>
+{{< fleche-courbe n="2" titre=`2. Une liaison se rompt`
+    q=`Quel doublet va bouger&nbsp;? Vers quel atome&nbsp;?`
+    f1=`La flèche part du <b>milieu de la liaison</b> et va vers l'atome le plus électronégatif, qui garde le doublet. Le carbone porte alors une lacune.` >}}
+
+{{%note%}}
+C'est le 1er acte élémentaire du mécanisme précédent. Ici, la flèche ne pointe pas vers un site accepteur : lors d'une rupture, elle indique seulement quel atome garde le doublet.
+{{%/note%}}
+
+---
+
+{{< fleche-courbe n="3" titre=`3. Une réaction acide-base&nbsp;: le transfert d'un proton`
+    q=`Où est le <b style="color:#7CC7FF">site donneur</b>&nbsp;? Où est le <b style="color:#FF968D">site accepteur</b>&nbsp;?`
+    f1=`Le doublet non liant de la base se lie à l'atome d'hydrogène.`
+    f2=`L'hydrogène ne peut porter qu'<b>un seul doublet</b> (règle du duet)&nbsp;:<br>la liaison <span style="white-space:nowrap">O–H</span> doit se rompre. D'où la <b>deuxième flèche</b>.` >}}
+
+---
+
+{{< fleche-courbe n="4" titre=`4. Le doublet d'une liaison double attaque`
+    q=`Où est le <b style="color:#7CC7FF">site donneur</b>&nbsp;? Où est le <b style="color:#FF968D">site accepteur</b>&nbsp;?`
+    f1=`Un des deux doublets de la liaison double forme la liaison <span style="white-space:nowrap">C–H</span>.<br>L'autre carbone a perdu un doublet&nbsp;: il porte une lacune.` >}}
+
+---
+
+{{< fleche-courbe n="5" titre=`5. Attaque d'un carbone δ+`
+    q=`Où est le <b style="color:#7CC7FF">site donneur</b>&nbsp;? Où est le <b style="color:#FF968D">site accepteur</b>&nbsp;?`
+    f1=`L'oxygène du groupe C=O, plus électronégatif, rend le carbone δ+&nbsp;: le doublet y arrive.`
+    f2=`Ce carbone a déjà quatre liaisons (octet)&nbsp;:<br>un doublet de la liaison double <b>bascule sur l'oxygène</b>.` >}}
+
+---
+
+{{< fleche-courbe n="6" titre=`6. Une liaison se forme pendant qu'une autre se rompt`
+    q=`Où est le <b style="color:#7CC7FF">site donneur</b>&nbsp;? Où est le <b style="color:#FF968D">site accepteur</b>&nbsp;?`
+    f1=`Le carbone, lié au chlore très électronégatif, est δ+&nbsp;: il reçoit le doublet de l'ion hydroxyde.`
+    f2=`Il ne peut pas dépasser l'octet&nbsp;: la liaison <span style="white-space:nowrap">C–Cl</span> se rompt <b>au même moment</b>.` >}}
+
+---
+
+Dans tous les cas, on combine seulement deux mouvements&nbsp;:
+
+<ul>
+<li class="fragment fade-up">un doublet qui <b style="color:#73FDEA">forme une liaison</b>&nbsp;:<br>la flèche va d'un doublet vers un atome&nbsp;;</li>
+<li class="fragment fade-up">un doublet liant qui <b style="color:#FF968D">rompt une liaison</b>&nbsp;:<br>la flèche va du milieu de la liaison vers un des deux atomes.</li>
+</ul>
 
 ---
 
@@ -604,214 +650,13 @@ Cela explique pourquoi la <b style="color:#56C1FF">concentration</b> et la <b st
 
 {{< anim-cours page="cinetique" anim="lab-chocs" q="Qu'est-ce qui accélère le plus la réaction&nbsp;: <b>ajouter</b> des molécules, ou les <b>chauffer</b>&nbsp;?" >}}
 
----
-
-{{< anim-cours page="cinetique" anim="lab-boltz" q="Avec 10 °C de plus, les molécules ne vont que 2 % plus vite. Pourquoi la vitesse de réaction <b>double</b>-t-elle&nbsp;?" >}}
-
----
-
-[Animation du Colorado](https://phet.colorado.edu/en/simulations/reactions-and-rates)
-
----
-
-
-<style>
-  /* Container principal */
-  .simulation-container {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 600px; /* Ajustez selon vos besoins */
-    width: 100%;
-    margin-top:0em;
-  }
-
-  /* Style des sliders bleu et rouge */
-  .slider-input {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 800px; /* Largeur du canvas */
-    height: 15px; /* Épaisseur de la piste du slider */
-    background: #ddd; /* Couleur par défaut de la piste */
-    outline: none;
-    margin: 10px 0;
-    border-radius: 4px;
-    position: relative;
-  }
-
-  /* Style des thumbs des sliders pour WebKit (Chrome, Safari) */
-  .slider-input::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    border-radius: 50%;
-    border: none;
-    margin-top: -2px; /* Centrage vertical du thumb */
-    background: #4CAF50; /* Couleur par défaut, remplacée */
-  }
-
-  /* Style des thumbs des sliders pour Firefox */
-  .slider-input::-moz-range-thumb {
-    width: 20px;
-    height: 20px;
-    cursor: pointer;
-    border-radius: 50%;
-    border: none;
-    background: #4CAF50; /* Couleur par défaut, remplacée */
-  }
-
-  /* Styles spécifiques pour chaque slider */
-  /* Concentration Bleue */
-  #blueCount {
-    background: #56C1FF;
-  }
-
-  #blueCount::-webkit-slider-runnable-track {
-    background: #56C1FF;
-    height: 15px;
-    border-radius: 4px;
-  }
-
-  #blueCount::-moz-range-track {
-    background: #56C1FF;
-    height: 15px;
-    border-radius: 4px;
-  }
-
-  #blueCount::-webkit-slider-thumb {
-    background: #00A2FF;
-    width: 20px;
-    height: 20px;
-    margin-top: -2px; /* Ajustement pour thumb plus grand */
-  }
-
-  #blueCount::-moz-range-thumb {
-    background: #00A2FF;
-    width: 20px;
-    height: 20px;
-  }
-
-  /* Concentration Rouge */
-  #redCount {
-    background: #FF968D;
-  }
-
-  #redCount::-webkit-slider-runnable-track {
-    background: #FF968D;
-    height: 15px;
-    border-radius: 4px;
-  }
-
-  #redCount::-moz-range-track {
-    background: #FF968D;
-    height: 15px;
-    border-radius: 4px;
-  }
-
-  #redCount::-webkit-slider-thumb {
-    background: #FF644E;
-    width: 20px;
-    height: 20px;
-    margin-top: -2px; /* Ajustement pour thumb plus grand */
-  }
-
-  #redCount::-moz-range-thumb {
-    background: #FF644E;
-    width: 20px;
-    height: 20px;
-  }
-
-/* Slider Température */
-.temperature-slider {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 800px; /* Largeur du canvas */
-  height: 15px; /* Épaisseur de la piste du slider */
-  background: #FFF056;
-  outline: none;
-  margin: 10px 0;
-  border-radius: 4px;
-}
-
-/* Piste du slider Température pour WebKit (Chrome, Safari) */
-.temperature-slider::-webkit-slider-runnable-track {
-  background: #FFF056;
-  height: 15px;
-  border-radius: 4px;
-}
-
-/* Piste du slider Température pour Firefox */
-.temperature-slider::-moz-range-track {
-  background: #FFF056;
-  height: 15px;
-  border-radius: 4px;
-}
-
-/* Thumb du slider Température pour WebKit (Chrome, Safari) */
-.temperature-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  background: #FFD932;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  cursor: pointer;
-  margin-top: -2.5px; /* (hauteur du thumb - hauteur de la piste) / 2 = (20px - 15px) / 2 */
-  border: none;
-}
-
-/* Thumb du slider Température pour Firefox */
-.temperature-slider::-moz-range-thumb {
-  background: #FFD932;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  cursor: pointer;
-  border: none;
-}
-
-/* Hover Effect pour le Thumb Température */
-.temperature-slider:hover::-webkit-slider-thumb {
-  background: #FFD932;
-}
-
-.temperature-slider:hover::-moz-range-thumb {
-  background: #FFD932;
-}
-
-  /* Boîte d'animation */
-  #simulationCanvas {
-    border: 5px solid #888;
-    background-color: #200A14;
-  }
-</style>
-
-
-<div class="simulation-container">
-
-  <!-- Curseur de Concentration Bleue (Au-dessus) -->
-  <input type="range" id="blueCount" min="0" max="150" value="10" class="slider-input">
-  
-<!-- Curseur de Concentration Rouge-->
-  <input type="range" id="redCount" min="0" max="150" value="10" class="slider-input">
-
-  <!-- Boîte d'Animation -->
-  <canvas id="simulationCanvas" width="800" height="500"></canvas>
-
-  <!-- Curseur de Température (Sous le canvas) -->
-  <input type="range" id="temperature" min="1" max="10" value="2" class="temperature-slider">
-
-</div>
-
-<script src="/js/cinetique.js"></script>
-
-
 {{%note%}}
-Permet aussi d'expliquer la technique expérimentale des trempes.
+Bouton « Son » : un tac pour un choc sans effet, une note pour un choc efficace. Le bouton « Trempe » permet d'expliquer la technique expérimentale des trempes.
 {{%/note%}}
+
+---
+
+{{< anim-cours page="cinetique" anim="lab-boltz" q="Un choc n'est efficace que si son énergie dépasse un seuil&nbsp;: l'<b>énergie d'activation</b> E<sub>a</sub>. Avec 10&nbsp;°C de plus, les molécules ne vont que 2&nbsp;% plus vite. Pourquoi la vitesse de réaction <b>double</b>-t-elle&nbsp;?" >}}
 
 
 

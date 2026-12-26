@@ -244,7 +244,7 @@ Microscopiquement, les deux réactions opposées continuent à se faire mais mac
 
 ---
 
-{{< anim-cours page="equilibre" anim="lab-dyn" q="Une fois l'équilibre atteint, les réactions sont-elles <b>arrêtées</b>&nbsp;?" >}}
+{{< anim-cours page="equilibre" anim="lab-dyn" q="Une fois l'équilibre atteint, les réactions sont-elles <b>arrêtées</b>&nbsp;?" sans="qr" >}}
 
 {{%/section%}}
 

@@ -181,7 +181,7 @@ L'utilisation d'un indicateur coloré d'acidité peut permettre de repérer le s
 
 ---
 
-{{< anim-cours page="titrages" anim="lab-ph" q="Acide fort ou acide faible&nbsp;: quelle courbe part du pH <b>le plus bas</b>&nbsp;?" >}}
+{{< anim-cours page="titrages" anim="lab-ph" q="Acide fort ou acide faible&nbsp;: quelle courbe part du pH <b>le plus bas</b>&nbsp;?" sans="derivee" >}}
 
 ---
 
@@ -247,7 +247,7 @@ Si les conductivités du titrant et du titré sont différentes, l'équivalence 
 
 ---
 
-{{< anim-cours page="titrages" anim="lab-cond" q="On remplace peu à peu les ions H₃O⁺ par des ions Na⁺. La conductivité <b>monte</b> ou <b>descend</b>&nbsp;?" >}}
+{{< anim-cours page="titrages" anim="lab-cond" q="On remplace peu à peu les ions H₃O⁺ par des ions Na⁺. La conductivité <b>monte</b> ou <b>descend</b>&nbsp;?" regle="csyst:hcl" >}}
 
 ---
 

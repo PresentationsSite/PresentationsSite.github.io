@@ -202,7 +202,7 @@ L'axe des abscisses<br>
 
 ---
 
-{{< anim-cours page="metphys" anim="lab-ir" q="Alcool ou cétone&nbsp;? Quelle <b>bande</b> permet de trancher&nbsp;?" >}}
+{{< anim-cours page="metphys" anim="lab-ir" q="Alcool ou cétone&nbsp;? Quelle <b>bande</b> permet de trancher&nbsp;?" sans="empreinte" >}}
 
 ---
 

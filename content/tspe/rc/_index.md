@@ -216,11 +216,6 @@ Enfin, comme leurs caractéristiques<br>électriques dépendent de leur géomét
 
 <p class="fragment fade-up">On trouve des capteurs capacitifs pour la mesure d'épaisseur, de niveau de liquide, d'humidité, comme détecteur de présence, dans les micros, etc.</p>
 
-
----
-
-{{< anim-cours page="rc" anim="lab-capteur" q="On <b>rapproche</b> les armatures d'un condensateur. Sa capacité augmente-t-elle ou diminue-t-elle&nbsp;?" >}}
-
 ---
 
 <iframe width=833 height=625 src="https://www.edumedia.com/media/frame/fr/793/?auth=73fa8b06d8f5b850d5f9e8c1b7eb25b4/27824" frameborder=0 style="border-radius:10px;"></iframe>
@@ -781,6 +776,9 @@ On peut prouver qu'on approche le régime permanent<br>($E$ pour la charge ou 0 
 
 <p class="fragment fade-up">Cela donne un critère de séparation entre<br><b style="color:#FFD932">régime transitoire</b> et <b style="color:#56C1FF">régime permanent</b>.</p>
 
+---
+
+{{< anim-cours page="rc" anim="lab-capteur" q="On rapproche les armatures d'un condensateur. Sa capacité augmente-t-elle ou diminue-t-elle&nbsp;? Et la <b>durée de la charge</b>&nbsp;?" >}}
 
 ---
 
@@ -788,7 +786,7 @@ On peut prouver qu'on approche le régime permanent<br>($E$ pour la charge ou 0 
 
 ---
 
-{{< anim-cours page="rc" anim="lab-filtre" q="On remplace le générateur par un signal qui bascule <b>très vite</b> entre 0 et E. Que fait la tension du condensateur&nbsp;?" >}}
+{{< anim-cours page="rc" anim="lab-filtre" q="On remplace le générateur par un signal qui bascule <b>très vite</b> entre 0 et E. Que fait la tension du condensateur&nbsp;?" sans="fc" >}}
 
 ---
 

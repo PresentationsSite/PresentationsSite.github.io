@@ -137,12 +137,6 @@ On constate que les noyaux <span class="imp">stables</span><br>sont très minori
 
 <p class="fragment fade-up">À partir du bismuth ($\ce{Z=83}$),<br>il n'y a plus d'isotopes stables.</p>
 
-
-
----
-
-{{< anim-cours page="nucleaire" anim="lab-nz" q="Un noyau a <b>trop de neutrons</b>. Comment peut-il s'en sortir&nbsp;?" >}}
-
 ---
 
 {{< youtube-slide id="VZHpAwSGYZE" ratio="16x9" >}}
@@ -278,6 +272,10 @@ L'énergie est typiquement de l'ordre du MeV<br>($\approx\pu{1E-13 J}$)
 
 ---
 
+{{< anim-cours page="nucleaire" anim="lab-nz" q="Un noyau a <b>trop de neutrons</b>. Comment peut-il s'en sortir&nbsp;?" sans="demivie" >}}
+
+---
+
 {{< slide  background-image="/diffrayons.png" background-size="80%" background-transition="concave">}}
 
 ---
@@ -380,7 +378,7 @@ $$N(t)=N_0\,\mathrm{e}^{-\lambda  t} $$
 
 ---
 
-{{< anim-cours page="nucleaire" anim="lab-decay" q="Peut-on prévoir <b>quel</b> noyau va se désintégrer&nbsp;? Et <b>combien</b> le feront&nbsp;?" >}}
+{{< anim-cours page="nucleaire" anim="lab-decay" q="Peut-on prévoir <b>quel</b> noyau va se désintégrer&nbsp;? Et <b>combien</b> le feront&nbsp;?" sans="demivie" >}}
 
 ---
 
@@ -501,6 +499,9 @@ $$\frac{N_0}{2^{\color{#FF968D}n}}$$
 </div>
 </div>
 
+---
+
+{{< anim-cours page="nucleaire" anim="lab-decay" titre="Les demi-vies successives" regle="demi:oui" q="Au bout de <b>deux demi-vies</b>, reste-t-il encore des noyaux&nbsp;? Quelle proportion&nbsp;?" >}}
 
 {{%/section%}}
 
