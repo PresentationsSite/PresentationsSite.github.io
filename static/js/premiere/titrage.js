@@ -4,6 +4,7 @@
  *
  *   compte    ajouter des ions permanganate un par un pour compter des ions fer invisibles
  *   burette   titrage à la burette, à une goutte près ; deux réactions (apparition ou disparition d'une couleur)
+ *   oeil      lire une burette sans ou avec bande bleue, selon la position de l'œil (images calculées, titrage/menisques.webp)
  *   courbes   quantités de matière dans le bécher en fonction du volume versé
  *
  * Le même noyau anime la page de cours (coursphychi.github.io, content/1spe/cours/titrage.md).
@@ -199,5 +200,47 @@
     go: 'w-go', bt: 'w-ann', seg: 'w-seg', rang: 'w-rang', msg: 'w-bilan ti-m', blur: true };
   SonW.def('compte', { build: function (el, inst) { el.classList.add('ti-w'); inst.s.a = Ti.compte(el, T); } });
   SonW.def('burette', { build: function (el, inst) { el.classList.add('ti-w'); inst.s.a = Ti.burette(el, T); }, tick: function (el, inst, t, dt) { inst.s.a.pas(dt); } });
+  /* ------------------------------------------------------------------ où placer l'œil ? (même animation que js/burette-bande.js du site de cours)
+     Planche de 8 × 6 vues (18 px/mm) : 21 sans bande, 21 avec bande (œil de -10 à +10 cm), puis 5 avec bande pour un œil décalé de 2 à 10 cm vers la droite. */
+  var BAS = [-0.86, -0.75, -0.58, -0.47, -0.31, -0.19, -0.08, 0.08, 0.19, 0.31, 0.42, 0.53, 0.64, 0.75, 0.86, 0.97, 1.08, 1.19, 1.31, 1.36, 1.47];
+  var PIN = [-0.14, 0, 0.13, 0.30, 0.44, 0.57, 0.69, 0.82, 0.94, 1.06, 1.17, 1.28, 1.39, 1.5, 1.6, 1.69, 1.78, 1.86, 1.95, 2.05, 2.14];
+  Ti.oeil = function (el, T) {
+    var cote = false, d = 0, MM = 12.73;
+    el.innerHTML = '<div class="' + T.seg + '"><button type="button" data-c="0" class="on">l\u2019œil monte ou descend</button><button type="button" data-c="1">l\u2019œil se décale sur le côté</button></div><div class="bu-trio"></div>' +
+      '<div class="' + T.rang + '"><label class="ti-cur"><span></span><input type="range" min="-10" max="10" step="1" value="0" aria-label="Position de l\u2019œil, en centimètres"></label></div><p class="' + T.msg + '" aria-live="polite"></p>';
+    var z = $(el, '.bu-trio'), cur = $(el, 'input'), et = $(el, '.ti-cur > span'), msg = $(el, '.ti-m');
+    function y(h) { return (8 - h) * 18; }
+    function lu(h) { return 12.4 - (h - BAS[10]) / MM; }
+    function vue(n, miroir, h, nom) {
+      var b = '<svg viewBox="0 0 240 288" role="img" aria-label="' + nom + '"><g' + (miroir ? ' transform="translate(240 0) scale(-1 1)"' : '') + '><svg width="240" height="288" preserveAspectRatio="none" viewBox="' + (240 * (n % 8) + 1) + ' ' + (288 * Math.floor(n / 8) + 2) + ' 238 284"><image href="/titrage/menisques.webp" width="1920" height="1728"/></svg></g>';
+      for (var k = 118; k <= 130; k++) {
+        var g = y(BAS[10] - (k / 10 - 12.4) * MM); if (g < 3 || g > 285) { continue; }
+        b += '<path d="M12 ' + g.toFixed(1) + 'h' + (k % 10 ? (k % 5 ? 40 : 56) : 74) + '" stroke="#1E293B" stroke-width="' + (k % 10 ? 1.7 : 2.6) + '"/>';
+        if (k % 10 === 0 && g > 16 && g < 276) { b += '<text x="176" y="' + (g + 9).toFixed(1) + '" font-size="27" font-weight="800" fill="#1E293B">' + k / 10 + '</text>'; }
+      }
+      return '<figure>' + b + '<path d="M0 ' + y(h).toFixed(1) + 'H240" stroke="#E11D48" stroke-width="3.2"/></svg><figcaption>' + nom + '&nbsp;: <b>' + dec(lu(h), 2) + '&nbsp;mL</b></figcaption></figure>';
+    }
+    function oeil(x, yy, a) { return '<g transform="translate(' + x + ' ' + yy + ') rotate(' + a.toFixed(1) + ')"><path d="M-22 0Q0 -21 22 0Q0 21 -22 0Z" fill="#fff" stroke="#17242b" stroke-width="2"/><circle cx="8" r="9" fill="#2A6BC4"/><circle cx="10" r="4" fill="#0B1530"/></g>'; }
+    function schema() {
+      var e, f, x;
+      if (!cote) {
+        e = 150 - 9 * d; f = 150 + (e - 150) * 32 / 152;
+        return '<path d="M158 20V274H222V20" fill="#fff8e8" stroke="' + T.verre + '" stroke-width="4"/><path d="M160 130Q165 150 190 150T220 130V272H160Z" fill="#f29ac9"/><path d="M223 20V275" stroke="#62a0ff" stroke-width="7"/><path d="M6 150H156" stroke="' + T.gris + '" stroke-width="2" stroke-dasharray="4 6"/><path d="M42 ' + e + 'L190 150" stroke="#E11D48" stroke-width="3"/><circle cx="158" cy="' + f.toFixed(1) + '" r="6.5" fill="#E11D48"/>' + oeil(26, e, Math.atan2(150 - e, 152) * 57.3) + texte(T, 92, 22, 'vue de côté', 18, T.gris);
+      }
+      x = 120 + 8 * d;
+      return '<circle cx="120" cy="104" r="46" fill="#f29ac9" stroke="' + T.verre + '" stroke-width="8"/><path d="M102 56.5A50 50 0 0 1 138 56.5" fill="none" stroke="#62a0ff" stroke-width="9"/><path d="M120 250V60" stroke="' + T.gris + '" stroke-width="2" stroke-dasharray="4 6"/><path d="M' + x + ' 236L' + (120 - (x - 120) * 46 / 150).toFixed(1) + ' 58" stroke="#E11D48" stroke-width="3"/>' + oeil(x, 254, -90 - Math.atan2(x - 120, 150) * 57.3) + texte(T, 120, 22, 'vue de dessus', 18, T.gris);
+    }
+    function maj() {
+      var i = cote ? 10 : d + 10, n = cote && d ? 41 + Math.round(Math.abs(d) / 2) : 21 + i, e = Math.abs(lu(PIN[i]) - lu(PIN[10]));
+      z.innerHTML = '<figure><svg viewBox="0 0 240 288" role="img" aria-label="Position de l\u2019œil">' + schema() + '</svg><figcaption>&nbsp;</figcaption></figure>' + vue(i, false, BAS[i], 'bas du ménisque') + vue(n, cote && d < 0, PIN[i], 'pincement');
+      et.textContent = d ? Math.abs(d) + ' cm ' + (cote ? (d < 0 ? 'à gauche' : 'à droite') : (d < 0 ? 'trop bas' : 'trop haut')) : 'bien en face';
+      msg.innerHTML = d === 0 ? (cote ? 'Les deux pointes sont l\u2019une au-dessus de l\u2019autre.' : 'L\u2019œil est à la bonne hauteur.') : cote ? 'Le «&nbsp;x&nbsp;» <b>se déforme</b>&nbsp;: se replacer en face.' : 'On lit <b>' + dec(e, 2) + '&nbsp;mL de ' + (d > 0 ? 'moins' : 'plus') + '</b>, et le «&nbsp;x&nbsp;» reste net.';
+    }
+    function choix(c) { cote = c; d = 0; cur.step = c ? 2 : 1; cur.value = 0; $$(el, '[data-c]').forEach(function (b) { b.classList.toggle('on', (b.getAttribute('data-c') === '1') === c); }); maj(); }
+    $$(el, '[data-c]').forEach(function (b) { b.addEventListener('click', function () { choix(b.getAttribute('data-c') === '1'); }); });
+    cur.addEventListener('input', function () { d = +cur.value; maj(); });
+    maj(); return { raz: function () { choix(false); } };
+  };
+  SonW.def('oeil', { build: function (el, inst) { el.classList.add('ti-w'); inst.s.a = Ti.oeil(el, T); }, leave: function (el, inst) { inst.s.a.raz(); } });
   SonW.def('courbes', { build: function (el, inst) { el.classList.add('ti-w'); inst.s.a = Ti.courbes(el, T); }, leave: function (el, inst) { inst.s.a.raz(); } });
 })();

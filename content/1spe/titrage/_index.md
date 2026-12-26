@@ -155,6 +155,27 @@ En première, la réaction support est toujours une réaction d'oxydo-réduction
 
 ---
 
+<h3>Lire la burette&nbsp;: œil à la hauteur du ménisque</h3>
+<div class="bu-duo">
+<figure><svg viewBox="0 0 330 288" role="img" aria-label="Burette sans bande : le ménisque"><image href="/titrage/lu-bas.webp" width="240" height="288"/><path d="M12 21.9h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 44.8h74" stroke="#1E293B" stroke-width="2.6"/><text x="176" y="53.8" font-size="27" font-weight="800" fill="#1E293B">12</text><path d="M12 67.7h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 90.6h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 113.5h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 136.4h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 159.4h56" stroke="#1E293B" stroke-width="1.7"/><path d="M12 182.3h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 205.2h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 228.1h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 251.0h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 273.9h74" stroke="#1E293B" stroke-width="2.6"/><text x="176" y="282.9" font-size="27" font-weight="800" fill="#1E293B">13</text><g class="fragment" data-fragment-index="1"><path d="M0 136.4H244" stroke="#E11D48" stroke-width="3.4"/><text x="250" y="144.4" font-size="27" font-weight="800" fill="#ffd84d">12,40</text></g></svg><figcaption>Sans bande<span class="fragment" data-fragment-index="1">au <b>bas</b> du ménisque</span></figcaption></figure>
+<figure><svg viewBox="0 0 330 288" role="img" aria-label="Burette à bande bleue : deux pointes qui se touchent"><image href="/titrage/lu-pince.webp" width="240" height="288"/><path d="M12 21.9h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 44.8h74" stroke="#1E293B" stroke-width="2.6"/><text x="176" y="53.8" font-size="27" font-weight="800" fill="#1E293B">12</text><path d="M12 67.7h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 90.6h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 113.5h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 136.4h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 159.4h56" stroke="#1E293B" stroke-width="1.7"/><path d="M12 182.3h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 205.2h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 228.1h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 251.0h40" stroke="#1E293B" stroke-width="1.7"/><path d="M12 273.9h74" stroke="#1E293B" stroke-width="2.6"/><text x="176" y="282.9" font-size="27" font-weight="800" fill="#1E293B">13</text><g class="fragment" data-fragment-index="2"><path d="M0 122.9H244" stroke="#E11D48" stroke-width="3.4"/><text x="250" y="130.9" font-size="27" font-weight="800" fill="#ffd84d">12,34</text></g></svg><figcaption>Bande bleue au dos<span class="fragment" data-fragment-index="2">là où les deux pointes <b>se touchent</b></span></figcaption></figure>
+</div>
+<p class="petit fragment" data-fragment-index="3">Le même repère pour le zéro et pour la lecture finale.</p>
+
+{{%note%}}
+Faire proposer une lecture avant de révéler les traits. L'écart entre les deux repères (0,06 mL environ) disparaît par différence si l'on garde le même du début à la fin. Avec une solution très foncée, comme le permanganate, on ne voit ni la bande ni le bas du ménisque : on lit au haut du ménisque, zéro compris.
+{{%/note%}}
+
+---
+
+<div class="sw" data-w="oeil"></div>
+
+{{%note%}}
+Images calculées en suivant la lumière à travers le verre et l'eau (tube de 10 mm de diamètre intérieur, œil à 30 cm). Œil trop haut ou trop bas : même erreur avec les deux repères, et le « x » reste net. Œil décalé sur le côté : le « x » se déforme. Lecture au contact des deux pointes : fiche « Utilisation de la burette graduée » de l'ENS (CultureSciences-Chimie).
+{{%/note%}}
+
+---
+
 <div class="sw" data-w="burette"></div>
 
 {{%note%}}
