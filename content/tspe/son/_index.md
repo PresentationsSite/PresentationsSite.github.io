@@ -369,8 +369,7 @@ $$I=\frac{P}{\color{#FFD932}4\pi d^2}$$
 
 ---
 
-
-{{< geogebra-slide id="fbyk36y6" maxheight="600" rounded="true" shadow="false" >}}
+{{< anim-cours page="son" anim="lab-cone" >}}
 
 ---
 

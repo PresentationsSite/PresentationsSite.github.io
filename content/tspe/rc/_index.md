@@ -726,7 +726,7 @@ $$
 
 ---
 
-<iframe width=780 height=625 src="https://www.edumedia.com/media/frame/fr/763/?auth=3bc2c1a79e95711655afd1e4d45df273/27824" frameborder=0 style="border-radius:10px;"></iframe>
+{{< anim-cours page="rc" anim="lab-rc" >}}
 
 {{%/section%}}
 
@@ -760,7 +760,7 @@ Pour obtenir $\tau$ graphiquement :
 
 ---
 
-<iframe width=780 height=625 src="https://www.edumedia.com/media/frame/fr/503/?auth=48a8b9028d992a59b88095c7fec9d4e2/27824" frameborder=0 style="border-radius:10px;"></iframe>
+{{< anim-cours page="rc" anim="lab-rctau" sans="p63" titre="Lire τ avec la tangente à l'origine" >}}
 
 ---
 
@@ -790,12 +790,9 @@ On peut prouver qu'on approche le régime permanent<br>($E$ pour la charge ou 0 
 
 ---
 
-<iframe scrolling="no" title="Influence de τ" src="https://www.geogebra.org/material/iframe/id/fxxxrjcf/width/880/height/572/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/true/ctl/false" width="880px" height="572px" style="border:0px;border-radius:10px;"> </iframe>
-
-
+{{< anim-cours page="rc" anim="lab-rctau" >}}
 
 {{%/section%}}
-
 
 ---
 

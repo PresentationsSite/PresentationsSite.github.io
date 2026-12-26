@@ -447,8 +447,7 @@ La <span class="imp">norme</span> $a$(t) du vecteur accélération vaut :
 
 ---
 
-
-{{< geogebra-slide id="uk5ujj5u" width="650" height="650" maxheight="600" rounded="true" shadow="true" zoombuttons="true" rightclick="true">}}
+{{< anim-cours page="mouvement" anim="lab-espace" >}}
 
 ---
 
@@ -604,7 +603,7 @@ C'est un repère mobile centré au point<br>étudié M et de vecteurs unitaires 
 
 ---
 
-<iframe scrolling="no" title="Frenet" src="https://www.geogebra.org/material/iframe/id/njrcnku6/width/488/height/468/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/true/ld/false/sdz/false/ctl/false" width="488px" height="468px" style="border:0px;border-radius:10px;"> </iframe>
+{{< anim-cours page="mouvement" anim="lab-frenet" sans="acc" titre="Le repère de Frenet" >}}
 
 ---
 
@@ -644,7 +643,7 @@ $\vec{a}(t)=\frac{\mathrm{d}v}{\mathrm{d} t}\,\vec{u}_T + \frac{v^2}{R}\,\vec{u}
 
 ---
 
-<iframe scrolling="no" title="Mouvement circulaire" src="https://www.geogebra.org/material/iframe/id/rjynsa48/width/676/height/537/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/true/ld/false/sdz/false/ctl/false" width="676px" height="537px" style="border:0px;border-radius:10px;"> </iframe>
+{{< anim-cours page="mouvement" anim="lab-frenet" regle="circ:acc" titre="Mouvement circulaire : les deux composantes de l'accélération" >}}
 
 ---
 

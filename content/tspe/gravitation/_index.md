@@ -97,18 +97,13 @@ Une <span class="imp">ellipse</span> est une sorte de cercle aplati.
 ---
 
 <ul>
-<li class="fragment fade-down" style="margin-bottom:1em;">$e=0$ $\rightarrow$ $a=b$</li>
+<li class="fragment fade-up">$e=0 \rightarrow a=b$&nbsp;: un cercle</li>
+<li class="fragment fade-up" style="margin-top:1em">$ 0 < e < 1 \rightarrow a > b $&nbsp;: une ellipse, d'autant plus aplatie que $e$ est proche de 1</li>
 </ul>
 
-<br>
+---
 
-<iframe scrolling="no" title="ellipse" src="https://www.geogebra.org/material/iframe/id/g5e9n658/width/503/height/477/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/false/ctl/false" width="503px" height="477px" style="border:0px;border-radius:10px;margin-bottom:1em;"> </iframe>
-
-<br>
-
-<ul>
-<li class="fragment fade-up">$ 0 < e < 1 \rightarrow a > b $</li>
-</ul>
+{{< anim-cours page="gravitation" anim="lab-ellipse" >}}
 
 ---
 
@@ -155,7 +150,7 @@ Le segment [SP] qui relie le centre P de la planète au centre S du Soleil balai
 
 ---
 
-<iframe scrolling="no" title="Loi des aires" src="https://www.geogebra.org/material/iframe/id/kydwtcjk/width/966/height/602/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/false/ctl/false" width="966px" height="568px" style="border:0px;border-radius:10px;"> </iframe>
+{{< anim-cours page="gravitation" anim="lab-aires" >}}
 
 ---
 

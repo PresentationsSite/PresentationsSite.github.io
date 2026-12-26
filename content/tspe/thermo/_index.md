@@ -416,7 +416,7 @@ Il y a trois modes de transfert thermique :
 
 ---
 
-<iframe width=750 height=600 src="https://www.edumedia.com/media/frame/fr/99/?auth=97c65277ed86063586415897215a6a81/27824" frameborder=0 style="border-radius:10px;"></iframe>
+{{< anim-cours page="thermo" anim="lab-modes" sans="modes" titre="La conduction" >}}
 
 ---
 
@@ -444,7 +444,7 @@ Aérogel de silice, polystyrène expansé, laine de roche, laine de verre, lièg
 
 ---
 
-<iframe width=750 height=600 src="https://www.edumedia.com/media/frame/fr/428/?auth=88e553efb2b0037fe7e0d153f50db345/27824" frameborder=0 style="border-radius:10px;"></iframe>
+{{< anim-cours page="thermo" anim="lab-modes" sans="modes" regle="tmode:conv" titre="La convection" >}}
 
 ---
 
@@ -489,7 +489,7 @@ Dissipateur thermique (ou contrintuitivement, radiateur)
 
 ---
 
-<iframe width=800 height=509 src="https://www.edumedia.com/media/frame/fr/944/?auth=8b4fea5814c4af50a22d86df6fd9378e/27824" frameborder=0 style="border-radius:10px;"></iframe>
+{{< anim-cours page="thermo" anim="lab-modes" sans="modes" regle="tmode:ray" titre="Le rayonnement" >}}
 
 ---
 
@@ -823,8 +823,7 @@ $$T(t) = \left(T_0-T_\mathrm{ext}\right)\mathrm{e}^{-\frac t \tau} + T_\mathrm{e
 
 ---
 
-<iframe scrolling="no" title="Évolution de la température" src="https://www.geogebra.org/material/iframe/id/zwrwvtms/width/779/height/413/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/false/ctl/false" width="779px" height="413px" style="border:0px;border-radius:10px;"> </iframe>
-
+{{< anim-cours page="thermo" anim="lab-newton" >}}
 
 ---
 
@@ -836,11 +835,6 @@ On obtient logiquement que :
 <li class="fragment fade-up" data-fragment-index="1">Si <b style="color:#56C1FF">$T_0 < T_\mathrm{ext} $</b>, $T(t)$ est <b class="fragment" data-fragment-index="2" style="color:#FF968D">croissante</b>,<br>le système se <b class="fragment" data-fragment-index="2" style="color:#FF968D">réchauffe</b>.</li>
 <li class="fragment fade-up" data-fragment-index="3">Si <b style="color:#FF968D">$T_0 > T_\mathrm{ext}$</b>,  $T(t)$ est <b class="fragment" data-fragment-index="4" style="color:#56C1FF">décroissante</b>,<br>le système se <b class="fragment" data-fragment-index="4" style="color:#56C1FF">refroidit</b>.</li>
 </ul>
-
-
----
-
-{{< anim-cours page="thermo" anim="lab-newton" >}}
 
 ---
 
@@ -1055,9 +1049,7 @@ $$T_\mathrm{eq} = \left(\frac{2\left(1-A\right)}{\sigma(2-\alpha)}\varphi_S\righ
 
 ---
 
-Influence de $\alpha$ :
-
-<iframe scrolling="no" title="Influence de l'effet de serre" src="https://www.geogebra.org/material/iframe/id/hqqcs4jr/width/595/height/466/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/true/ctl/false" width="700px" height="548px" style="border:0px;border-radius:10px;"> </iframe>
+{{< anim-cours page="thermo" anim="lab-influence" titre="L'influence de l'effet de serre" >}}
 
 ---
 
@@ -1065,15 +1057,9 @@ Actuellement, la valeur de $\alpha$ est aux alentours de 80%.
 
 ---
 
-Influence de $A$ :
-
-
-<iframe scrolling="no" title="Influence albédo" src="https://www.geogebra.org/material/iframe/id/pxnrxj77/width/524/height/466/border/888888/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/false/ctl/false" width="650px" height="578px" style="border:0px;border-radius:10px;"> </iframe>
-
-
+{{< anim-cours page="thermo" anim="lab-influence" regle="lab-influence-x:A" titre="L'influence de l'albédo" >}}
 
 {{%/section%}}
-
 
 ---
 

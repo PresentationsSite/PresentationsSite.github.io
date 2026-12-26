@@ -491,8 +491,7 @@ La distance supplémentaire doit valoir<br>un nombre impair de demi-longueurs d'
 
 ---
 
-{{< geogebra-slide id="p97kmweq" maxheight="580" rounded="true" shadow="true" >}}
-
+{{< anim-cours page="diffint" anim="lab-chemins" >}}
 
 ---
 
