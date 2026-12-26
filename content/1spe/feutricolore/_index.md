@@ -78,7 +78,7 @@ Les OH sont ici portés par des carbones engagés dans une double liaison : ce n
 ---
 
 <p class="ask">Justifier que le passage d'un alcool à une cétone est une oxydation.</p>
-<p class="fragment fade-up">$\ce{R-CH(OH)-R' <=> R-CO-R' + 2H+ + 2e-}$</p>
+<p class="fragment fade-up">$\ce{R-CH(OH)-R' = R-CO-R' + 2H+ + 2e-}$</p>
 <p class="fragment fade-up">L'alcool <span class="corr">cède des électrons</span>&nbsp;: il est oxydé.</p>
 
 ---
@@ -96,7 +96,7 @@ Les OH sont ici portés par des carbones engagés dans une double liaison : ce n
 
 <p class="ask">Quel est son réducteur conjugué&nbsp;?</p>
 <p class="fragment fade-up">L'eau&nbsp;: couple $\ce{O2(g)}$ / $\ce{H2O(l)}$</p>
-<p class="fragment fade-up">$\ce{O2 + 4H+ + 4e- <=> 2H2O}$</p>
+<p class="fragment fade-up">$\ce{O2 + 4H+ + 4e- = 2H2O}$</p>
 
 ---
 

@@ -97,22 +97,26 @@ Pour les curieux. Petit atome, liaison courte ; pas de doublet non liant qui rep
 ---
 
 <div><img class="dessin" style="width:960px" src="/orga/isomeres.svg" alt="L’éthanol et le méthoxyméthane"></div>
-<p class="fragment fade-up">Ce qui compte&nbsp;: <b>quels</b> atomes, et <span class="imp">comment</span> ils sont liés.</p>
+<p class="fragment fade-up">Des <span class="imp">isomères</span> ont la même formule brute,<br>mais leurs atomes sont liés <b>autrement</b>.</p>
+
+{{%note%}}
+Du grec isos, « même », et meros, « partie ». Deux isomères sont deux espèces différentes : l'éthanol bout à 78 °C, le méthoxyméthane à −24 °C.
+{{%/note%}}
 
 ---
 
 <div class="sw" data-w="atelier"></div>
 
 {{%note%}}
-Défi en classe : trouver les 3 molécules C5H12, puis les 4 alcools C4H10O. Vérifier qu'une chaîne coudée redonne le même nom. Le mot « isomères » n'est pas exigible en première.
+Défi en classe : trouver les 3 molécules C5H12, puis les 4 alcools C4H10O. Vérifier qu'une chaîne coudée redonne le même nom.
 {{%/note%}}
 
 ---
 
-<h3>Combien de molécules&nbsp;?</h3>
+<h3>Combien d'isomères&nbsp;?</h3>
 <table class="or-t">
 <tr><th>Alcane</th><td>$\ce{C4H10}$</td><td>$\ce{C5H12}$</td><td>$\ce{C6H14}$</td><td>$\ce{C10H22}$</td><td>$\ce{C20H42}$</td></tr>
-<tr><th>Molécules différentes</th><td>2</td><td>3</td><td>5</td><td>75</td><td>366&nbsp;319</td></tr>
+<tr><th>Isomères</th><td>2</td><td>3</td><td>5</td><td>75</td><td>366&nbsp;319</td></tr>
 </table>
 
 ---
@@ -194,7 +198,7 @@ Défi en classe : trouver les 3 molécules C5H12, puis les 4 alcools C4H10O. Vé
 
 <h3>Du vin au vinaigre</h3>
 <div><img class="dessin" style="width:1040px" src="/orga/vinaigre.svg" alt="Éthanol, éthanal, acide éthanoïque"></div>
-<p class="fragment fade-up">$\ce{C2H6O <=> C2H4O + 2H+ + 2e-}$</p>
+<p class="fragment fade-up">$\ce{C2H6O = C2H4O + 2H+ + 2e-}$</p>
 <p class="fragment fade-up">L'alcool cède des électrons&nbsp;: c'est une <span class="imp">oxydation</span>.</p>
 
 {{%note%}}
