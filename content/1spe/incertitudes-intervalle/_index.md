@@ -258,8 +258,4 @@ Laisser proposer des explications avant la suite.
 
 ---
 
-<i data-part="bilan" hidden></i>
-
-<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour site</a></p>
-
-
+<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour au site</a></p>

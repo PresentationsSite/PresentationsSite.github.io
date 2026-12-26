@@ -604,8 +604,4 @@ Le programme ne garantit une « formule fournie » que pour les incertitudes com
 
 ---
 
-<i data-part="bilan" hidden></i>
-
-<p><a class="bouton" href="https://coursphychi.github.io/1spe/incertitudes1spe/">Retour au site</a></p>
-
-
+<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour au site</a></p>

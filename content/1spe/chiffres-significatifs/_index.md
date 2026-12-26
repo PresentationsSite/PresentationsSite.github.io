@@ -302,17 +302,10 @@ Contrôle : avec 0,0165 on trouve 72,2, avec 0,0175 on trouve 69,2. Même le 1 d
 
 {{%/section%}}
 
-<i data-part="bilan" hidden></i>
-
 ---
 
 {{< youtube-slide id="KOvHirpl7vk" ratio="16x9" >}}
 
 ---
 
-
-
-<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour site</a></p>
-
-
-
+<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour au site</a></p>

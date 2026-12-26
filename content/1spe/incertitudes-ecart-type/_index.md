@@ -263,8 +263,4 @@ La racine carrée est concave : la moyenne des racines est inférieure à la rac
 
 ---
 
-<i data-part="bilan" hidden></i>
-
-<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour site</a></p>
-
-
+<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour au site</a></p>

@@ -275,8 +275,4 @@ Mesurer cinq fois une oscillation, puis cinq fois cinq oscillations. Comparer le
 
 ---
 
-<i data-part="bilan" hidden></i>
-
-<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour site</a></p>
-
-
+<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour au site</a></p>
