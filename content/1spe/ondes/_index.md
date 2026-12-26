@@ -303,13 +303,13 @@ Une onde est un phénomène dans l'espace et dans le temps. Ce n'est pas pour ri
 ---
 
 {{< qcm-ciel tag="À votre avis"
-    q=`On double la fréquence de la source, <span class="nb">sans changer de milieu. La longueur d'onde…</span>`
+    q=`On double la fréquence d'un son, <span class="nb">sans changer de milieu. La longueur d'onde…</span>`
     a1=`double`
     a2=`ne change pas`
     a3=`est divisée par deux`
     a4=`est divisée par quatre`
     bonne="3"
-    expl=`$\lambda = \dfrac{c}{f}$, et $c$ ne dépend que du milieu.` >}}
+    expl=`$\lambda = \dfrac{c}{f}$ et, pour le son, $c$ ne dépend que du milieu.` >}}
 
 ---
 
@@ -352,7 +352,11 @@ La molécule rouge oscille sur place. Les zones serrées avancent.
 ---
 
 <div><img class="dessin" style="width:980px" src="/ondes/milieux.svg" alt="Même fréquence, longueur d’onde plus grande"></div>
-<p class="fragment fade-up">La source impose <span class="corr">$f$</span>, le milieu impose <span class="corr">$c$</span>, et $\lambda$ suit.</p>
+<p class="fragment fade-up">Pour un son, <span class="nb">la source impose <span class="corr">$f$</span>,</span><br><span class="nb">le milieu impose <span class="corr">$c$</span>, et $\lambda$ suit.</span></p>
+
+{{%note%}}
+Vrai aussi le long d'une corde. À la surface de l'eau, la célérité dépend en plus de la longueur d'onde : les longues houles vont plus vite.
+{{%/note%}}
 
 ---
 

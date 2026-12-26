@@ -44,10 +44,10 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>L'odeur de banane</h3>
 <p>C'est celle d'une seule molécule, l'<b>éthanoate de 3-méthylbutyle</b>.</p>
 <p class="fragment fade-up">$\ce{C2H4O2 + C5H12O -> C7H14O2 + H2O}$</p>
-<p class="petit fragment fade-up">acide éthanoïque + <span class="nb">3-méthylbutan-1-ol</span>,<br>avec quelques gouttes d'acide sulfurique</p>
+<p class="petit fragment fade-up">acide éthanoïque + <span class="nb">3-méthylbutan-1-ol</span>,<br>avec quelques gouttes d'acide sulfurique, un <b>catalyseur</b>&nbsp;:<br>il accélère la réaction sans être consommé</p>
 
 {{%note%}}
-Fil rouge du chapitre. La même molécule est présente dans la banane et dans les bonbons. L'acide sulfurique est un catalyseur.
+Fil rouge du chapitre. La même molécule est présente dans la banane et dans les bonbons. L'arôme est un ester : famille étudiée en terminale, comme la catalyse.
 {{%/note%}}
 
 ---
@@ -419,9 +419,9 @@ L'étalonner d'abord avec une espèce de température de fusion connue, proche d
 ---
 
 {{< qcm-ciel tag="À votre avis"
-    q=`Sur une plaque de silice, polaire, on fait monter un alcool et un ester, moins polaire. <span class="nb">Le plus haut sera…</span>`
+    q=`Sur une plaque de silice, polaire, on fait monter l'alcool de départ et l'arôme de banane, moins polaire. <span class="nb">Le plus haut sera…</span>`
     a1=`l'alcool`
-    a2=`l'ester`
+    a2=`l'arôme`
     a3=`aucun&nbsp;: ils montent ensemble`
     a4=`le plus lourd`
     bonne="2"

@@ -310,7 +310,7 @@ Conception visée : une équation est ajustée dès que les éléments sont cons
 ---
 
 <h3>3. L'hydrogène, avec des ions H⁺</h3>
-<p>S'il manque des $\ce{H}$ d'un côté, on y ajoute des ions $\ce{H+}$.</p>
+<p>S'il manque des $\ce{H}$ d'un côté, on y ajoute des ions $\ce{H+}$&nbsp;: la solution est supposée <b>acide</b>.</p>
 <p class="fragment fade-up">L'eau a apporté 4&nbsp;$\ce{H}$ à gauche.</p>
 <p class="grand fragment fade-up">$\ce{NO + 2 H2O} \;\cdots\; \ce{NO3-} + \textcolor{#ffe27a}{\ce{4 H+}}$</p>
 

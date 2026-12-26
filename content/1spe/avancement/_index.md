@@ -110,6 +110,10 @@ Conceptions visées : des réactifs « bien dosés » sont en quantités égales
 <p>Que dit-on alors du mélange&nbsp;?</p>
 <p class="fragment fade-up">Il est en <span class="imp">proportions stœchiométriques</span>.<br>Plus simplement&nbsp;: <span class="imp">le mélange est stœchiométrique</span>.</p>
 
+{{%note%}}
+Stœchiométrique qualifie le mélange de départ. Les réactifs ne s'épuisent ensemble que si la transformation est totale (partie 3).
+{{%/note%}}
+
 ---
 
 <p>Pour une réaction $\ce{a A + b B -> ...}$, quelle relation<br>lie les quantités initiales $n_\text{A}$ et $n_\text{B}$ d'un mélange stœchiométrique&nbsp;?</p>

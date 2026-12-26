@@ -104,7 +104,7 @@ Erreurs attendues : oublier le second oxygène (10 électrons) ; donner le nombr
 <div class="sw" data-w="schema"></div>
 
 {{%note%}}
-Commencer par H2O, puis CO2. Pour CO2, essayer aussi une liaison triple et une simple : l'octet est respecté partout, mais des charges formelles apparaissent. Les ions et BH3 serviront dans la suite.
+Commencer par H2O, puis CO2. Pour CO2, essayer aussi une liaison triple et une simple : chaque atome a ses 8 électrons, mais des charges formelles apparaissent. Les ions et BH3 serviront dans la suite.
 {{%/note%}}
 
 ---
@@ -181,7 +181,7 @@ Faire expliquer la formule : pourquoi un 2 devant les non liants et pas devant l
 <div class="fragment fade-up"><img class="dessin" style="width:940px" src="/lewis/ions.svg" alt="Schémas de Lewis des sept ions"></div>
 
 {{%note%}}
-Exemple à détailler : ion ammonium, 5 + 4 − 1 = 8 électrons, soit 4 doublets, tous liants. Azote : 5 − 4 = +1. Pour Na+, la dernière couche est vide : quatre lacunes.
+Exemple à détailler : ion ammonium, 5 + 4 − 1 = 8 électrons, soit 4 doublets, tous liants. Azote : 5 − 4 = +1. Pour Na+, la dernière couche est vide : quatre lacunes. L'ion est pourtant stable, contrairement à BH3 ou à H+ : la couche du dessous est complète, comme celle du néon.
 {{%/note%}}
 
 ---

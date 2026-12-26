@@ -275,7 +275,7 @@ Conceptions visées : même masse, donc même volume ; ou bien le gaz le plus lo
     a4=`$\pu{2,1E3 mol}$`
     img="/quantite/sucre.svg" alt="Un morceau de sucre sur une balance qui affiche 6,0 g"
     bonne="1"
-    expl=`$n = \dfrac{m}{M} = \dfrac{6{,}0}{342} \approx \pu{0,018 mol}$. Une mole de saccharose pèse $\pu{342 g}$&nbsp;: $\pu{6,0 g}$ n'en font qu'une petite fraction.` >}}
+    expl=`$n = \dfrac{m}{M} = \dfrac{6{,}0}{342} \approx \pu{0,018 mol}$. Une mole de saccharose a une masse de $\pu{342 g}$&nbsp;: $\pu{6,0 g}$ n'en font qu'une petite fraction.` >}}
 
 ---
 
@@ -345,7 +345,7 @@ Conceptions visées : même masse, donc même volume ; ou bien le gaz le plus lo
     a3=`$\pu{12 L}$`
     a4=`$\pu{48 L}$`
     bonne="2"
-    expl=`L'eau est liquide&nbsp;: le volume molaire des gaz ne s'applique pas. $m = n \times M = \pu{36 g}$, et $\pu{1 mL}$ d'eau pèse $\pu{1 g}$. À l'état gazeux, ces 2 moles occuperaient plus de 1000 fois ce volume.` >}}
+    expl=`L'eau est liquide&nbsp;: le volume molaire des gaz ne s'applique pas. $m = n \times M = \pu{36 g}$, et $\pu{1 mL}$ d'eau a une masse de $\pu{1 g}$. À l'état gazeux, ces 2 moles occuperaient plus de 1000 fois ce volume.` >}}
 
 ---
 

@@ -252,6 +252,7 @@ CEA : qu'est-ce que l'énergie ?
 <p>Le <span class="imp">débit d'énergie</span>&nbsp;: des joules par seconde.</p>
 <p class="formule fragment fade-up">$E = P \times \Delta t$</p>
 <p class="fragment fade-up">$E$ en <span class="corr">$\pu{J}$</span> &emsp; $P$ en <span class="corr">$\pu{W}$</span> &emsp; $\Delta t$ en <span class="corr">$\pu{s}$</span></p>
+<p class="petit mut fragment fade-up">Attention&nbsp;: $E$ désigne maintenant une énergie, et non plus la tension à vide.</p>
 
 ---
 

@@ -208,6 +208,7 @@ Faire prévoir chaque superposition. Passer à l'écran : orange (100, 50, 0), m
 
 {{%note%}}
 Le magenta n'est pas dans l'arc-en-ciel : il excite les cônes L et S, mais peu les cônes M. Aucune radiation seule n'en est capable.
+Sur d'autres cercles, le bleu fait face à l'orange : il s'agit d'un bleu plus clair, qui contient déjà un peu de vert.
 {{%/note%}}
 
 ---

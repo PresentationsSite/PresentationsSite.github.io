@@ -101,7 +101,7 @@ Le diiode est formé de molécules I2 : la masse molaire est 2 × 126,9 g/mol.
 <ul style="font-size:.86em">
 <li class="fragment fade-up">Le diiode absorbe surtout entre 400 et 500&nbsp;nm&nbsp;: le <b>violet</b> et le <b>bleu</b>.</li>
 <li class="fragment fade-up">On voit ce qui n'est pas absorbé, donc la <span class="imp">couleur complémentaire</span>.</li>
-<li class="fragment fade-up">Sur le cercle, le <b>jaune</b> fait face au violet et l'<b>orange</b> fait face au bleu.</li>
+<li class="fragment fade-up">Sur le cercle de l'énoncé, le <b>jaune</b> fait face au violet et l'<b>orange</b> fait face au bleu.</li>
 </ul>
 </div>
 <img src="/corrections/spectre-i2.svg" alt="Spectre d’absorption du diiode" style="width:470px">

@@ -138,11 +138,11 @@ Notez enfin proprement<br>le résultat de votre mesure :
 
 ---
 
-Pour pouvoir être considérer plus réactif, il ne faut pas que les intervalles de confiance se chevauchent.
+Pour pouvoir être considéré comme plus réactif, il ne faut pas que les intervalles se chevauchent.
 
-<p class="fragment fade-up">Et même alors, il restera théoriquement environ une chance sur trois que la différence soit due au hasard.</p>
+<p class="fragment fade-up">Et même alors&nbsp;: entre deux élèves aussi réactifs l'un que l'autre, le hasard seul écarte à ce point les intervalles environ une fois sur six.</p>
 
-<p class="fragment fade-up">En doublant la largeur de l'intervalle,<br>il ne reste plus qu'une chance sur vingt...</p>
+<p class="fragment fade-up">En doublant la largeur des intervalles,<br>cela n'arrive plus qu'une fois sur deux cents environ.</p>
 
 
 

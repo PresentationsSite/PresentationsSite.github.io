@@ -224,9 +224,13 @@ Axe z orienté vers le haut. Équivalent à −mg(z_B − z_A).
 ---
 
 <h3>Travail d'un frottement</h3>
-<p>Valeur constante $f$, trajectoire rectiligne&nbsp;:</p>
+<p>Valeur constante $f$, opposé au mouvement, trajectoire rectiligne&nbsp;:</p>
 <p class="formule moy fragment fade-up">$W_{AB}\!\left(\vec{f}\right) = f \times AB \times \cos 180^\circ = -f \times AB$</p>
-<p class="fragment fade-up">Toujours <span class="corr">résistant</span>.</p>
+<p class="fragment fade-up">Un frottement qui s'oppose au mouvement est <span class="corr">résistant</span>.</p>
+
+{{%note%}}
+Contre-exemple : une caisse posée sur un camion qui démarre. Le frottement du plateau l'entraîne vers l'avant : son travail est moteur.
+{{%/note%}}
 
 {{%/section%}}
 
@@ -250,7 +254,7 @@ Axe z orienté vers le haut. Équivalent à −mg(z_B − z_A).
 
 <h3>Théorème de l'énergie cinétique</h3>
 <p class="formule fragment fade-up">$\Delta E_c = E_{c,B} - E_{c,A} = \sum W_{AB}\!\left(\vec{F}\right)$</p>
-<p class="fragment fade-up">Dans un référentiel galiléen, la variation d'énergie cinétique entre A et B<br>est la <span class="imp">somme des travaux</span> de toutes les forces.</p>
+<p class="fragment fade-up">Dans le référentiel terrestre, la variation d'énergie cinétique entre A et B<br>est la <span class="imp">somme des travaux</span> de toutes les forces.</p>
 
 ---
 

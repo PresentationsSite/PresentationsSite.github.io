@@ -69,7 +69,11 @@ L'idée du titrage : on ne compte pas ce que l'on cherche, on compte ce que l'on
 
 <p>Les vis&nbsp;: des ions fer&nbsp;II $\textcolor{#ffe27a}{\ce{Fe^2+}}$, presque incolores.<br>Les écrous&nbsp;: des ions permanganate $\textcolor{#ffb0d8}{\ce{MnO4-}}$, violets.</p>
 <div class="fragment fade-up"><img class="dessin" style="width:820px" src="/titrage/reaction.svg" alt="Un ion permanganate et cinq ions fer II donnent un ion manganèse II et cinq ions fer III"></div>
-<p class="petit fragment fade-up">$\ce{MnO4- + 5 Fe^2+ + 8 H+ -> Mn^2+ + 5 Fe^3+ + 4 H2O}$</p>
+<p class="petit fragment fade-up">$\ce{MnO4- + 5 Fe^2+ + 8 H+ -> Mn^2+ + 5 Fe^3+ + 4 H2O}$<br>La solution est <b>acidifiée</b>&nbsp;: les ions $\ce{H+}$ sont en excès.</p>
+
+{{%note%}}
+Seuls les ions Fe2+ et MnO4- sont donc à compter. Sans acide, il se formerait du dioxyde de manganèse, un solide brun qui gênerait le repérage.
+{{%/note%}}
 
 ---
 
@@ -138,6 +142,7 @@ En première, la réaction support est toujours une réaction d'oxydo-réduction
 
 <h3>Protocole</h3>
 <ul>
+<li class="fragment fade-up">Acidifier la solution à titrer, si la réaction consomme des ions $\ce{H+}$.</li>
 <li class="fragment fade-up">Verser <b>vite</b>, une première fois, pour encadrer l'équivalence.</li>
 <li class="fragment fade-up">Recommencer&nbsp;: verser vite jusqu'à 1 ou 2&nbsp;mL avant, puis <b>goutte à goutte</b>.</li>
 <li class="fragment fade-up">S'arrêter quand le changement de couleur <b>persiste</b>.</li>
@@ -318,7 +323,7 @@ Ne pas faire apprendre la dernière ligne : elle se retrouve à partir de la pre
 
 <div><img class="dessin" style="width:840px" src="/titrage/ampoule.svg" alt="L’ampoule est diluée dans une fiole de 100,0 mL ; on en titre 20,0 mL ; VE = 11,4 mL"></div>
 <p>On titre par une solution de permanganate<br>à $\pu{5,00E-3 mol*L-1}$&nbsp;: $V_\text{E} = \pu{11,4 mL}$.</p>
-<p class="petit">$\ce{MnO4- + 5 Fe^2+ + 8 H+ -> Mn^2+ + 5 Fe^3+ + 4 H2O}$<br>$M(\ce{Fe}) = \pu{55,8 g*mol-1}$</p>
+<p class="petit">En milieu acide&nbsp;: $\ce{MnO4- + 5 Fe^2+ + 8 H+ -> Mn^2+ + 5 Fe^3+ + 4 H2O}$<br>$M(\ce{Fe}) = \pu{55,8 g*mol-1}$</p>
 <p class="ask fragment fade-up">L'ampoule contient-elle 80&nbsp;mg de fer&nbsp;?</p>
 
 ---

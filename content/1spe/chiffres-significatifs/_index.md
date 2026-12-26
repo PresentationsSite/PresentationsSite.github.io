@@ -108,12 +108,12 @@ highlight_theme = "atom-one-dark-reasonable"
 
 ---
 
-<p class="ask">Un tas de riz pèse <span class="nb">$\pu{435,5 g}$.</span> <span class="nb">Combien contient-il de grains&nbsp;?</span></p>
+<p class="ask">Un tas de riz a une masse de <span class="nb">$\pu{435,5 g}$.</span> <span class="nb">Combien contient-il de grains&nbsp;?</span></p>
 <p class="fragment fade-up">Peser un grain&nbsp;? La balance affiche $\pu{0,0 g}$.</p>
 <p class="fragment fade-up">En peser <span class="corr">dix</span>, alors.</p>
 
 {{%note%}}
-Un grain pèse environ 0,02 g.
+Un grain a une masse d'environ 0,02 g.
 {{%/note%}}
 
 ---

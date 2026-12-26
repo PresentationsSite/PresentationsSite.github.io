@@ -386,6 +386,7 @@ Rompre d'abord toutes les liaisons, une par une, puis dérouler. Le bilan est la
 
 <h3>Énergie molaire de réaction</h3>
 <p class="fragment fade-up">Énergie échangée avec le milieu extérieur pour <span class="imp">une mole d'avancement</span>.</p>
+<p class="fragment fade-up">Si toutes les espèces sont <b>gazeuses</b>&nbsp;:</p>
 <p class="formule fragment fade-up">$E_\text{r} = \sum E_\text{rompues} - \sum E_\text{formées}$</p>
 <p class="fragment fade-up">Combustion&nbsp;: $E_\text{r} < 0$, réaction <span class="corr">exothermique</span>.</p>
 
@@ -465,7 +466,7 @@ Pour aller plus loin. Les laboratoires du feu mesurent la puissance d'un incendi
 ---
 
 {{< qcm-ciel tag="À votre avis"
-    q=`Un litre d'essence pèse 0,75&nbsp;kg. Sa combustion rejette environ… <span class="nb">de $\ce{CO2}$.</span>`
+    q=`Un litre d'essence a une masse de 0,75&nbsp;kg. Sa combustion rejette environ… <span class="nb">de $\ce{CO2}$.</span>`
     a1=`0,2&nbsp;kg`
     a2=`0,75&nbsp;kg`
     a3=`2,3&nbsp;kg`

@@ -48,7 +48,7 @@ highlight_theme = "atom-one-dark-reasonable"
     a3=`quatre`
     a4=`cela dépend de la molécule`
     bonne="3"
-    expl=`Il a quatre électrons de valence, et il lui en manque quatre pour l'octet.` >}}
+    expl=`Il a quatre électrons de valence, et il lui en manque quatre pour en avoir huit autour de lui, comme le néon.` >}}
 
 {{%note%}}
 Lien avec le schéma de Lewis. Une double liaison compte pour deux.
@@ -100,7 +100,7 @@ Pour les curieux. Petit atome, liaison courte ; pas de doublet non liant qui rep
 <p class="fragment fade-up">Des <span class="imp">isomères</span> ont la même formule brute,<br>mais leurs atomes sont liés <b>autrement</b>.</p>
 
 {{%note%}}
-Du grec isos, « même », et meros, « partie ». Deux isomères sont deux espèces différentes : l'éthanol bout à 78 °C, le méthoxyméthane à −24 °C.
+Du grec isos, « même », et meros, « partie ». Au sens strict, ce sont des isomères de constitution : seul l'enchaînement des atomes change. Deux isomères sont deux espèces différentes : l'éthanol bout à 78 °C, le méthoxyméthane à −24 °C.
 {{%/note%}}
 
 ---
@@ -114,6 +114,7 @@ Défi en classe : trouver les 3 molécules C5H12, puis les 4 alcools C4H10O. Vé
 ---
 
 <h3>Combien d'isomères&nbsp;?</h3>
+<p><span class="imp">Alcane</span>&nbsp;: molécule faite seulement de C et de H,<br>avec des liaisons simples et sans cycle.</p>
 <table class="or-t">
 <tr><th>Alcane</th><td>$\ce{C4H10}$</td><td>$\ce{C5H12}$</td><td>$\ce{C6H14}$</td><td>$\ce{C10H22}$</td><td>$\ce{C20H42}$</td></tr>
 <tr><th>Isomères</th><td>2</td><td>3</td><td>5</td><td>75</td><td>366&nbsp;319</td></tr>

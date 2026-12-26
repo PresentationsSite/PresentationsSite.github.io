@@ -51,12 +51,13 @@ highlight_theme = "atom-one-dark-reasonable"
 <li class="fragment fade-up">Un petit pic vers 410&nbsp;nm, dans le violet.</li>
 <li class="fragment fade-up">Le <b>bleu</b> et le <b>vert</b> traversent presque sans perte.</li>
 </ul>
-<p class="petit fragment fade-up">Sur le cercle, le bleu fait face à l'orange&nbsp;: la solution est <span class="imp">bleue</span>.</p>
+<p class="petit fragment fade-up">Sur le cercle de l'énoncé, le bleu fait face à l'orange&nbsp;: la solution est <span class="imp">bleue</span>.</p>
 </div>
 <img src="/corrections/spectre-bleu.svg" alt="Spectre du bleu patenté" style="width:480px">
 </div>
 
 {{%note%}}
+En synthèse additive, le bleu des écrans, proche du violet, a pour complémentaire le jaune. Un bleu plus clair, qui contient un peu de vert, a pour complémentaire l'orange.
 640 nm est entre l'orange (620 nm) et le rouge (700 nm) : la couleur complémentaire est un bleu qui tire un peu vers le vert.
 {{%/note%}}
 
