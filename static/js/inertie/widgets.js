@@ -396,7 +396,7 @@ function indice(i) { return String(i).split('').map(function (c) { return String
       enter: function () { OBJ = tirage(); t = 0; run = true; },
       tick: function (el, I, tps) {
         var s = I.s, dt = horloge(s, tps); cadreRond(cnv, function () { if (run) step(dt); else draw(cnv); });
-        message(el, s, t < TF ? 'Cinq objets sont lâchés au centre du module : l’un sans vitesse, les autres avec une petite impulsion…' : 'Lâché sans vitesse, un objet reste <b>immobile</b>. Lancé, il avance en <b>ligne droite</b>, à <b>vitesse constante</b>.');
+        message(el, s, t < TF ? 'Cinq objets sont lâchés au centre du module : l’un sans vitesse, les autres avec une petite impulsion…' : 'Lâché sans vitesse, un objet reste <b>immobile</b>. Lancé, il avance en <b>ligne droite</b>, à <b>vitesse constante</b>. Dans les deux cas, son vecteur vitesse ne change pas.');
       }
     });
   })();

@@ -457,6 +457,8 @@ Comment améliorer la définition pour avoir accès à la vitesse instantanée e
 
 <p class="fragment fade-up">S'il est en plus <span class="vit">uniforme</span>, on a à tout instant <span class="fragment corr">$\vec{v} = \vec{v}_\mathrm{moy}$ (le vecteur vitesse est constant)</span></p>
 
+<p class="fragment fade-up" style="font-size:.8em">Le <span class="imp">repos</span> en est un cas particulier&nbsp;: $\vec{v} = \vec{0}$ dans le référentiel choisi.</p>
+
 ---
 
 <h3>Uniforme ou pas ?</h3>

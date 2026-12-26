@@ -105,8 +105,10 @@ La <span class="imp">première loi de Newton</span> permet<br>de définir les <b
 ---
 
 <div style="position:relative;margin:auto;width:fit-content;border:solid 5px #FF968D;padding:20px 50px 20px 50px;border-radius:10px">
-Il existe une famille de référentiels,<br>appelés <b style="color:#56C1FF">référentiels galiléens</b>, tels que tout point matériel <span class="imp">pseudo-isolé</span> (qui est soumis à<br>des forces extérieures dont la somme est nulle)<br>est soit <b style="color:#FFF056">au repos</b>, soit animé d'un<br><b style="color:#FFF056">mouvement rectiligne uniforme</b><br>par rapport à chacun de ces référentiels.
+Il existe une famille de référentiels,<br>appelés <b style="color:#56C1FF">référentiels galiléens</b>, tels que tout point matériel <span class="imp">pseudo-isolé</span> (qui est soumis à<br>des forces extérieures dont la somme est nulle)<br>est animé d'un<br><b style="color:#FFF056">mouvement rectiligne uniforme</b><br>par rapport à chacun de ces référentiels.
 </div>
+
+<p class="fragment fade-up">Le <b style="color:#FFF056">repos</b> en est un cas particulier,<br>qui dépend du référentiel.</p>
 
 <p class="fragment fade-up"><u>Rq</u> : on parle aussi de référentiels inertiels.</p>
 

@@ -72,8 +72,10 @@ highlight_theme = "atom-one-dark-reasonable"
 <h3>Principe d'inertie</h3>
 
 <div class="regle">
-<span class="rb">Tout système persévère dans son état<br>de <span class="vit">repos</span> ou de <span class="vit">mouvement rectiligne uniforme</span>, à moins qu'il ne soit contraint, par des <span class="act">actions</span> s'exerçant sur lui,<br>à changer cet état.</span>
+<span class="rb">Tout système persévère dans son<br><span class="vit">mouvement rectiligne uniforme</span>, à moins qu'il ne soit contraint, par des <span class="act">actions</span> s'exerçant sur lui, à en changer.</span>
 </div>
+
+<p class="fragment fade-up">Le <span class="vit">repos</span> en est un cas particulier&nbsp;: $\vec{v} = \vec{0}$.</p>
 
 ---
 
@@ -125,7 +127,7 @@ Et plus schématiquement :
 
 <p class="ask">Pourquoi le drone reste-t-il à côté du conducteur alors que la voiture avance ?</p>
 
-<p><span class="fragment"><span class="arr">→</span> <span class="corr">En ligne droite et à vitesse constante, les actions exercées sur le drone se compensent : il reste au repos dans la voiture.</span></span></p>
+<p><span class="fragment"><span class="arr">→</span> <span class="corr">En ligne droite et à vitesse constante, les actions exercées sur le drone se compensent : il est au repos par rapport à la voiture, et en mouvement rectiligne uniforme par rapport à la route.</span></span></p>
 
 <p class="ask fragment fade-up" style="margin-top:1.2em">Et si la voiture freine brusquement ?</p>
 
@@ -884,10 +886,10 @@ $$
 {{< qcm
     q=`Un système sur lequel les actions se compensent est&nbsp;:`
     a1=`forcément immobile`
-    a2=`immobile ou en mouvement rectiligne uniforme`
+    a2=`en mouvement rectiligne uniforme`
     a3=`en train de ralentir peu à peu`
     bonne="2"
-    expl=`Il persévère dans son état : son vecteur vitesse reste constant.` >}}
+    expl=`Son vecteur vitesse reste constant. S'il est nul, le système est au repos : ce n'est qu'un cas particulier.` >}}
 
 ---
 

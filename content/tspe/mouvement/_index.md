@@ -488,6 +488,8 @@ Un mouvement est rectiligne<br>si sa trajectoire est <span class="fragment">une 
 
 Si le vecteur vitesse est constant,<br>le mouvement est dit <span class="imp">rectiligne <span class="fragment imp">uniforme</span></span>.
 
+<p class="fragment fade-up" style="font-size:.8em">Le repos en est un cas particulier : $\vec{v}=\vec{0}$ dans le référentiel choisi.</p>
+
 <p class="fragment fade-up">Que vaut alors le vecteur accélération ?</p>
 
 <p class="fragment fade-up">

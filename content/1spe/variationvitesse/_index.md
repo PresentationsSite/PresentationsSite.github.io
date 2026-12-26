@@ -266,10 +266,12 @@ Avancer étape par étape sur le lancer, puis « Tous les points ». Faire prév
 
 <h3>Principe d'inertie</h3>
 <p><span class="imp">Première loi de Newton</span>, dans le référentiel terrestre&nbsp;:</p>
-<p class="fragment fade-up">$\sum \vec{F}=\vec{0} \iff$ repos ou mouvement rectiligne uniforme</p>
+<p class="fragment fade-up">$\sum \vec{F}=\vec{0} \iff$ mouvement rectiligne uniforme</p>
 <p class="formule fragment fade-up">$\sum \vec{F}=\vec{0} \iff \overrightarrow{\Delta v}=\vec{0}$</p>
+<p class="petit fragment fade-up">Le <b>repos</b> en est un cas particulier&nbsp;: $\vec{v}=\vec{0}$.</p>
 
 {{%note%}}
+Le repos dépend du référentiel : dans un train qui roule en ligne droite à vitesse constante, un passager assis est au repos par rapport au wagon, et en mouvement rectiligne uniforme par rapport au sol. Aucune expérience ne distingue les deux.
 Valable pour les expériences courantes à la surface de la Terre. Pour les satellites, on prend le référentiel géocentrique.
 {{%/note%}}
 

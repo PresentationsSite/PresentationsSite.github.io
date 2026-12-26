@@ -302,7 +302,7 @@ Bonhomme immobile&nbsp;:
 
 <div class="corr fragment fade-up">Elle reste la même&nbsp;: <span class="cle fragment">$m$</span></div>
 
-<div class="corr corr-rq fragment fade-up">Mouvement rectiligne uniforme $\Rightarrow\ \sum\vec{F}=\vec{0}$<br>(1<sup>re</sup> loi ou, plus rigoureusement,<br>2<sup>e</sup> loi avec $\vec{a}=\vec{0}$)&nbsp;: le bilan est celui de l'arrêt.</div>
+<div class="corr corr-rq fragment fade-up">Mouvement rectiligne uniforme $\Rightarrow\ \sum\vec{F}=\vec{0}$<br>(1<sup>re</sup> loi ou, plus rigoureusement,<br>2<sup>e</sup> loi avec $\vec{a}=\vec{0}$)&nbsp;: le bilan est celui de l'arrêt,<br>qui n'en est qu'un cas particulier.</div>
 
 ---
 
