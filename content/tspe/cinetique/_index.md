@@ -114,15 +114,7 @@ Que vaut la vitesse de formation à $t=2$ min ?
 
 ---
 
-{{< slide  background-image="/cinetch1.png" background-size="contain" background-transition="concave-in fade-out">}}
-
----
-
-{{< slide  background-image="/cinetch2.png" background-size="contain" background-transition="fade-in fade-out">}}
-
----
-
-{{< slide  background-image="/cinetch3.png" background-size="contain" background-transition="fade-in concave-out">}}
+{{< tangente-vitesse t="120" >}}
 
 ---
 
@@ -130,11 +122,7 @@ Et à $t=3$ min ?
 
 ---
 
-{{< slide  background-image="/cinetch1.png" background-size="contain" background-transition="concave-in fade-out">}}
-
----
-
-{{< slide  background-image="/cinetch4.png" background-size="contain" background-transition="fade-in concave-out">}}
+{{< tangente-vitesse t="180" >}}
 
 ---
 	
@@ -142,11 +130,7 @@ Et la vitesse d'apparition initiale ($t=0$ s) ?
 
 ---
 
-{{< slide  background-image="/cinetch51.png" background-size="contain" background-transition="concave-in fade-out">}}
-
----
-
-{{< slide  background-image="/cinetch5.png" background-size="contain" background-transition="fade-in concave-out">}}
+{{< tangente-vitesse t="0" >}}
 
 ---
 
@@ -180,11 +164,7 @@ Que vaut la vitesse de disparition du réactif à $t=30$ s ?
 
 ---
 
-{{< slide  background-image="/cinetch6.png" background-size="contain" background-transition="concave-in fade-out">}}
-
----
-
-{{< slide  background-image="/cinetch7.png" background-size="contain" background-transition="fade-in concave-out">}}
+{{< tangente-vitesse t="30" sens="disparition" >}}
 
 ---
 

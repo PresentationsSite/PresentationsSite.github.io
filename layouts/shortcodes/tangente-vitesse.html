@@ -1,0 +1,23 @@
+{{- /*
+  Shortcode : tangente-vitesse  (pour reveal-hugo)
+  ------------------------------------------------
+  Lire une vitesse volumique sur la courbe : la courbe se trace, puis
+    clic 1 : la date, une sécante qui pivote jusqu'à la tangente ;
+    clic 2 : le triangle sur la tangente, ses deux valeurs rejoignent la fraction, le résultat.
+
+    {{< tangente-vitesse t="120" >}}            apparition d'un produit (t = 0, 120 ou 180)
+    {{< tangente-vitesse t="30" sens="disparition" >}}
+
+  Courbe, triangles et valeurs : static/js/tangente-vitesse.js
+*/ -}}
+<div class="tgv" data-t="{{ .Get "t" }}" data-sens="{{ .Get "sens" | default "apparition" }}"></div>
+<span class="fragment tgv-f" aria-hidden="true"></span><span class="fragment tgv-f" aria-hidden="true"></span>
+{{- if not (.Page.Store.Get "tangente-vitesse") }}{{ .Page.Store.Set "tangente-vitesse" true }}
+<style>
+.reveal .tgv { width: 1000px; margin: 0 -20px; }
+.reveal .tgv svg { display: block; width: 100%; height: auto; overflow: visible; }
+.reveal .tgv text { font-family: inherit; }
+.reveal .tgv-f { position: absolute; width: 0; height: 0; }
+</style>
+<script src="{{ "js/tangente-vitesse.js" | relURL }}" defer></script>
+{{- end }}
