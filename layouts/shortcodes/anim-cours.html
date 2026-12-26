@@ -16,6 +16,7 @@
   L'animation prend les couleurs du fond (sombre ou clair, selon le thème), s'adapte à l'écran et reste nette (voir js/scene.js du site de cours). Les flèches, Page suivante / Page précédente
   (télécommande) continuent de commander la présentation même après un clic dans l'animation.
   L'adresse du site de cours est réglable dans config.toml : [params] cours_url = "…" (utile pour travailler en local).
+  Sur téléphone, un balayage du doigt change de diapositive, sauf s'il part d'un curseur ou d'un point à déplacer.
   À placer seul dans sa diapositive.
 */ -}}
 {{- $base := site.Params.cours_url | default "https://coursphychi.github.io" -}}
@@ -26,7 +27,7 @@
 {{- with .Get "sans" }}{{ $q = printf "%s&%s" $q (querify "sans" .) }}{{ end -}}
 {{- with .Get "regle" }}{{ $q = printf "%s&%s" $q (querify "regle" .) }}{{ end -}}
 {{- with .Get "titre" }}{{ $q = printf "%s&%s" $q (querify "titre" .) }}{{ end -}}
-<div class="ac{{ if $clair }} ac-clair{{ end }}{{ with .Get "q" }} ac-avecq{{ end }}" data-prevent-swipe>
+<div class="ac{{ if $clair }} ac-clair{{ end }}{{ with .Get "q" }} ac-avecq{{ end }}">
 <iframe class="ac-f" data-ac="{{ $base }}/{{ $n }}/cours/{{ .Get "page" }}/?{{ $q | safeURL }}" title="Animation interactive" allow="fullscreen; autoplay" allowfullscreen></iframe>
 {{- with .Get "q" }}
 <div class="ac-q fragment fade-out" data-fragment-index="0"><span class="ac-tag">Votre prédiction&nbsp;?</span><p>{{ . | safeHTML }}</p></div>

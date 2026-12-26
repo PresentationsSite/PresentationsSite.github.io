@@ -25,6 +25,7 @@
     cadres.forEach(function (f) { f.addEventListener('load', function () { if (f.getAttribute('src') && !f.offsetWidth) { f.removeAttribute('src'); } }); });   /* masquée pendant le chargement : à refaire au retour */
     Reveal.on('slidechanged', bientot); bientot();
     window.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'cours-balayage' && /^(left|right|up|down)$/.test(e.data.sens) && cadres.some(function (f) { return f.contentWindow === e.source; })) { Reveal[e.data.sens](); return; }
       if (!e.data || e.data.type !== 'cours-touche' || !cadres.some(function (f) { return f.contentWindow === e.source; })) { return; }
       var t = e.data.key;
       if (t === 'ArrowRight' || t === 'PageDown') { Reveal.next(); } else if (t === 'ArrowLeft' || t === 'PageUp') { Reveal.prev(); }
