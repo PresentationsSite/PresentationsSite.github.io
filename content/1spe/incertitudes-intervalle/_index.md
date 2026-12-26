@@ -250,6 +250,8 @@ Laisser proposer des explications avant la suite.
     bonne="2"
     expl=`Les intervalles rétrécissent, mais la moyenne se rapproche aussi.` >}}
 
+{{%/section%}}
+
 ---
 
 {{< youtube-slide id="k1y9h7c3yDo" ratio="16x9" >}}
@@ -258,8 +260,6 @@ Laisser proposer des explications avant la suite.
 
 <i data-part="bilan" hidden></i>
 
-<p><a class="bouton" href="/1spe/incertitudes/">Le cours en diapos</a></p>
+<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour site</a></p>
 
-<p><a class="bouton" href="https://coursphychi.github.io/1spe/cours/incertitudes/">Le cours sur une page</a></p>
 
-{{%/section%}}

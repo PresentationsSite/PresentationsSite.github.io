@@ -586,6 +586,8 @@ Le programme ne garantit une « formule fournie » que pour les incertitudes com
     bonne="1"
     expl=`L'erreur de lecture se partage entre tous.` >}}
 
+{{%/section%}}
+
 ---
 
 {{< youtube-slide id="R6ogbpcuyH8" ratio="16x9" >}}
@@ -606,4 +608,4 @@ Le programme ne garantit une « formule fournie » que pour les incertitudes com
 
 <p><a class="bouton" href="https://coursphychi.github.io/1spe/incertitudes1spe/">Retour au site</a></p>
 
-{{%/section%}}
+

@@ -267,6 +267,8 @@ Mesurer cinq fois une oscillation, puis cinq fois cinq oscillations. Comparer le
 <p class="fragment fade-up">Leur somme grandit comme <span class="corr">$\sqrt{n}$</span><span class="nb">.</span></p>
 <p class="fragment fade-up">Leur moyenne diminue comme <span class="corr in-fr">$\dfrac{1}{\sqrt{n}}$</span><span class="nb">.</span></p>
 
+{{%/section%}}
+
 ---
 
 {{< youtube-slide id="g5kIh7sjPwQ" ratio="16x9" >}}
@@ -275,8 +277,6 @@ Mesurer cinq fois une oscillation, puis cinq fois cinq oscillations. Comparer le
 
 <i data-part="bilan" hidden></i>
 
-<p><a class="bouton" href="/1spe/incertitudes/">Le cours en diapos</a></p>
+<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour site</a></p>
 
-<p><a class="bouton" href="https://coursphychi.github.io/1spe/cours/incertitudes/">Le cours sur une page</a></p>
 
-{{%/section%}}

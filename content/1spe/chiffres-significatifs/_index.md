@@ -300,16 +300,19 @@ Contrôle : avec 0,0165 on trouve 72,2, avec 0,0175 on trouve 69,2. Même le 1 d
     bonne="2"
     expl=`Quand l'incertitude est connue, c'est elle qui décide.` >}}
 
+{{%/section%}}
+
+<i data-part="bilan" hidden></i>
+
 ---
 
 {{< youtube-slide id="KOvHirpl7vk" ratio="16x9" >}}
 
 ---
 
-<i data-part="bilan" hidden></i>
 
-<p><a class="bouton" href="/1spe/incertitudes/">Le cours en diapos</a></p>
 
-<p><a class="bouton" href="https://coursphychi.github.io/1spe/cours/incertitudes/">Le cours sur une page</a></p>
+<p><a class="bouton" href="https://coursphychi.github.io/tspe/incertitudestspe/">Retour site</a></p>
 
-{{%/section%}}
+
+
