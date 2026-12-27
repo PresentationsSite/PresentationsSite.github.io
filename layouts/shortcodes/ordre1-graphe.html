@@ -3,9 +3,9 @@
 <div class="o1g"></div>
 <span class="fragment tgv-f" aria-hidden="true"></span><span class="fragment tgv-f" aria-hidden="true"></span>
 <style>
-.reveal .o1g { width: 1080px; margin: 0 -60px; }
+.reveal .o1g { width: 1080px; max-width: none; }   /* largeur et marge posées par le script, selon l'écran */
 .reveal .o1g svg { display: block; width: 100%; height: auto; overflow: visible; }
 .reveal .tgv-f { position: absolute; width: 0; height: 0; }
 </style>
 {{ partial "graphe-anime.html" . }}
-<script src="{{ "js/ordre1-graphe.js" | relURL }}" defer></script>
+<script src="{{ partialCached "empreinte.html" "js/ordre1-graphe.js" "js/ordre1-graphe.js" }}" defer></script>
