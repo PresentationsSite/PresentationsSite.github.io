@@ -299,7 +299,7 @@
     var c2 = UI.row(root);
     UI.btn(c2, '▶ Une année', function (e, b) { play = !play; b.textContent = play ? '❚❚ Pause' : '▶ Une année'; }, 'main');
     UI.chips(c2, [{ id: 80, label: 'Équinoxe de mars' }, { id: 172, label: 'Solstice de juin' }, { id: 265, label: 'Équinoxe de sept.' }, { id: 355, label: 'Solstice de déc.' }], { onchange: function (id) { day = parseFloat(id); sd.set(day); play = false; } });
-    var read = UI.readout(root);
+    var read = UI.readout(root, 'une-ligne');
     var N = 128;
     function mkOff() { var c = document.createElement('canvas'); c.width = c.height = N; var o = c.getContext('2d'); return { c: c, g: o, img: o.createImageData(N, N) }; }
     var offA = mkOff(), offB = mkOff();
@@ -395,7 +395,7 @@
         txt(g, 'hémisphère nord : ' + nm, 20, 60, '#7dffb0', 17, 'left', 600);
         txt(g, 'hémisphère sud : ' + sm, 20, 82, '#9fe0ff', 17, 'left', 600);
         txt(g, 'L’axe reste incliné de 23,4° dans la même direction', 20, 106, '#c9d1f5', 14, 'left');
-        read.innerHTML = 'Déclinaison du Soleil δ = <b>' + U.fr(dec / D2R, 1) + '°</b> · élévation à midi à ' + U.fr(Math.abs(lat), 0) + '°' + (lat >= 0 ? 'N' : 'S') + ' : <b>' + U.fr(hn, 0) + '°</b> · durée du jour : <b>' + hh + ' h ' + (mm < 10 ? '0' : '') + mm + '</b> · éclairement moyen au sommet : <b>' + U.fr(Q, 0) + ' W/m²</b>';
+        read.innerHTML = 'Déclinaison δ = <b>' + U.fr(dec / D2R, 1) + '°</b> · élévation à midi à ' + U.fr(Math.abs(lat), 0) + '°' + (lat >= 0 ? 'N' : 'S') + ' : <b>' + U.fr(hn, 0) + '°</b> · durée du jour : <b>' + hh + ' h ' + (mm < 10 ? '0' : '') + mm + '</b> · éclairement moyen au sommet : <b>' + U.fr(Q, 0) + ' W/m²</b>';
       }
     };
   });

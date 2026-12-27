@@ -666,7 +666,7 @@ Glisser le point P directement sur le globe, ou utiliser les boutons.
 <script src="/js/soleil/astro1.js"></script>
 <script src="/js/soleil/astro2.js"></script>
 <script src="/js/soleil/spectre.js"></script>
-<script src="/js/soleil/terre.js?v=20261219"></script>
+<script src="/js/soleil/terre.js?v=20261227"></script>
 <script src="/js/soleil/terre2.js?v=20261219"></script>
 <script src="/js/soleil/terre3.js?v=20261219"></script>
 <script src="/js/soleil/climat.js"></script>

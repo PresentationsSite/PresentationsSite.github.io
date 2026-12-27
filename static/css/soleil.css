@@ -236,6 +236,7 @@ body::after {
 .reveal .sw .sw-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .reveal .sw .sw-read { font-size: 16px; text-align: center; padding: 2px 6px 0; color: var(--mut); min-height: 2.7em; }
 .reveal .sw .sw-read b { color: var(--acc); font-weight: 600; }
+.reveal .sw .sw-read.une-ligne { white-space: nowrap; min-height: 1.5em; font-variant-numeric: tabular-nums; } /* toujours sur une seule ligne */
 .reveal .sw .sw-cap { text-align: center; font-size: 14px; color: var(--mut); padding-top: 4px; }
 
 /* ------------------------------------------------------------- photos et images */
