@@ -30,7 +30,7 @@
 <div class="ac{{ if $clair }} ac-clair{{ end }}{{ with .Get "q" }} ac-avecq{{ end }}">
 <iframe class="ac-f" data-ac="{{ $base }}/{{ $n }}/cours/{{ .Get "page" }}/?{{ $q | safeURL }}" title="Animation interactive" allow="fullscreen; autoplay" allowfullscreen></iframe>
 {{- with .Get "q" }}
-<div class="ac-q fragment fade-out" data-fragment-index="0"><span class="ac-tag">Votre prédiction&nbsp;?</span><p>{{ . | safeHTML }}</p></div>
+<div class="ac-q fragment fade-out" data-fragment-index="0"><span class="ac-tag"><i>?</i>Votre prédiction</span><p>{{ . | safeHTML }}</p></div>
 {{- end }}
 </div>
 {{- if not (.Page.Store.Get "anim-cours") }}{{ .Page.Store.Set "anim-cours" true }}

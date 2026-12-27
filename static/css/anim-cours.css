@@ -3,14 +3,32 @@
 .reveal .slides section:has(> .ac) { top: 0 !important; padding: 0 !important; height: 100%; }
 .reveal .ac { position: absolute; left: calc(50% - var(--ac-w, 960px) / 2); top: calc(50% - var(--ac-h, 700px) / 2); width: var(--ac-w, 960px); height: var(--ac-h, 700px); }
 .reveal .ac iframe.ac-f { display: block; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; background: none; box-shadow: none; transition: opacity .5s ease; }
-/* la question d'abord, seule ; l'animation apparaît au clic */
-.reveal .ac-avecq:not(.ac-vue) iframe.ac-f { opacity: 0; pointer-events: none; }
-.reveal .ac-q { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9em; padding: 0 12%; box-sizing: border-box; }
-.reveal .ac-q p { margin: 0; font-size: 1.35em; line-height: 1.4; text-align: center; text-wrap: balance; }
-.reveal .ac { --ac-c: #FFF056; } .reveal .ac-clair { --ac-c: #B45309; }
-.reveal .ac-q b { color: var(--ac-c); }
-.reveal .ac-tag { padding: 0.25em 1em; border: 2px solid var(--ac-c); border-radius: 999px; color: var(--ac-c); font-size: 0.75em; font-weight: 700; line-height: 1.4; }
+/* animation dessinée dans la présentation (shortcode anim) */
+.reveal .ac > .anim-pe { height: 100%; margin: 0; }
+.reveal .ac > .anim-pe .pe-scene { transition: opacity .7s ease, filter .7s ease; }
+/* la question d'abord : on devine l'animation, floue, derrière elle ; elle se précise au clic */
+.reveal .ac-avecq iframe.ac-f { transition: opacity .7s ease, filter .7s ease; }
+.reveal .ac-avecq:not(.ac-vue) :is(iframe.ac-f, .pe-scene) { opacity: .2; filter: blur(16px); pointer-events: none; }
+.reveal .ac-avecq:not(.ac-vue) .pe-barre { visibility: hidden; }
+.reveal .ac { --ac-c: #FFF056; --ac-t: #fff; } .reveal .ac-clair { --ac-c: #B45309; --ac-t: #12305A; }
+.reveal .ac-q { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1em; padding: 0 11% 3%; box-sizing: border-box; color: var(--ac-t); }
+.reveal .ac-q p { margin: 0; font-size: 1.5em; line-height: 1.38; text-align: center; text-wrap: balance; }
+.reveal .ac-q b { position: relative; color: var(--ac-c); }
+.reveal .ac-tag { display: inline-flex; align-items: center; gap: .6em; font-size: .72em; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.reveal .ac-tag i { display: grid; place-items: center; width: 1.75em; height: 1.75em; border: 2.5px solid var(--ac-c); border-radius: 50%; color: var(--ac-c); font: 700 1.25em/1 Georgia, serif; letter-spacing: 0; }
 .reveal .ac-q.fragment.fade-out.visible { visibility: hidden; pointer-events: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* les mots montent l'un après l'autre (.ac-m, posés par js/anim-cours.js) ; le mot clé se souligne ; le point d'interrogation oscille */
+  .reveal .ac-m { display: inline-block; font-weight: inherit; }
+  .reveal section.present .ac-q:not(.visible) .ac-m { animation: ac-monte .5s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(.35s + var(--i) * 45ms); }
+  .reveal .ac-q b { background: linear-gradient(currentColor, currentColor) 0 100% / 0 .07em no-repeat; }
+  .reveal section.present .ac-q:not(.visible) b { animation: ac-trait .7s ease-out both; animation-delay: calc(.8s + var(--i, 0) * 45ms); }
+  .reveal section.present .ac-q:not(.visible) .ac-tag { animation: ac-monte .5s .1s ease-out both; }
+  .reveal section.present .ac-q:not(.visible) .ac-tag i { animation: ac-pouls 2.6s 1.5s ease-in-out infinite; }
+  @keyframes ac-monte { from { opacity: 0; transform: translateY(.7em); } }
+  @keyframes ac-trait { to { background-size: 100% .07em; } }
+  @keyframes ac-pouls { 0%, 60%, 100% { transform: none; box-shadow: 0 0 0 0 transparent; } 15% { transform: rotate(-14deg) scale(1.12); } 30% { transform: rotate(12deg) scale(1.12); box-shadow: 0 0 0 .5em color-mix(in srgb, var(--ac-c) 14%, transparent); } 45% { transform: rotate(-6deg); } }
+}
 /* flèches de navigation discrètes, pour ne pas couvrir les réglages */
 .ac-ici .reveal .controls, .reveal.ac-ici .controls { transform: scale(.55); transform-origin: 100% 100%; opacity: .55; }
 .ac-ici .reveal .controls:hover, .reveal.ac-ici .controls:hover { opacity: 1; }

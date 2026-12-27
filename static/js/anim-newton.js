@@ -20,8 +20,17 @@
  * appliqué aux textes, traits et commandes. Chaque scène peut réserver de la place
  * (spec.reserve) et choisir la taille du monde représenté (spec.monde) d'après la
  * zone de dessin disponible.
+ *
+ * Options d'une scène (toutes facultatives) :
+ *   auto      départ automatique à l'arrivée sur la diapositive (après la question d'accroche, s'il y en a une)
+ *   boucle    mouvement périodique : à la fin, on repart de t = 0 sans s'arrêter ; sansTemps masque alors le curseur de temps
+ *   statique  figure sans mouvement : pas de commande de lecture
+ *   garder    changer un réglage ne revient pas à t = 0
+ *   glisser   { prise(S, x, y) → vrai si le point touché se déplace, deplacer(S, x, y) } : manipulation directe du dessin
  */
 
+/* fond clair (thème sky) : l'encre devient bleu nuit */
+const CLAIR = !!document.querySelector('link[href*="/sky."], link[href*="theme/sky"]');
 const COUL = {
   force: '#FF968D', vit: '#FFF056', acc: '#61D836', point: '#EB53A0', texte: '#FFFFFF'
 };
@@ -71,7 +80,7 @@ class Etiquette {
     this.vu = false;
   }
   rendre() {
-    return MathJax.tex2svgPromise(this.tex, { display: false }).then((noeud) => {
+    return MathJax.tex2svgPromise('{' + this.tex + '}', { display: false }).then((noeud) => {
       const svg = noeud.querySelector('svg');
       const vb = svg.getAttribute('viewBox').split(/\s+/).map(Number);
       svg.setAttribute('width', vb[2] / 1000 * this.taille);   // viewBox en millièmes d'em
@@ -110,7 +119,7 @@ function creerScene(hote, fabrique) {
     zone: { x: 0, y: 0, w: 0, h: 0 }, monde: null, X: null, Y: null, L: null
   };
   let spec, dirty = true, enCours = false, derniere = 0, raf = 0, actif = false;
-  const etiquettes = [];
+  const etiquettes = [], regles = {};
 
   /* --- commandes : lecture, temps, puis commandes propres à la scène --- */
   const gLecture = creer('div', 'pe-groupe', barre);
@@ -136,7 +145,18 @@ function creerScene(hote, fabrique) {
     return g;
   };
   /** Un changement de paramètre repart de t = 0 (la situation n'est plus la même). */
-  S.changement = function () { enCours = false; S.t = 0; dirty = true; majBoutons(); };
+  S.changement = function () { if (!spec.garder) { S.t = 0; if (!spec.auto) enCours = false; else if (!spec.statique) enCours = true; } dirty = true; majBoutons(); };
+  S.redessiner = function () { dirty = true; };
+  /** Repart de t = 0 (bouton d'une scène). */
+  S.relancer = function () { S.t = 0; enCours = true; dirty = true; majBoutons(); };
+  /** Bouton d'action. */
+  S.bouton = function (g, html, fn, titre) {
+    const b = creer('button', 'pe-bascule pe-choix', g, html);
+    b.type = 'button'; b.title = titre || '';
+    b.addEventListener('click', function () { fn(S); dirty = true; majBoutons(); });
+    rendreFocus(b);
+    return b;
+  };
   S.curseur = function (g, o) {
     const w = creer('label', 'pe-curseur', g);
     creer('span', 'pe-titre', w, o.label);
@@ -148,7 +168,11 @@ function creerScene(hote, fabrique) {
     inp.addEventListener('input', function () { maj(); S.changement(); });
     rendreFocus(inp);
     maj();
+    regles[o.cle] = function (x) { inp.value = x; maj(); dirty = true; };
+    return w;
   };
+  /** Donne une valeur à un curseur depuis le programme. */
+  S.regler = function (cle, x) { if (regles[cle]) regles[cle](x); };
   S.choix = function (g, cle, options, defaut) {
     const boutons = {};
     function choisir(c) {
@@ -163,6 +187,7 @@ function creerScene(hote, fabrique) {
       boutons[o.cle] = b;
     });
     choisir(defaut);
+    regles[cle] = function (c) { choisir(c); dirty = true; };
   };
   /** Vitesse de lecture (×1, ×2…) : change le rythme sans revenir à t = 0. */
   S.vitesse = function (g, valeurs, defaut) {
@@ -276,6 +301,7 @@ function creerScene(hote, fabrique) {
 
   /* --- boutons de lecture --- */
   function majBoutons() {
+    if (spec.statique) return;
     const D = spec.duree, fini = S.t >= D, debut = S.t <= 0;
     if (enCours) bLancer.innerHTML = ICONES.pause + 'Pause';
     else if (fini) bLancer.innerHTML = ICONES.rejouer + 'Rejouer';
@@ -298,6 +324,10 @@ function creerScene(hote, fabrique) {
   spec = fabrique(S);
   scene.setAttribute('aria-label', spec.alt);
   spec.construire(S);
+  if (spec.statique) { gLecture.remove(); gTemps.remove(); }
+  if (spec.sansTemps) { gTemps.remove(); bReinit.remove(); }
+  if (!barre.querySelector('button, input, .pe-sortie')) barre.style.display = 'none';
+  [...barre.children].forEach(function (g) { if (!g.children.length) g.remove(); });
   majBoutons();
 
   /* --- taille et mise à l'échelle reveal.js (même principe que les scènes 3D) --- */
@@ -319,7 +349,7 @@ function creerScene(hote, fabrique) {
     const k = Math.min(3, Math.max(1, 0.8 / echelle));
     scene.style.setProperty('--k', k);
     const etroit = R.width < 700;
-    const bas = etroit ? 118 / echelle : 22;
+    const bas = etroit ? (hote.closest('.ac') ? 62 : 118) / echelle : hote.closest('.ac') ? 14 : 22;
     scene.style.setProperty('--bas', bas + 'px');
     scene.style.setProperty('--marge', etroit ? '24px' : '250px');
     pr = Math.min(window.devicePixelRatio * echelle, 3);
@@ -330,7 +360,7 @@ function creerScene(hote, fabrique) {
     // getBoundingClientRect() qui, pendant la transition 3D de reveal.js, renvoie une valeur faussée.
     const hb = barre.offsetHeight * k;
     const haut = (spec.haut === undefined ? 78 : spec.haut) * k;   // bandeau de formule (réglable par la scène)
-    const hAide = 30 * k;                                      // légende sous la scène
+    const hAide = aide.textContent ? 30 * k : 0;                                      // légende sous la scène
     S.zone = { x: 0, y: haut, w: W, h: Math.max(50, H - haut - hb - bas - 14 * k - hAide) };
     aide.style.top = (S.zone.y + S.zone.h + 6 * k) + 'px';
     if (spec.reserve) {                                        // place réservée par la scène (graphe, etc.)
@@ -348,11 +378,15 @@ function creerScene(hote, fabrique) {
     dirty = true;
   }
 
+  /* la barre change de hauteur quand un résultat s'allonge : le dessin s'ajuste */
+  if (window.ResizeObserver) { let h0 = 0; new ResizeObserver(function () { const h = barre.offsetHeight; if (actif && Math.abs(h - h0) > 2) { h0 = h; mettreALaTaille(); } }).observe(barre); }
+
   function dessiner() {
     if (!S.X) return;
     ctx.setTransform(pr, 0, 0, pr, 0, 0);
     ctx.clearRect(0, 0, S.W, S.H);
     etiquettes.forEach(function (e) { e.vu = false; });
+    ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
     spec.dessiner(S, S.t);
     etiquettes.forEach(function (e) { e.el.style.display = e.vu ? '' : 'none'; });
   }
@@ -363,11 +397,35 @@ function creerScene(hote, fabrique) {
     derniere = maintenant;
     if (enCours) {
       S.t = Math.min(spec.duree, S.t + dt * S.rythme);
-      if (S.t >= spec.duree) enCours = false;
+      if (S.t >= spec.duree) { if (spec.boucle) S.t %= spec.duree; else enCours = false; }
       dirty = true;
       majBoutons();
     }
     if (dirty) { dessiner(); dirty = false; }
+  }
+
+  /* départ automatique : à l'arrivée sur la diapo, ou quand la question d'accroche s'efface */
+  let attente = 0;
+  const question = function () { const a = hote.closest('.ac'), q = a && a.querySelector('.ac-q'); return q && !q.classList.contains('visible'); };
+  function depart(delai) {
+    clearTimeout(attente);
+    if (!spec.auto || spec.statique || question()) return;
+    attente = setTimeout(function () { if (!actif || question()) return; if (S.t >= spec.duree) S.t = 0; enCours = true; majBoutons(); }, delai);
+  }
+
+  /* manipulation directe : le point touché suit le doigt ou la souris, sans changer de diapositive */
+  if (spec.glisser) {
+    let pris = false;
+    const ici = function (e) { const R = canvas.getBoundingClientRect(); return [(e.clientX - R.left) * S.W / R.width, (e.clientY - R.top) * S.H / R.height]; };
+    canvas.addEventListener('pointerdown', function (e) {
+      const p = ici(e); pris = !!spec.glisser.prise(S, p[0], p[1]);
+      if (pris) { scene.setAttribute('data-prevent-swipe', ''); canvas.setPointerCapture(e.pointerId); spec.glisser.deplacer(S, p[0], p[1]); dirty = true; e.preventDefault(); } else scene.removeAttribute('data-prevent-swipe');
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      const p = ici(e);
+      if (pris) { spec.glisser.deplacer(S, p[0], p[1]); dirty = true; } else if (e.pointerType === 'mouse') canvas.style.cursor = spec.glisser.prise(S, p[0], p[1], true) ? 'grab' : '';
+    });
+    ['pointerup', 'pointercancel'].forEach(function (n) { canvas.addEventListener(n, function () { pris = false; }); });
   }
 
   function majVisibilite() {
@@ -377,6 +435,7 @@ function creerScene(hote, fabrique) {
       mettreALaTaille();
       derniere = performance.now();
       raf = requestAnimationFrame(image);
+      depart(650);
     } else if (!voulu && actif) {
       actif = false;
       cancelAnimationFrame(raf);
@@ -388,6 +447,7 @@ function creerScene(hote, fabrique) {
     // à la fin de la transition, on recalcule la mise en page une dernière fois (par sécurité)
     Reveal.on('slidetransitionend', function () { if (actif) mettreALaTaille(); });
     Reveal.on('resize', function () { if (actif) mettreALaTaille(); });
+    Reveal.on('fragmentshown', function () { if (actif) depart(350); });
     majVisibilite();
   }
   if (window.Reveal && Reveal.isReady && Reveal.isReady()) brancher();
@@ -650,7 +710,7 @@ function scenePFD() {
 }
 
 /* Moteur réutilisable par d'autres fichiers de scènes (ex. anim-parachute.js) */
-export { creerScene, COUL, fmt, borne };
+export { creerScene, COUL, CLAIR, fmt, borne, creer };
 
 /* ---------- Lancement ---------- */
 

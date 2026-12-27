@@ -40,6 +40,12 @@
       var c = Reveal.getCurrentSlide(), a = c && c.querySelector('.ac'); R.classList.toggle('ac-ici', !!a);
       if (a) { var q = a.querySelector('.ac-q'); a.classList.toggle('ac-vue', !q || q.classList.contains('visible')); }
     }
+    /* question : une balise par mot, pour qu'ils apparaissent l'un après l'autre */
+    document.querySelectorAll('.ac-q p').forEach(function (p) {
+      var i = 0, t = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), L = [], n; while ((n = t.nextNode())) { L.push(n); }
+      L.forEach(function (x) { var f = document.createDocumentFragment(), b = x.parentElement.closest('b'); if (b && b.style.getPropertyValue('--i') === '') { b.style.setProperty('--i', i); }
+        x.data.split(/([ \t\r\n]+)/).forEach(function (m) { if (!m || /^[ \t\r\n]/.test(m)) { f.appendChild(document.createTextNode(m)); return; } var s = document.createElement('span'); s.className = 'ac-m'; s.style.setProperty('--i', i++); s.textContent = m; f.appendChild(s); }); x.parentNode.replaceChild(f, x); });
+    });
     etendre(); ici(); Reveal.on('resize', etendre); window.addEventListener('resize', function () { setTimeout(etendre, 60); });
     ['slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(function (n) { Reveal.on(n, ici); });
   }

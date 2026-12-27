@@ -103,7 +103,7 @@ Une <span class="imp">ellipse</span> est une sorte de cercle aplati.
 
 ---
 
-{{< anim-cours page="gravitation" anim="lab-ellipse" >}}
+{{< anim nom="ellipse" >}}
 
 ---
 
@@ -150,7 +150,7 @@ Le segment [SP] qui relie le centre P de la planète au centre S du Soleil balai
 
 ---
 
-{{< anim-cours page="gravitation" anim="lab-aires" >}}
+{{< anim nom="aires" >}}
 
 ---
 
@@ -196,7 +196,7 @@ Ces lois ne sont qu'approximatives. Leur validité supposerait que la masse du S
 
 ---
 
-{{< anim-cours page="gravitation" anim="lab-kepler3" sans="masse" titre="Vérifier la troisième loi de Kepler" q="Les planètes sont à des distances très différentes du Soleil. Comment voir <b>d'un coup d'œil</b> que T²/a³ est la même pour toutes&nbsp;?" >}}
+{{< anim nom="kepler3" var="sans=masse" q="Les planètes sont à des distances très différentes du Soleil. Comment voir <b>d'un coup d'œil</b> que T²/a³ est la même pour toutes&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -351,6 +351,10 @@ $\vec{v}$ ne dépend pas de la masse $m$ du système.
 
 ---
 
+{{< anim nom="circ" q="Un satellite plus <b>haut</b> va-t-il plus vite ou plus lentement&nbsp;?" >}}
+
+---
+
 <span class="imp">Période de révolution $T$</span>
 
 <p class="fragment fade-up"> $T$ est la durée pour parcourir<br>l'orbite circulaire de rayon $R$.</p>
@@ -394,7 +398,7 @@ Comme $\frac{T^2}{R^3}$ ne dépend pas de la masse $m$ du système, on vient de 
 
 ---
 
-{{< anim-cours page="gravitation" anim="lab-kepler3" q="Comment <b>peser</b> le Soleil sans quitter la Terre&nbsp;?" titre="Peser l'astre central" >}}
+{{< anim nom="kepler3" q="Comment <b>peser</b> le Soleil sans quitter la Terre&nbsp;?" >}}
 
 ---
 
@@ -465,10 +469,6 @@ $$
 </div>
 
 <p class="fragment fade-up">Les satellites géostationnaires<br>orbitent à une altitude de 36 000 km.</p>
-
----
-
-{{< anim-cours page="gravitation" anim="lab-circ" q="Un satellite plus <b>haut</b> va-t-il plus vite ou plus lentement&nbsp;?" >}}
 
 ---
 
@@ -555,6 +555,10 @@ En réalité la Lune est un peu moins dense (environ 3) puisque la densité est 
 
 ---
 
+{{< anim nom="canon" q="On lance le javelot de plus en plus fort. Que devient sa <b>trajectoire</b>&nbsp;?" >}}
+
+---
+
 Et si Obelix lance le javelot plus fort ?
 
 <p class="fragment fade-up">On change d'orbite (plus circulaire) !</p>
@@ -564,11 +568,6 @@ Et si Obelix lance le javelot plus fort ?
 {{%note%}}
 Bien comprendre qu'une orbite circulaire à un rayon R donné correspond à une et une seule vitesse !!!
 {{%/note%}}
-
-
----
-
-{{< anim-cours page="gravitation" anim="lab-canon" q="On lance le javelot de plus en plus fort. Que devient sa <b>trajectoire</b>&nbsp;?" >}}
 
 {{%/section%}}
 

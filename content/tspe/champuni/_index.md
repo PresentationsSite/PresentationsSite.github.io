@@ -444,7 +444,7 @@ Le mouvement de chute libre<br><span class="imp">ne dépend pas de la masse</spa
 
 ---
 
-{{< anim-cours page="champuni" anim="lab-tours" q="La balle rouge tombe à l'instant où je tire la bleue. Où faut-il <b>viser</b> pour la toucher&nbsp;?" >}}
+{{< anim nom="tours" q="La balle rouge tombe à l'instant où je tire la bleue. Où faut-il <b>viser</b> pour la toucher&nbsp;?" >}}
 
 ---
 
@@ -687,15 +687,11 @@ Et comme la seule force agissant sur le système est conservative, le <span clas
 
 ---
 
-{{< anim-cours page="champuni" anim="lab-energie" q="À quel moment l'énergie cinétique du ballon est-elle <b>minimale</b>&nbsp;? Vaut-elle zéro&nbsp;?" >}}
-
----
-
 L'<b style="color:#FFF056">énergie cinétique</b> est ainsi convertie en <b style="color:#56C1FF">énergie potentielle de pesanteur</b> et inversement.
 
 ---
 
-<div class="anim-pe" data-anim="energies"></div>
+{{< anim pe="energies" q="À quel moment l'énergie cinétique de la balle est-elle <b>minimale</b>&nbsp;? Vaut-elle zéro&nbsp;?" >}}
 
 ---
 
@@ -739,6 +735,10 @@ Un <span class="imp">condensateur plan</span> est constitué de deux plaques mé
 
 ---
 
+{{< anim nom="condo" q="On écarte les plaques sans changer la tension. Le champ devient-il plus <b>fort</b> ou plus <b>faible</b>&nbsp;?" >}}
+
+---
+
 La norme $E$ du champ créé par le condensateur plan est donnée par la formule :
 
 <br>
@@ -754,13 +754,6 @@ $$E=\frac U d$$
 <li style="color:#aaa;" class="fragment fade-up">$d$ est la distance entre les plaques (en $\pu{m}$)</li>
 <li style="color:#aaa;" class="fragment fade-up">$E$ (en <span class="fragment">$\pu{V*m-1}$<span>)</li>
 </ul>
-
-
-
-
----
-
-{{< anim-cours page="champuni" anim="lab-condo" q="On écarte les plaques sans changer la tension. Le champ devient-il plus <b>fort</b> ou plus <b>faible</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -1026,7 +1019,7 @@ $$
 
 ---
 
-{{< anim-cours page="champuni" anim="lab-jet" q="Une goutte deux fois plus rapide est-elle déviée <b>deux fois moins</b>&nbsp;?" >}}
+{{< anim nom="jet" q="Une goutte deux fois plus rapide est-elle déviée <b>deux fois moins</b>&nbsp;?" >}}
 
 ---
 
@@ -1128,7 +1121,7 @@ $$
 
 ---
 
-{{< anim-cours page="champuni" anim="lab-accel" q="On multiplie la tension par 100. La vitesse de l'électron est-elle multipliée par <b>10</b>&nbsp;?" >}}
+{{< anim nom="accel" q="On multiplie la tension par 100. La vitesse de l'électron est-elle multipliée par <b>10</b>&nbsp;?" >}}
 
 ---
 
@@ -1148,7 +1141,7 @@ Les points roses (une position par nanoseconde) montrent que le mouvement est ac
 
 ---
 
-{{< anim-cours page="champuni" anim="lab-cyclo" q="Et si on faisait repasser la particule plusieurs fois dans le <b>même</b> champ&nbsp;?" >}}
+{{< anim nom="cyclo" q="Et si on faisait repasser la particule plusieurs fois dans le <b>même</b> champ&nbsp;?" >}}
 
 {{%/section%}}
 

@@ -121,7 +121,7 @@ Référentiels usuels :
 
 ---
 
-{{< anim-cours page="mouvement" anim="lab-ref" q="Une balle tombe dans un train qui roule. Quelle trajectoire voit-on <b>depuis le quai</b>&nbsp;?" >}}
+{{< anim nom="ref" q="Une balle tombe dans un train qui roule. Quelle trajectoire voit-on <b>depuis le quai</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -236,7 +236,7 @@ On obtient le vecteur vitesse $\vec{v}(t)$<br>en faisant tendre $\Delta t$ vers 
 
 ---
 
-{{< anim-cours page="mouvement" anim="lab-vmoy" >}}
+{{< anim nom="vmoy" >}}
 
 ---
 
@@ -411,6 +411,10 @@ $$
 
 ---
 
+{{< anim nom="chrono" q="Dans un virage à vitesse constante, où pointe le vecteur <b>variation de vitesse</b>&nbsp;?" >}}
+
+---
+
 <div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;">
 <img src="/vecacc.png" style="box-shadow:none;background:none;">
 </div>
@@ -431,10 +435,6 @@ La <span class="imp">norme</span> $a$(t) du vecteur accélération vaut :
 
 ---
 
-{{< anim-cours page="mouvement" anim="lab-chrono" q="Dans un virage à vitesse constante, où pointe le vecteur <b>variation de vitesse</b>&nbsp;?" >}}
-
----
-
 {{< slide  background-image="/normpeople.png" background-size="contain" background-transition="concave">}}
 
 
@@ -443,7 +443,7 @@ La <span class="imp">norme</span> $a$(t) du vecteur accélération vaut :
 
 ---
 
-{{< anim-cours page="mouvement" anim="lab-espace" >}}
+{{< anim nom="espace" >}}
 
 ---
 
@@ -599,7 +599,7 @@ C'est un repère mobile centré au point<br>étudié M et de vecteurs unitaires 
 
 ---
 
-{{< anim-cours page="mouvement" anim="lab-frenet" sans="acc" titre="Le repère de Frenet" >}}
+{{< anim nom="frenet" var="sans=acc" >}}
 
 ---
 
@@ -639,7 +639,7 @@ $\vec{a}(t)=\frac{\mathrm{d}v}{\mathrm{d} t}\,\vec{u}_T + \frac{v^2}{R}\,\vec{u}
 
 ---
 
-{{< anim-cours page="mouvement" anim="lab-frenet" regle="circ:acc" titre="Mouvement circulaire : les deux composantes de l'accélération" >}}
+{{< anim nom="frenet" >}}
 
 ---
 
@@ -675,7 +675,7 @@ L'accélération est <span class="imp fragment">centripète</span> (dirigée<br>
 
 ---
 
-{{< anim-cours page="mouvement" anim="lab-hodo" q="La vitesse sur le cercle <b>double</b>. Par combien l'accélération est-elle multipliée&nbsp;?" >}}
+{{< anim nom="hodo" q="La vitesse sur le cercle <b>double</b>. Par combien l'accélération est-elle multipliée&nbsp;?" >}}
 
 {{%/section%}}
 

@@ -75,7 +75,7 @@ On situera le point matériel au <span class="imp">centre de masse</span><br>du 
 
 ---
 
-{{< anim-cours page="newton" anim="lab-cdm" q="On lance un marteau en le faisant tournoyer. Un seul de ses points décrit une <b>parabole</b>. Lequel&nbsp;?" >}}
+{{< anim nom="cdm" q="On lance un marteau en le faisant tournoyer. Un seul de ses points décrit une <b>parabole</b>. Lequel&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -121,7 +121,7 @@ Sur des <span class="imp">durées suffisamment courtes</span> pour pouvoir négl
 
 ---
 
-{{< anim-cours page="newton" anim="lab-gal" q="Un palet glisse sans frottement sur un manège qui tourne. Quelle trajectoire voit-on <b>depuis le sol</b>&nbsp;? Et <b>depuis le manège</b>&nbsp;?" >}}
+{{< anim nom="gal" q="Un palet glisse sans frottement sur un manège qui tourne. Quelle trajectoire voit-on <b>depuis le sol</b>&nbsp;? Et <b>depuis le manège</b>&nbsp;?" >}}
 
 ---
 
@@ -213,7 +213,7 @@ $${\color{#FF968D}\sum \vec{F}_\mathrm{ext}} =  m\,\color{#FFF056}{\vec{a}}$$
 
 ---
 
-{{< anim-cours page="newton" anim="lab-force" q="Un palet file vers la droite. On exerce sur lui une force <b>constante, vers le haut</b>. Dessinez sa trajectoire." >}}
+{{< anim nom="force" q="Un palet file vers la droite. On exerce sur lui une force <b>constante, vers le haut</b>. Dessinez sa trajectoire." >}}
 
 ---
 
@@ -264,7 +264,7 @@ On appelle aussi la 2<sup>e</sup> loi de Newton<br>le <span class="imp">principe
 
 ---
 
-{{< anim-cours page="newton" anim="lab-visco" sans="tau" q="On lâche une bille dans du glycérol. Trois forces agissent&nbsp;: son poids, la poussée d'Archimède (vers le haut) et le frottement du liquide. Sa vitesse augmente-t-elle <b>sans fin</b>&nbsp;?" >}}
+{{< anim nom="visco" var="sans=tau" q="On lâche une bille dans du glycérol. Trois forces agissent&nbsp;: son poids, la poussée d'Archimède (vers le haut) et le frottement du liquide. Sa vitesse augmente-t-elle <b>sans fin</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -280,6 +280,10 @@ On appelle aussi la 2<sup>e</sup> loi de Newton<br>le <span class="imp">principe
 
 ---
 
+{{< anim nom="react" q="Un patineur en pousse un autre, deux fois plus lourd. Lequel exerce la plus grande <b>force</b>&nbsp;? Lequel part le plus <b>vite</b>&nbsp;?" >}}
+
+---
+
 Si un système A agit sur un système B,<br>alors le système B agit sur le système A<br>avec une action <span class="imp">parfaitement opposée</span><br>à celle de A sur B.
 
 
@@ -292,10 +296,6 @@ Pour déduire la 3ᵉ loi à partir de la 2ᵉ, il faut ajouter au moins une hyp
 Les trois lois forment ainsi un triptyque minimal : cadre, outil, symétrie. Supprimer l’une ou prétendre la déduire des deux autres ferait perdre soit la définition du référentiel, soit la conservation de la quantité de mouvement, deux piliers de la mécanique classique.
 {{%/note%}}
 
-
----
-
-{{< anim-cours page="newton" anim="lab-react" q="Un patineur en pousse un autre, deux fois plus lourd. Lequel exerce la plus grande <b>force</b>&nbsp;? Lequel part le plus <b>vite</b>&nbsp;?" >}}
 
 ---
 
