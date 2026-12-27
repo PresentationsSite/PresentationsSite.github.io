@@ -485,10 +485,6 @@ Si la loi s'applique, on doit obtenir une <span style="color:#FFF056 ;">conducti
 
 ---
 
-{{< scene nom="kohl" >}}
-
----
-
 Le protocole du dosage est toujours le même :
 
 <ul>
