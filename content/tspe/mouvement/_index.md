@@ -210,9 +210,7 @@ La <span class="imp">norme</span> $\mathrm{OM}$(t) du vecteur position vaut :
 
 ---
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:600px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/vecvitmoy.png" style="box-shadow:none;background:none;">
-</div>
+{{< vecteur-vitesse g="moyenne" >}}
 
 ---
 
@@ -300,9 +298,7 @@ La notation physique $\frac{\mathrm{d}x}{\mathrm{d}t}$ correspond<br>à la notat
 
 ---
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;">
-<img src="/vecvit.png" style="box-shadow:none;background:none;">
-</div>
+{{< vecteur-vitesse g="tangente" >}}
 
 Le vecteur vitesse est porté par la <span class="imp">tangente à la trajectoire</span> et orienté dans le sens du mouvement.
 

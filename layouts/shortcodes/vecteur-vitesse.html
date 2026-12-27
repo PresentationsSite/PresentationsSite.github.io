@@ -1,0 +1,16 @@
+{{- /* Shortcode : vecteur-vitesse  (pour reveal-hugo). Dessins : static/js/vecteur-vitesse.js
+     {{< vecteur-vitesse g="moyenne" >}}   à l'arrivée : la trajectoire et OM(t) ; 1er clic : le point avance, OM(t+Δt) le suit ; 2e clic : ΔOM, puis la vitesse moyenne
+     {{< vecteur-vitesse g="tangente" >}}  à l'arrivée : le point avance et s'arrête à la date t, sa tangente se dessine ; au clic, il repart avec son vecteur vitesse */ -}}
+{{- $m := eq (.Get "g") "moyenne" -}}
+<div class="{{ if $m }}vmg{{ else }}vtg{{ end }}"></div>
+<span class="fragment tgv-f" aria-hidden="true"></span>{{ if $m }}<span class="fragment tgv-f" aria-hidden="true"></span>{{ end }}
+{{- if not (.Page.Store.Get "vecteur-vitesse") }}{{ .Page.Store.Set "vecteur-vitesse" true }}
+<style>
+.reveal .vmg { width: 960px; margin: 0 auto; }
+.reveal .vtg { width: 860px; margin: 0 auto .4em; }
+.reveal .vmg svg, .reveal .vtg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.reveal .tgv-f { position: absolute; width: 0; height: 0; }
+</style>
+{{ partial "graphe-anime.html" . }}
+<script src="{{ "js/vecteur-vitesse.js" | relURL }}" defer></script>
+{{- end }}
