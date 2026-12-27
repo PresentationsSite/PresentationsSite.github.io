@@ -628,7 +628,7 @@ Par conséquent, le <b style="color:#FFF056">catalyseur</b> n'est pas nécessair
 {{< scene nom="chocs" q="Qu'est-ce qui accélère le plus la réaction&nbsp;: <b>ajouter</b> des molécules, ou les <b>chauffer</b>&nbsp;?" >}}
 
 {{%note%}}
-Bouton « Son » : une note pour chaque choc efficace ; silence après une trempe. Remonter la température ensuite : la réaction reprend là où elle s'était arrêtée. Le bouton « Trempe » permet d'expliquer la technique expérimentale des trempes.
+Bouton « Son » : une note pour chaque choc efficace ; silence après une trempe. La ligne en tirets verts est le maximum possible : la plus petite des deux quantités introduites (réactif limitant). Remonter la température ensuite : la réaction reprend là où elle s'était arrêtée. Le bouton « Trempe » permet d'expliquer la technique expérimentale des trempes.
 {{%/note%}}
 
 ---
