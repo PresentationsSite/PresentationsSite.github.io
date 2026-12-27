@@ -507,10 +507,6 @@ La distance supplémentaire doit valoir<br>un nombre impair de demi-longueurs d'
 
 ---
 
-{{< scene nom="sources" q="Deux sources vibrent ensemble. Y a-t-il des endroits où l'eau reste <b>immobile</b>&nbsp;?" >}}
-
----
-
 Dans le cas de l'expérience optique des <span class="imp">trous d'Young</span> (ou des fentes d'Young), les deux trous éclairés par<br>la source lumineuse agissent ensuite comme<br>deux sources <b style="color:#FFF056">synchrones</b> et <b style="color:#FF95CA">cohérentes</b><br>séparées d'une distance $a$.
 
 ---
