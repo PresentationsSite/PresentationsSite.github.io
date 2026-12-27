@@ -69,3 +69,13 @@
   .reveal .additif .sonne .sources img:nth-child(3n) { animation-delay: -.11s; }
   @keyframes trompette-souffle { from { transform: rotate(-2.5deg) scale(1); } to { transform: rotate(-5deg) scale(1.05); } }
 }
+
+/* Notes d'intensités différentes (js/deux-notes.js) */
+.reveal .ecoute { display: flex; justify-content: center; gap: 1.2em; margin: 0.6em auto 0; }
+.reveal .ecoute .note { display: flex; align-items: center; gap: 0.5em; min-width: 7.6em; justify-content: center; padding: 0.32em 0.8em; border: 2px solid rgba(255, 255, 255, .4); border-radius: 999px; background: rgba(0, 0, 0, .25); color: #fff; font: inherit; font-size: 0.85em; cursor: pointer; }
+.reveal .ecoute .note i { font-style: normal; color: #56C1FF; font-size: 1.15em; }
+.reveal .ecoute .note + .note i { color: #FFB43F; }
+.reveal .ecoute .note:hover { border-color: #fff; }
+.reveal .ecoute .note:focus-visible { outline: 3px solid #FFF056; }
+.reveal .ecoute .note.sonne { border-color: #56C1FF; box-shadow: 0 0 0.7em rgba(86, 193, 255, .7); }
+.reveal .ecoute .note + .note.sonne { border-color: #FFB43F; box-shadow: 0 0 0.9em rgba(255, 180, 63, .8); }
