@@ -561,7 +561,7 @@ Dans tous les cas,<br>on combine seulement deux mouvements&nbsp;:
 
 <ul>
 <li class="fragment fade-up">un doublet qui <b style="color:#73FDEA">forme une liaison</b>&nbsp;:<br>la flèche va d'un doublet vers un atome&nbsp;;</li>
-<li class="fragment fade-up">un doublet liant qui <b style="color:#FF968D">rompt une liaison</b>&nbsp;:<br>la flèche va du milieu de la liaison vers un des deux atomes.</li>
+<li class="fragment fade-up">un doublet liant qui <b style="color:#FF968D">rompt une liaison</b>&nbsp;:<br>la flèche va du milieu de la liaison<br>vers un des deux atomes.</li>
 </ul>
 
 ---
