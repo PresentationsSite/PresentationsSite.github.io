@@ -36,9 +36,19 @@
     var acs = Array.prototype.slice.call(document.querySelectorAll('.ac')), R = Reveal.getRevealElement ? Reveal.getRevealElement() : document.querySelector('.reveal');
     acs.forEach(function (a) { var x = a.closest('section'); if (!x.hasAttribute('data-transition')) { x.setAttribute('data-transition', 'fade'); } });
     function etendre() { var k = Reveal.getScale() || 1, w = R.offsetWidth / k + 'px', h = R.offsetHeight / k + 'px'; acs.forEach(function (a) { a.style.setProperty('--ac-w', w); a.style.setProperty('--ac-h', h); }); }
+    /* taille de la question : la plus grande qui tienne dans la place disponible, en trois lignes au plus sur un écran large (six sur un écran étroit) quand c'est possible */
+    function ajuster(q) {
+      var p = q && q.querySelector('p'); if (!p || !p.offsetWidth) { return; }
+      var k = Reveal.getScale() || 1, w = R.offsetWidth / k, h = R.offsetHeight / k, cle = Math.round(w) + 'x' + Math.round(h); if (q.dataset.taille === cle) { return; }
+      var etroit = h > w, base = parseFloat(getComputedStyle(q).fontSize), place = h * (etroit ? 0.52 : 0.46), MIN = 0.85, MAX = etroit ? 1.95 : 1.5;
+      function tient(v, lignes) { p.style.fontSize = v + 'em'; var ht = p.offsetHeight; return ht <= place && p.scrollWidth <= p.clientWidth + 1 && Math.round(ht / (v * base * 1.38)) <= lignes; }
+      function chercher(max, lignes) { if (tient(max, lignes)) { return max; } var a = MIN, b = max; for (var i = 0; i < 8; i++) { var m = (a + b) / 2; if (tient(m, lignes)) { a = m; } else { b = m; } } return a; }
+      var v = chercher(MAX, etroit ? 6 : 3); if (v < 1.02) { v = Math.max(v, chercher(1.15, 99)); }
+      p.style.fontSize = v.toFixed(3) + 'em'; q.dataset.taille = cle;
+    }
     function ici() {
       var c = Reveal.getCurrentSlide(), a = c && c.querySelector('.ac'); R.classList.toggle('ac-ici', !!a);
-      if (a) { var q = a.querySelector('.ac-q'); a.classList.toggle('ac-vue', !q || q.classList.contains('visible')); }
+      if (a) { var q = a.querySelector('.ac-q'); ajuster(q); a.classList.toggle('ac-vue', !q || q.classList.contains('visible')); }
     }
     /* question : on ne coupe pas la ligne après un petit mot (article, préposition…), ni avant le dernier ; chaque phrase assez longue commence une ligne */
     var PETITS = /(^|[ \u00a0(])(le|la|les|un|une|des|du|de|d|à|au|aux|en|et|ou|où|par|pour|sur|sous|dans|avec|sans|que|qui|se|sa|son|ses|ce|cet|cette|ne|n|y|on|il|elle|plus|moins|très|est|sont|deux|trois|quel|quelle|quels|quelles|vers|chez|entre|leur|nos|mon|ma|\d+) (?=\S|$)/gi;
@@ -54,7 +64,7 @@
       L.forEach(function (x) { var f = document.createDocumentFragment(), b = x.parentElement.closest('b'); if (b && b.style.getPropertyValue('--i') === '') { b.style.setProperty('--i', i); }
         x.data.split(/([ \t\r\n]+)/).forEach(function (m) { if (!m || /^[ \t\r\n]/.test(m)) { f.appendChild(document.createTextNode(m)); return; } var s = document.createElement('span'); s.className = 'ac-m'; s.style.setProperty('--i', i++); s.textContent = m; f.appendChild(s); }); x.parentNode.replaceChild(f, x); });
     });
-    etendre(); ici(); Reveal.on('resize', etendre); window.addEventListener('resize', function () { setTimeout(etendre, 60); });
+    function refaire() { etendre(); ici(); } refaire(); Reveal.on('resize', refaire); window.addEventListener('resize', function () { setTimeout(refaire, 60); }); if (document.fonts && document.fonts.ready) { document.fonts.ready.then(function () { document.querySelectorAll('.ac-q').forEach(function (q) { delete q.dataset.taille; }); ici(); }); }
     ['slidechanged', 'fragmentshown', 'fragmenthidden'].forEach(function (n) { Reveal.on(n, ici); });
   }
   pret();

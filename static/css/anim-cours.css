@@ -13,6 +13,7 @@
 .reveal .ac { --ac-c: #FFF056; --ac-t: #fff; } .reveal .ac-clair { --ac-c: #B45309; --ac-t: #12305A; }
 .reveal .ac-q { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1em; padding: 0 11% 3%; box-sizing: border-box; color: var(--ac-t); }
 .reveal .ac-q p { margin: 0; font-size: 1.5em; line-height: 1.38; text-align: center; text-wrap: balance; }
+@media (orientation: portrait) { .reveal .ac-q { padding: 0 7% 3%; } }   /* la taille du texte est ajustée par js/anim-cours.js */
 .reveal .ac-m { white-space: nowrap; }   /* « voit-on », « va-t-elle » : jamais coupés au trait d'union */
 .reveal .ac-ph { display: block; font-weight: inherit; text-wrap: balance; }
 .reveal .ac-q b { position: relative; color: var(--ac-c); }
@@ -31,6 +32,3 @@
   @keyframes ac-trait { to { background-size: 100% .07em; } }
   @keyframes ac-pouls { 0%, 60%, 100% { transform: none; box-shadow: 0 0 0 0 transparent; } 15% { transform: rotate(-14deg) scale(1.12); } 30% { transform: rotate(12deg) scale(1.12); box-shadow: 0 0 0 .5em color-mix(in srgb, var(--ac-c) 14%, transparent); } 45% { transform: rotate(-6deg); } }
 }
-/* flèches de navigation discrètes, pour ne pas couvrir les réglages */
-.ac-ici .reveal .controls, .reveal.ac-ici .controls { transform: scale(.55); transform-origin: 100% 100%; opacity: .55; }
-.ac-ici .reveal .controls:hover, .reveal.ac-ici .controls:hover { opacity: 1; }

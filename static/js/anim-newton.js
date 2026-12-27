@@ -372,9 +372,11 @@ function creerScene(hote, fabrique) {
     const k = Math.min(3, Math.max(1, 0.8 / echelle));
     scene.style.setProperty('--k', k);
     const etroit = R.width < 700;
-    const bas = etroit ? (hote.closest('.ac') ? 62 : 118) / echelle : hote.closest('.ac') ? 14 : 22;
+    const bas = etroit ? 126 / echelle : hote.closest('.ac') ? 14 : 22;
     scene.style.setProperty('--bas', bas + 'px');
-    scene.style.setProperty('--marge', etroit ? '24px' : '250px');
+    // téléphone couché : la croix de navigation occupe le coin droit, la barre se centre dans la place qui reste
+    const couche = !etroit && R.height < 520, croix = 128 / echelle;
+    scene.style.setProperty('--marge', etroit ? '24px' : couche ? croix + 20 / echelle + 'px' : '250px'); scene.style.setProperty('--decal', couche ? -croix / 2 + 'px' : '0px');
     pr = Math.min(window.devicePixelRatio * echelle, 3);
     canvas.width = Math.round(W * pr); canvas.height = Math.round(H * pr);
     canvas.style.width = W + 'px'; canvas.style.height = H + 'px';

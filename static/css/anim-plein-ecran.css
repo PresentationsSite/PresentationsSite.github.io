@@ -82,7 +82,7 @@
 /* Barre de commandes en bas */
 .reveal .anim-pe .pe-barre {
   position: absolute;
-  left: 50%;
+  left: calc(50% + var(--decal, 0px));   /* --decal : téléphone couché, la barre laisse la place à la croix */
   bottom: var(--bas, 22px);
   /* --k : facteur de compensation posé par le JS quand la slide est très
      réduite (téléphone), pour que les commandes restent lisibles */
