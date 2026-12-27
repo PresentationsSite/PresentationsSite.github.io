@@ -61,6 +61,10 @@ font-weight:normal;
 
 ---
 
+{{< scene nom="bips" >}}
+
+---
+
 {{%section%}}
 
 ## Définition et formule
@@ -69,19 +73,21 @@ font-weight:normal;
 
 L'effet Doppler correspond au <span class="imp">décalage</span> de la fréquence de l'onde reçue par un récepteur lorsque l'émetteur<br><span class="imp">se rapproche ou s'éloigne</span> du récepteur.
 
- <p class="fragment fade-up">Le <span class="imp">décalage Doppler</span> <span class="imp">$\Delta f$</span> est lié à la vitesse <span class="imp">$v$</span><br>de l'émetteur par rapport au récepteur.</p>
+<div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 5px #FF968D;padding:0 50px 0 50px;border-radius:10px">
+$$\Delta f = f_\mathrm{Reçue} - f_\mathrm{Émise}$$
+</div>
 
 
 ---
 
-{{< scene nom="fronts" q="La source avance vers A. De quel côté les crêtes se <b>resserrent</b>-elles&nbsp;?" >}}
+ <p>Le <span class="imp">décalage Doppler</span> <span class="imp">$\Delta f$</span> est lié à la vitesse <span class="imp">$v$</span><br>de l'émetteur par rapport au récepteur.</p>
 
 ---
 
 <p>Si l'émetteur se rapproche du récepteur :</p>
 
 <div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 5px #56C1FF;padding:0 50px 0 50px;border-radius:10px">
-$$\Delta f = f\times\frac{v}{c-v}$$
+$$\Delta f = f\times\frac{v}{c-v}>0$$
 </div>
 
 <br>
@@ -89,7 +95,7 @@ $$\Delta f = f\times\frac{v}{c-v}$$
 <p class="fragment fade-up">Si l'émetteur s'éloigne du récepteur :</p>
 
 <div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 5px #FF968D;padding:0 50px 0 50px;border-radius:10px">
-$$\Delta f = -f\times\frac{v}{c+v}$$
+$$\Delta f = -f\times\frac{v}{c+v}<0$$
 </div>
 
 
@@ -108,12 +114,12 @@ On considèrera qu'on a toujours $v<c$.
 <br>
 
 <ul>
-<li class="fragment fade-up">Si l'émetteur se rapproche, <b style="color:#56C1FF;">$\Delta f$ <b class="fragment" style="color:#56C1FF;">$>$</b> 0</b>.
+<li class="fragment fade-up">Si l'émetteur se rapproche, <b style="color:#56C1FF;">$f_R$</b><b class="fragment" style="color:#56C1FF;">$>$</b><b style="color:#56C1FF;">$f_E$</b><span class="fragment"> (<b style="color:#56C1FF;">$\Delta f >0$</b>).</span>
 <br>
 <span class="fragment">Le son perçu est plus <b class="fragment" style="color:#56C1FF;">aigu</b>.</span><br><span class="fragment">La lumière perçue est plus <b class="fragment" style="color:#56C1FF;">bleue</b>.</span>
 </li>
 <br>
-<li class="fragment fade-up">Si l'émetteur s'éloigne, <span class="imp">$\Delta f$ <span class="imp fragment">$<$</span> 0</span>.
+<li class="fragment fade-up">Si l'émetteur s'éloigne, <b style="color:#FF968D;">$f_R$</b><b class="fragment" style="color:#FF968D;">$<$</b><b style="color:#FF968D;">$f_E$</b><span class="fragment"> (<b style="color:#FF968D;">$\Delta f <0$</b>).</span>
 <br>
 <span class="fragment">Le son perçu est plus <span class="imp fragment">grave</span>.</span><br><span class="fragment">La lumière perçue est plus <span class="imp fragment">rouge</span>.</span>
 </li>
@@ -129,9 +135,6 @@ On considèrera qu'on a toujours $v<c$.
 
 {{% /section %}}
 
----
-
-{{< scene nom="bips" >}}
 
 ---
 
@@ -190,7 +193,7 @@ $$v=H_0\times d$$
 
 ---
 
-{{< scene nom="spectre" q="Une étoile s'éloigne de nous. Vers quelle <b>couleur</b> ses raies se décalent-elles&nbsp;?" >}}
+{{< scene nom="spectre" q="Comment savoir qu'une étoile se rapproche ou s'éloigne de nous en regardant son <b>spectre</b>&nbsp;?" >}}
 
 ---
 
