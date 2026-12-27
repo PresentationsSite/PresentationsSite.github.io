@@ -122,7 +122,7 @@ Cliquer sur la Terre pour se poser dessus.
 
 {{%section%}}
 
-## Équations horaires du mouvement<br>et équation de la trajectoire
+## Équations horaires du mouvement
 
 ---
 
@@ -376,9 +376,46 @@ $$
 
 <div class="anim-pe" data-anim="equations-horaires"></div>
 
+
 ---
 
-<span class="imp">Équation de la trajectoire</span>
+{{< scene nom="tours" q="La balle rouge tombe à l'instant où je tire la bleue. Où faut-il <b>viser</b> pour la toucher&nbsp;?" >}}
+
+---
+
+Le mouvement de chute libre<br><span class="imp">ne dépend pas de la masse</span> !
+
+<p class="fragment fade-up">En effet, la masse a disparu dès le départ<br>(2<sup>e</sup> loi de Newton).</p>
+
+
+---
+
+{{< youtube-slide id="E43-CfukEgs" ratio="16x9" >}}
+
+---
+
+{{< slide  background-video="/featherhammer.mp4" background-size="contain" background-transition="concave">}}
+
+---
+
+Par contre, le mouvement dépend de la pesanteur !
+
+---
+
+{{< slide  background-video="/saut_lunaire.mp4" background-size="contain" background-transition="concave">}}
+
+
+{{%/section%}}
+
+---
+
+{{%section%}}
+
+## Équation de la trajectoire
+
+
+---
+
 
 Comment obtenir <span class="imp">$z(x)$</span> à partir de <span style="color:#56C1FF"> $\overrightarrow{OM}(t)$</span> ?
 
@@ -433,32 +470,6 @@ Le mouvement de chute libre est <span class="imp">parabolique</span><br>(la traj
 
 {{< youtube-slide id="Un5roSKDusQ" ratio="16x9" >}}
 
----
-
-Le mouvement de chute libre<br><span class="imp">ne dépend pas de la masse</span> !
-
-<p class="fragment fade-up">En effet, la masse a disparu dès le départ<br>(2<sup>e</sup> loi de Newton).</p>
-
-
----
-
-{{< scene nom="tours" q="La balle rouge tombe à l'instant où je tire la bleue. Où faut-il <b>viser</b> pour la toucher&nbsp;?" >}}
-
----
-
-{{< youtube-slide id="E43-CfukEgs" ratio="16x9" >}}
-
----
-
-{{< slide  background-video="/featherhammer.mp4" background-size="contain" background-transition="concave">}}
-
----
-
-Par contre, le mouvement dépend de la pesanteur !
-
----
-
-{{< slide  background-video="/saut_lunaire.mp4" background-size="contain" background-transition="concave">}}
 
 {{%/section%}}
 
@@ -1014,11 +1025,6 @@ $$
 <u>Rq</u>&nbsp;: le terme en facteur est bien sans dimension car $qEL$ a la dimension d'une énergie (charge $\times$ champ $\times$ distance $=$ charge $\times$ tension = énergie) et $mv_0^2$ aussi . 
 </p>
 
-
----
-
-{{< scene nom="jet" q="Où la goutte arrive-t-elle<br>si elle va <b>deux fois plus vite</b>&nbsp;?" >}}
-
 ---
 
 <p style="color:#56C1FF;">
@@ -1040,6 +1046,11 @@ $$
 <p class="fragment fade-up" style="color:#56C1FF;">
 Cette déviation paraît cohérente<br>avec la photo en introduction.
 </p>
+
+---
+
+{{< scene nom="jet" q="Où la goutte arrive-t-elle<br>si elle va <b>deux fois plus vite</b>&nbsp;?" >}}
+
 
 {{%/section%}}
 
