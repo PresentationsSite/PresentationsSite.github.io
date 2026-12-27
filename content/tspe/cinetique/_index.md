@@ -83,9 +83,8 @@ Dans un réacteur de volume constant,<br>la <span class="imp">vitesse volumique 
 
 <p class="fragment fade-up">
 <u>Exemple</u> :
-La vitesse d'apparition du diiode s’écrit :<br><br>
-$\displaystyle v_{{\color{#FF968D}a},\ce{I2}}{\color{#FFF056}(t)}=\frac{\mathrm{d}\left[\ce{I_2}{\color{#FFF056}(t)}\right]}{\mathrm{d}t}$ 
-</p>
+La vitesse d'apparition du diiode s’écrit :</p>
+<p class="fragment fade-up">$\displaystyle v_{{\color{#FF968D}a},\ce{I2}}{\color{#FFF056}(t)}=\frac{\mathrm{d}\left[\ce{I_2}{\color{#FFF056}(t)}\right]}{\mathrm{d}t}$ </p>
 
 ---
 
@@ -148,8 +147,8 @@ Dans un réacteur de volume constant,<br>la <span class="imp">vitesse volumique 
 
 <p class="fragment fade-up">
 <u>Exemple</u> :
-La vitesse de disparition<br>du peroxyde d’hydrogène s’écrit :<br><br>
-$\displaystyle v_{{\color{#56C1FF}d},\ce{H2O2}}{\color{#FFF056}(t)}={\color{#56C1FF}-}\frac{\mathrm{d}\left[\ce{H2O2}{\color{#FFF056}(t)}\right]}{\mathrm{d}t}$ 
+La vitesse de disparition<br>du peroxyde d’hydrogène s’écrit :</p>
+<p class="fragment fade-up">$\displaystyle v_{{\color{#56C1FF}d},\ce{H2O2}}{\color{#FFF056}(t)}={\color{#56C1FF}-}\frac{\mathrm{d}\left[\ce{H2O2}{\color{#FFF056}(t)}\right]}{\mathrm{d}t}$ 
 </p>
 
 ----
@@ -186,10 +185,10 @@ Une <span class="imp">loi de vitesse</span> est l'expression de la vitesse volum
 
 
 <div class="cadre-apres" style="position:relative;margin:auto;border: solid 5px #FF968D;border-radius:10px;padding:20px 20px 10px 20px;width:fit-content;">
-Les <span class="imp">facteurs cinétiques</span> sont les grandeurs<br>qui apparaissent dans la loi de vitesse<br>(<b style="color:#FFF056">température</b>, <b style="color:#56C1FF">concentration</b>).
+Les <span class="imp">facteurs cinétiques</span> sont les grandeurs<br>qui apparaissent dans la loi de vitesse &nbsp;:<br><span class="fragment"><b style="color:#FFF056">température</b>, <b style="color:#56C1FF">concentration</b></span>.
 
 
-Ce sont donc les paramètres qui<br>influent sur la durée d'une transformation.
+<p class="fragment fade-up">Ce sont donc les paramètres qui<br>influent sur la durée d'une transformation.</p>
 
 </div>
 
