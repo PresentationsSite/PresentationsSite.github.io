@@ -15,7 +15,7 @@ const FICHIERS = {
   chimie: ['pile', 'forcer', 'cuivre', 'capa', 'dyn', 'sens', 'couleur', 'ir', 'etal', 'kohl', 'rdt'],
   thermique: ['gaz', 'cap', 'conduction', 'convection', 'rayonnement', 'mur', 'refroid', 'equadiff', 'serre', 'influence'],
   fluide: ['dyna', 'lignes', 'venturi'],
-  nucleaire: ['nz', 'decay', 'datation', 'isochrone', 'tep'],
+  nucleaire: ['nz', 'decay', 'demivie', 'datation', 'isochrone', 'tep'],
   electricite: ['pe', 'ldr', 'pv', 'rc', 'rctau', 'capteur', 'filtre'],
   spectro: ['disque', 'colorants', 'chlorophylle', 'co2', 'resonance'],
   exercices: ['familles', 'reactions', 'exotau']
