@@ -17,6 +17,22 @@ function onde() {
   };
 }
 
+/* Onde sonore circulaire : une sphère qui pulse, chaque particule oscille le long de son rayon */
+function rond() {
+  let pt = null; const N = 5400, P = [], ph = phase(); for (let i = 0; i < 100; i++) for (let j = 0; j < 54; j++) P.push([((i + Math.random()) / 100 - 0.5) * 1.12, ((j + Math.random()) / 54 - 0.5) * 1.12]); for (let i = N - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [P[i], P[j]] = [P[j], P[i]]; }
+  return {
+    alt: 'Une sphère pulse : des couches d\'air comprimées et dilatées s\'éloignent en cercles, tandis que chaque particule, comme celles en rouge, oscille autour de sa position', auto: 1, duree: 3600, garder: 1, sansTemps: 1, haut: 0, monde: { w: 10, h: 5 },
+    construire(S) { S.curseur(S.groupe(), { cle: 'A', label: 'Amplitude', min: 0, max: 1, pas: 0.05, val: 0.65, fmt: () => '' }); S.curseur(S.groupe(), { cle: 'f', label: 'Fréquence', min: 0.6, max: 2, pas: 0.05, val: 1, fmt: () => '' }); },
+    dessiner(S, t) {
+      const c = S.ctx, k = S.k, D = Math.max(S.W, S.H), u = Math.min(D / 1280, S.W / 560), x0 = S.W / 2, y0 = S.zone.y + S.zone.h / 2 + 6 * k, f = S.v.f, l = 170 * u / f, R0 = 62 * u, A = S.v.A * 0.215 * l, q = ph(t, 3.1 * f), dep = (r) => A * Math.pow(R0 / r, 0.12) * Math.sin(q - 2 * Math.PI * (r - R0) / l), rp = 2.3 * Math.max(1, u * 0.95) * Math.min(k, 1.35);
+      const L = Math.max(x0, S.W - x0) * 2, H = Math.max(y0, S.H - y0) * 2, n = Math.min(N, Math.round(N * (S.W * S.H) / (1280 * 720 * u * u))), pose = (i) => { const x = P[i][0] * L, y = P[i][1] * H, r = Math.hypot(x, y); if (r < R0 + 1) return null; const m = 1 + dep(r) / r; return [x0 + x * m, y0 + y * m]; };
+      const g = Math.max(2, Math.round(rp * 4)); if (!pt || pt.width !== g) { pt = document.createElement('canvas'); pt.width = pt.height = g; const d = pt.getContext('2d'); d.fillStyle = C.pos; d.beginPath(); d.arc(g / 2, g / 2, g / 2 - 0.5, 0, 6.2832); d.fill(); }   /* une pastille dessinée une fois, puis recopiée */
+      c.save(); c.globalAlpha = 0.85; for (let i = 50; i < n; i++) { const p = pose(i); if (!p || p[0] < -5 || p[0] > S.W + 5 || p[1] < -5 || p[1] > S.H + 5) continue; c.drawImage(pt, p[0] - rp, p[1] - rp, 2 * rp, 2 * rp); } c.globalAlpha = 1; c.fillStyle = C.rouge; c.shadowColor = C.rouge; c.shadowBlur = 9 * k; c.beginPath(); for (let i = 0; i < 50; i++) { const p = pose(i); if (!p) continue; c.moveTo(p[0] + rp * 1.7, p[1]); c.arc(p[0], p[1], rp * 1.7, 0, 6.2832); } c.fill(); c.restore();
+      bille(S, x0, y0, R0 + dep(R0), '#8E9AA6');
+    }
+  };
+}
+
 /* N sources identiques : l'intensité est multipliée, le niveau augmente à peine */
 function src() {
   let N = 1, sortie; const gI = glisse(6), gL = glisse(6), put = (S, n) => { N = borne(n, 1, 100); S.redessiner(); };
@@ -123,4 +139,4 @@ function exo() {
     }
   };
 }
-export const SCENES = { onde, src, niveaux, dist, cone, fronts, spectre, exo };
+export const SCENES = { onde, rond, src, niveaux, dist, cone, fronts, spectre, exo };

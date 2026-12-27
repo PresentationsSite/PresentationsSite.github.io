@@ -74,12 +74,11 @@ L'onde sonore est<br>une onde <span class="imp fragment">longitudinale</span><br
 
 ---
 
-{{< slide  background-image="/animsonrond.gif" background-size="contain" background-transition="concave" background-color="#191919">}}
-
+{{< scene nom="onde" q="Le son va vers la droite. Une particule d'air part-elle <b>avec lui</b>&nbsp;?" >}}
 
 ---
 
-{{< scene nom="onde" q="Le son va vers la droite. Une particule d'air part-elle <b>avec lui</b>&nbsp;?" >}}
+{{< scene nom="rond" >}}
 
 ---
 

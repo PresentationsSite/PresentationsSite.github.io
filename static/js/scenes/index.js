@@ -7,7 +7,7 @@ const FICHIERS = {
   newton: ['cdm', 'gal', 'force', 'visco', 'react'],
   gravitation: ['ellipse', 'aires', 'kepler3', 'circ', 'canon'],
   champs: ['tours', 'condo', 'jet', 'accel', 'cyclo'],
-  son: ['onde', 'src', 'niveaux', 'dist', 'cone', 'fronts', 'spectre', 'exo'],
+  son: ['onde', 'rond', 'src', 'niveaux', 'dist', 'cone', 'fronts', 'spectre', 'exo'],
   lumiere: ['fente', 'formes', 'croise', 'anneaux', 'signaux', 'chemins', 'sources', 'young'],
   optique: ['lentille', 'tuto', 'separ', 'oeil'],
   cinetique: ['tangente', 'ordre1', 'chocs', 'boltz'],
