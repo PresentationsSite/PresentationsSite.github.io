@@ -1,0 +1,14 @@
+{{- /* Publie le moteur et les scènes dans js/v/<empreinte>/ et renvoie l'adresse de scenes/index.js.
+       L'empreinte change dès qu'un de ces fichiers change : un téléphone ne peut plus mélanger une page récente et d'anciens scripts gardés en mémoire.
+       Les fichiers restent aussi servis à leur adresse habituelle (js/scenes/…), utilisée en secours. À appeler avec partialCached. */ -}}
+{{- $f := slice "anim-newton.js" -}}
+{{- range readDir "static/js/scenes" }}{{ if strings.HasSuffix .Name ".js" }}{{ $f = $f | append (printf "scenes/%s" .Name) }}{{ end }}{{ end -}}
+{{- $tout := "" -}}
+{{- range $f }}{{ $tout = printf "%s%s" $tout (readFile (printf "static/js/%s" .) | md5) }}{{ end -}}
+{{- $v := substr (md5 $tout) 0 10 -}}
+{{- $index := "" -}}
+{{- range $f -}}
+  {{- $r := resources.FromString (printf "js/v/%s/%s" $v .) (readFile (printf "static/js/%s" .)) -}}
+  {{- if eq . "scenes/index.js" }}{{ $index = $r.RelPermalink }}{{ else }}{{ $r.Publish }}{{ end -}}
+{{- end -}}
+{{- return $index -}}

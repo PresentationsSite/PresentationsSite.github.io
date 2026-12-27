@@ -34,6 +34,6 @@
 {{- end }}
 </div>
 {{- if not (.Page.Store.Get "anim-cours") }}{{ .Page.Store.Set "anim-cours" true }}
-<link rel="stylesheet" href="{{ "css/anim-cours.css" | relURL }}">
-<script src="{{ "js/anim-cours.js" | relURL }}" defer></script>
+<link rel="stylesheet" href="{{ partialCached "empreinte.html" "css/anim-cours.css" "css/anim-cours.css" }}">
+<script src="{{ partialCached "empreinte.html" "js/anim-cours.js" "js/anim-cours.js" }}" defer></script>
 {{- end }}

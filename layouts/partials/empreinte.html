@@ -1,0 +1,2 @@
+{{- /* Adresse d'un fichier de static/ suivie de l'empreinte de son contenu (?v=…) : relue par le navigateur dès qu'il change. */ -}}
+{{- return printf "%s?v=%s" (relURL .) (substr (md5 (readFile (printf "static/%s" .))) 0 10) -}}
