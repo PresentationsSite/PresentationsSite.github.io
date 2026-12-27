@@ -121,7 +121,7 @@ Sur des <span class="imp">durées suffisamment courtes</span> pour pouvoir négl
 
 ---
 
-{{< scene nom="gal" q="Un palet glisse sans frottement sur un manège qui tourne. Quelle trajectoire voit-on <b>depuis le sol</b>&nbsp;? Et <b>depuis le manège</b>&nbsp;?" >}}
+{{< scene nom="gal" q="Un palet glisse sans frottement sur un manège qui tourne. Le <b>référentiel terrestre</b> peut-il être considéré <b>galiléen</b>&nbsp;? Et le référentiel du manège&nbsp;?" >}}
 
 ---
 
