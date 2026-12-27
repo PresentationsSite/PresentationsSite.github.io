@@ -264,7 +264,7 @@ On appelle aussi la 2<sup>e</sup> loi de Newton<br>le <span class="imp">principe
 
 ---
 
-{{< scene nom="visco" var="sans=tau" q="On lâche une bille dans du glycérol. Trois forces agissent&nbsp;: son poids, la poussée d'Archimède (vers le haut) et le frottement du liquide. Sa vitesse augmente-t-elle <b>sans fin</b>&nbsp;?" >}}
+{{< scene nom="visco" var="sans=tau" q="On lâche une bille dans du glycérol. Sa vitesse augmente-t-elle <b>sans fin</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -280,7 +280,7 @@ On appelle aussi la 2<sup>e</sup> loi de Newton<br>le <span class="imp">principe
 
 ---
 
-{{< scene nom="react" q="Un patineur en pousse un autre, deux fois plus lourd. Lequel exerce la plus grande <b>force</b>&nbsp;? Lequel part le plus <b>vite</b>&nbsp;?" >}}
+{{< scene nom="react" q="Un patineur en pousse un autre, deux fois plus léger. Lequel exerce la plus grande <b>force</b>&nbsp;? Lequel part le plus <b>vite</b>&nbsp;?" >}}
 
 ---
 

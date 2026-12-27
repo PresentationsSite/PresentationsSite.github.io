@@ -25,6 +25,7 @@
  *   auto      départ automatique à l'arrivée sur la diapositive (après la question d'accroche, s'il y en a une)
  *   boucle    mouvement périodique : à la fin, on repart de t = 0 sans s'arrêter ; sansTemps masque alors le curseur de temps
  *   statique  figure sans mouvement : pas de commande de lecture
+ *   vivant    dessin toujours en mouvement, sans commande de lecture (réglages seulement)
  *   garder    changer un réglage ne revient pas à t = 0
  *   glisser   { prise(S, x, y) → vrai si le point touché se déplace, deplacer(S, x, y) } : manipulation directe du dessin
  */
@@ -323,7 +324,9 @@ function creerScene(hote, fabrique) {
   /* --- la scène elle-même --- */
   spec = fabrique(S);
   scene.setAttribute('aria-label', spec.alt);
+  if (spec.vivant) Object.assign(spec, { auto: 1, garder: 1, sansTemps: 1, duree: 3600 });
   spec.construire(S);
+  if (spec.vivant) gLecture.remove();
   if (spec.statique) { gLecture.remove(); gTemps.remove(); }
   if (spec.sansTemps) { gTemps.remove(); bReinit.remove(); }
   if (!barre.querySelector('button, input, .pe-sortie')) barre.style.display = 'none';

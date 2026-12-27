@@ -62,3 +62,16 @@ export function graphe(S, z, o) {
 }
 /** Phase qui avance avec le temps à une vitesse réglable, sans saut quand on change le réglage. */
 export function phase() { let t0 = 0, p = 0; return (t, w) => { let d = t - t0; if (d < 0 || d > 0.3) d = 0; t0 = t; p += d * w; return p; }; }
+/** Valeur affichée qui rejoint en douceur la valeur demandée. */
+export function glisse(vit) { let v = null, t0 = 0; return (but, t) => { const d = borne(t - t0, 0, 0.1); t0 = t; if (v === null) v = but; v += (but - v) * (1 - Math.exp(-d * (vit || 7))); if (Math.abs(but - v) < 1e-4 * (1 + Math.abs(but))) v = but; return v; }; }
+/** Couleur d'une radiation (longueur d'onde en nm) → [r, v, b] de 0 à 255. */
+export function spectre(l) {
+  let r = 0, v = 0, b = 0; if (l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { v = (l - 440) / 50; b = 1; } else if (l < 510) { v = 1; b = (510 - l) / 20; } else if (l < 580) { r = (l - 510) / 70; v = 1; } else if (l < 645) { r = 1; v = (645 - l) / 65; } else r = 1;
+  const f = l < 380 || l > 780 ? 0 : l < 420 ? 0.35 + 0.65 * (l - 380) / 40 : l > 700 ? 0.35 + 0.65 * (780 - l) / 80 : 1; return [r, v, b].map((x) => Math.round(255 * Math.pow(borne(x, 0, 1) * f, 0.8)));
+}
+export const rvb = (c, a) => 'rgba(' + c.join(',') + ',' + (a === undefined ? 1 : a) + ')';
+/** Image calculée point par point : f(i, j, pixel) remplit pixel[0..3] ; w × h petits, agrandie dans la zone (x, y, W, H). */
+export function image(S, mem, w, h, x, y, W, H, f) {
+  if (!mem.c || mem.c.width !== w || mem.c.height !== h) { mem.c = document.createElement('canvas'); mem.c.width = w; mem.c.height = h; mem.x = mem.c.getContext('2d'); mem.d = mem.x.createImageData(w, h); }
+  const D = mem.d.data; for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k += 4) f(i, j, D, k); mem.x.putImageData(mem.d, 0, 0); S.ctx.save(); S.ctx.imageSmoothingEnabled = true; S.ctx.imageSmoothingQuality = 'high'; S.ctx.drawImage(mem.c, x, y, W, H); S.ctx.restore();
+}

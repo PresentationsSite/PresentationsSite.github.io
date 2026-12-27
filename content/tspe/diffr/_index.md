@@ -194,7 +194,7 @@ $$\theta\approx\frac{\lambda}{a}$$
 
 ---
 
-{{< anim-cours page="diffint" anim="lab-fente" q="On <b>rétrécit</b> la fente. Que devient la tache centrale&nbsp;?" >}}
+{{< scene nom="fente" var="sans=L" q="On <b>rétrécit</b> la fente. Que devient la tache centrale&nbsp;?" >}}
 
 ---
 
@@ -272,7 +272,7 @@ La figure de diffraction nous renseigne sur la forme géométrique de l'obstacle
 
 ---
 
-{{< anim-cours page="diffint" anim="lab-formes" q="Quelle figure donne une ouverture <b>carrée</b>&nbsp;? <b>hexagonale</b>&nbsp;?" >}}
+{{< scene nom="formes" q="Quelle figure donne une ouverture <b>carrée</b>&nbsp;? <b>hexagonale</b>&nbsp;?" >}}
 
 ---
 
@@ -380,11 +380,11 @@ Lorsque deux ondes se rencontrent en un point,<br>leurs amplitudes en ce point <
 
 ---
 
-{{< anim-cours page="diffint" anim="lab-croise" q="Une bosse rencontre un creux. Que voit-on sur la corde <b>au moment du croisement</b>&nbsp;?" >}}
+{{< scene nom="croise" q="Une bosse rencontre un creux. Que voit-on sur la corde <b>au moment du croisement</b>&nbsp;?" >}}
 
 ---
 
-{{< anim-cours page="diffint" anim="lab-anneaux" >}}
+{{< scene nom="anneaux" >}}
 
 ---
 
@@ -427,7 +427,7 @@ Deux signaux sont dit <span class="imp">en opposition de phase</span><br>si les 
 
 ---
 
-{{< anim-cours page="diffint" anim="lab-signaux" >}}
+{{< scene nom="signaux" >}}
 
 ---
 
@@ -495,7 +495,7 @@ La distance supplémentaire doit valoir<br>un nombre impair de demi-longueurs d'
 
 ---
 
-{{< anim-cours page="diffint" anim="lab-chemins" >}}
+{{< scene nom="chemins" >}}
 
 ---
 
@@ -507,7 +507,7 @@ L'entier $k$ est appelé <span class="imp">ordre d'interférence</span>.
 
 ---
 
-{{< anim-cours page="diffint" anim="lab-sources" q="Deux sources vibrent ensemble. Y a-t-il des endroits où l'eau reste <b>immobile</b>&nbsp;?" >}}
+{{< scene nom="sources" q="Deux sources vibrent ensemble. Y a-t-il des endroits où l'eau reste <b>immobile</b>&nbsp;?" >}}
 
 ---
 
@@ -571,6 +571,10 @@ L'<b style="color:#FFF056">interfrange $i$</b> sur l'écran est définie comme<b
 
 ---
 
+{{< scene nom="young" q="On éloigne l'écran, puis on passe du rouge au bleu. Les franges s'<b>écartent</b> ou se <b>resserrent</b>&nbsp;?" >}}
+
+---
+
 <b style="color:#FFF056">
 $$
 \begin{aligned}
@@ -596,10 +600,6 @@ Prévoir les lieux d’interférences constructives et les lieux d’interféren
 Établir l’expression de l’interfrange.
 {{%/note%}}
 
-
----
-
-{{< anim-cours page="diffint" anim="lab-young" q="On éloigne l'écran, puis on passe du rouge au bleu. Les franges s'<b>écartent</b> ou se <b>resserrent</b>&nbsp;?" >}}
 
 ---
 

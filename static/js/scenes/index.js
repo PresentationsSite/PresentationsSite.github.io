@@ -6,7 +6,10 @@ const FICHIERS = {
   mouvement: ['ref', 'vmoy', 'chrono', 'espace', 'frenet', 'hodo'],
   newton: ['cdm', 'gal', 'force', 'visco', 'react'],
   gravitation: ['ellipse', 'aires', 'kepler3', 'circ', 'canon'],
-  champs: ['tours', 'condo', 'jet', 'accel', 'cyclo']
+  champs: ['tours', 'condo', 'jet', 'accel', 'cyclo'],
+  son: ['onde', 'src', 'niveaux', 'dist', 'cone', 'fronts', 'spectre', 'exo'],
+  lumiere: ['fente', 'formes', 'croise', 'anneaux', 'signaux', 'chemins', 'sources', 'young'],
+  optique: ['lentille', 'tuto', 'separ', 'oeil']
 };
 
 const OU = {};

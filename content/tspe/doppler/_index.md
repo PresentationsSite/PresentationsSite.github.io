@@ -80,7 +80,7 @@ L'effet Doppler correspond au <span class="imp">décalage</span> de la fréquenc
 
 ---
 
-{{< anim-cours page="doppler" anim="lab-fronts" q="La source avance vers A. De quel côté les crêtes se <b>resserrent</b>-elles&nbsp;?" >}}
+{{< scene nom="fronts" q="La source avance vers A. De quel côté les crêtes se <b>resserrent</b>-elles&nbsp;?" >}}
 
 ---
 
@@ -192,7 +192,7 @@ $$v=H_0\times d$$
 
 ---
 
-{{< anim-cours page="doppler" anim="lab-spectre" q="Une étoile s'éloigne de nous. Vers quelle <b>couleur</b> ses raies se décalent-elles&nbsp;?" >}}
+{{< scene nom="spectre" q="Une étoile s'éloigne de nous. Vers quelle <b>couleur</b> ses raies se décalent-elles&nbsp;?" >}}
 
 ---
 
@@ -224,7 +224,7 @@ En physique, on parle de tension...
 
 ---
 
-{{< anim-cours page="doppler" anim="lab-exo" q="On ne voit pas la planète. Que peut-on observer sur <b>l'étoile</b>&nbsp;?" >}}
+{{< scene nom="exo" q="On ne voit pas la planète. Que peut-on observer sur <b>l'étoile</b>&nbsp;?" >}}
 
 ---
 

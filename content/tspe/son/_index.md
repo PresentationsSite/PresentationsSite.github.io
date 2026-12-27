@@ -79,7 +79,7 @@ L'onde sonore est<br>une onde <span class="imp fragment">longitudinale</span><br
 
 ---
 
-{{< anim-cours page="son" anim="lab-onde" q="Le son va vers la droite. Une particule d'air part-elle <b>avec lui</b>&nbsp;?" >}}
+{{< scene nom="onde" q="Le son va vers la droite. Une particule d'air part-elle <b>avec lui</b>&nbsp;?" >}}
 
 ---
 
@@ -248,7 +248,7 @@ $$L=10\log\left(\frac{I}{I_0}\right)$$
 
 ---
 
-{{< anim-cours page="son" anim="lab-src" q="Une trompette&nbsp;: 60 dB. Combien pour <b>deux</b> trompettes&nbsp;? Et pour <b>dix</b>&nbsp;?" >}}
+{{< scene nom="src" q="Une trompette&nbsp;: 60 dB. Combien pour <b>deux</b> trompettes&nbsp;? Et pour <b>dix</b>&nbsp;?" >}}
 
 ---
 
@@ -291,7 +291,7 @@ $$
 
 ---
 
-{{< anim-cours page="son" anim="lab-niveaux" q="Une machine à 80 dB, une autre à 83 dB. Et <b>ensemble</b>&nbsp;?" >}}
+{{< scene nom="niveaux" q="Une machine à 80 dB, une autre à 83 dB. Et <b>ensemble</b>&nbsp;?" >}}
 
 ---
 
@@ -365,11 +365,11 @@ $$I=\frac{P}{\color{#FFD932}4\pi d^2}$$
 
 ---
 
-{{< anim-cours page="son" anim="lab-dist" q="On s'éloigne deux fois plus de la source. Le niveau en décibels est-il <b>divisé par deux</b>&nbsp;?" >}}
+{{< scene nom="dist" q="On s'éloigne deux fois plus de la source. Le niveau en décibels est-il <b>divisé par deux</b>&nbsp;?" >}}
 
 ---
 
-{{< anim-cours page="son" anim="lab-cone" >}}
+{{< scene nom="cone" >}}
 
 ---
 

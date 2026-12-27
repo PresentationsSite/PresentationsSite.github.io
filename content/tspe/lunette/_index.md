@@ -161,7 +161,7 @@ $$F \xrightarrow{(L)} +\infty$$
 
 ---
 
-{{< anim-cours page="lunette" anim="lab-lentille" q="J'incline le faisceau qui arrive de l'infini. Où se déplace le <b>point image</b>&nbsp;?" >}}
+{{< scene nom="lentille" q="J'incline le faisceau qui arrive de l'infini. Où se déplace le <b>point image</b>&nbsp;?" >}}
 
 ---
 
@@ -384,7 +384,7 @@ $$
 
 ---
 
-{{< anim-cours page="lunette" anim="lab-tuto" >}}
+{{< scene nom="tuto" >}}
 
 ---
 
@@ -402,7 +402,7 @@ $$G>1\Rightarrow f'_\mathrm{ob}> f'_\mathrm{oc}$$
 
 ---
 
-{{< anim-cours page="lunette" anim="lab-separ" q="L'œil ne sépare deux points que si l'angle entre eux dépasse 3&nbsp;×&nbsp;10<sup>−4</sup>&nbsp;rad. À partir de quel grossissement Saturne cesse-t-elle d'être un <b>simple point</b>&nbsp;?" >}}
+{{< scene nom="separ" q="À l'œil nu, Saturne n'est qu'un point. À partir de quel grossissement voit-on ses <b>anneaux</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -447,7 +447,7 @@ Avec œil :
 
 ---
 
-{{< anim-cours page="lunette" anim="lab-oeil" >}}
+{{< scene nom="oeil" >}}
 
 ---
 
