@@ -109,7 +109,7 @@ Comment évoluent les quantités de matière<br>dans le mélange réactionnel en
 
 ---
 
-{{< anim-cours page="titrages" anim="lab-evol" >}}
+{{< scene nom="evol" >}}
 
 ---
 
@@ -181,7 +181,7 @@ L'utilisation d'un indicateur coloré d'acidité peut permettre de repérer le s
 
 ---
 
-{{< anim-cours page="titrages" anim="lab-ph" q="Acide fort ou acide faible&nbsp;: quelle courbe part du pH <b>le plus bas</b>&nbsp;?" sans="derivee" >}}
+{{< scene nom="titrage" q="Acide fort ou acide faible&nbsp;: quelle courbe part du pH <b>le plus bas</b>&nbsp;?" >}}
 
 ---
 
@@ -215,7 +215,7 @@ La dérivée de $\mathrm{pH}(V_B)$ passe par un maximum<br>au niveau du saut (po
 
 ---
 
-{{< anim-cours page="titrages" anim="lab-tang" >}}
+{{< scene nom="tang" >}}
 
 ---
 
@@ -247,7 +247,7 @@ Si les conductivités du titrant et du titré sont différentes, l'équivalence 
 
 ---
 
-{{< anim-cours page="titrages" anim="lab-cond" q="On remplace peu à peu les ions H₃O⁺ par des ions Na⁺. La conductivité <b>monte</b> ou <b>descend</b>&nbsp;?" regle="csyst:hcl" >}}
+{{< scene nom="cond" q="On remplace peu à peu les ions H₃O⁺ par des ions Na⁺. La conductivité <b>monte</b> ou <b>descend</b>&nbsp;?" >}}
 
 ---
 

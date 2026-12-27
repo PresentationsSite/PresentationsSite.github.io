@@ -97,12 +97,12 @@ Si l’espèce est <b style="color:#56C1FF">consommée (réactif)</b>,<br>sa <b 
 
 ---
 
-Graphiquement, la valeur de la vitesse d'apparition<br><span style="color:#FFF056;">à un instant $t$</span> est donnée par la valeur de la <span class="imp">pente de<br>la tangente</span> à la courbe représentant l'évolution<br>de la concentration <span style="color:#FFF056;">à cette date</span>.
-
+{{< scene nom="tangente" q="À quel moment la réaction est-elle la plus <b>rapide</b>&nbsp;? Comment le voit-on sur la courbe&nbsp;?" >}}
 
 ---
 
-{{< anim-cours page="cinetique" anim="lab-tangente" q="À quel moment la réaction est-elle la plus <b>rapide</b>&nbsp;? Comment le voit-on sur la courbe&nbsp;?" >}}
+Graphiquement, la valeur de la vitesse d'apparition<br><span style="color:#FFF056;">à un instant $t$</span> est donnée par la valeur de la <span class="imp">pente de<br>la tangente</span> à la courbe représentant l'évolution<br>de la concentration <span style="color:#FFF056;">à cette date</span>.
+
 
 ---
 
@@ -308,7 +308,7 @@ $\ln\left(\ce{[A]}(t)\right) = \ln(\ce{[A]}_0) -k\times t$
 
 ---
 
-{{< anim-cours page="cinetique" anim="lab-ordre1" sans="tdemi" q="On part d'une concentration <b>deux fois plus grande</b>. Qu'est-ce qui change pour la droite <i>ln</i>([A])&nbsp;: sa hauteur, sa pente, ou les deux&nbsp;?" >}}
+{{< scene nom="ordre1" var="sans=tdemi" q="On part d'une concentration <b>deux fois plus grande</b>. Qu'est-ce qui change pour la droite <i>ln</i>([A])&nbsp;: sa hauteur, sa pente, ou les deux&nbsp;?" >}}
 
 ---
 
@@ -390,10 +390,6 @@ Si la concentration initiale est nulle, $t_{1/2}$ est la durée au bout de laque
 
 ---
 
-{{< anim-cours page="cinetique" anim="lab-tdemi" >}}
-
----
-
 <u>Rq</u> :
 
 <br>
@@ -408,7 +404,7 @@ Si la concentration initiale est nulle, $t_{1/2}$ est la durée au bout de laque
 
 ---
 
-{{< anim-cours page="cinetique" anim="lab-ordre1" titre="Loi d'ordre 1 : le temps de demi-réaction" q="Pour une loi d'ordre 1, on part d'une concentration <b>deux fois plus grande</b>. Le temps de demi-réaction double-t-il&nbsp;?" >}}
+{{< scene nom="ordre1" q="Pour une loi d'ordre 1, on part d'une concentration <b>deux fois plus grande</b>. Le temps de demi-réaction double-t-il&nbsp;?" >}}
 
 {{% /section %}}
 
@@ -619,6 +615,14 @@ Par conséquent, le <b style="color:#FFF056">catalyseur</b> n'est pas nécessair
 
 ---
 
+{{< scene nom="chocs" q="Qu'est-ce qui accélère le plus la réaction&nbsp;: <b>ajouter</b> des molécules, ou les <b>chauffer</b>&nbsp;?" >}}
+
+{{%note%}}
+Bouton « Son » : un tac pour un choc sans effet, une note pour un choc efficace. Le bouton « Trempe » permet d'expliquer la technique expérimentale des trempes.
+{{%/note%}}
+
+---
+
 Pour qu'un acte élémentaire ait lieu,<br>il faut un <span class="imp">choc entre les entités</span>.
 
 <p class="fragment fade-up">Or plus la <b style="color:#56C1FF">concentration</b> est grande,<br>plus la probabilité de chocs est grande.</p>
@@ -632,15 +636,7 @@ Cela explique pourquoi la <b style="color:#56C1FF">concentration</b> et la <b st
 
 ---
 
-{{< anim-cours page="cinetique" anim="lab-chocs" q="Qu'est-ce qui accélère le plus la réaction&nbsp;: <b>ajouter</b> des molécules, ou les <b>chauffer</b>&nbsp;?" >}}
-
-{{%note%}}
-Bouton « Son » : un tac pour un choc sans effet, une note pour un choc efficace. Le bouton « Trempe » permet d'expliquer la technique expérimentale des trempes.
-{{%/note%}}
-
----
-
-{{< anim-cours page="cinetique" anim="lab-boltz" q="Un choc n'est efficace que si son énergie dépasse un seuil&nbsp;: l'<b>énergie d'activation</b> E<sub>a</sub>. Avec 10&nbsp;°C de plus, les molécules ne vont que 2&nbsp;% plus vite. Pourquoi la vitesse de réaction <b>double</b>-t-elle&nbsp;?" >}}
+{{< scene nom="boltz" q="Avec 10&nbsp;°C de plus, les molécules ne vont que 2&nbsp;% plus vite. Pourquoi la réaction va-t-elle <b>deux fois</b> plus vite&nbsp;?" >}}
 
 
 

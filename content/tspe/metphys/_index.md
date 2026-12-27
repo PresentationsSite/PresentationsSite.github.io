@@ -74,6 +74,10 @@ pour $\lambda$ pouvant aller d'environ 200 à 800 nm.
 
 ---
 
+{{< scene nom="couleur" q="Une solution absorbe le <b>bleu</b>. De quelle couleur est-elle&nbsp;?" >}}
+
+---
+
 Lorsque la solution absorbe dans le visible, comment peut-on relier un spectre d'absorption<br>à la couleur perçue ?
 
 <br>
@@ -110,10 +114,6 @@ Quel devrait être le spectre d'un colorant vert ?
 
 <p class="fragment fade-up">Il doit absorber le magenta<br>donc à la fois le rouge et le bleu.</p>
 
-
----
-
-{{< anim-cours page="metphys" anim="lab-couleur" q="Une solution absorbe le <b>bleu</b>. De quelle couleur est-elle&nbsp;?" >}}
 
 ---
 
@@ -202,7 +202,7 @@ L'axe des abscisses<br>
 
 ---
 
-{{< anim-cours page="metphys" anim="lab-ir" q="Alcool ou cétone&nbsp;? Quelle <b>bande</b> permet de trancher&nbsp;?" sans="empreinte" >}}
+{{< scene nom="ir" q="Alcool ou cétone&nbsp;? Quelle <b>bande</b> permet de trancher&nbsp;?" >}}
 
 ---
 
@@ -337,7 +337,7 @@ Le domaine de validité de la loi de Beer-Lambert suppose que l'absorbance et do
 
 ---
 
-{{< anim-cours page="metphys" anim="lab-etal" >}}
+{{< scene nom="etal" >}}
 
 ---
 
@@ -498,7 +498,7 @@ Si la loi s'applique, on doit obtenir une <span style="color:#FFF056 ;">conducti
 
 ---
 
-{{< anim-cours page="metphys" anim="lab-kohl" >}}
+{{< scene nom="kohl" >}}
 
 ---
 

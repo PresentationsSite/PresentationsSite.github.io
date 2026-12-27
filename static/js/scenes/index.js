@@ -9,7 +9,10 @@ const FICHIERS = {
   champs: ['tours', 'condo', 'jet', 'accel', 'cyclo'],
   son: ['onde', 'src', 'niveaux', 'dist', 'cone', 'fronts', 'spectre', 'exo'],
   lumiere: ['fente', 'formes', 'croise', 'anneaux', 'signaux', 'chemins', 'sources', 'young'],
-  optique: ['lentille', 'tuto', 'separ', 'oeil']
+  optique: ['lentille', 'tuto', 'separ', 'oeil'],
+  cinetique: ['tangente', 'ordre1', 'chocs', 'boltz'],
+  acidebase: ['couples', 'transfert', 'ph', 'dilution', 'distrib', 'diacide', 'indic', 'tampon', 'evol', 'titrage', 'tang', 'cond'],
+  chimie: ['pile', 'forcer', 'cuivre', 'capa', 'dyn', 'sens', 'couleur', 'ir', 'etal', 'kohl', 'rdt']
 };
 
 const OU = {};

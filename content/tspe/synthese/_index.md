@@ -280,6 +280,10 @@ Enfin, on peut augmenter<br>la vitesse de la transformation<br>en utilisant un <
 
 ---
 
+{{< scene nom="rdt" q="On double la quantité d'alcool. Le rendement <b>double</b>-t-il&nbsp;?" >}}
+
+---
+
 Dans les deux cas, l'idée est<br>de <span class="imp"><span class="imp fragment fade-up">diminuer</span> le quotient de réaction $Q_r$</span>.
 
 <p class="fragment fade-up">Cela a pour conséquence<br>d'écarter le mélange de l'équilibre.</p>
@@ -313,10 +317,6 @@ Dans le cas d'une estérification où l'eau est un produit non soluble avec le s
 
 <p class="fragment fade-up">Il permet de retirer au fur et à mesure l'eau du milieu réactionnel et d'améliorer ainsi le rendement.</p>
 
-
----
-
-{{< anim-cours page="synthese" anim="lab-rdt" q="On double la quantité d'alcool. Le rendement <b>double</b>-t-il&nbsp;?" >}}
 
 ---
 

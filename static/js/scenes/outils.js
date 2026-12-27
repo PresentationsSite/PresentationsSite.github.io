@@ -37,7 +37,7 @@ export function bille(S, x, y, r, col, alpha) {
   c.beginPath(); c.arc(x, y, Math.max(0.5, r), 0, 7); c.fillStyle = g; c.fill(); c.globalAlpha *= 0.28; const h = c.createRadialGradient(x, y, r * 0.55, x, y, r); h.addColorStop(0, 'rgba(0,0,0,0)'); h.addColorStop(1, '#000'); c.fillStyle = h; c.fill(); c.restore();
 }
 /** Halo lumineux. */
-export function lueur(S, x, y, r, col, alpha) { const c = S.ctx, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = alpha; c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.restore(); }
+export function lueur(S, x, y, r, col, alpha) { const c = S.ctx, g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, /^rgba/.test(col) ? col.replace(/[\d.]+\)$/, '0)') : 'rgba(0,0,0,0)'); c.save(); c.globalAlpha = alpha; c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); c.restore(); }
 /** Vecteur (dx, dy) posé en (x, y), dy vers le haut ; étiquette au bout. */
 export function vecteur(S, x, y, dx, dy, col, L, o) {
   o = o || {}; const n = Math.hypot(dx, dy); if (n < 3 * S.k) return;
@@ -75,3 +75,16 @@ export function image(S, mem, w, h, x, y, W, H, f) {
   if (!mem.c || mem.c.width !== w || mem.c.height !== h) { mem.c = document.createElement('canvas'); mem.c.width = w; mem.c.height = h; mem.x = mem.c.getContext('2d'); mem.d = mem.x.createImageData(w, h); }
   const D = mem.d.data; for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k += 4) f(i, j, D, k); mem.x.putImageData(mem.d, 0, 0); S.ctx.save(); S.ctx.imageSmoothingEnabled = true; S.ctx.imageSmoothingQuality = 'high'; S.ctx.drawImage(mem.c, x, y, W, H); S.ctx.restore();
 }
+/** Bécher rempli jusqu'à la fraction n (0 à 1), couleur de la solution ; (x, y) : milieu du fond. */
+export function becher(S, x, y, w, h, n, col) {
+  const c = S.ctx, k = S.k, e = w * 0.08; c.save(); c.beginPath(); c.moveTo(x - w / 2, y - h * n); c.lineTo(x - w / 2, y - e); c.quadraticCurveTo(x - w / 2, y, x - w / 2 + e, y); c.lineTo(x + w / 2 - e, y); c.quadraticCurveTo(x + w / 2, y, x + w / 2, y - e); c.lineTo(x + w / 2, y - h * n); c.closePath(); c.fillStyle = col; c.fill(); c.beginPath(); c.ellipse(x, y - h * n, w / 2, w * 0.045, 0, 0, 7); c.fillStyle = 'rgba(255,255,255,.28)'; c.fill();
+  c.strokeStyle = encre(0.85); c.lineWidth = 3 * k; c.lineJoin = c.lineCap = 'round'; c.beginPath(); c.moveTo(x - w / 2 - e, y - h - e * 0.6); c.lineTo(x - w / 2, y - h); c.lineTo(x - w / 2, y - e); c.quadraticCurveTo(x - w / 2, y, x - w / 2 + e, y); c.lineTo(x + w / 2 - e, y); c.quadraticCurveTo(x + w / 2, y, x + w / 2, y - e); c.lineTo(x + w / 2, y - h); c.stroke(); c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 4 * k; c.beginPath(); c.moveTo(x - w / 2 + e * 1.3, y - h * 0.85); c.lineTo(x - w / 2 + e * 1.3, y - h * 0.2); c.stroke(); c.restore();
+}
+/** Burette au-dessus d'un bécher : z zone, v fraction versée, coule : goutte en cours ; renvoie la zone du liquide. */
+export function titrage(S, z, v, colB, colT, t, coule) {
+  const c = S.ctx, k = S.k, x = z.x + z.w / 2, w = Math.min(z.w * 0.72, z.h * 0.42), h = z.h * 0.32, y = z.y + z.h - 8 * k, L = z.h * 0.46, lb = Math.max(12 * k, z.h * 0.034), y0 = z.y + 4 * k; const n = 0.52 + 0.2 * v;
+  S.rect(x - lb / 2, y0 + L * (0.04 + 0.86 * v), lb, L * (0.96 - 0.86 * v), colT); c.save(); c.strokeStyle = encre(0.85); c.lineWidth = 2.4 * k; c.beginPath(); c.moveTo(x - lb / 2, y0); c.lineTo(x - lb / 2, y0 + L); c.lineTo(x - lb * 0.16, y0 + L + lb * 0.9); c.lineTo(x - lb * 0.16, y0 + L + lb * 2.2); c.moveTo(x + lb / 2, y0); c.lineTo(x + lb / 2, y0 + L); c.lineTo(x + lb * 0.16, y0 + L + lb * 0.9); c.lineTo(x + lb * 0.16, y0 + L + lb * 2.2); c.stroke(); c.restore();
+  for (let i = 0; i <= 20; i++) S.ligne(x + lb / 2, y0 + L * (0.04 + 0.86 * i / 20), x + lb / 2 - lb * (i % 5 ? 0.35 : 0.6), y0 + L * (0.04 + 0.86 * i / 20), ENCRE, 1.3, 0.7); S.rect(x - lb * 0.75, y0 + L + lb * 0.75, lb * 1.5, lb * 0.5, '#FF7A85', null, 3 * k);
+  becher(S, x, y, w, h, n, colB); if (coule) { const q = (t * 2.4) % 1, a = y0 + L + lb * 2.4, b = y - h * n; S.disque(x, a + (b - a) * q * q, lb * 0.26, colT); } return { x: x - w / 2, y: y - h * n, w, h: h * n };
+}
+export const mel = (a, b, u) => { u = borne(u, 0, 1); return a.map((v, i) => v + (b[i] - v) * u); };

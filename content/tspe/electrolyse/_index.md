@@ -118,7 +118,7 @@ L'électrode où se déroule l'<b style="color:#FF968D"><u>o</u>xydation</b> est
 
 ---
 
-{{< anim-cours page="electrolyse" anim="lab-forcer" q="On branche un générateur <b>contre</b> la pile, et on augmente sa tension. Que devient le courant&nbsp;?" >}}
+{{< scene nom="forcer" q="On branche un générateur <b>contre</b> la pile, et on augmente sa tension. Que devient le courant&nbsp;?" >}}
 
 ---
 
@@ -182,7 +182,7 @@ Pendant une durée $\Delta t$ (en s), si le générateur de courant continu dél
 
 ---
 
-{{< anim-cours page="electrolyse" anim="lab-cuivre" >}}
+{{< scene nom="cuivre" >}}
 
 ---
 

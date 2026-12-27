@@ -13,6 +13,8 @@
 .reveal .ac { --ac-c: #FFF056; --ac-t: #fff; } .reveal .ac-clair { --ac-c: #B45309; --ac-t: #12305A; }
 .reveal .ac-q { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1em; padding: 0 11% 3%; box-sizing: border-box; color: var(--ac-t); }
 .reveal .ac-q p { margin: 0; font-size: 1.5em; line-height: 1.38; text-align: center; text-wrap: balance; }
+.reveal .ac-m { white-space: nowrap; }   /* « voit-on », « va-t-elle » : jamais coupés au trait d'union */
+.reveal .ac-ph { display: block; font-weight: inherit; text-wrap: balance; }
 .reveal .ac-q b { position: relative; color: var(--ac-c); }
 .reveal .ac-tag { position: relative; display: inline-flex; align-items: center; gap: .6em; font-size: .72em; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
 .reveal .ac-tag i { display: grid; place-items: center; width: 1.75em; height: 1.75em; border: 2.5px solid var(--ac-c); border-radius: 50%; color: var(--ac-c); font: 700 1.25em/1 Georgia, serif; letter-spacing: 0; }

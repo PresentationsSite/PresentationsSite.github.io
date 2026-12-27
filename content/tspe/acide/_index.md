@@ -243,7 +243,7 @@ Que peut-on dire de l'eau ?
 
 ---
 
-{{< anim-cours page="acide" anim="lab-couples" q="Acide, base, ou <b>les deux</b>&nbsp;?" >}}
+{{< scene nom="couples" q="Acide, base, ou <b>les deux</b>&nbsp;?" >}}
 
 ---
 
@@ -273,7 +273,7 @@ $$\ce{\color{#EE220}A\color{#D41876}H\color{black} + \color{#0076BA}B^- \color{b
 
 ---
 
-{{< anim-cours page="acide" anim="lab-transfert" >}}
+{{< scene nom="transfert" >}}
 
 ---
 {{< slide  background-video="/vidacidebase.mp4" background-size="content" background-transition="concave" background-video-loop="loop">}}
@@ -411,6 +411,10 @@ Mais en pratique, les pH s'écrivent généralement avec <b>un seul chiffre apr�
 
 ---
 
+{{< scene nom="ph" q="Le pH baisse d'<b>une</b> unité. Par combien la concentration en ions oxonium est-elle multipliée&nbsp;?" >}}
+
+---
+
 Pour obtenir $\ce{[H3O+]}$ à partir du $\text{pH}$ ?
 <br><br>
 
@@ -449,10 +453,6 @@ $$\ce{[H3O+]} = c^\circ\times10^{-\text{pH}}$$
 
 <p class="fragment fade-up" style="color:#017100;">$\ce{[H3O+]}=$ <span class="fragment">$\pu{3,2E-1 mol * L-1}$</span></p>
 
-
----
-
-{{< anim-cours page="acide" anim="lab-ph" q="Le pH baisse d'<b>une</b> unité. Par combien la concentration en ions oxonium est-elle multipliée&nbsp;?" >}}
 
 ---
 

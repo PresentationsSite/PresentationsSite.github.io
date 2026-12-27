@@ -257,6 +257,9 @@
 .reveal .anim-pe .pe-lancer { white-space: nowrap; }
 .reveal .anim-pe .pe-groupe { flex-wrap: wrap; justify-content: center; }
 .reveal .anim-pe .pe-sortie { display: inline-block; min-width: 36ch; text-align: center; }
+/* rien ne dépasse de la barre : le résultat passe à la ligne, en lignes équilibrées (les largeurs minimales posées par les scènes ne valent que sur grand écran) */
+.reveal .anim-pe .pe-groupe, .reveal .anim-pe .pe-sortie, .reveal .anim-pe .pe-curseur { max-width: 100%; }
 @media (max-width: 700px) {
-  .reveal .anim-pe .pe-sortie { min-width: 0; }
+  .reveal .anim-pe .pe-sortie { min-width: 0 !important; white-space: normal; text-wrap: balance; line-height: 1.3; }
+  .reveal .anim-pe .pe-curseur { flex-wrap: wrap; justify-content: center; }
 }

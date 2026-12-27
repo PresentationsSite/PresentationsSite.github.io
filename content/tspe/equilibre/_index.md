@@ -219,6 +219,10 @@ $\ce{\text{réactifs} \color{#FF968D}{<=>} \text{produits}}$
 
 ---
 
+{{< scene nom="dyn" q="Une fois l'équilibre atteint, les réactions sont-elles <b>arrêtées</b>&nbsp;?" >}}
+
+---
+
 Que peut-on dire des vitesses de formation<br>et de disparition d'une espèce chimique<br>intervenant dans la réaction lorsque<br>l'équilibre chimique est atteint ?
 
 ---
@@ -240,11 +244,6 @@ C'est pour cela qu'on parle d'<span class="imp">équilibre dynamique</span> :
 <p class="fragment fade-up">
 Microscopiquement, les deux réactions opposées continuent à se faire mais macroscopiquement,<br>les effets se compensent.
 </p>
-
-
----
-
-{{< anim-cours page="equilibre" anim="lab-dyn" q="Une fois l'équilibre atteint, les réactions sont-elles <b>arrêtées</b>&nbsp;?" sans="qr" >}}
 
 {{%/section%}}
 
@@ -475,7 +474,7 @@ Dans quel sens évoluera la réaction si $Q_r<K(T)$ ?
 
 ---
 
-{{< anim-cours page="equilibre" anim="lab-sens" >}}
+{{< scene nom="sens" >}}
 
 ---
 

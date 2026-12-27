@@ -40,7 +40,15 @@
       var c = Reveal.getCurrentSlide(), a = c && c.querySelector('.ac'); R.classList.toggle('ac-ici', !!a);
       if (a) { var q = a.querySelector('.ac-q'); a.classList.toggle('ac-vue', !q || q.classList.contains('visible')); }
     }
-    /* question : une balise par mot, pour qu'ils apparaissent l'un après l'autre */
+    /* question : on ne coupe pas la ligne après un petit mot (article, préposition…), ni avant le dernier ; chaque phrase assez longue commence une ligne */
+    var PETITS = /(^|[ \u00a0(])(le|la|les|un|une|des|du|de|d|à|au|aux|en|et|ou|où|par|pour|sur|sous|dans|avec|sans|que|qui|se|sa|son|ses|ce|cet|cette|ne|n|y|on|il|elle|plus|moins|très|est|sont|deux|trois|quel|quelle|quels|quelles|vers|chez|entre|leur|nos|mon|ma|\d+) (?=\S|$)/gi;
+    document.querySelectorAll('.ac-q p').forEach(function (p) {
+      p.innerHTML = p.innerHTML.replace(/([^\s<]{2,}(?:<\/b>)?(?:\u00a0|&nbsp;)?[.?!])\s+(?=(?:<b>)?[A-ZÀÉÊŒ])/g, function (m, a, i, tout) {
+        var av = tout.slice(0, i).split('\u0001').pop().replace(/<[^>]+>|&nbsp;/g, ' ').length, ap = tout.slice(i + m.length).replace(/<[^>]+>|&nbsp;/g, ' ').length; return a + (av > 16 && ap > 22 ? '\u0001' : ' ');
+      }).split('\u0001').map(function (x) { return '<span class="ac-ph">' + x + '</span>'; }).join('');
+      for (var tw = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), tn; (tn = tw.nextNode());) { for (var z = 0; z < 3; z++) { tn.data = tn.data.replace(PETITS, '$1$2\u00a0'); } }
+    });
+    /* une balise par mot, pour qu'ils apparaissent l'un après l'autre */
     document.querySelectorAll('.ac-q p').forEach(function (p) {
       var i = 0, t = document.createTreeWalker(p, NodeFilter.SHOW_TEXT), L = [], n; while ((n = t.nextNode())) { L.push(n); }
       L.forEach(function (x) { var f = document.createDocumentFragment(), b = x.parentElement.closest('b'); if (b && b.style.getPropertyValue('--i') === '') { b.style.setProperty('--i', i); }

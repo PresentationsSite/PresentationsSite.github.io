@@ -514,7 +514,7 @@ Le schéma suivant indique ces déplacements<br>dans le cas de la pile Daniell.
 
 ---
 
-{{< anim-cours page="piles" anim="lab-pile" q="On ferme le circuit. Par où passent les <b>électrons</b>&nbsp;? Et les <b>ions</b>&nbsp;?" >}}
+{{< scene nom="pile" q="On ferme le circuit. Par où passent les <b>électrons</b>&nbsp;? Et les <b>ions</b>&nbsp;?" >}}
 
 ---
 
@@ -703,7 +703,7 @@ $
 
 ---
 
-{{< anim-cours page="piles" anim="lab-capa" >}}
+{{< scene nom="capa" >}}
 
 ---
 

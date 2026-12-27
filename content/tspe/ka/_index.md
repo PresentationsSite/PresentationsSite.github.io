@@ -513,7 +513,7 @@ Plus la réaction d'un <b style="color:#FF968D">acide faible</b> sur l'eau est a
 
 ---
 
-{{< anim-cours page="ka" anim="lab-force" q="On <b>dilue</b> un acide faible. Réagit-il davantage avec l'eau, ou moins&nbsp;?" >}}
+{{< scene nom="dilution" q="On <b>dilue</b> un acide faible. Réagit-il davantage avec l'eau, ou moins&nbsp;?" >}}
 
 ---
 
@@ -661,6 +661,10 @@ Dans un <span class="imp">diagramme de distribution</span>, on superpose les cou
 
 ---
 
+{{< scene nom="distrib" q="À quel pH y a-t-il <b>autant</b> d'acide que de base conjuguée&nbsp;?" >}}
+
+---
+
 Le <span class="imp">diagramme de prédominance</span> est une simplification du diagramme de distribution. On n'indique plus que l'espèce qui prédomine sur un axe de pH :
 
 <ul>
@@ -670,10 +674,6 @@ Le <span class="imp">diagramme de prédominance</span> est une simplification du
 </ul>
 
 
-
----
-
-{{< anim-cours page="ka" anim="lab-distrib" q="À quel pH y a-t-il <b>autant</b> d'acide que de base conjuguée&nbsp;?" >}}
 
 ---
 
@@ -699,7 +699,7 @@ L'acide d'un couple peut très bien dominer sa base conjuguée dans une solution
 
 ---
 
-{{< anim-cours page="ka" anim="lab-diacide" q="L'acide carbonique peut perdre <b>deux</b> protons. Combien de zones sur son diagramme&nbsp;?" >}}
+{{< scene nom="diacide" q="L'acide carbonique peut perdre <b>deux</b> protons. Combien de zones sur son diagramme&nbsp;?" >}}
 
 ---
 
@@ -739,7 +739,7 @@ Exemple : choisir un indicateur coloré<br>adapté au titrage ci-après.
 
 ---
 
-{{< anim-cours page="ka" anim="lab-indic" q="Quel indicateur vire <b>au bon moment</b>&nbsp;?" >}}
+{{< scene nom="indic" q="Quel indicateur vire <b>au bon moment</b>&nbsp;?" >}}
 
 ---
 
@@ -955,14 +955,14 @@ Inverser un seul acide aminé dans une protéine (en passant de S à R) empêche
 
 ---
 
+{{< scene nom="tampon" q="On ajoute la même goutte d'acide dans de l'eau pure et dans une solution tampon. Quel pH <b>s'effondre</b>&nbsp;?" >}}
+
+---
+
 Solution pour laquelle un <span class="imp">ajout modéré<br>d'acide ou de base modifie peu le pH</span>.<br>
 
 <p class="fragment fade-up">De même, le pH varie peu lors d'une dilution.</p>
 
-
----
-
-{{< anim-cours page="ka" anim="lab-tampon" q="On ajoute la même goutte d'acide dans de l'eau pure et dans une solution tampon. Quel pH <b>s'effondre</b>&nbsp;?" >}}
 
 ---
 
