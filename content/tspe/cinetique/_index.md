@@ -322,7 +322,7 @@ $\ln\left(\ce{[A]}(t)\right) = \ln(\ce{[A]}_0) -k\times t$
 
 ---
 
-{{< scene nom="ordre1" var="sans=tdemi" q="On part d'une concentration <b>deux fois plus grande</b>. Qu'est-ce qui change pour la droite <i>ln</i>([A])&nbsp;: sa hauteur, sa pente, ou les deux&nbsp;?" >}}
+{{< scene nom="ordre1" var="sans=tdemi" q="Quand la concentration initiale varie, qu'est-ce qui change pour la droite <i>ln</i>([A])&nbsp;: sa hauteur, sa pente, ou les deux&nbsp;?" >}}
 
 
 {{% /section %}}
@@ -414,7 +414,7 @@ Si la concentration initiale est nulle, $t_{1/2}$ est la durée au bout de laque
 
 ---
 
-{{< scene nom="ordre1" q="Pour une loi d'ordre 1, on part d'une concentration <b>deux fois plus grande</b>. Le temps de demi-réaction double-t-il&nbsp;?" >}}
+{{< scene nom="ordre1" q="Pour une loi d'ordre 1, comment le <b>temps de demi-réaction</b> dépend-il de la concentration initiale&nbsp;?" >}}
 
 {{% /section %}}
 
