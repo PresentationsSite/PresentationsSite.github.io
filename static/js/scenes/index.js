@@ -1,4 +1,4 @@
-/* Animations en pleine diapositive (shortcode « anim ») : nom de la scène → fichier qui la dessine.
+/* Animations en pleine diapositive (shortcode « scene ») : nom de la scène → fichier qui la dessine.
    Chaque fichier exporte SCENES = { nom: (variables) => description } ; moteur : ../anim-newton.js, outils de dessin : outils.js */
 import { creerScene } from '../anim-newton.js';
 

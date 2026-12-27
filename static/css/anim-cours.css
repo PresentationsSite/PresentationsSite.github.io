@@ -3,7 +3,7 @@
 .reveal .slides section:has(> .ac) { top: 0 !important; padding: 0 !important; height: 100%; }
 .reveal .ac { position: absolute; left: calc(50% - var(--ac-w, 960px) / 2); top: calc(50% - var(--ac-h, 700px) / 2); width: var(--ac-w, 960px); height: var(--ac-h, 700px); }
 .reveal .ac iframe.ac-f { display: block; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; background: none; box-shadow: none; transition: opacity .5s ease; }
-/* animation dessinée dans la présentation (shortcode anim) */
+/* animation dessinée dans la présentation (shortcode scene) */
 .reveal .ac > .anim-pe { height: 100%; margin: 0; }
 .reveal .ac > .anim-pe .pe-scene { transition: opacity .7s ease, filter .7s ease; }
 /* la question d'abord : on devine l'animation, floue, derrière elle ; elle se précise au clic */

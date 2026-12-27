@@ -444,7 +444,7 @@ Le mouvement de chute libre<br><span class="imp">ne dépend pas de la masse</spa
 
 ---
 
-{{< anim nom="tours" q="La balle rouge tombe à l'instant où je tire la bleue. Où faut-il <b>viser</b> pour la toucher&nbsp;?" >}}
+{{< scene nom="tours" q="La balle rouge tombe à l'instant où je tire la bleue. Où faut-il <b>viser</b> pour la toucher&nbsp;?" >}}
 
 ---
 
@@ -691,7 +691,7 @@ L'<b style="color:#FFF056">énergie cinétique</b> est ainsi convertie en <b sty
 
 ---
 
-{{< anim pe="energies" q="À quel moment l'énergie cinétique de la balle est-elle <b>minimale</b>&nbsp;? Vaut-elle zéro&nbsp;?" >}}
+{{< scene pe="energies" q="À quel moment l'énergie cinétique de la balle est-elle <b>minimale</b>&nbsp;? Vaut-elle zéro&nbsp;?" >}}
 
 ---
 
@@ -735,7 +735,7 @@ Un <span class="imp">condensateur plan</span> est constitué de deux plaques mé
 
 ---
 
-{{< anim nom="condo" q="On écarte les plaques sans changer la tension. Le champ devient-il plus <b>fort</b> ou plus <b>faible</b>&nbsp;?" >}}
+{{< scene nom="condo" q="On écarte les plaques sans changer la tension. Le champ devient-il plus <b>fort</b> ou plus <b>faible</b>&nbsp;?" >}}
 
 ---
 
@@ -1019,7 +1019,7 @@ $$
 
 ---
 
-{{< anim nom="jet" q="Une goutte deux fois plus rapide est-elle déviée <b>deux fois moins</b>&nbsp;?" >}}
+{{< scene nom="jet" q="Une goutte deux fois plus rapide est-elle déviée <b>deux fois moins</b>&nbsp;?" >}}
 
 ---
 
@@ -1121,7 +1121,7 @@ $$
 
 ---
 
-{{< anim nom="accel" q="On multiplie la tension par 100. La vitesse de l'électron est-elle multipliée par <b>10</b>&nbsp;?" >}}
+{{< scene nom="accel" q="On multiplie la tension par 100. La vitesse de l'électron est-elle multipliée par <b>10</b>&nbsp;?" >}}
 
 ---
 
@@ -1141,7 +1141,7 @@ Les points roses (une position par nanoseconde) montrent que le mouvement est ac
 
 ---
 
-{{< anim nom="cyclo" q="Et si on faisait repasser la particule plusieurs fois dans le <b>même</b> champ&nbsp;?" >}}
+{{< scene nom="cyclo" q="Et si on faisait repasser la particule plusieurs fois dans le <b>même</b> champ&nbsp;?" >}}
 
 {{%/section%}}
 

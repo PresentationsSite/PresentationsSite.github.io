@@ -1,0 +1,22 @@
+{{- /*
+  Shortcode : scene  (pour reveal-hugo) : animation en pleine diapositive, dessinée directement dans la présentation.
+    {{< scene nom="frenet" >}}
+    {{< scene nom="frenet" q="La vitesse <b>double</b>. Et l'accélération&nbsp;?" >}}   question d'abord, animation au clic
+    {{< scene nom="frenet" var="sans=composantes" >}}                                  réglages propres à la scène (data-var)
+    {{< scene pe="energies" q="…" >}}                                                question posée devant une animation de js/anim-champ.js, js/anim-newton.js…
+  Moteur : static/js/anim-newton.js ; scènes : static/js/scenes/*.js ; table des noms : static/js/scenes/index.js
+*/ -}}
+<div class="ac{{ with .Get "q" }} ac-avecq{{ end }}">
+<div class="anim-pe" data-anim="{{ with .Get "pe" }}{{ . }}{{ else }}s:{{ .Get "nom" }}{{ end }}"{{ with .Get "var" }} data-var="{{ . }}"{{ end }}></div>
+{{- with .Get "q" }}
+<div class="ac-q fragment fade-out" data-fragment-index="0"><span class="ac-tag"><i>?</i>Votre prédiction</span><p>{{ . | safeHTML }}</p></div>
+{{- end }}
+</div>
+{{- if not (.Page.Store.Get "scene") }}{{ .Page.Store.Set "scene" true }}
+<link rel="stylesheet" href="{{ "css/anim-plein-ecran.css" | relURL }}">
+<script type="module" src="{{ "js/scenes/index.js" | relURL }}"></script>
+{{- end }}
+{{- if not (.Page.Store.Get "anim-cours") }}{{ .Page.Store.Set "anim-cours" true }}
+<link rel="stylesheet" href="{{ "css/anim-cours.css" | relURL }}">
+<script src="{{ "js/anim-cours.js" | relURL }}" defer></script>
+{{- end }}

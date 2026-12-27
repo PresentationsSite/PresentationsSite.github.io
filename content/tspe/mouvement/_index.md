@@ -121,7 +121,7 @@ Référentiels usuels :
 
 ---
 
-{{< anim nom="ref" q="Une balle tombe dans un train qui roule. Quelle trajectoire voit-on <b>depuis le quai</b>&nbsp;?" >}}
+{{< scene nom="ref" q="Une balle tombe dans un train qui roule. Quelle trajectoire voit-on <b>depuis le quai</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -236,7 +236,7 @@ On obtient le vecteur vitesse $\vec{v}(t)$<br>en faisant tendre $\Delta t$ vers 
 
 ---
 
-{{< anim nom="vmoy" >}}
+{{< scene nom="vmoy" >}}
 
 ---
 
@@ -411,7 +411,7 @@ $$
 
 ---
 
-{{< anim nom="chrono" q="Dans un virage à vitesse constante, où pointe le vecteur <b>variation de vitesse</b>&nbsp;?" >}}
+{{< scene nom="chrono" q="Dans un virage à vitesse constante, où pointe le vecteur <b>variation de vitesse</b>&nbsp;?" >}}
 
 ---
 
@@ -443,7 +443,7 @@ La <span class="imp">norme</span> $a$(t) du vecteur accélération vaut :
 
 ---
 
-{{< anim nom="espace" >}}
+{{< scene nom="espace" >}}
 
 ---
 
@@ -599,7 +599,7 @@ C'est un repère mobile centré au point<br>étudié M et de vecteurs unitaires 
 
 ---
 
-{{< anim nom="frenet" var="sans=acc" >}}
+{{< scene nom="frenet" var="sans=acc" >}}
 
 ---
 
@@ -639,7 +639,7 @@ $\vec{a}(t)=\frac{\mathrm{d}v}{\mathrm{d} t}\,\vec{u}_T + \frac{v^2}{R}\,\vec{u}
 
 ---
 
-{{< anim nom="frenet" >}}
+{{< scene nom="frenet" >}}
 
 ---
 
@@ -675,7 +675,7 @@ L'accélération est <span class="imp fragment">centripète</span> (dirigée<br>
 
 ---
 
-{{< anim nom="hodo" q="La vitesse sur le cercle <b>double</b>. Par combien l'accélération est-elle multipliée&nbsp;?" >}}
+{{< scene nom="hodo" q="La vitesse sur le cercle <b>double</b>. Par combien l'accélération est-elle multipliée&nbsp;?" >}}
 
 {{%/section%}}
 
