@@ -243,10 +243,6 @@ Si les conductivités du titrant et du titré sont différentes, l'équivalence 
 
 ---
 
-{{< scene nom="cond" q="On remplace peu à peu les ions H₃O⁺ par des ions Na⁺. La conductivité <b>monte</b> ou <b>descend</b>&nbsp;?" >}}
-
----
-
 {{< slide  background-image="/titragecond.png" background-size="contain" background-transition="concave">}}
 
 ---
@@ -261,7 +257,7 @@ On trace les deux droites obtenues en excluant<br>les points trop près de la ru
 
 ---
 
-{{< slide  background-image="/detveqcond.png" background-size="contain" background-transition="concave">}}
+{{< scene nom="droites" >}}
 
 ---
 
@@ -348,7 +344,11 @@ Prévoir la courbe de titrage obtenue.
 
 <div class="fragment fade-up" style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
  <img src="/reflpentes2.png" style="box-shadow:none;background:none;">
-</div> 
+</div>
+
+---
+
+{{< scene nom="cond" >}}
 
 {{% /section %}}
 

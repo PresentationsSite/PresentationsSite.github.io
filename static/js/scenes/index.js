@@ -11,7 +11,7 @@ const FICHIERS = {
   lumiere: ['fente', 'formes', 'croise', 'anneaux', 'signaux', 'chemins', 'sources', 'young'],
   optique: ['lentille', 'tuto', 'separ', 'oeil'],
   cinetique: ['tangente', 'ordre1', 'chocs', 'boltz'],
-  acidebase: ['couples', 'echange', 'ph', 'dilution', 'distrib', 'diacide', 'indic', 'tampon', 'evol', 'evolution', 'titrage', 'tang', 'cond'],
+  acidebase: ['couples', 'echange', 'ph', 'dilution', 'distrib', 'diacide', 'indic', 'tampon', 'evol', 'evolution', 'titrage', 'tang', 'droites', 'cond'],
   chimie: ['pile', 'forcer', 'cuivre', 'capa', 'dyn', 'sens', 'couleur', 'ir', 'etal', 'kohl', 'rdt'],
   thermique: ['gaz', 'cap', 'conduction', 'convection', 'rayonnement', 'mur', 'refroid', 'equadiff', 'serre', 'influence'],
   fluide: ['dyna', 'lignes', 'venturi'],
