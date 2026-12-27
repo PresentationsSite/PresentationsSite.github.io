@@ -491,7 +491,7 @@ $$t_{1/2}= \frac{\ln(2)}{\lambda} = \tau\times \ln(2) $$
 
 ---
 
-{{< scene nom="decay" var="demi=1" q="Au bout de <b>deux demi-vies</b>, reste-t-il encore des noyaux&nbsp;? Quelle proportion&nbsp;?" >}}
+{{< scene nom="decay" var="demi=1" q="Au bout de <b>deux demi-vies</b>, combien reste-t-il de noyaux&nbsp;?" >}}
 
 ---
 
