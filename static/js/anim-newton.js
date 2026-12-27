@@ -334,7 +334,14 @@ function creerScene(hote, fabrique) {
   majBoutons();
 
   /* --- taille et mise à l'échelle reveal.js (même principe que les scènes 3D) --- */
-  let echelle = 1, pr = 1;
+  let echelle = 1, pr = 1, repere = '', dernier = 0;
+  /* position de la scène dans la slide, dimensions et échelle : si l'une change sans prévenir, on recale le dessin */
+  function situation() {
+    const reveal = hote.closest('.reveal'), slides = reveal && reveal.querySelector('.slides'); let x = 0, y = 0;
+    if (!slides) return '';
+    for (let n = hote; n && n !== slides; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+    return [x, y, slides.offsetWidth, slides.offsetHeight, reveal.clientWidth, reveal.clientHeight, ((window.Reveal && Reveal.getScale && Reveal.getScale()) || 1).toFixed(4)].join(' ');
+  }
   function mettreALaTaille() {
     const reveal = hote.closest('.reveal'), slides = reveal && reveal.querySelector('.slides');
     if (!slides || !section || !section.offsetParent) return;   // slide masquée : on attend
@@ -343,6 +350,7 @@ function creerScene(hote, fabrique) {
     const R = reveal.getBoundingClientRect();
     const W = Math.round(R.width / echelle), H = Math.round(R.height / echelle);
     if (W < 10 || H < 10) return;
+    repere = situation();
     let ox = 0, oy = 0;
     for (let n = hote; n && n !== slides; n = n.offsetParent) { ox += n.offsetLeft; oy += n.offsetTop; }
     scene.style.width = W + 'px';
@@ -395,6 +403,7 @@ function creerScene(hote, fabrique) {
   }
 
   function image(maintenant) {
+    if (maintenant - dernier > 400) { dernier = maintenant; if (situation() !== repere) mettreALaTaille(); }
     raf = requestAnimationFrame(image);
     const dt = Math.min(0.05, (maintenant - derniere) / 1000);
     derniere = maintenant;

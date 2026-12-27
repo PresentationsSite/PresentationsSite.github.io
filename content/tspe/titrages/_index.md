@@ -217,10 +217,6 @@ La dérivée de $\mathrm{pH}(V_B)$ passe par un maximum<br>au niveau du saut (po
 
 {{< scene nom="tang" >}}
 
----
-
-{{< slide  background-video="/tangentes.mp4" background-size="contain" background-transition="concave" background-color="#091F34">}}
-
 
 {{% /section %}}
 
