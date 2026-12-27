@@ -15,7 +15,7 @@
         var k = slides.indexOf(f.closest('section')), d = k - i;
         if (d >= 0 && d <= 1 && !f.getAttribute('src')) {
           /* une diapo encore masquée a une largeur nulle : l'animation s'y dessinerait mal, on attend */
-          if (f.offsetWidth > 0) { f.src = f.getAttribute('data-ac') + '&ech=' + Math.max(1, Reveal.getScale()).toFixed(2); } else if (d === 0) { encore = true; }
+          if (f.offsetWidth > 0) { f.src = f.getAttribute('data-ac') + '&ech=' + Math.max(1, Reveal.getScale()).toFixed(2) + '&k=' + Math.max(1, Math.min(3, 0.8 / Reveal.getScale())).toFixed(2); } else if (d === 0) { encore = true; }
         } else if (d === 0) { f.contentWindow.postMessage({ type: 'cours-visible' }, '*');   /* retour sur la diapo : l'animation se remet à la bonne taille */
         } else if (Math.abs(d) > 10 && f.getAttribute('src')) { f.removeAttribute('src'); }   /* on libère la mémoire loin de la diapo */
       });
