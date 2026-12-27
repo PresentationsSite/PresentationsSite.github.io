@@ -125,9 +125,13 @@ On peut ranger tous les isotopes<br>connus dans un <span class="imp">diagramme $
 ---
 
 
+<!--
+
 {{< slide  background-iframe="https://www.edumedia.com/fr/media/993-isotopes?auth=a2cc4f36320aae25398ee4c862975e19/27824" background-size="contain" background-transition="concave" background-interactive="true" background-color="white">}}
 
 ---
+
+-->
 
 {{< slide  background-iframe="https://physique.ostralo.net/diagramme_NZ/" background-size="contain" background-transition="concave" background-interactive="true" background-color="white">}}
 
@@ -487,11 +491,11 @@ $$t_{1/2}= \frac{\ln(2)}{\lambda} = \tau\times \ln(2) $$
 
 ---
 
-{{< scene nom="demivie" >}}
+{{< scene nom="decay" var="demi=1" q="Au bout de <b>deux demi-vies</b>, combien reste-t-il de noyaux&nbsp;?" >}}
 
 ---
 
-{{< scene nom="decay" var="demi=1" q="Au bout de <b>deux demi-vies</b>, combien reste-t-il de noyaux&nbsp;?" >}}
+{{< scene nom="demivie" >}}
 
 ---
 
@@ -613,11 +617,11 @@ On utilise la loi de décroissance radioactive<br>pour déterminer une date.
 {{< scene nom="isochrone" q="Pour une roche, on ne connaît pas la composition <b>de départ</b>. Comment la dater quand même&nbsp;?" >}}
 
 {{%note%}}
-**Le problème.** Avec le carbone 14, on connaît la quantité de départ (celle de l'atmosphère). Pour une roche, non : elle contenait déjà du strontium 87 en se formant, et on ne sait pas combien. L'astuce est de comparer plusieurs minéraux de la même roche.
+Avec le carbone 14, on connaît la quantité de départ (celle de l'atmosphère). Pour une roche, non : elle contenait déjà du strontium 87 en se formant, et on ne sait pas combien. L'astuce est de comparer plusieurs minéraux de la même roche.
 
-**Les noyaux.** Le rubidium 87 se désintègre en strontium 87 (β<sup>−</sup>), avec une demi-vie d'environ 49 milliards d'années. Le strontium 86 est stable et aucune désintégration n'en produit : sa quantité ne change pas, il sert donc de référence.
+Le rubidium 87 se désintègre en strontium 87 (β<sup>−</sup>), avec une demi-vie d'environ 49 milliards d'années. Le strontium 86 est stable et aucune désintégration n'en produit : sa quantité ne change pas, il sert donc de référence.
 
-**Les axes.** Chaque point est un minéral.
+Chaque point est un minéral.
 
 - En abscisse : ce qui peut encore se désintégrer (<sup>87</sup>Rb, rapporté au <sup>86</sup>Sr).
 - En ordonnée : le <sup>87</sup>Sr, celui de départ plus celui qui s'est formé.
@@ -626,16 +630,14 @@ On utilise la loi de décroissance radioactive<br>pour déterminer une date.
 
 **Ensuite, la droite pivote.** Chaque désintégration retire un <sup>87</sup>Rb et ajoute un <sup>87</sup>Sr : le point recule et monte d'autant. (Les flèches paraissent presque verticales parce que les deux axes n'ont pas la même échelle.) Un minéral deux fois plus riche en rubidium monte deux fois plus : les points restent alignés. Un minéral sans rubidium ne bougerait pas : c'est le point où la droite coupe l'axe vertical.
 
-**Ce qu'on lit.**
-
 - L'ordonnée à l'origine donne la composition de départ, qu'on croyait inaccessible.
 - La pente donne l'âge : pente = e<sup>λt</sup> − 1, donc t = ln(1 + pente) / λ.
 
-**Exemple (fin de l'animation).** La pente vaut 0,0675 et λ = 1,42 × 10<sup>−11</sup> an<sup>−1</sup> : t = ln(1,0675) / λ ≈ 4,6 milliards d'années, l'âge des météorites et du système solaire.
+Exemple (fin de l'animation) : La pente vaut 0,0675 et λ = 1,42 × 10<sup>−11</sup> an<sup>−1</sup> : t = ln(1,0675) / λ ≈ 4,6 milliards d'années, l'âge des météorites et du système solaire.
 
-**D'où vient la formule ?** <sup>87</sup>Sr formé = <sup>87</sup>Rb disparu = <sup>87</sup>Rb restant × (e<sup>λt</sup> − 1). On ajoute le <sup>87</sup>Sr de départ et on divise tout par <sup>86</sup>Sr : on obtient y = y<sub>0</sub> + (e<sup>λt</sup> − 1) x, l'équation d'une droite.
+D'où vient la formule ? <sup>87</sup>Sr formé = <sup>87</sup>Rb disparu = <sup>87</sup>Rb restant × (e<sup>λt</sup> − 1). On ajoute le <sup>87</sup>Sr de départ et on divise tout par <sup>86</sup>Sr : on obtient y = y<sub>0</sub> + (e<sup>λt</sup> − 1) x, l'équation d'une droite.
 
-**Question probable : et si la roche a été chauffée ou altérée ?** Si des atomes sont entrés ou sortis, les points ne sont en général plus alignés : l'alignement sert de contrôle. Si la roche a été entièrement réhomogénéisée, l'horloge est remise à zéro et on date cet événement.
+Et si la roche a été chauffée ou altérée ? Si des atomes sont entrés ou sortis, les points ne sont en général plus alignés : l'alignement sert de contrôle. Si la roche a été entièrement réhomogénéisée, l'horloge est remise à zéro et on date cet événement.
 {{%/note%}}
 
 ---
