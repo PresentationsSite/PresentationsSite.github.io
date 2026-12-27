@@ -266,8 +266,8 @@ $$L=10\log\left(\frac{I}{I_0}\right)$$
 
 ---
 
-<div class="additif niveaux">
-<div class="colonne" style="--n:1;--d:0;">
+<div class="additif niveaux" data-son="trompettes">
+<div class="colonne fragment" style="--n:1;--d:0;">
 <div class="sources s1"><img src="/trompette.png" alt=""></div>
 <div class="barre"><b>80 dB</b></div>
 <div class="valeur"><span>$I$</span></div>

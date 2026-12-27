@@ -39,7 +39,7 @@
     }
     blocs.forEach(function (b) {
       const s = document.createElement('button'); s.type = 'button'; s.className = 'additif-son'; s.setAttribute('aria-label', 'Son des trompettes'); s.setAttribute('aria-pressed', 'true'); s.innerHTML = '♪'; b.appendChild(s);
-      s.addEventListener('click', function (e) { e.stopPropagation(); muet = !muet; s.setAttribute('aria-pressed', String(!muet)); if (muet && arret) { arret(); arret = null; } s.blur(); });
+      s.addEventListener('click', function (e) { e.stopPropagation(); muet = !muet; document.querySelectorAll('.additif-son').forEach(function (x) { x.setAttribute('aria-pressed', String(!muet)); }); if (muet && arret) { arret(); arret = null; } s.blur(); });
       b.querySelectorAll('.colonne').forEach(function (c) { c.querySelector('.sources').addEventListener('click', function () { sonner(c); }); });      // un clic sur les trompettes les fait rejouer
     });
     Reveal.on('fragmentshown', function (e) { (e.fragments || [e.fragment]).forEach(function (f) { if (f.matches && f.matches('.additif[data-son="trompettes"] .colonne')) sonner(f); }); });
