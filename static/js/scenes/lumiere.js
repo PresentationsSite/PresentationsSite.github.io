@@ -92,13 +92,15 @@ function anneaux() {
 
 /* Somme de deux signaux selon leur décalage */
 function signaux() {
-  const ph = phase(), g = glisse(6);
+  /* sources incohérentes : chacune émet des trains d'onde brefs (0,6 à 1,5 période), sans rapport de phase entre eux ; dates en périodes */
+  let sauts = null; const ph = phase(), g = glisse(6), pousser = (E, x) => { while (E[E.length - 1].s < x) { const e = E[E.length - 1]; E.push({ s: e.s + 0.6 + 0.9 * Math.random(), p: e.p + 2 * Math.PI * (0.25 + 0.5 * Math.random()) }); } while (E.length > 60) E.shift(); }, saut = (E, x) => { let i = E.length - 1; while (i > 0 && E[i].s > x) i--; return i; };
   return {
     alt: 'Deux signaux sinusoïdaux décalés et leur somme : maximale en phase, nulle en opposition de phase', vivant: 1, haut: 14, monde: { w: 10, h: 5 },
     construire(S) { S.curseur(S.groupe(), { cle: 'd', label: 'Décalage', min: 0, max: 1, pas: 0.01, val: 0.2, fmt: (x) => fmt(x, 2) + ' T' }); const q = S.groupe(); S.bouton(q, 'En phase', () => { S.v.i = false; S.regler('d', 0); }); S.bouton(q, 'En opposition', () => { S.v.i = false; S.regler('d', 0.5); }); S.bascule(q, 'i', 'Sources incohérentes', false); },
     dessiner(S, t) {
-      const z = pleine(S, 26), k = S.k, x0 = z.x + 100 * k, w = z.w - 100 * k, q = ph(t, 1.7), alea = S.v.i ? (x) => 2.6 * Math.sin(1.7 * Math.floor((x * 3 + q / 6.2832) * 0.9) * 7.3) : () => 0, d = g(S.v.d, t) * 2 * Math.PI, n = 3 * 2 * Math.PI, A = z.h * 0.105, f1 = (u) => Math.cos(q - n * u), f2 = (u) => Math.cos(q - n * u - d + alea(u)), P = (f, y, a) => { const L = []; for (let i = 0; i <= 260; i++) L.push([x0 + w * i / 260, y - a * f(i / 260)]); return L; };
-      [[f1, 0.13, C.pos, 'onde 1', 1], [f2, 0.4, C.force, 'onde 2', 1], [(u) => f1(u) + f2(u), 0.77, C.vit, 'somme', 1]].forEach((v, i) => { const y = z.y + z.h * v[1]; S.ligne(x0, y, x0 + w, y, ENCRE, 1.4, 0.3); trace(S, P(v[0], y, A), v[2], i === 2 ? 7 : 4.5); S.texte(v[3], x0 - 16 * k, y, 25, v[2], 'right', false); });
+      const z = pleine(S, 26), k = S.k, x0 = z.x + 100 * k, w = z.w - 100 * k, q = ph(t, 1.7), d = g(S.v.d, t) * 2 * Math.PI, n = 3 * 2 * Math.PI, A = z.h * 0.105, dat = (u) => (q - n * u) / (2 * Math.PI); if (!S.v.i) sauts = null; else if (!sauts || sauts[0][0].s > dat(1)) sauts = [0, 1].map(() => [{ s: dat(1) - 1 - Math.random(), p: 2 * Math.PI * Math.random() }]); if (sauts) sauts.forEach((E) => pousser(E, dat(0)));
+      const pi = (j, u) => (sauts ? sauts[j][saut(sauts[j], dat(u))].p : 0), f1 = (u) => Math.cos(q - n * u + pi(0, u)), f2 = (u) => Math.cos(q - n * u - d + pi(1, u)), rang = (js, u) => (sauts ? js.map((j) => sauts[j][saut(sauts[j], dat(u))].s).join() : ''), P = (f, y, a, js) => { const T = []; let L = null, r = null; for (let i = 0; i <= 520; i++) { const u = i / 520, m = rang(js, u); if (m !== r) { L = []; T.push(L); r = m; } L.push([x0 + w * u, y - a * f(u)]); } return T; };
+      [[f1, 0.13, C.pos, 'onde 1', [0]], [f2, 0.4, C.force, 'onde 2', [1]], [(u) => f1(u) + f2(u), 0.77, C.vit, 'somme', [0, 1]]].forEach((v, i) => { const y = z.y + z.h * v[1]; S.ligne(x0, y, x0 + w, y, ENCRE, 1.4, 0.3); P(v[0], y, A, v[4]).forEach((L) => { if (L.length > 1) trace(S, L, v[2], i === 2 ? 7 : 4.5); }); S.texte(v[3], x0 - 16 * k, y, 25, v[2], 'right', false); });
     }
   };
 }
@@ -120,6 +122,34 @@ function chemins() {
   };
 }
 
+/* Cohérence : le retard entre les deux sources reste-t-il constant ? À gauche les signaux émis, à droite la figure et ce que l'écran reçoit en moyenne */
+function coherence() {
+  const F = 1.05, T = 1 / F, mem = {}, g = glisse(8); let Q = null, mode = '', tp = 0, cs = 0, sn = 0, nn = 0, gr = null;
+  const duree = () => (2.2 + 1.7 * Math.random()) * T, neuf = (t, n) => (mode === 'non' ? { E: [{ s: -1e9, p: n * 2 }], p: n * 2, n: t - 14 + n * 1.3 } : { E: [{ s: -1e9, p: 0 }], p: 0, n: Infinity });
+  const avance = (q, t) => { while (q.n <= t) { q.p += 2 * Math.PI * (0.32 + 0.3 * Math.random()); q.E.push({ s: q.n, p: q.p }); q.n += duree(); } if (q.E.length > 40) q.E.splice(0, 10); }, phi = (q, x) => { let i = q.E.length - 1; while (i > 0 && q.E[i].s > x) i--; return q.E[i].p; };
+  return {
+    alt: 'Deux sources de même fréquence. Cohérentes : le retard de l\'une sur l\'autre reste constant et la figure d\'interférences est stable. Incohérentes : le retard change sans cesse, la figure se déplace et l\'écran s\'éclaire uniformément', auto: 1, duree: 3600, garder: 1, sansTemps: 1, haut: 14, monde: { w: 10, h: 5 },
+    construire(S) { S.choix(S.groupe(), 'm', [{ cle: 'oui', html: 'Cohérentes' }, { cle: 'non', html: 'Incohérentes' }], 'oui'); gr = S.groupe(); S.curseur(gr, { cle: 'd', label: 'Retard Δt', min: 0, max: 1, pas: 0.05, val: 0.3, fmt: (x) => fmt(x, 2) + ' T' }); },
+    dessiner(S, t) {
+      if (S.v.m !== mode || t < tp || !Q) { mode = S.v.m; Q = [neuf(t, 0), neuf(t, 1)]; cs = sn = nn = 0; tp = t; gr.style.visibility = mode === 'oui' ? 'visible' : 'hidden'; } Q.forEach((q) => avance(q, t));
+      const oui = mode === 'oui', d = oui ? g(S.v.d, t) * 2 * Math.PI : 0, lg = large(S), [A, B] = deux(S, lg ? 0.47 : 0.42, 30), k = S.k, c = S.ctx, w0 = 2 * Math.PI * F, ph = [(x) => w0 * x + phi(Q[0], x), (x) => w0 * x + phi(Q[1], x) - d], col = [C.pos, C.traj];
+      /* --- signaux émis : les plus récents à droite --- */
+      const x0 = A.x + 44 * k, x1 = A.x + A.w - 6 * k, W = 6 * T, X = (x) => x1 - (t - x) / W * (x1 - x0), ys = [0.31, 0.64].map((v) => A.y + A.h * v), a = A.h * 0.125, yb = A.y + A.h * 0.105;
+      ys.forEach((y, i) => { S.fleche(x0, y, x1 + 6 * k, y, encre(0.45), 1.8); S.texte('t', x1 + 14 * k, y + 16 * k, 22, encre(0.7), 'center', true); S.texte(i ? 'S₂' : 'S₁', x0 - 12 * k, y, 30, col[i], 'right', false); const E = Q[i].E; E.forEach((e, n) => { const s0 = Math.max(e.s, t - W), s1 = Math.min(n + 1 < E.length ? E[n + 1].s : t, t); if (s1 <= s0) return; const P = [], m = Math.max(2, Math.ceil((s1 - s0) / T * 26)); for (let j = 0; j <= m; j++) { const x = s0 + (s1 - s0) * j / m * 0.9999; P.push([X(x), y - a * Math.cos(w0 * x + e.p - (i ? d : 0))]); } trace(S, P, col[i], 5); }); });
+      /* le retard Δt, tant qu'aucune des deux sources n'a sauté */
+      const J = [...new Set(Q.flatMap((q) => q.E.map((e) => e.s)))].sort((u, v) => u - v); J.forEach((s0, i) => { const s1 = Math.min(i + 1 < J.length ? J[i + 1] : t, t), deb = Math.max(s0, t - W - 2 * T); if (s1 <= deb) return; const m = Math.max(s0, -1e6), p1 = phi(Q[0], m + 1e-6), p2 = phi(Q[1], m + 1e-6) - d, n0 = Math.ceil((w0 * (s0 < -1e6 ? 0 : s0) + p1) / (2 * Math.PI) + 0.05); for (let n = s0 < -1e6 ? n0 + 2 * Math.ceil((w0 * deb + p1) / (4 * Math.PI) - n0 / 2) : n0; ; n += 2) { const u = (2 * Math.PI * n - p1) / w0; if (u > s1) break; const r = (((p1 - p2) / (2 * Math.PI)) % 1 + 1) % 1, v = u + (r > 0.995 ? 0 : r) * T; if (v > s1) { if (s1 < t || s0 > -1e6) break; continue; } const al = Math.min(part(u, t - W, t - W + 0.35), part(t - v, 0, 0.3)); if (!al) continue; const xu = X(u), xv = X(v); S.ligne(xu, ys[0] - a, xu, yb, col[0], 2, 0.75 * al, 5); S.ligne(xv, ys[1] - a, xv, yb, col[1], 2, 0.75 * al, 5); S.ligne(xu, yb, xv, yb, C.vert, 5, al); [xu, xv].forEach((x) => S.ligne(x, yb - 7 * k, x, yb + 7 * k, C.vert, 4, al)); c.save(); c.globalAlpha = al; S.texte('Δt', (xu + xv) / 2, yb - 21 * k, 27, C.vert, 'center', true); c.restore(); } });
+      const ty = A.y + A.h * 0.9, tx = lg ? 31 : 25; S.texte(oui ? 'Δt reste constant :' : 'Δt change sans cesse :', (x0 + x1) / 2, ty - tx * 0.64 * k, tx, C.vert, 'center', false); S.texte(oui ? 'la figure reste en place.' : 'la figure bouge et se brouille.', (x0 + x1) / 2, ty + tx * 0.64 * k, tx, ENCRE, 'center', false);
+      /* --- figure --- */
+      const be = 46 * k, L = B.w - be - 12 * k, H = B.h - 20 * k, l = H / 7.6, cel = l * F, e = H * 0.36, sx = B.x + 26 * k, sy = [B.y + H / 2 - e / 2, B.y + H / 2 + e / 2], R = Math.hypot(L, H), nb = 700, V = [new Float32Array(nb + 2), new Float32Array(nb + 2)]; for (let i = 0; i <= nb + 1; i++) { const x = t - i / nb * R / cel; V[0][i] = Math.cos(ph[0](x)); V[1][i] = Math.cos(ph[1](x)); }
+      const w = 220, h = Math.round(w * H / L), f = L / w; image(S, mem, w, h, B.x, B.y, L, H, (i, j, D, q) => { const x = B.x + i * f - sx, y = B.y + j * f, v = (V[0][(Math.hypot(x, y - sy[0]) / R * nb) | 0] + V[1][(Math.hypot(x, y - sy[1]) / R * nb) | 0]) / 2, s = 0.5 + 0.5 * v; D[q] = 12 + 150 * s * s; D[q + 1] = 34 + 190 * Math.pow(s, 1.4); D[q + 2] = 78 + 172 * Math.pow(s, 0.8); D[q + 3] = 235; });
+      sy.forEach((y, i) => { bille(S, sx, y, 12 * k, col[i]); S.texte(i ? 'S₂' : 'S₁', sx + 24 * k, y, 26, '#fff', 'left', false); });
+      /* --- écran : éclairement moyen depuis le début --- */
+      const dt = borne(t - tp, 0, 0.2), xe = t - Math.hypot(L, e / 2) / cel, df = phi(Q[1], xe) - phi(Q[0], xe), o = Math.exp(-dt / 25); tp = t; cs = cs * o + Math.cos(df) * (dt + 1e-9); sn = sn * o + Math.sin(df) * (dt + 1e-9); nn = nn * o + dt + 1e-9;
+      const ex = B.x + L + 12 * k, gd = c.createLinearGradient(0, B.y, 0, B.y + H); for (let i = 0; i <= 90; i++) { const y = B.y + H * i / 90, D = 2 * Math.PI / l * (Math.hypot(B.x + L - sx, y - sy[1]) - Math.hypot(B.x + L - sx, y - sy[0])) + d, I = borne(0.5 + 0.5 * (cs * Math.cos(D) + sn * Math.sin(D)) / nn, 0, 1); gd.addColorStop(i / 90, rvb([Math.round(18 + 237 * I), Math.round(20 + 220 * I), Math.round(26 + 104 * I)])); } c.save(); c.shadowColor = 'rgba(255,240,130,.35)'; c.shadowBlur = 18 * k; S.rect(ex, B.y, be, H, gd, null, 5 * k); c.restore(); S.ctx.strokeStyle = encre(0.6); S.texte('écran', ex + be / 2, B.y + H + 14 * k, 19, encre(0.85), 'center', false);
+    }
+  };
+}
+
 /* Cuve à ondes : deux sources synchrones */
 function sources() {
   const mem = {}, ph = phase(); let M = [0.3, 0.3]; const L = {};
@@ -134,4 +164,4 @@ function sources() {
     }
   };
 }
-export const SCENES = { fente, young, formes, croise, anneaux, signaux, chemins, sources };
+export const SCENES = { fente, young, formes, croise, anneaux, signaux, coherence, chemins, sources };
