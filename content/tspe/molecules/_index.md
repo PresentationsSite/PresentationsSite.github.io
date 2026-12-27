@@ -505,7 +505,7 @@ Exemple 2 :
 
 ---
 
-{{< anim-cours page="molecules" anim="lab-familles" >}}
+{{< scene nom="familles" >}}
 
 ---
 

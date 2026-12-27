@@ -778,19 +778,19 @@ On peut prouver qu'on approche le régime permanent<br>($E$ pour la charge ou 0 
 
 ---
 
+{{< scene nom="rctau" >}}
+
+---
+
+{{< scene nom="exotau" >}}
+
+---
+
 {{< scene nom="capteur" q="On rapproche les armatures d'un condensateur. Sa capacité augmente-t-elle ou diminue-t-elle&nbsp;? Et la <b>durée de la charge</b>&nbsp;?" >}}
 
 ---
 
-{{< anim-cours page="rc" anim="lab-tau" >}}
-
----
-
 {{< scene nom="filtre" q="On remplace le générateur par un signal qui bascule <b>très vite</b> entre 0 et E. Que fait la tension du condensateur&nbsp;?" >}}
-
----
-
-{{< scene nom="rctau" >}}
 
 {{%/section%}}
 

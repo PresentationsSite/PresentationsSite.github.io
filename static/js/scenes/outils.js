@@ -88,3 +88,9 @@ export function titrage(S, z, v, colB, colT, t, coule) {
   becher(S, x, y, w, h, n, colB); if (coule) { const q = (t * 2.4) % 1, a = y0 + L + lb * 2.4, b = y - h * n; S.disque(x, a + (b - a) * q * q, lb * 0.26, colT); } return { x: x - w / 2, y: y - h * n, w, h: h * n };
 }
 export const mel = (a, b, u) => { u = borne(u, 0, 1); return a.map((v, i) => v + (b[i] - v) * u); };
+/** Phrase en bloc compact, centrée : lignes équilibrées, jamais coupées après un petit mot. y : milieu du bloc ; renvoie sa hauteur. */
+export function bloc(S, txt, x, y, taille, col, lmax) {
+  const c = S.ctx, k = S.k, M = txt.replace(/(^|[ \u00a0(])(le|la|les|un|une|des|du|de|à|au|aux|en|et|ou|par|sur|est|sont|se|ne|il|elle|deux|qui|que|son|sa|liaisons?) (?=\S)/gi, '$1$2\u00a0').replace(/(^|[ \u00a0(])(le|la|les|un|une|des|du|de|à|au|aux|en|et|ou|par|sur|est) (?=\S)/gi, '$1$2\u00a0').split(' '), h = taille * 1.3 * k;
+  c.save(); c.font = taille * k + 'px "Times New Roman", serif'; const larg = (s) => c.measureText(s).width, couper = (w) => { const L = []; let l = ''; M.forEach((m) => { const e = l ? l + ' ' + m : m; if (l && larg(e) > w) { L.push(l); l = m; } else l = e; }); L.push(l); return L; }; const n = couper(lmax).length; let a = lmax / 3, b = lmax; for (let i = 0; i < 14; i++) { const m = (a + b) / 2; if (couper(m).length > n) a = m; else b = m; } const L = couper(b); c.restore();
+  L.forEach((l, i) => S.texte(l, x, y + (i - (L.length - 1) / 2) * h, taille, col, 'center', false)); return L.length * h;
+}

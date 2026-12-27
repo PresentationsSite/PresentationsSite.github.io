@@ -500,7 +500,7 @@ Ces 5 grands types de réaction peuvent<br><span class="imp">modifier un groupe 
 
 ---
 
-{{< anim-cours page="synthese" anim="lab-types" >}}
+{{< scene nom="reactions" >}}
 
 ---
 

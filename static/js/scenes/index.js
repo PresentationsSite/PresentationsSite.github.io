@@ -16,7 +16,8 @@ const FICHIERS = {
   thermique: ['gaz', 'cap', 'conduction', 'convection', 'rayonnement', 'mur', 'refroid', 'equadiff', 'serre', 'influence'],
   fluide: ['dyna', 'lignes', 'venturi'],
   nucleaire: ['nz', 'decay', 'datation', 'isochrone', 'tep'],
-  electricite: ['pe', 'ldr', 'pv', 'rc', 'rctau', 'capteur', 'filtre']
+  electricite: ['pe', 'ldr', 'pv', 'rc', 'rctau', 'capteur', 'filtre'],
+  exercices: ['familles', 'reactions', 'exotau']
 };
 
 const OU = {};
