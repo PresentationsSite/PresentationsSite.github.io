@@ -138,6 +138,26 @@ function evol() {
   };
 }
 
+/* Schéma : évolution des quantités de matière au cours d'un titrage (couleurs de la scène précédente) */
+function evolution() {
+  const L = {};
+  return {
+    alt: 'Quantités de matière en fonction du volume versé : le réactif titré diminue et s\'annule à l\'équivalence, les produits augmentent puis restent constants, le réactif titrant n\'apparaît qu\'après l\'équivalence', vivant: 1, haut: 14, monde: { w: 10, h: 5 },
+    construire(S) { const e = large(S) ? 44 : 36; L.n = S.etiquette('n_\\mathrm{A}', C.pos, e, 'nA'); L.v = S.etiquette('V_\\mathrm{E}', C.vit, e, 'VE'); },
+    dessiner(S, t) {
+      const z = pleine(S, 10), k = S.k, lg = large(S), c = S.ctx, x0 = z.x + (lg ? 92 : 58) * k, x1 = z.x + z.w - (lg ? 30 : 8) * k, y0 = z.y + z.h - 66 * k, y1 = z.y + (lg ? 34 : 78) * k, xE = x0 + (x1 - x0) * 0.62, X = x1 - 26 * k, yA = y0 - (y0 - y1) * 0.88, yP = y0 - (y0 - y1) * 0.62, yB = y0 - (y0 - y1) * 0.62 * (X - xE) / (xE - x0) * 1.25, u = 1.2 * part(t, 0.15, 1.7), a = Math.min(1, u / 0.72), b = part(u, 0.72, 1.2), tx = lg ? 32 : 24;
+      S.fleche(x0, y0, x1 + 12 * k, y0, encre(0.85), 2.6); S.fleche(x0, y0, x0, y1 - 14 * k, encre(0.85), 2.6); S.texte('0', x0 - 16 * k, y0, 26, encre(0.85), 'right', false);
+      const T1 = lg ? ['quantités de matière dans le bécher'] : ['quantités de matière', 'dans le bécher']; T1.forEach((s, i) => S.texte(s, x0 + 18 * k, y1 + (lg ? 0 : -48 + 28 * i) * k, lg ? 25 : 22, encre(0.9), 'left', false)); S.texte(lg && x1 - xE > 400 * k ? 'volume de solution titrante versé' : 'volume versé', x1 - (lg ? 26 : 0) * k, y0 + 40 * k, lg ? 25 : 22, encre(0.9), 'right', false);
+      S.ligne(xE, y0, xE, y1 + 34 * k, C.vit, 3.4, 0.9, 10);
+      const seg = (q, col) => { const P = [q[0], [q[0][0] + (q[1][0] - q[0][0]) * a, q[0][1] + (q[1][1] - q[0][1]) * a]]; if (b) P.push([q[1][0] + (q[2][0] - q[1][0]) * b, q[1][1] + (q[2][1] - q[1][1]) * b]); if (a) trace(S, P, col, 6.5); }, d = 3.4 * k;
+      seg([[x0, y0 - d], [xE, y0 - d], [X, yB]], C.orange); seg([[x0, y0], [xE, yP], [X, yP]], C.vert); seg([[x0, yA], [xE, y0 + d], [X, y0 + d]], C.pos);
+      const lib = (txt, P, Q, f, e, col, v) => { if (!v) return; c.save(); c.globalAlpha = v; c.translate(P[0] + (Q[0] - P[0]) * f, P[1] + (Q[1] - P[1]) * f); c.rotate(Math.atan2(Q[1] - P[1], Q[0] - P[0])); S.texte(txt, 0, e * k, tx, col, 'center', false); c.restore(); }, v = part(t, 1.1, 1.7), ec = lg ? -26 : -20;
+      lib('réactif titré', [x0, yA], [xE, y0], 0.28, ec, C.pos, v); lib('produits', [x0, y0], [xE, yP], 0.8, ec, C.vert, v); lib('réactif titrant', [x0, y0], [xE, y0], 0.45, ec, C.orange, v); if (lg) lib('réactif titrant', [xE, y0], [X, yB], 0.56, ec, C.orange, v);
+      S.disque(x0, yA, 10 * k, C.pos, '#fff', 1, 2.4); S.disque(xE, y0, 11 * k, C.vit, '#fff', 1, 2.4); S.place(L.n, x0 - (lg ? 48 : 34) * k, yA, 'c'); S.place(L.v, xE, y0 + 40 * k, 'c'); S.texte('équivalence', xE, y1 + 14 * k, lg ? 29 : 24, C.vit, 'center', false);
+    }
+  };
+}
+
 /* Courbes pH = f(V) selon l'espèce titrée */
 function titrage() {
   const T = 8, Q = { aF: ['Acide fort', 0], af: ['Acide faible', 4.8], bF: ['Base forte', 0], bf: ['Base faible', 9.2] };
@@ -177,4 +197,4 @@ function cond() {
     }
   };
 }
-export const SCENES = { couples, echange, ph, dilution, distrib, diacide, indic, tampon, evol, titrage, tang, cond };
+export const SCENES = { couples, echange, ph, dilution, distrib, diacide, indic, tampon, evol, evolution, titrage, tang, cond };

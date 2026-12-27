@@ -113,7 +113,7 @@ Comment évoluent les quantités de matière<br>dans le mélange réactionnel en
 
 ---
 
-{{< slide  background-image="/evtitrage.png" background-size="contain" background-transition="concave">}}
+{{< scene nom="evolution" >}}
 
 ---
 
