@@ -17,6 +17,7 @@ const FICHIERS = {
   fluide: ['dyna', 'lignes', 'venturi'],
   nucleaire: ['nz', 'decay', 'datation', 'isochrone', 'tep'],
   electricite: ['pe', 'ldr', 'pv', 'rc', 'rctau', 'capteur', 'filtre'],
+  spectro: ['disque', 'colorants', 'chlorophylle', 'co2', 'resonance'],
   exercices: ['familles', 'reactions', 'exotau']
 };
 

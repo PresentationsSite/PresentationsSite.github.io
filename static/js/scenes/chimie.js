@@ -98,7 +98,7 @@ function sens() {
 
 const cg = (x, m, a, b) => Math.exp(-0.5 * Math.pow((x - m) / (x < m ? a : b), 2)), cmf = (l) => [1.056 * cg(l, 599.8, 37.9, 31) + 0.362 * cg(l, 442, 16, 26.7) - 0.065 * cg(l, 501.1, 20.4, 26.2), 0.821 * cg(l, 568.8, 46.9, 40.5) + 0.286 * cg(l, 530.9, 16.3, 31.1), 1.217 * cg(l, 437, 11.8, 36) + 0.681 * cg(l, 459, 26, 13.8)];
 /** Couleur perçue d'une lumière blanche filtrée par T(λ) ; ref : normalisation sur la plus forte composante. */
-function couleurT(T, sature) { const s = [0, 0, 0], b = [0, 0, 0]; for (let l = 390; l <= 730; l += 5) { const c = cmf(l), t = T(l); for (let i = 0; i < 3; i++) { s[i] += c[i] * t; b[i] += c[i]; } } const X = s[0] / b[0] * 0.95, Y = s[1] / b[1], Z = s[2] / b[2] * 1.089; let r = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.204 * Y + 1.057 * Z].map((v) => Math.max(0, v)); if (sature) { const m = Math.max(...r, 1e-6); r = r.map((v) => v / m); } return r.map((v) => Math.round(255 * Math.pow(borne(v, 0, 1), 1 / 2.2))); }
+export function couleurT(T, sature) { const s = [0, 0, 0], b = [0, 0, 0]; for (let l = 390; l <= 730; l += 5) { const c = cmf(l), t = T(l); for (let i = 0; i < 3; i++) { s[i] += c[i] * t; b[i] += c[i]; } } const X = s[0] / b[0] * 0.95, Y = s[1] / b[1], Z = s[2] / b[2] * 1.089; let r = [3.2406 * X - 1.5372 * Y - 0.4986 * Z, -0.9689 * X + 1.8758 * Y + 0.0415 * Z, 0.0557 * X - 0.204 * Y + 1.057 * Z].map((v) => Math.max(0, v)); if (sature) { const m = Math.max(...r, 1e-6); r = r.map((v) => v / m); } return r.map((v) => Math.round(255 * Math.pow(borne(v, 0, 1), 1 / 2.2))); }
 /* Couleur d'une solution : la couleur complémentaire de celle qu'elle absorbe */
 function couleur() {
   const g = glisse(9), gl = glisse(9);

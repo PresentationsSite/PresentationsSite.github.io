@@ -87,37 +87,25 @@ Lorsque la solution absorbe dans le visible, comment peut-on relier un spectre d
 
 ---
 
-{{< slide  background-image="/disque_chromatique.png" background-size="contain" background-transition="concave" background="#000414">}}
+{{< scene nom="disque" >}}
 
 ---
 
-{{< slide  background-image="/spectreabsorption.png" background-size="contain" background-transition="concave" background="#fff">}}
+{{< scene nom="colorants" >}}
 
 {{%note%}}
 A peut être supérieur à 1 (ce n'est pas un pourcentage)
-{{%/note%}}
 
----
-
-<iframe width="900" height="600" frameborder="0" scrolling="no" src="/spectres_colorants.html" ></iframe>
-
-
-{{%note%}}
 Je n'ai pas montré de colorant vert sur le graphe car ils ont l'air d'avoir surtout un pic très haut dans le rouge (plus haut que les autres) et un petit pic dans le bleu à peine apparent. Cela prête à confusion. Par contre , la chlorophylle, c'est nickel.
 {{%/note%}}
 
 ---
 
-Quel devrait être le spectre d'un colorant vert ? 
+{{< scene nom="chlorophylle" q="Quel devrait être le spectre d'un colorant <b>vert</b>&nbsp;?" >}}
 
-<br>
-
-<p class="fragment fade-up">Il doit absorber le magenta<br>donc à la fois le rouge et le bleu.</p>
-
-
----
-
-{{< slide  background-image="/spectrechlorophylle.png" background-size="contain" background-transition="concave" background="#002400">}}
+{{%note%}}
+Il doit absorber le magenta, donc à la fois le rouge et le bleu.
+{{%/note%}}
 
 {{%/section%}}
 
@@ -157,16 +145,15 @@ Et pour chaque résonance, on obtient un creux dans le spectre de transmittance 
 
 ---
 
-{{< slide  background-video="/co2vib4.mp4" background-video-loop="true" background-size="contain" background-transition="concave" background="#fff">}}
-
-
-<p style="color:#000;">Les 4 modes de vibration de la molécule de $\ce{CO2}$<br>
-+ <a href="https://ir.cheminfo.org">Application</a> pour simuler le spectre<br>et visualiser les vibrations<p>
-
+{{< scene nom="co2" >}}
 
 ---
 
-[Exemples de spectres interactifs](http://chimie.ostralo.net/spectreIR/)
+{{< scene nom="resonance" q="Une molécule absorbe-t-elle <b>n'importe quel</b> rayonnement infrarouge&nbsp;?" >}}
+
+{{%note%}}
+Pour aller plus loin : [exemples de spectres interactifs](http://chimie.ostralo.net/spectreIR/), [simuler un spectre et visualiser les vibrations](https://ir.cheminfo.org)
+{{%/note%}}
 
 ---
 
