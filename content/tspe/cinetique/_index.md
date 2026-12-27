@@ -318,11 +318,11 @@ $\ln\left(\ce{[A]}(t)\right) = \ln(\ce{[A]}_0) -k\times t$
 
 ---
 
-{{< scene nom="ordre1" var="sans=tdemi" q="On part d'une concentration <b>deux fois plus grande</b>. Qu'est-ce qui change pour la droite <i>ln</i>([A])&nbsp;: sa hauteur, sa pente, ou les deux&nbsp;?" >}}
+{{< ordre1-graphe >}}
 
 ---
 
-{{< ordre1-graphe >}}
+{{< scene nom="ordre1" var="sans=tdemi" q="On part d'une concentration <b>deux fois plus grande</b>. Qu'est-ce qui change pour la droite <i>ln</i>([A])&nbsp;: sa hauteur, sa pente, ou les deux&nbsp;?" >}}
 
 
 {{% /section %}}
