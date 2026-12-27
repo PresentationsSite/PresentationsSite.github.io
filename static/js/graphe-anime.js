@@ -41,4 +41,16 @@
     Reveal.on('fragmentshown', clic); Reveal.on('fragmenthidden', clic);
   })();
   };
+
+  /* Écriture d'une expression avec des vecteurs : morceaux [texte, largeur en em, italique, fléché, taille, décalage vertical, hauteur de la flèche en em, couleur].
+     Les largeurs sont imposées, pour que la flèche tombe juste quelle que soit la police. anc : 'g' à gauche, 'd' à droite, sinon centré. */
+  window.grapheAnime.ecrire = function (L, t, col, anc) {
+    var w = L.reduce(function (s, m) { return s + m[1]; }, 0) * t, x = anc === 'g' ? 0 : anc === 'd' ? -w : -w / 2, h = '';
+    L.forEach(function (m) {
+      var l = m[1] * t, c = m[7] || col; if (m[0]) { h += '<text xml:space="preserve" x="' + x.toFixed(1) + '" y="0" fill="' + c + '" font-size="' + (m[4] || 1) * t + '"' + (m[5] ? ' dy="' + m[5] * t + '"' : '') + (m[2] ? ' font-style="italic"' : '') + ' textLength="' + l.toFixed(1) + '" lengthAdjust="spacingAndGlyphs">' + m[0] + '</text>'; }
+      if (m[3]) { var y = -t * (m[6] || 0.82), f = Math.max(l, 0.44 * t), xc = x + l / 2 + (m[2] ? 0.05 * t : 0); h += '<path d="M' + (xc - f / 2 + 1) + ' ' + y + 'H' + (xc + f / 2) + 'm-7 -4.5l7 4.5l-7 4.5" fill="none" stroke="' + c + '" stroke-width="2"/>'; } x += l;
+    });
+    return '<g font-family="\'Times New Roman\', Times, \'Liberation Serif\', serif">' + h + '</g>';
+  };
+  window.grapheAnime.pointe = function (id, c, t, r) { return '<marker id="' + id + '" viewBox="0 0 10 10" refX="' + (r || 9) + '" refY="5" markerWidth="' + (t || 4.6) + '" markerHeight="' + (t || 4.6) + '" orient="auto"><path d="M0 0L10 5L0 10L2.6 5Z" fill="' + c + '"/></marker>'; };
 })();

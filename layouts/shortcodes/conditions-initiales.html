@@ -1,0 +1,11 @@
+{{- /* Shortcode : conditions-initiales  (pour reveal-hugo) : position et vitesse au départ d'un lancer. {{< conditions-initiales >}}
+     À l'arrivée : le repère et le point de départ ; 1er clic : la vitesse initiale et l'angle α ; 2e clic : ses composantes ; 3e clic : α varie. Dessin : static/js/conditions-initiales.js */ -}}
+<div class="cig"></div>
+<span class="fragment tgv-f" aria-hidden="true"></span><span class="fragment tgv-f" aria-hidden="true"></span><span class="fragment tgv-f" aria-hidden="true"></span>
+<style>
+.reveal .cig { width: 800px; margin: .3em auto 0; }
+.reveal .cig svg { display: block; width: 100%; height: auto; overflow: visible; }
+.reveal .tgv-f { position: absolute; width: 0; height: 0; }
+</style>
+{{ partial "graphe-anime.html" . }}
+<script src="{{ "js/conditions-initiales.js" | relURL }}" defer></script>

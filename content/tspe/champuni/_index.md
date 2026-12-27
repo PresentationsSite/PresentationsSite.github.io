@@ -147,9 +147,7 @@ Dans le <span class="imp">référentiel terrestre</span>, supposé <span class="
 
 Conditions initiales :
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;">
-<img src="/cihoraires.png" style="box-shadow:none;background:none;">
-</div>
+{{< conditions-initiales >}}
 
 ---
 
@@ -420,10 +418,6 @@ $$
 <p class="fragment fade-up">
 Le mouvement de chute libre est <span class="imp">parabolique</span><br>(la trajectoire est une portion de parabole).</p>
 
-
----
-
-{{< anim-cours page="champuni" anim="lab-chute" q="Pour lancer le plus <b>loin</b> possible depuis 2 m de haut, faut-il viser à 45°&nbsp;?" >}}
 
 ---
 

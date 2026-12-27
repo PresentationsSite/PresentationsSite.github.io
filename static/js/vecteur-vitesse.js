@@ -3,20 +3,11 @@
    tangente, T : 0→1 le point avance jusqu'à la date t, puis sa tangente ; 1→2 il finit son parcours. */
 (function () {
   'use strict';
-  var P = '#FF4FA0', B = '#56C1FF', C = '#1EE6C0', J = '#FFD932', S = "'Times New Roman', Times, 'Liberation Serif', serif", O = [120, 545], X1 = 285, X2 = 435;
+  var P = '#FF4FA0', B = '#56C1FF', C = '#1EE6C0', J = '#FFD932', O = [120, 545], X1 = 285, X2 = 435;
   var CH = 'M165 262C200 214 250 184 305 182C370 180 410 203 480 205C590 207 625 142 695 124C755 108 805 88 850 30';
   var doux = function (x) { return x * x * (3 - 2 * x); }, part = function (p, a, b) { return Math.max(0, Math.min(1, (p - a) / (b - a))); }, ps = function (p, a, b) { return doux(part(p, a, b)); };
-  /* écriture : morceaux [texte, largeur en em, italique, fléché] ; largeurs imposées, pour que la flèche tombe juste quelle que soit la police */
+  var ecrit = grapheAnime.ecrire, pointe = grapheAnime.pointe;
   var OM = ['OM', 1.61, 0, 1], D = ['Δ', 0.66], T0 = [['(', 0.33], ['t', 0.28, 1], [')', 0.33]], T1 = [['(', 0.33], ['t', 0.28, 1], [' + Δ', 1.72], ['t', 0.28, 1], [')', 0.33]];
-  function ecrit(L, t, col, anc) {
-    var w = L.reduce(function (s, m) { return s + m[1]; }, 0) * t, x = anc === 'g' ? 0 : anc === 'd' ? -w : -w / 2, h = '';
-    L.forEach(function (m) {
-      var l = m[1] * t; h += '<text xml:space="preserve" x="' + x.toFixed(1) + '" y="0" font-size="' + (m[4] || 1) * t + '"' + (m[5] ? ' dy="' + m[5] * t + '"' : '') + (m[2] ? ' font-style="italic"' : '') + ' textLength="' + l.toFixed(1) + '" lengthAdjust="spacingAndGlyphs">' + m[0] + '</text>';
-      if (m[3]) { var y = -t * (m[6] || 0.82); h += '<path d="M' + (x + 1) + ' ' + y + 'H' + (x + l) + 'm-7 -4.5l7 4.5l-7 4.5" fill="none" stroke="' + col + '" stroke-width="2"/>'; } x += l;
-    });
-    return '<g fill="' + col + '" font-family="' + S + '">' + h + '</g>';
-  }
-  function pointe(id, c, t, r) { return '<marker id="' + id + '" viewBox="0 0 10 10" refX="' + (r || 9) + '" refY="5" markerWidth="' + (t || 4.6) + '" markerHeight="' + (t || 4.6) + '" orient="auto"><path d="M0 0L10 5L0 10L2.6 5Z" fill="' + c + '"/></marker>'; }
   function moyenne(el, n) {
     var fl = function (id, c, t, r) { return pointe('vm' + id + n, c, t, r); };
     el.innerHTML = '<svg viewBox="0 0 960 600" role="img" aria-label="Le vecteur position OM à la date t, puis à la date t + Δt ; leur différence, divisée par Δt, est le vecteur vitesse moyenne"><defs>' + fl('b', B) + fl('c', C) + fl('j', J, 3, 5) + '</defs>' +
