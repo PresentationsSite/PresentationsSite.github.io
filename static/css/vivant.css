@@ -28,3 +28,31 @@
   .reveal section.present > h2::after { animation: vv-deroule .9s cubic-bezier(.2, .7, .2, 1) .35s both; }
   @keyframes vv-deroule { to { width: min(12em, 70%); } }
 }
+
+/* Intensités qui s'ajoutent (chapitre « Son ») : --n sources posées sur une barre de hauteur proportionnelle à n */
+.reveal .additif { display: flex; justify-content: center; align-items: flex-end; gap: 0.7em; margin: 0.35em auto 0.5em; }
+.reveal .additif .colonne { width: 7.8em; }
+.reveal .additif .sources { display: grid; justify-content: center; grid-template-columns: 2.9em; column-gap: 0.15em; margin-bottom: 0.1em; }
+.reveal .additif .s2 { grid-template-columns: repeat(2, 2.9em); }
+.reveal .additif .s10 { grid-template-columns: repeat(5, 1.4em); }
+.reveal .additif img { width: 100%; margin: 0; display: block; background: none; box-shadow: none; max-width: none; }
+.reveal .additif .barre { width: 6em; height: calc(var(--n) * 0.56em); margin: 0 auto; border-radius: 0.14em 0.14em 0 0; background: linear-gradient(#FFB43F, #FF968D); box-shadow: 0 0 0.5em rgba(255, 170, 110, .35); transform-origin: bottom; border-bottom: 3px solid #fff; }
+.reveal .additif .valeur { font-size: 0.8em; line-height: 1.35; margin-top: 0.25em; white-space: nowrap; }
+.reveal .additif .valeur span { color: #FFB43F; font-size: 1.15em; }
+.reveal .additif.niveaux .barre { height: 4.4em; background: linear-gradient(#56C1FF, #3C7FC4); box-shadow: 0 0 0.5em rgba(86, 193, 255, .3); border-radius: 0; display: flex; align-items: center; justify-content: center; }
+.reveal .additif.niveaux .colonne:first-child .barre { border-radius: 0.14em 0.14em 0 0; }
+.reveal .additif.niveaux .barre b { color: #fff; font-size: 1.15em; }
+.reveal .additif.niveaux .ajout { width: 6em; height: calc(var(--d) * 0.055em); margin: 0 auto; background: #FF7AB8; border-radius: 0.14em 0.14em 0 0; box-shadow: 0 0 0.6em rgba(255, 122, 184, .6); }
+.reveal .additif.niveaux .valeur em { color: #FF7AB8; font-style: normal; font-weight: bold; font-size: 1.15em; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal section.present .additif:not(.niveaux) .colonne.visible .barre { animation: additif-monte .9s cubic-bezier(.2, .8, .3, 1) both; }
+  .reveal section.present .additif:not(.niveaux) .colonne.visible .sources { animation: additif-pose .9s cubic-bezier(.2, .8, .3, 1) both; }
+  .reveal section.present .niveaux .colonne.visible .ajout { transform-origin: bottom; animation: additif-monte .8s .25s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes additif-monte { from { transform: scaleY(0); } }
+  @keyframes additif-pose { from { transform: translateY(calc(var(--n) * 0.56em)); } }
+}
+
+/* Calcul révélé ligne à ligne : signes « = » alignés */
+.reveal .calcul { width: fit-content; margin: 0 auto; text-align: left; }
+.reveal .calcul .ligne { display: flex; align-items: center; gap: 0.28em; margin: 0.32em 0; white-space: nowrap; }
+.reveal .calcul .g { width: 1em; text-align: right; }

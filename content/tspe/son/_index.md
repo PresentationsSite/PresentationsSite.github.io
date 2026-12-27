@@ -129,11 +129,27 @@ $$I=\frac{P}{S}$$
 
 ---
 
-{{< slide  background-image="/trompettesint.png" background-size="contain" background-transition="concave">}}
+L'intensité sonore est <span class="imp">additive</span> :
 
-L'intensité sonore<br>est additive :
+<div class="additif">
+<div class="colonne" style="--n:1;">
+<div class="sources s1"><img src="/trompette.png" alt=""></div>
+<div class="barre"></div>
+<div class="valeur"><span>$I$</span><br>$\pu{1E-4 W*m-2}$</div>
+</div>
+<div class="colonne fragment" style="--n:2;">
+<div class="sources s2"><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""></div>
+<div class="barre"></div>
+<div class="valeur"><span>$2\,I$</span><br>$\pu{2E-4 W*m-2}$</div>
+</div>
+<div class="colonne fragment" style="--n:10;">
+<div class="sources s10"><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""></div>
+<div class="barre"></div>
+<div class="valeur"><span>$10\,I$</span><br>$\pu{1E-3 W*m-2}$</div>
+</div>
+</div>
 
-<p class="fragment fade-up">s'il y a 2 ou 10 fois plus de sources<br>sonores (de même puissance),<br>l'intensité (à la même distance)<br>est multipliée par 2 ou 10.</p>
+<p class="fragment fade-up">2 ou 10 fois plus de sources identiques<br>(à la même distance) : intensité <span class="imp">× 2</span> ou <span class="imp">× 10</span>.</p>
 
 ---
 
@@ -194,7 +210,7 @@ que celles de $\ln$ :
 
 <br>
 
-<div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 5px #FF968D;padding:50px;border-radius:10px">
+<div class="cadre-apres" style="position:relative;margin:auto;width:fit-content;border:solid 5px #FF968D;padding:50px;border-radius:10px">
 
 <ul style="margin-top:-0.5em; margin-bottom:-0.5em;">
 <li class="fragment fade-up">$\log(1)=$ <span class="imp fragment">$0$</span></li>
@@ -251,12 +267,29 @@ $$L=10\log\left(\frac{I}{I_0}\right)$$
 
 ---
 
-{{< slide  background-image="/trompettesdb.png" background-size="contain" background-transition="concave">}}
+<div class="additif niveaux">
+<div class="colonne" style="--n:1;--d:0;">
+<div class="sources s1"><img src="/trompette.png" alt=""></div>
+<div class="barre"><b>80 dB</b></div>
+<div class="valeur"><span>$I$</span></div>
+</div>
+<div class="colonne fragment" style="--n:2;--d:3;">
+<div class="sources s2"><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""></div>
+<div class="ajout"></div>
+<div class="barre"><b>83 dB</b></div>
+<div class="valeur"><span>$2\,I$</span>&nbsp;&nbsp;<em>+ 3 dB</em></div>
+</div>
+<div class="colonne fragment" style="--n:10;--d:10;">
+<div class="sources s10"><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""><img src="/trompette.png" alt=""></div>
+<div class="ajout"></div>
+<div class="barre"><b>90 dB</b></div>
+<div class="valeur"><span>$10\,I$</span>&nbsp;&nbsp;<em>+ 10 dB</em></div>
+</div>
+</div>
 
-Doubler l’intensité acoustique revient<br>
-à <span class="imp fragment">ajouter 3 dB</span> au niveau sonore<br>
-et multiplier l’intensité par 10<br>
-<span class="imp fragment">ajoute 10 dB</span>.
+<p class="fragment fade-up"><span class="imp">Doubler</span> l’intensité acoustique revient<br>à <span class="imp">ajouter 3 dB</span> au niveau sonore.</p>
+
+<p class="fragment fade-up">La <span class="imp">multiplier par 10</span> <span class="imp">ajoute 10 dB</span>.</p>
 
 ---
 
@@ -271,22 +304,14 @@ Appelons $\color{#61D836}L_t$ le niveau sonore d'une trompette et cherchons le n
 
 ---
 
-<div style="font-size:0.9em;">
-
-$$
-\begin{aligned}
-{\color{#FEAE00}L} &= 10\times \log\left(\frac{\color{#FEAE00}I}{I_0}\right)&\\\\
-& = 10\times \log\left(\frac{2\times {\color{#61D836}I_t}}{I_0}\right)\\\\
-& = 10\times \log\left(2\times\frac{ {\color{#61D836}I_t}}{I_0}\right)\\\\
-&= 10\times\left(\log(2) + \log\left(\frac{\color{#61D836}I_t}{I_0}\right)\right)\\\\
-&=10\times \log\left(\frac{\color{#61D836}I_t}{I_0}\right) + {\color{#FF95CA}10\times\log(2)}\\\\
-& = {\color{#61D836}L_t} + \color{#FF95CA}\pu{3 dB}
-\end{aligned}
-$$
-
+<div class="calcul" style="font-size:0.9em;">
+<div class="ligne"><span class="g">${\color{#FEAE00}L}$</span><span>$\displaystyle = 10\times \log\left(\frac{\color{#FEAE00}I}{I_0}\right)$</span></div>
+<div class="ligne fragment fade-up"><span class="g"></span><span>$\displaystyle = 10\times \log\left(\frac{2\times {\color{#61D836}I_t}}{I_0}\right)$</span></div>
+<div class="ligne fragment fade-up"><span class="g"></span><span>$\displaystyle = 10\times \log\left(2\times\frac{ {\color{#61D836}I_t}}{I_0}\right)$</span></div>
+<div class="ligne fragment fade-up"><span class="g"></span><span>$\displaystyle = 10\times\left(\log(2) + \log\left(\frac{\color{#61D836}I_t}{I_0}\right)\right)$</span></div>
+<div class="ligne fragment fade-up"><span class="g"></span><span>$\displaystyle = 10\times \log\left(\frac{\color{#61D836}I_t}{I_0}\right) + {\color{#FF95CA}10\times\log(2)}$</span></div>
+<div class="ligne fragment fade-up"><span class="g"></span><span>$\displaystyle = {\color{#61D836}L_t} + \color{#FF95CA}\pu{3 dB}$</span></div>
 </div>
-
-
 
 ---
 
