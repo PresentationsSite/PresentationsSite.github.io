@@ -313,7 +313,7 @@ C'est une diffraction aux rayons X qui a<br>permis de découvrir (grâce à Rosa
 
 Enfin, la tâche de diffraction correspondant à l'ouverture d'un télescope ou d'une lunette donne<br>la résolution ultime atteignable par l'appareil.
 
-<p class="fragment fade-up"><span class="imp">$\Rightarrow$ Plus l'ouverture est large, meilleure est la résolution.</span></p>
+<p class="fragment fade-up"><span class="imp">$\Rightarrow$ Plus l'ouverture est large,<br>meilleure est la résolution.</span></p>
 
 ---
 
