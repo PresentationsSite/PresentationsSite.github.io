@@ -1017,7 +1017,7 @@ $$
 
 ---
 
-{{< scene nom="jet" q="Une goutte deux fois plus rapide est-elle déviée <b>deux fois moins</b>&nbsp;?" >}}
+{{< scene nom="jet" q="Où la goutte arrive-t-elle<br>si elle va <b>deux fois plus vite</b>&nbsp;?" >}}
 
 ---
 
