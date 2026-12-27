@@ -1,5 +1,6 @@
 {{- /* Shortcode : fleche-courbe : un acte élémentaire, étape par étape (static/cinetique/fcN.svg).
-     Réactifs en schémas de Lewis ; puis, à chaque clic : sites donneur et accepteur, flèche(s) courbe(s), produits.
+     Réactifs et produits en schémas de Lewis dès l'arrivée ; puis, à chaque clic : sites donneur et accepteur, flèche(s) courbe(s).
+     Avec chaque flèche, le doublet déplacé se colore dans le produit (.fc-d), là où il est arrivé.
      {{< fleche-courbe n="3" titre="…" f1="commentaire de la 1re flèche" f2="…de la 2e" fin="…" >}} */ -}}
 {{- $n := .Get "n" -}}{{- $f2 := .Get "f2" -}}
 <h4 class="fc-t">{{ .Get "titre" | safeHTML }}</h4>
@@ -18,7 +19,9 @@
 .reveal .fc polygon { opacity: 0; }
 .reveal .fc-f.visible .arc { stroke-dashoffset: 0; transition: stroke-dashoffset .8s ease-in-out; }
 .reveal .fc-f.visible polygon { opacity: 1; transition: opacity .15s linear .65s; }
-.reveal .fc-c { position: relative; min-height: 3em; margin-top: .5em; font-size: .88em; }
+.reveal .fc .fc-d { transition: opacity .45s ease; }
+.reveal .fc .fc-d.visible { transition-delay: .75s; }
+.reveal .fc-c { position: relative; min-height: 4.6em; margin-top: .5em; font-size: .88em; }
 .reveal .fc-c p { position: absolute; inset: 0 0 auto; margin: 0; line-height: 1.35; text-wrap: balance; }
 </style>
 {{- end }}

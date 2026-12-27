@@ -512,7 +512,7 @@ Pour représenter ces mouvements de doublets,<br>il faut partir des schémas de 
 
 {{< fleche-courbe n="1" titre=`1. Un doublet non liant comble une lacune`
     q=`Où est le <b style="color:#7CC7FF">site donneur</b>&nbsp;? Où est le <b style="color:#FF968D">site accepteur</b>&nbsp;?`
-    f1=`Le doublet non liant devient le doublet liant de la nouvelle liaison <span style="white-space:nowrap">C–O</span>.<br>Une liaison se forme, aucune ne se rompt&nbsp;: <b>une seule flèche</b>.` >}}
+    f1=`Le doublet non liant devient le doublet liant de la nouvelle liaison <span style="white-space:nowrap">C–O</span>.<br>Une liaison se forme, aucune ne se rompt&nbsp;:<br><b>une seule flèche</b>.` >}}
 
 {{%note%}}
 C'est le 2e acte élémentaire du mécanisme précédent.
