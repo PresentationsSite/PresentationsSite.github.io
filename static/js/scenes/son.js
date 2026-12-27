@@ -81,15 +81,16 @@ function dist() {
 
 /* La même énergie sur 1, 4 puis 9 carreaux */
 function cone() {
-  const PT = []; for (let i = 0; i < 70; i++) PT.push([(i * 0.6180339) % 1 - 0.5, (i * 0.7548777) % 1 - 0.5]);
+  /* 72 points au hasard, deux par case d'une grille 6 × 6 : 18 dans chaque quart et 8 dans chaque neuvième du carreau, sans se toucher */
+  const PT = [], L = {}; { let g = 20261; const al = () => (g = (g * 48271) % 2147483647) / 2147483647; for (let n = 0; n < 72; n++) { const c = n % 36; let m = null, dm = -1; for (let e = 0; e < 7; e++) { const p = [((c % 6) + 0.08 + 0.84 * al()) / 6 - 0.5, (Math.floor(c / 6) + 0.08 + 0.84 * al()) / 6 - 0.5], d = PT.length ? Math.min(...PT.map((q) => Math.hypot(q[0] - p[0], q[1] - p[1]))) : 1; if (d > 0.05 || d > dm) { m = p; dm = d; if (d > 0.05) break; } } PT.push(m); } }
   return {
     alt: 'La même énergie se répartit sur un carreau à la distance d, quatre à 2d, neuf à 3d', duree: 6.5, auto: 1, garder: 1, haut: 14, monde: { w: 10, h: 5 }, lectureT(t) { return 'd = ' + fmt(this.d(t), 1) + ' d₀'; }, d: (t) => 1 + doux(part(t, 0.8, 2.6)) + doux(part(t, 3.6, 5.6)),
-    construire() {},
+    construire(S) { [1, 2, 3].forEach((n) => { L[n] = S.etiquette(n > 1 ? 'I_0/' + n * n : 'I_0', C.vit, large(S) ? 46 : 36, n > 1 ? 'I₀/' + n * n : 'I₀'); }); },
     dessiner(S, t) {
-      const z = pleine(S, 40), k = S.k, D = this.d(t), ox = z.x + 24 * k, oy = z.y + z.h * 0.47, u = Math.min((z.w - 60 * k) / 3.75, z.h / 2.9), H = Math.min(z.h * 0.235, u * 0.9), W = (d, a, b) => [ox + d * u * 1.1 + a * d * H * 0.42, oy - b * d * H + a * d * H * 0.24], quad = (d) => [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].map((q) => W(d, q[0], q[1]));
+      const z = pleine(S, 40), k = S.k, D = this.d(t), H = Math.min((z.h - 120 * k) / 3.72, (z.w - 60 * k) / 4.3), dx = Math.min((z.w - 60 * k - 0.9 * H) / 3, H * 2.55), ox = z.x + 24 * k + Math.max(0, z.w - 60 * k - 0.9 * H - 3 * dx) / 2, oy = z.y + 62 * k + 1.86 * H + Math.max(0, z.h - 120 * k - 3.72 * H) * 0.4, W = (d, a, b) => [ox + d * dx + a * d * H * 0.6, oy - b * d * H + a * d * H * 0.24], quad = (d) => [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].map((q) => W(d, q[0], q[1]));
       quad(3).forEach((p) => S.ligne(ox, oy, p[0], p[1], ENCRE, 1.8, 0.4, 7)); [1, 2, 3].forEach((n) => { trace(S, quad(n), ENCRE, 1.8, { ferme: 1, alpha: 0.35, lueur: 0 }); const p = W(n, 0, -0.5); S.texte(n > 1 ? n + ' d₀' : 'd₀', p[0], p[1] + 34 * k, 25, encre(0.85), 'center', false); });
       trace(S, quad(D), C.pos, 3.5, { ferme: 1, fond: C.pos, fondAlpha: 0.2 }); const n = Math.round(D); for (let i = 1; i < n; i++) { const a = -0.5 + i / n, al = 1 - Math.min(1, Math.abs(D - n) * 6); if (al > 0) { const p = W(D, a, -0.5), q = W(D, a, 0.5), r = W(D, -0.5, a), s = W(D, 0.5, a); S.ligne(p[0], p[1], q[0], q[1], C.pos, 2.5, al); S.ligne(r[0], r[1], s[0], s[1], C.pos, 2.5, al); } }
-      PT.forEach((p) => { const q = W(D, p[0], p[1]); S.disque(q[0], q[1], 4 * k, C.vit); }); lueur(S, ox, oy, 60 * k, 'rgba(255,240,86,.6)', 1); bille(S, ox, oy, 15 * k, C.vit); const al = 1 - Math.min(1, Math.abs(D - n) * 5); if (al > 0.2) S.texte(n === 1 ? 'I₀' : 'I₀ / ' + n * n, large(S) ? z.x + z.w * 0.16 : z.x + z.w * 0.3, z.y + z.h * 0.14, 50, C.vit, 'center', false);
+      PT.forEach((p) => { const q = W(D, p[0], p[1]); S.disque(q[0], q[1], Math.min(4.2 * k, H * 0.036), C.vit); }); lueur(S, ox, oy, 60 * k, 'rgba(255,240,86,.6)', 1); bille(S, ox, oy, 15 * k, C.vit); [1, 2, 3].forEach((m) => { const vu = D > m - 0.03, p = W(m, 0, 0.5), h = W(m, -0.5, 0.5), o = L[m].el || L[m]; if (o.style) o.style.visibility = vu ? 'visible' : 'hidden'; S.place(L[m], p[0] - (m === 3 ? 0 : 0.12 * m * H), vu ? h[1] - (large(S) ? 34 : 28) * k - (m < 3 ? 0.075 * m * H : 0) : -500 * k, 'c'); });
     }
   };
 }
