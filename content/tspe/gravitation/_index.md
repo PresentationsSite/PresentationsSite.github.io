@@ -142,13 +142,11 @@ Le segment [SP] qui relie le centre P de la planète au centre S du Soleil balai
 
 ---
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/loidesaires.png" style="box-shadow:none;background:none;">
-</div>
+{{< scene nom="aires" >}}
 
 ---
 
-{{< scene nom="aires" >}}
+{{< scene nom="aires2" >}}
 
 ---
 
@@ -270,11 +268,7 @@ $
 
 ---
 
-On décompose sur le repère de Frenet :
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;">
-<img src="/repfrenetgrav.png" style="box-shadow:none;background:none;">
-</div>
+{{< scene nom="frenet" >}}
 
 
 ---
@@ -528,9 +522,6 @@ $$T^2 = \frac{3\pi }{G \rho}$$
 </div>
 
 ---
-
-<img src="https://media1.tenor.com/m/3eIvVsG3yPYAAAAd/the-universe-tim-and-eric-mind-blown.gif" style="width:300px;box-shadow:none;background:none;border-radius:10px;">
-
 
 Le résultat ne dépend plus de $R$ !!
 

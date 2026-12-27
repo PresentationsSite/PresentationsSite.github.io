@@ -60,6 +60,50 @@ function aires() {
   };
 }
 
+/* Deuxième loi, en deux endroits de l'orbite : pendant la même durée, loin puis près du Soleil, les deux jauges reçoivent la même aire */
+function aires2() {
+  const e = 0.52, L = {}, D = 11, TM = 12, lim = (S) => { const d = Math.PI * S.v.d / TM; return [Math.PI - d, Math.PI + d, 2 * Math.PI - d, 2 * Math.PI + d]; }, an = (S, t) => { const q = lim(S), a = q[0] - 0.4, b = q[3] + 0.35; return a + (b - a) * part(t, 0.3, D - 0.6); };
+  return {
+    alt: 'Une planète sur une orbite elliptique : loin du Soleil, le segment Soleil-planète balaie un secteur long et étroit ; près du Soleil, pendant la même durée, un secteur court et large. Les deux aires sont égales', duree: D, auto: 1, garder: 1, haut: 14, monde: { w: 10, h: 6 },
+    lectureT(t) { return this.S ? 't = ' + fmt((an(this.S, t) - an(this.S, 0)) / (2 * Math.PI) * TM, 1) + ' mois' : ''; },
+    construire(S) { this.S = S; S.curseur(S.groupe(), { cle: 'd', label: 'Durée Δt', min: 0.5, max: 2.5, pas: 0.1, val: 1.4, fmt: (x) => fmt(x, 1) + ' mois' }); const D4 = [['t_1', 't₁'], ['t_1+\\Delta t', 't₁+Δt'], ['t_2', 't₂'], ['t_2+\\Delta t', 't₂+Δt']]; L.p = D4.map((q, i) => S.etiquette('\\mathrm{P}(' + q[0] + ')', i < 2 ? C.pos : C.orange, 27, 'P(' + q[1] + ')')); L.c = D4.map((q, i) => S.etiquette(q[0], i < 2 ? C.pos : C.orange, 27, q[1]));   /* L.c : version courte pour les écrans étroits */ },
+    dessiner(S, t) {
+      const k = S.k, c = S.ctx, lg = large(S), z = pleine(S), q = Math.sqrt(1 - e * e), zw = lg ? z.w - 300 * k : z.w, zh = lg ? z.h : z.h - 190 * k, a = Math.min((zw - (lg ? 250 : 196) * k) / 2, (zh - 24 * k) / 2 / q), b = a * q, cx = z.x + (lg ? 125 * k + a + Math.max(0, zw - 250 * k - 2 * a) * 0.6 : z.w / 2), cy = z.y + zh / 2, f = e * a, m = an(S, t), l = lim(S), Q = (M) => { const E = exc(M, e); return [cx + a * Math.cos(E), cy - b * Math.sin(E)]; }, col = [C.pos, C.orange];
+      const O = []; for (let i = 0; i <= 200; i++) { const E = i * Math.PI / 100; O.push([cx + a * Math.cos(E), cy - b * Math.sin(E)]); }
+      /* secteurs balayés */
+      [0, 1].forEach((n) => { const m0 = l[2 * n], m1 = Math.min(m, l[2 * n + 1]); if (m1 <= m0) return; c.save(); c.globalAlpha = 0.6; c.fillStyle = col[n]; c.beginPath(); c.moveTo(cx + f, cy); for (let i = 0; i <= 50; i++) { const p = Q(m0 + (m1 - m0) * i / 50); c.lineTo(p[0], p[1]); } c.closePath(); c.fill(); c.restore(); const A = []; for (let i = 0; i <= 50; i++) A.push(Q(m0 + (m1 - m0) * i / 50)); trace(S, [A[0], [cx + f, cy], A[50]], col[n], 2.4); trace(S, A, col[n], 7); });
+      trace(S, O, C.traj, 3, { dash: 10, alpha: 0.8 }); const P = Q(m); S.ligne(cx + f, cy, P[0], P[1], '#fff', 2, 0.55);
+      soleil(S, cx + f, cy, (lg ? 19 : 15) * k); S.disque(cx - f, cy, 4.5 * k, encre(0.7));
+      l.forEach((M, i) => { const vu = m >= M - 1e-6, p = Q(M), nx = (p[0] - cx) / a / a, ny = (p[1] - cy) / b / b, nn = Math.hypot(nx, ny), et = (lg ? L.p : L.c)[i], autre = (lg ? L.c : L.p)[i]; (autre.el || autre).style.visibility = 'hidden'; (et.el || et).style.visibility = vu ? 'visible' : 'hidden'; if (!vu) return; S.disque(p[0], p[1], 6.5 * k, col[i >> 1], '#fff', 1, 1.6); const demi = (lg ? (i % 2 ? 62 : 36) : i % 2 ? 40 : 12) * k; S.place(et, p[0] + borne(nx / nn * 2.2, -1, 1) * (demi + 13 * k), p[1] + ny / nn * 24 * k, 'c'); });
+      const rp = (lg ? 15 : 12) * k; terre(S, P[0], P[1], rp);
+      /* jauges : même graduation pour les deux aires */
+      const jw = (lg ? 92 : 80) * k, jh = lg ? Math.min(z.h - 150 * k, 330 * k) : 104 * k, ec = 34 * k, gx = lg ? z.x + z.w - 2 * jw - ec - 26 * k : z.x + z.w / 2 - jw - ec / 2, gy = lg ? z.y + (z.h - jh) / 2 + 8 * k : z.y + z.h - jh - 34 * k, fr = [0, 1].map((n) => borne((m - l[2 * n]) / (l[2 * n + 1] - l[2 * n]), 0, 1)), niv = 0.12 + 0.8 * S.v.d / 2.5 - 0.12;
+      S.texte('aire balayée', gx + jw + ec / 2, gy - 24 * k, lg ? 26 : 21, encre(0.95), 'center', false); [0, 1].forEach((n) => { const x = gx + n * (jw + ec), hh = jh * niv * fr[n]; S.rect(x, gy, jw, jh, encre(0.05), null, 8 * k); if (hh > 1) S.rect(x, gy + jh - hh, jw, hh, col[n], null, Math.min(8 * k, hh / 2), 0.85); S.rect(x, gy, jw, jh, null, encre(0.7), 8 * k); S.texte(n ? 'près' : 'loin', x + jw / 2, gy + jh + 19 * k, lg ? 24 : 20, col[n], 'center', false); });
+      const egal = part(m, l[3], l[3] + 0.2); if (egal > 0) { const y = gy + jh - jh * niv; S.ligne(gx - 12 * k, y, gx + 2 * jw + ec + 12 * k, y, '#fff', 3, egal, 8); c.save(); c.globalAlpha = egal; S.texte('=', gx + jw + ec / 2, y + (lg ? 26 : 20) * k, lg ? 42 : 34, '#fff', 'center', false); c.restore(); }
+    }
+  };
+}
+
+/* Repère de Frenet sur une orbite circulaire : il accompagne M ; uT suit le mouvement, uN pointe toujours vers le centre */
+function frenet() {
+  const L = {}, ph = phase();
+  return {
+    alt: 'Un point M décrit un cercle de centre O. Le repère de Frenet se déplace avec lui : le vecteur unitaire tangent est dirigé dans le sens du mouvement, le vecteur unitaire normal vers le centre. Le champ de gravitation est porté par le vecteur normal', duree: 3600, auto: 1, garder: 1, sansTemps: 1, haut: 14, monde: { w: 10, h: 6 },
+    construire(S) { S.bascule(S.groupe(), 'g', 'Champ de gravitation', false); L.T = S.etiquette('\\vec{u}_T', C.orange, 40, 'uT'); L.N = S.etiquette('\\vec{u}_N', C.vert, 40, 'uN'); L.G = S.etiquette('\\vec{\\mathcal{G}}', C.force, 42, 'G'); L.M = S.etiquette('\\mathrm{M}', C.pos, 34, 'M'); L.O = S.etiquette('\\mathrm{O}', '#fff', 32, 'O'); },
+    dessiner(S, t) {
+      const k = S.k, c = S.ctx, lg = large(S), z = pleine(S), hT = lg ? 0 : 70 * k, H = Math.min((z.h - hT) / 2, lg ? 1e9 : z.w / 2) - 6 * k; let R = H; const long = (R) => Math.min(118 * k, R * 0.46); while (Math.hypot(R, long(R) + 54 * k) > H && R > 40) R *= 0.99;   /* le bout de uT et son étiquette restent dans l'écran tout au long de l'orbite */
+      const u = long(R), cx = S.W / 2 + (lg ? Math.min(90 * k, (z.w / 2 - R) * 0.4) : 0), cy = z.y + hT + (z.h - hT) / 2, an = 0.75 + ph(t, 0.42), M = [cx + R * Math.cos(an), cy - R * Math.sin(an)], N = [-Math.cos(an), Math.sin(an)], T = [-Math.sin(an), -Math.cos(an)], pt = (d, n) => [M[0] + T[0] * d + N[0] * n, M[1] + T[1] * d + N[1] * n];
+      cercle(S, cx, cy, R, C.pos, 3, 9); S.ligne(cx, cy, M[0], M[1], '#fff', 2, 0.45, 7); { const p = pt(-u * 0.9, 0), q = pt(u * 1.75, 0); S.ligne(p[0], p[1], q[0], q[1], C.orange, 1.8, 0.4, 6); }
+      terre(S, cx, cy, Math.min(46 * k, R * 0.18)); S.place(L.O, cx, cy, 'c');
+      /* angle droit */
+      const d = 17 * k, a1 = pt(d, 0), a2 = pt(d, d), a3 = pt(0, d); trace(S, [a1, a2, a3], '#fff', 2, { lueur: 0, alpha: 0.75 });
+      (L.G.el || L.G).style.visibility = S.v.g ? 'visible' : 'hidden'; if (S.v.g) { const g = pt(0, u * 1.5), lg2 = pt(30 * k, u * 1.5); S.fleche(M[0], M[1], g[0], g[1], C.force, 9); S.place(L.G, lg2[0], lg2[1], 'c'); }
+      const pT = pt(u, 0), pN = pt(0, u), eT = pt(u + 32 * k, 0), eN = pt(-34 * k, u * 0.86), eM = pt(-10 * k, -30 * k); S.fleche(M[0], M[1], pT[0], pT[1], C.orange, 5); S.fleche(M[0], M[1], pN[0], pN[1], C.vert, 5); S.place(L.T, eT[0], eT[1], 'c'); S.place(L.N, eN[0], eN[1], 'c'); bille(S, M[0], M[1], 13 * k, C.pos); S.place(L.M, eM[0], eM[1], 'c');
+      if (lg) ['On décompose', 'sur le repère', 'de Frenet :'].forEach((x, i) => S.texte(x, z.x + 8 * k, z.y + (34 + 42 * i) * k, 33, encre(0.95), 'left', false)); else ['On décompose', 'sur le repère de Frenet :'].forEach((x, i) => S.texte(x, S.W / 2, z.y + (16 + 32 * i) * k, 26, encre(0.95), 'center', false));
+    }
+  };
+}
+
 /* Troisième loi : T² proportionnel à a³ ; sans=masse : sans la masse de l'astre central */
 function kepler3(o) {
   const G = 6.674e-11, A = { sol: { n: 'le Soleil', c: '#FFC93C', L: [['Mercure', 57.9e9, 88], ['Vénus', 108.2e9, 224.7], ['Terre', 149.6e9, 365.25], ['Mars', 227.9e9, 687], ['Jupiter', 778.5e9, 4333], ['Saturne', 1432e9, 10759]] }, jup: { n: 'Jupiter', c: '#E8B27A', L: [['Io', 421.7e6, 1.769], ['Europe', 671e6, 3.551], ['Ganymède', 1070e6, 7.155], ['Callisto', 1883e6, 16.69]] } }; let sortie; const col = ['#B9A2FF', '#FFB43F', '#56C1FF', '#FF6B6B', '#FFD9A0', '#7FE36A'];
@@ -109,4 +153,4 @@ function canon() {
     }
   };
 }
-export const SCENES = { orbite, ellipse, aires, kepler3, circ, canon };
+export const SCENES = { orbite, ellipse, aires, aires2, frenet, kepler3, circ, canon };
