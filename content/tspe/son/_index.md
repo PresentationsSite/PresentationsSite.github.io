@@ -178,6 +178,13 @@ qui chuchote à la même distance !
 On n'a pourtant pas la sensation<br>d'un son 10 000 fois plus fort... 
 </p>
 
+<div class="ecoute">
+<button type="button" class="note fragment fade-up" data-f="784" data-i="1"><i>♪</i><b>sol</b><span>$I$</span></button>
+<button type="button" class="note fragment fade-up" data-f="523.25" data-i="10000"><i>♪</i><b>do</b><span>$10\,000\,I$</span></button>
+</div>
+
+{{< script-versionne "js/deux-notes.js" >}}
+
 {{%note%}}
 ~30 dB pour chuchotement et 70dB voix parlé fort et ~60dB pour voix normal
 {{%/note%}}
