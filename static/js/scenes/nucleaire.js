@@ -82,4 +82,32 @@ function tep() {
     }
   };
 }
-export const SCENES = { nz, decay, datation, isochrone, tep };
+/* Demi-vie : pendant chaque durée t1/2, le niveau de la colonne descend jusqu'à sa moitié ; la colonne suivante repart de cette moitié */
+function demivie() {
+  const N0 = 1000, XM = 40, D = 10.5, nb = (S) => Math.min(6, Math.floor((XM - S.v.d) / S.v.h + 1e-6)), av = (S, t) => nb(S) * part(t, 0.9, D - 0.4);
+  return {
+    alt: 'La courbe du nombre de noyaux restants : à chaque demi-vie, une colonne se vide de moitié ; les demi-vies ont toutes la même durée, d\'où que l\'on parte', duree: D, auto: 1, haut: 14, monde: { w: 10, h: 5 }, garder: 1,
+    lectureT(t) { return this.S ? 't = ' + fmt(this.S.v.d + av(this.S, t) * this.S.v.h, 0) + ' s' : ''; },
+    construire(S) { this.S = S; S.curseur(S.groupe(), { cle: 'h', label: 'Demi-vie', min: 3, max: 10, pas: 0.5, val: 5, fmt: (x) => fmt(x, 1) + ' s' }); S.curseur(S.groupe(), { cle: 'd', label: 'Départ', min: 0, max: 10, pas: 0.5, val: 0, fmt: (x) => fmt(x, 1) + ' s' }); },
+    dessiner(S, t) {
+      const k = S.k, c = S.ctx, lg = large(S), h = S.v.h, d = S.v.d, n = nb(S), u = av(S, t), N = (x) => N0 * Math.pow(2, -x / h), deb = part(t, 0.1, 0.8), tc = d + u * h;
+      const z = pleine(S), g = graphe(S, z, { xm: 0, xM: XM, ym: 0, yM: N0 * (1 + 50 / Math.max(180, z.h / k - 116)), px: 5, nx: 't (s)', ny: 'noyaux restants', cy: C.vit, ml: lg ? 74 : 62 });
+      /* colonnes */
+      for (let i = 0; i < n; i++) {
+        if (u < i || (i && u <= i)) break; const f = borne(u - i, 0, 1), a = d + i * h, x0 = g.X(a), x1 = g.X(a + h), hi = N(a), y = g.Y(hi), ym = g.Y(hi / 2), yn = g.Y(N(a + f * h)), al = i ? 1 : deb, fini = part(u - i, 0.96, 1.1 > n - i ? 1 : 1.1);
+        c.save(); c.globalAlpha = al; const gb = c.createLinearGradient(0, ym, 0, g.y0); gb.addColorStop(0, 'rgba(255,150,141,.62)'); gb.addColorStop(1, 'rgba(255,150,141,.26)'); c.fillStyle = gb; c.fillRect(x0, ym, x1 - x0, g.y0 - ym); c.fillStyle = 'rgba(255,240,86,.30)'; c.fillRect(x0, yn, x1 - x0, Math.max(0, ym - yn)); c.restore();
+        S.ligne(x0, y, x1, y, '#fff', 2, 0.55 * al, 7); S.ligne(x0, ym, x1, ym, C.force, 3, al); S.ligne(x0, y, x0, g.y0, '#fff', 1.5, 0.35 * al); S.ligne(x1, y, x1, g.y0, '#fff', 1.5, 0.35 * al); if (f < 1) S.ligne(x0, yn, x1, yn, C.vit, 3, al);
+        /* la durée, toujours la même */
+        const yd = y - 13 * k, xm = (x0 + x1) / 2; c.save(); c.globalAlpha = al; S.fleche(xm, yd, x0 + 3 * k, yd, C.pos, lg ? 3 : 2.2); S.fleche(xm, yd, x1 - 3 * k, yd, C.pos, lg ? 3 : 2.2); S.morceaux([['t', true, 0], ['1/2', false, -1]], xm, yd - 21 * k, lg ? 28 : 21, C.pos, 'center'); c.restore();
+        /* la quantité, divisée par deux */
+        const saut = ym - y; if (fini > 0 && saut > 46 * k) { c.save(); c.globalAlpha = fini; S.fleche(x1, y, x1, ym, C.orange, 3.4); if (saut > 80 * k && (lg || i < 1)) S.texte('÷ 2', x1 + 13 * k, y + Math.min(saut * 0.42, 60 * k), lg ? 34 : 26, C.orange, 'left', false); c.restore(); }
+      }
+      /* niveaux atteints, sur l'axe */
+      let der = -1e9; for (let i = 0; i <= Math.min(n, Math.floor(u + 1e-6)); i++) { const v = N(d + i * h), y = g.Y(v); if (y - der < 22 * k) break; der = y; S.ligne(g.x0, y, g.X(d + Math.max(0, i - 1) * h), y, i ? C.force : '#fff', 1.6, 0.5 * deb, 5); S.texte(fmt(v, v % 1 && Math.abs(v * 2 - Math.round(v * 2)) < 1e-6 ? 1 : 0), g.x0 - 9 * k, y, lg ? 24 : 19, i ? C.force : encre(0.95), 'right', false); }
+      /* courbe : pâle avant le départ, vive ensuite */
+      if (d > 0) g.courbe(N, C.vit, 3, 0, d, { alpha: 0.4 }); if (u > 0) g.courbe(N, C.vit, 5.5, d, tc); g.point(tc, N(tc), C.vit, 10);
+    }
+  };
+}
+
+export const SCENES = { nz, decay, demivie, datation, isochrone, tep };

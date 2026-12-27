@@ -487,7 +487,7 @@ $$t_{1/2}= \frac{\ln(2)}{\lambda} = \tau\times \ln(2) $$
 
 ---
 
-{{< slide  background-image="/expdiv22.png" background-size="contain" background-transition="concave">}}
+{{< scene nom="demivie" >}}
 
 ---
 
