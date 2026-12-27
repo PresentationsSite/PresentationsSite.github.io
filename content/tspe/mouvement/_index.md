@@ -121,7 +121,7 @@ Référentiels usuels :
 
 ---
 
-{{< scene nom="ref" q="Une balle tombe dans un train qui roule. Quelle trajectoire voit-on <b>depuis le quai</b>&nbsp;?" >}}
+{{< scene nom="ref" >}}
 
 {{%/section%}}
 
