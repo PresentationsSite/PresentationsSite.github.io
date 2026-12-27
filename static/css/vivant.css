@@ -12,9 +12,12 @@
   .reveal .vv-cadre.fragment.visible > .vv-trait { border-radius: calc(var(--vr) + var(--vb) / 2); animation: vv-lueur 1.3s ease-out 1.15s both; }
   @keyframes vv-lueur { 0% { box-shadow: 0 0 0 0 transparent; } 35% { box-shadow: 0 0 34px 5px color-mix(in srgb, var(--vc) 60%, transparent); } 100% { box-shadow: 0 0 14px 0 color-mix(in srgb, var(--vc) 22%, transparent); } }
 
-  /* --- mots importants : un trait de surligneur passe, puis s'efface --- */
-  .reveal .imp { background: linear-gradient(transparent 58%, color-mix(in srgb, currentColor 42%, transparent) 58%, color-mix(in srgb, currentColor 42%, transparent) 94%, transparent 94%) 0 0 / 0 100% no-repeat; }
-  .reveal section.present .imp:not(.fragment):not(.fragment:not(.visible) *), .reveal .imp.fragment.visible { animation: vv-surligne 1.7s cubic-bezier(.5, 0, .2, 1) .55s; }
+  /* --- mots importants : un trait de surligneur passe, puis s'efface ---
+     box-decoration-break: clone : chaque ligne reçoit son propre trait. Un paragraphe entier est surligné par une balise .vv-l, ajoutée par vivant.js autour de son texte. */
+  .reveal .vv-l { font-weight: inherit; color: inherit; }
+  .reveal .imp:not(.vv-bloc), .reveal .vv-l { -webkit-box-decoration-break: clone; box-decoration-break: clone; background: linear-gradient(transparent 58%, color-mix(in srgb, currentColor 42%, transparent) 58%, color-mix(in srgb, currentColor 42%, transparent) 94%, transparent 94%) 0 0 / 0 100% no-repeat; }
+  .reveal section.present .imp:not(.fragment):not(.vv-bloc):not(.fragment:not(.visible) *), .reveal .imp.fragment.visible:not(.vv-bloc),
+  .reveal section.present .vv-l:not(.fragment:not(.visible) *) { animation: vv-surligne 1.7s cubic-bezier(.5, 0, .2, 1) .55s; }
   @keyframes vv-surligne { 0% { background-size: 0 100%; background-position: 0 0; } 42%, 60% { background-size: 100% 100%; background-position: 0 0; } 60.01% { background-size: 100% 100%; background-position: 100% 0; } 100% { background-size: 0 100%; background-position: 100% 0; } }
 
   /* --- titres de partie : un trait se déroule dessous --- */
