@@ -388,7 +388,7 @@ $$I=\frac{P}{\color{#FFD932}4\pi d^2}$$
 
 ---
 
-{{< scene nom="dist" q="On s'éloigne deux fois plus de la source. Le niveau en décibels est-il <b>divisé par deux</b>&nbsp;?" >}}
+{{< scene nom="dist" q="On s'éloigne deux fois plus de la source. Comment évolue le niveau sonore&nbsp;?" >}}
 
 ---
 
