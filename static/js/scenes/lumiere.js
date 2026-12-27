@@ -150,6 +150,31 @@ function coherence() {
   };
 }
 
+/* Ordre d'interférence : lignes où la différence de marche vaut kλ (constructives) ou (k + 1/2)λ (destructives) */
+function ordres() {
+  const mem = {}, ph = phase(), N = 3.75, nb = (q) => (q < 0 ? '−' : '') + String(Math.abs(q)).replace('.', ',');
+  return {
+    alt: 'Deux sources et leurs ondes : en vert les lignes d\'interférence constructive, numérotées par l\'ordre k = −3 à 3 ; en rouge, entre elles, les lignes d\'interférence destructive, où la différence de marche vaut 0,5 ; 1,5 ; 2,5 ou 3,5 longueurs d\'onde', auto: 1, duree: 3600, garder: 1, sansTemps: 1, haut: 14, monde: { w: 10, h: 5 },
+    construire(S) { const g = S.groupe(); S.bascule(g, 'c', 'Constructives', true); S.bascule(g, 'd', 'Destructives', true); },
+    dessiner(S, t) {
+      const Z = S.zone, k = S.k, c = S.ctx, lg = large(S), tt = lg ? 36 : 27, ht = (lg ? 58 : 50) * k, hb = (lg ? 0 : 84) * k, z = { x: 0, y: Z.y + ht, w: S.W, h: Z.h - ht - hb }, y0 = z.y + z.h * (lg ? 0.84 : 0.88), H = y0 - z.y, cx = S.W / 2, e = Math.min(H * 0.56, z.w * 0.4), l = e / N, sx = [cx - e / 2, cx + e / 2], p = ph(t, 4.2), K = 2 * Math.PI / l;
+      /* phrase */
+      /* suite de morceaux [texte, couleur, italique] centrée en (x, y) ; renvoie sa largeur */
+      const suite = (M, x, y, T, dessin) => { c.save(); const L = M.map((m) => { c.font = (m[2] ? 'italic ' : '') + T * k + 'px "Times New Roman", serif'; return c.measureText(m[0]).width; }); c.restore(); const w = L.reduce((a, b) => a + b, 0); let X = x - w / 2; if (dessin) M.forEach((m, n) => { S.texte(m[0], X, y, T, m[1], 'left', !!m[2]); X += L[n]; }); return w; };
+      suite([['L\'entier ', ENCRE], ['k', ENCRE, 1], [' est appelé ', ENCRE], ['ordre d\'interférence', C.force]], cx, Z.y + ht * 0.4, tt, true);
+      const w = 320, h = Math.round(w * z.h / z.w), f = z.w / w; image(S, mem, w, h, z.x, z.y, z.w, z.h, (i, j, D, q) => { const x = i * f, y = z.y + j * f - y0, v = (Math.cos(p - K * Math.hypot(x - sx[0], y)) + Math.cos(p - K * Math.hypot(x - sx[1], y))) / 2, s = 0.5 + 0.5 * v; D[q] = 10 + 105 * s * s; D[q + 1] = 26 + 150 * Math.pow(s, 1.4); D[q + 2] = 62 + 150 * Math.pow(s, 0.9); D[q + 3] = 240; });
+      /* une ligne : δ = S₂M − S₁M = q λ (q > 0 à gauche, du côté de S₁) */
+      const ligne = (q) => { const a = -q * l / 2, b2 = e * e / 4 - a * a, P = []; for (let i = 0; i <= 400; i++) { const y = H * i / 400, x = a * Math.sqrt(1 + y * y / b2); if (Math.hypot(x, y) < e * 0.66) continue; if (Math.abs(x) > z.w / 2) break; P.push([cx + x, y0 - y]); } return P; }, etiq = [];
+      const trait = (q, col, vert) => { const P = ligne(q); if (P.length < 2) return; trace(S, P, col, vert ? 5.5 : 4, vert ? {} : { dash: 12, lueur: 5 }); const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const m = L[L.length - 1] - (vert ? 34 : lg ? 92 : 104) * k, n = L.findIndex((v) => v >= Math.max(m, L[L.length - 1] * 0.35)); etiq.push([P[n], nb(q), col, vert]); };
+      if (S.v.d) for (let q = -3.5; q <= 3.5; q++) trait(q, C.rouge, false); if (S.v.c) for (let q = -3; q <= 3; q++) trait(q, C.acc, true);
+      etiq.forEach((q) => { const T = (q[3] ? 32 : 25) * (lg ? Math.min(1, Math.max(0.72, H / k / 420)) : 0.86); c.save(); c.font = (q[3] ? 'bold ' : '') + T * k + 'px "Times New Roman", serif'; const L = c.measureText(q[1]).width + 18 * k, hh = T * 1.16 * k, X = borne(q[0][0], L / 2 + 4 * k, S.W - L / 2 - 4 * k); S.rect(X - L / 2, q[0][1] - hh / 2, L, hh, 'rgba(16,24,40,.9)', q[2], hh / 2); c.fillStyle = q[3] ? '#fff' : '#FFC2C2'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(q[1], X, q[0][1] + 1 * k); c.restore(); });
+      sx.forEach((x, i) => { bille(S, x, y0, 13 * k, i ? C.force : C.pos); S.texte(i ? 'S₂' : 'S₁', x, y0 + 32 * k, 28, '#fff', 'center', false); });
+      /* légende */
+      const leg = [[S.v.c, [['constructives : ', C.acc], ['δ = kλ', C.acc, 1]]], [S.v.d, [['destructives : ', C.rouge], ['δ = (k + ½)λ', C.rouge, 1]]]]; leg.forEach((q, i) => { if (!q[0]) return; const T = lg ? 28 : 25, L = suite(q[1], 0, 0, T) + 30 * k, hh = T * 1.45 * k, X = lg ? (i ? S.W - L / 2 - 18 * k : L / 2 + 18 * k) : cx, Y = lg ? z.y + z.h - hh / 2 - 12 * k : z.y + z.h + (24 + 40 * i) * k; if (lg) S.rect(X - L / 2, Y - hh / 2, L, hh, 'rgba(16,24,40,.86)', null, hh / 2); suite(q[1], X, Y, T, true); });
+    }
+  };
+}
+
 /* Cuve à ondes : deux sources synchrones */
 function sources() {
   const mem = {}, ph = phase(); let M = [0.3, 0.3]; const L = {};
@@ -164,4 +189,4 @@ function sources() {
     }
   };
 }
-export const SCENES = { fente, young, formes, croise, anneaux, signaux, coherence, chemins, sources };
+export const SCENES = { fente, young, formes, croise, anneaux, signaux, coherence, chemins, ordres, sources };

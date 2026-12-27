@@ -8,7 +8,7 @@ const FICHIERS = {
   gravitation: ['ellipse', 'aires', 'kepler3', 'circ', 'canon'],
   champs: ['tours', 'condo', 'jet', 'accel', 'cyclo'],
   son: ['onde', 'rond', 'src', 'niveaux', 'dist', 'cone', 'fronts', 'spectre', 'exo'],
-  lumiere: ['fente', 'formes', 'croise', 'anneaux', 'signaux', 'coherence', 'chemins', 'sources', 'young'],
+  lumiere: ['fente', 'formes', 'croise', 'anneaux', 'signaux', 'coherence', 'chemins', 'ordres', 'sources', 'young'],
   optique: ['lentille', 'tuto', 'separ', 'oeil'],
   cinetique: ['tangente', 'ordre1', 'chocs', 'boltz'],
   acidebase: ['couples', 'echange', 'ph', 'dilution', 'distrib', 'diacide', 'indic', 'tampon', 'evol', 'evolution', 'titrage', 'tang', 'droites', 'cond'],

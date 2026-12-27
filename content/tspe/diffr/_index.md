@@ -503,11 +503,7 @@ La distance supplémentaire doit valoir<br>un nombre impair de demi-longueurs d'
 
 ---
 
-L'entier $k$ est appelé <span class="imp">ordre d'interférence</span>.
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;">
-<img src="/ordreinterf.png" style="box-shadow:none;background:none;">
-</div>
+{{< scene nom="ordres" >}}
 
 ---
 
