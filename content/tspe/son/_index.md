@@ -62,6 +62,10 @@ font-weight:normal;
 
 ---
 
+{{< scene nom="rond" >}}
+
+---
+
 Une onde est caractérisée par<br><span class="fragment"><span class="imp">un transport d'énergie et d'information<br>sans transport de matière</span>.</span>
 
 ---
@@ -72,13 +76,6 @@ L'onde sonore est une onde <span class="imp fragment">mécanique</span> car elle
 
 L'onde sonore est<br>une onde <span class="imp fragment">longitudinale</span><br>car la perturbation se fait<br><span class="imp fragment">dans la même direction</span><br>que sa propagation.
 
----
-
-{{< scene nom="onde" q="Le son va vers la droite. Une particule d'air part-elle <b>avec lui</b>&nbsp;?" >}}
-
----
-
-{{< scene nom="rond" >}}
 
 ---
 
