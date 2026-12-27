@@ -1,6 +1,9 @@
 +++
 title = "Acide/Base"
 outputs = ["Reveal"]
+[reveal_hugo]
+theme = "league"
+highlight_theme = "atom-one-dark-reasonable"
 +++
 
 
@@ -10,11 +13,11 @@ border: none !important;
 }
 
 .imp {
-font-weight:bold;color:#FF644E;
+font-weight:bold;color:#FF968D;
 }
 
 li {
-color: #5E5E5E;
+color: #fff;
 }
 
 ul {
@@ -22,8 +25,8 @@ margin-left: auto;
 margin-right: auto;
 text-align: left;
 width: fit-content;
-list-style-position: inside;
-color:#93a1a1;
+list-style-position: outside;
+color:#fff;
 }
 
 span {
@@ -39,7 +42,7 @@ font-weight:normal;
 
 {{%section%}}
 
-{{< slide  background-image="/ptcomacide.png" background-size="contain" background-transition="concave">}}
+{{< slide  background-image="/ptcomacide-sombre.png" background-size="contain" background-transition="concave">}}
 
 ---
 
@@ -59,7 +62,7 @@ Il faut que la molécule puisse donner facilement cet atome d'hydrogène une foi
 <br>
 
 <div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;">
-<div style = "border:solid #EE220C 8px;padding: 20px 10px 30px 10px; font-size:1.1em">
+<div style = "border:solid #FF968D 5px; border-radius:10px;padding: 20px 40px 30px 40px; font-size:1.1em">
  Espèce chimique capable de<br>
 <span class="imp">céder un ion hydrogène $\ce{H+}$</span> 
 </div></div>
@@ -67,14 +70,14 @@ Il faut que la molécule puisse donner facilement cet atome d'hydrogène une foi
 
 ---
 
-<span>Définition d'une <b style="color:#0076BA;">base</b><br>de <b>Brønsted</b> :</span>
+<span>Définition d'une <b style="color:#56C1FF;">base</b><br>de <b>Brønsted</b> :</span>
 <br>
 <br>
 
 <div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;">
-<div style = "border:solid #004D80 8px;padding: 20px 10px 30px 10px; font-size:1.1em">
+<div style = "border:solid #56C1FF 5px; border-radius:10px;padding: 20px 40px 30px 40px; font-size:1.1em">
  Une espèce chimique capable de<br>
-<span class="imp" style="color:#0076BA;">capter un ion hydrogène $\ce{H+}$</span>
+<span class="imp" style="color:#56C1FF;">capter un ion hydrogène $\ce{H+}$</span>
 </div></div>
 
 
@@ -89,28 +92,28 @@ Il faut que la molécule puisse donner facilement cet atome d'hydrogène une foi
 
 ---
 
-En cédant un <span style="color:#D41876;font-weight:bold">proton</span>, un acide $\color{#EE220C}\ce{AH}$<br>se transforme en sa base conjuguée $\color{#0076BA}\ce{A-}$&nbsp;:
+En cédant un <span style="color:#FFF056;font-weight:bold">proton</span>, un acide $\color{#FF968D}\ce{AH}$<br>se transforme en sa base conjuguée $\color{#56C1FF}\ce{A-}$&nbsp;:
 
-$\ce{\color{#EE220C}AH\color{black} --> \color{#0076BA}A- \color{black} + \color{#D41876}H+}$
+$\ce{\color{#FF968D}AH\color{white} --> \color{#56C1FF}A- \color{white} + \color{#FFF056}H+}$
 
 
 ---
 
-<span style = "border:solid black 5px;width:40%;padding: 20px 20px 25px 20px;">
-$\ce{(\color{#EE220C}{AH}/\color{#0076BA}{A-})}$ est un <span style="font-weight:bold">couple</span> <span style="color:#EE220C;">acide</span>-<span style="color:#0076BA;">base</span></span>
+<span style = "border:solid #fff 5px;width:40%;padding: 20px 20px 25px 20px;">
+$\ce{(\color{#FF968D}{AH}/\color{#56C1FF}{A-})}$ est un <span style="font-weight:bold">couple</span> <span style="color:#FF968D;">acide</span>-<span style="color:#56C1FF;">base</span></span>
 
 ---
 
 Exemples : <br><br>
 
-$($$\ce{\color{#EE220C}{CH3COOH}}$$/$<span class="fragment">$\color{#0076BA}\ce{CH3COO-}$</span>$)$
+$($$\ce{\color{#FF968D}{CH3COOH}}$$/$<span class="fragment">$\color{#56C1FF}\ce{CH3COO-}$</span>$)$
 
 <p class="fragment fade-up">acide éthanoïque / ion éthanoate</p>
 
 <br>
 
 <p class="fragment fade-up">
-$($<span class="fragment">$\ce{\color{#EE220C}{NH4+}}$</span>$/$$\color{#0076BA}\ce{NH3}$$)$
+$($<span class="fragment">$\ce{\color{#FF968D}{NH4+}}$</span>$/$$\color{#56C1FF}\ce{NH3}$$)$
 </p>
 
 <p class="fragment fade-up">ion ammonium / ammoniac</p>
@@ -128,23 +131,23 @@ Les deux exemples précédents font partie<br>de deux familles chimiques ayant<b
 
 ---
 
-{{< slide  background-image="/couplecarbo.png" background-size="contain" background-transition="concave">}}
+{{< slide  background-image="/couplecarbo.svg" background-size="contain" background-transition="concave">}}
 
 ---
 
-{{< slide  background-image="/coupleamine.png" background-size="contain" background-transition="concave">}}
+{{< slide  background-image="/coupleamine.svg" background-size="contain" background-transition="concave">}}
 
 ---
 
 Autre exemple :
 
 
-<p class="fragment fade-up" style="margin-top:1em;">$($$\ce{\color{#EE220C}{H2CO3}}$$/$<span class="fragment">$\color{#0076BA}\ce{HCO3-}$</span>$)$</p>
+<p class="fragment fade-up" style="margin-top:1em;">$($$\ce{\color{#FF968D}{H2CO3}}$$/$<span class="fragment">$\color{#56C1FF}\ce{HCO3-}$</span>$)$</p>
 <span class="fragment">acide carbonique / ion hydrogénocarbonate</span>
 
 
 <p class="fragment fade-up" style="margin-top:2em;">
-$($<span class="fragment">$\ce{\color{#EE220C}{HCO3-}}$</span>$/$ <span>$\color{#0076BA}\ce{CO3^2-}$</span>$)$</p>
+$($<span class="fragment">$\ce{\color{#FF968D}{HCO3-}}$</span>$/$ <span>$\color{#56C1FF}\ce{CO3^2-}$</span>$)$</p>
 <span class="fragment fade-up">ion hydrogénocarbonate / ion carbonate</span>
 
 {{%note%}}
@@ -153,17 +156,17 @@ Le petit nom de l'ion hydrogénocarbonate est l'ion bicarbonate
 
 ---
 
-Que peut-on dire de l'acide carbonique $\ce{\color{#EE220C}H2CO3}$ ?
+Que peut-on dire de l'acide carbonique $\ce{\color{#FF968D}H2CO3}$ ?
 
 <br>
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;margin-bottom:-2em;margin-top:-1.5em;">
-<img src="/carbonique.png" style="box-shadow:none;background:none;">
+<div style="position:relative;margin-left:auto;margin-right:auto;width:400px;max-width:100%;margin-bottom:-2em;margin-top:-1.5em;">
+<img src="/carbonique-sombre.png" style="box-shadow:none;background:none;">
 </div>
 
 <br>
 
-<p class="fragment fade-up">C'est un <b style="color:#EE220C">diacide</b> !</p>
+<p class="fragment fade-up">C'est un <b style="color:#FF968D">diacide</b> !</p>
 
 ---
 
@@ -183,8 +186,8 @@ Et que peut-on dire de l'ion bicarbonate $\ce{HCO3-}$ ?
 
 <p class="fragment fade-up">C'est à la fois la base de l'acide carbonique<br>et l'acide de l'ion carbonate.</p>
 
-<p class="fragment fade-up">On dit qu'il s'agit d'une espèce <b style="color:#1DB100;">amphotère</b><br>
-ou d'un  <b style="color:#1DB100;">ampholyte</b>.
+<p class="fragment fade-up">On dit qu'il s'agit d'une espèce <b style="color:#61D836;">amphotère</b><br>
+ou d'un  <b style="color:#61D836;">ampholyte</b>.
 
 {{%note%}}
 amphotère est l'adjectif associé au nom ampholyte
@@ -194,10 +197,10 @@ amphotère est l'adjectif associé au nom ampholyte
 
 <u>Remarque</u>
 
-Le caractère amphotère de l'ion bicarbonate<br>lui permet de jouer un rôle de <b style="color:#1DB100;">tampon</b>. 
+Le caractère amphotère de l'ion bicarbonate<br>lui permet de jouer un rôle de <b style="color:#61D836;">tampon</b>. 
 
 <p class="fragment fade-up">
-Une <b style="color:#1DB100;">solution tampon</b> est une solution dont le pH varie peu lors de l'addition d'une petite quantité d'un acide, d'une base ou lors d'une légère dilution. 
+Une <b style="color:#61D836;">solution tampon</b> est une solution dont le pH varie peu lors de l'addition d'une petite quantité d'un acide, d'une base ou lors d'une légère dilution. 
 </p>
 
 <p class="fragment fade-up">
@@ -211,16 +214,16 @@ Dernier exemple :
 
 <br>
 
-<div style="position:relative;margin:auto;border:solid 5px #D41876;border-radius:10px;width:fit-content;padding:10px 20px 40px 20px">
+<div class="cadre-apres" style="position:relative;margin:auto;border:solid 5px #FFF056;border-radius:10px;width:fit-content;padding:10px 40px 40px 40px">
 
-<p class="fragment fade-up">$($$\ce{\color{#EE220C}{H3O+}}$$/$ <span class="fragment">$\color{#0076BA}\ce{H2O}$</span>$)$</p>
+<p class="fragment fade-up">$($$\ce{\color{#FF968D}{H3O+}}$$/$ <span class="fragment">$\color{#56C1FF}\ce{H2O}$</span>$)$</p>
 <span class="fragment"><span class="imp">ion oxonium</span> / <u>eau</u></span>
 
 <br>
 
 <p class="fragment fade-up">
-$($<span class="fragment">$\ce{\color{#EE220C}{H2O}}$</span> $/$ <span>$\color{#0076BA}\ce{HO-}$</span>$)$</p>
-<span class="fragment"><u>eau</u> / <b style="color:#0076BA ;">ion hydroxyde</b></span>
+$($<span class="fragment">$\ce{\color{#FF968D}{H2O}}$</span> $/$ <span>$\color{#56C1FF}\ce{HO-}$</span>$)$</p>
+<span class="fragment"><u>eau</u> / <b style="color:#56C1FF ;">ion hydroxyde</b></span>
 
 </div>
 
@@ -230,11 +233,11 @@ Que peut-on dire de l'eau ?
 
 <br>
 
-<p class="fragment fade-up">L'eau est une espèce <b style="color:#1DB100;">amphotère</b>.<p>
+<p class="fragment fade-up">L'eau est une espèce <b style="color:#61D836;">amphotère</b>.<p>
 
 <p class="fragment fade-up">ou</p>
 
-<p class="fragment fade-up">L'eau est un <b style="color:#1DB100;">ampholyte</b>.<p>
+<p class="fragment fade-up">L'eau est un <b style="color:#61D836;">ampholyte</b>.<p>
 
 
 
@@ -255,17 +258,17 @@ Que peut-on dire de l'eau ?
 
 C'est la réaction entre l'acide d'un couple<br> et la base d'un autre couple.
 
-<p class="fragment fade-up">Il y a alors échange d'<b style="color:#D41876 ;">un ion hydrogène $\color{#D41876}\ce{H+}$</b><br>donné par l'acide et capté par la base.</p>
+<p class="fragment fade-up">Il y a alors échange d'<b style="color:#FFF056 ;">un ion hydrogène $\color{#FFF056}\ce{H+}$</b><br>donné par l'acide et capté par la base.</p>
 
 ---
 
-Soient les couples $\ce{({\color{#EE220C}A\color{#D41876}H}/\ce{A-})}$ et $\ce{(BH/{\ce{\color{#0076BA}B-}})}$,<br>
-la réaction entre $\ce{\color{#EE220}A\color{#D41876}H}$ et $\color{#0076BA}\ce{B-}$ s'écrit&nbsp;:
+Soient les couples $\ce{({\color{#FF968D}A\color{#FFF056}H}/\ce{A-})}$ et $\ce{(BH/{\ce{\color{#56C1FF}B-}})}$,<br>
+la réaction entre $\ce{\color{#FF968D}A\color{#FFF056}H}$ et $\color{#56C1FF}\ce{B-}$ s'écrit&nbsp;:
 
 <br>
 
-<div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 6px #1DB100;padding:0 50px 0 50px;border-radius:10px">
-$$\ce{\color{#EE220}A\color{#D41876}H\color{black} + \color{#0076BA}B^- \color{black}  ->A- + BH}$$
+<div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 6px #61D836;padding:0 50px 0 50px;border-radius:10px">
+$$\ce{\color{#FF968D}A\color{#FFF056}H\color{white} + \color{#56C1FF}B^- \color{white}  ->A- + BH}$$
 </div>
 
 
@@ -273,22 +276,19 @@ $$\ce{\color{#EE220}A\color{#D41876}H\color{black} + \color{#0076BA}B^- \color{b
 
 ---
 
-{{< scene nom="transfert" >}}
-
----
-{{< slide  background-video="/vidacidebase.mp4" background-size="content" background-transition="concave" background-video-loop="loop">}}
+{{< scene nom="echange" >}}
 
 ---
 
 Exemple :
 
-Écrire la réaction entre l'ammoniac $\color{#0076BA}\ce{NH_3}$<br>
-et l'acide ethanoïque $\ce{\color{#EE220C}CH3COO\color{#D41876}H}$.
+Écrire la réaction entre l'ammoniac $\color{#56C1FF}\ce{NH_3}$<br>
+et l'acide ethanoïque $\ce{\color{#FF968D}CH3COO\color{#FFF056}H}$.
 
 Les deux couples acide-base mis en jeu&nbsp;: 
-$\ce{(NH4+/{\color{#0076BA}NH_3})}$ et $(\ce{\color{#EE220C}CH3COO\color{#D41876}H}/\ce{CH_3COO-})$
+$\ce{(NH4+/{\color{#56C1FF}NH_3})}$ et $(\ce{\color{#FF968D}CH3COO\color{#FFF056}H}/\ce{CH_3COO-})$
 <br><br>
-<p class="fragment fade-up">$\ce{{\color{#EE220C}CH_3COO\color{#D41876}H} +{\color{#0076BA}NH_3}  -> CH_3COO- + NH4+}$</p>
+<p class="fragment fade-up">$\ce{{\color{#FF968D}CH_3COO\color{#FFF056}H} +{\color{#56C1FF}NH_3}  -> CH_3COO- + NH4+}$</p>
 
 ---
 
@@ -303,7 +303,7 @@ $\ce{(NH4+/NH_3)}$, $(\ce{H3O+}/\ce{H2O})$ et $(\ce{H2O}/\ce{OH-})$
 
 <br>
 
-<div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 6px #1DB100;padding:0 50px 0 50px;border-radius:10px">
+<div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 6px #61D836;padding:0 50px 0 50px;border-radius:10px">
 $$\ce{H2O + NH_3 -> OH- + NH4+}$$
 </div>
 
@@ -313,7 +313,7 @@ Exemple :
 
 Écrire la réaction entre l'acide éthanoïque $\ce{CH3COOH}$ et l'eau $\ce{H2O}$.
 
-<div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 6px #1DB100;padding:0 50px 0 50px;border-radius:10px; font-size:0.9em">
+<div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 6px #61D836;padding:0 50px 0 50px;border-radius:10px; font-size:0.9em">
 $$\ce{CH3COOH + H2O -> CH3COO- + H3O+}$$
 </div>
 
@@ -334,11 +334,11 @@ $$\ce{CH3COOH + H2O -> CH3COO- + H3O+}$$
 
 Lorsqu'une espèce acide $\ce{AH}$ est ajoutée à une solution aqueuse, l'acide cède un ion hydrogène<br>à l'eau qui forme un ion oxonium $\ce{H3O+}$.
 
-<p class="fragment fade-up">ajout de $\ce{AH}$ $\Rightarrow$  $\ce{[H3O+]}$<span class="fragment"><b style="color:#EE220C">➚</b></span></p>
+<p class="fragment fade-up">ajout de $\ce{AH}$ $\Rightarrow$  $\ce{[H3O+]}$<span class="fragment"><b style="color:#FF968D">➚</b></span></p>
 
 <br>
 
-<div class="fragment fade-up"><span style="font-weight:normal">Et on sait aussi que si on ajoute<br>une espèce acide ($\ce{AH}$) en solution, $\text{pH}$</span><span class="fragment"><b style="color:#0076BA">➘</b></span>
+<div class="fragment fade-up"><span style="font-weight:normal">Et on sait aussi que si on ajoute<br>une espèce acide ($\ce{AH}$) en solution, $\text{pH}$</span><span class="fragment"><b style="color:#56C1FF">➘</b></span>
 </div>
 
 
@@ -352,7 +352,7 @@ Lorsqu'une espèce acide $\ce{AH}$ est ajoutée à une solution aqueuse, l'acide
 
 Définition du pH :
 
-<div class="fragment fade-up" style = "position:relative;margin:auto;border:solid red 7px;width:fit-content;padding: 20px 40px 20px 40px;border-radius:20px;margin-bottom:1em;">
+<div class="fragment fade-up" style = "position:relative;margin:auto;border:solid #FF968D 5px;width:fit-content;padding: 20px 40px 20px 40px;border-radius:20px;margin-bottom:1em;">
 $$\displaystyle\text{pH} = -\log\left(\frac{\ce{[H3O+]}}{c^\circ}\right)$$
 </div>
 
@@ -363,33 +363,33 @@ $$\displaystyle\text{pH} = -\log\left(\frac{\ce{[H3O+]}}{c^\circ}\right)$$
 
 ---
 
-{{< slide  background-image="/logcalc.png" background-size="80%" background-transition="concave">}}
+{{< slide  background-image="/logcalc-sombre.png" background-size="80%" background-transition="concave">}}
 
 
 ---
 
 Si  $\ce{[H3O+]}=\pu{1E-8 mol * L-1}$, <br>
 
-<p class="fragment fade-up" style="color:#017100;">$\text{pH}=$ <span class="fragment">$8,0$</span></p>
+<p class="fragment fade-up" style="color:#61D836;">$\text{pH}=$ <span class="fragment">$8,0$</span></p>
 
 <br>
 
 <p class="fragment fade-up">Si  $\ce{[H3O+]}=\pu{1,0E-12 mol * L-1}$, </p>
 
-<p class="fragment fade-up" style="color:#017100;">$\text{pH}=$ <span class="fragment">$12,00$</span></p>
+<p class="fragment fade-up" style="color:#61D836;">$\text{pH}=$ <span class="fragment">$12,00$</span></p>
 
 
 ---
 
 Si  $\ce{[H3O+]}=\pu{2,5E-2 mol * L-1}$,
 
-<p class="fragment fade-up" style="color:#017100;">$\text{pH}=$ <span class="fragment">$1,60$</span></p>
+<p class="fragment fade-up" style="color:#61D836;">$\text{pH}=$ <span class="fragment">$1,60$</span></p>
 
 <br>
 
 <p class="fragment fade-up">Si  $\ce{[H3O+]}=\pu{8,4E-13 mol * L-1}$,</p>
 
-<p class="fragment fade-up" style="color:#017100;">$\text{pH}=$ <span class="fragment" >$12,08$</span></p>
+<p class="fragment fade-up" style="color:#61D836;">$\text{pH}=$ <span class="fragment" >$12,08$</span></p>
 
 ---
 
@@ -418,40 +418,40 @@ Mais en pratique, les pH s'écrivent généralement avec <b>un seul chiffre apr�
 Pour obtenir $\ce{[H3O+]}$ à partir du $\text{pH}$ ?
 <br><br>
 
-<div class="fragment fade-up" style = "position:relative;margin:auto;border:solid red 7px;width:fit-content;padding: 20px 40px 20px 40px;border-radius:20px;">
+<div class="fragment fade-up" style = "position:relative;margin:auto;border:solid #FF968D 5px;width:fit-content;padding: 20px 40px 20px 40px;border-radius:20px;">
 $$\ce{[H3O+]} = c^\circ\times10^{-\text{pH}}$$
 </div>
 
 ---
 
-{{< slide  background-image="/10puisscalc.png" background-size="80%" background-transition="concave">}}
+{{< slide  background-image="/10puisscalc-sombre.png" background-size="80%" background-transition="concave">}}
 
 
 ---
 
 <p>Si  $\text{pH}=7,0$ </p>
 
-<p class="fragment fade-up" style="color:#017100;">$\ce{[H3O+]}=$ <span class="fragment">$\pu{1,0E-7 mol * L-1}$</span></p>
+<p class="fragment fade-up" style="color:#61D836;">$\ce{[H3O+]}=$ <span class="fragment">$\pu{1,0E-7 mol * L-1}$</span></p>
 
 <br>
 
 
 <p class="fragment fade-up">Si  $\text{pH}=1,0$ </p>
 
-<p class="fragment fade-up" style="color:#017100;">$\ce{[H3O+]}=$ <span class="fragment">$\pu{1,0E-1 mol * L-1}$</span></p>
+<p class="fragment fade-up" style="color:#61D836;">$\ce{[H3O+]}=$ <span class="fragment">$\pu{1,0E-1 mol * L-1}$</span></p>
 
 
 ---
 
 <p>Si  $\text{pH}=9,8$ </span></p>
 
-<p class="fragment fade-up" style="color:#017100;">$\ce{[H3O+]}=$ <span class="fragment">$\pu{1,6E-10 mol * L-1}$</span></p>
+<p class="fragment fade-up" style="color:#61D836;">$\ce{[H3O+]}=$ <span class="fragment">$\pu{1,6E-10 mol * L-1}$</span></p>
 
 <br>
 
 <p class="fragment fade-up">Si  $\text{pH}=0,5$ </span></p>
 
-<p class="fragment fade-up" style="color:#017100;">$\ce{[H3O+]}=$ <span class="fragment">$\pu{3,2E-1 mol * L-1}$</span></p>
+<p class="fragment fade-up" style="color:#61D836;">$\ce{[H3O+]}=$ <span class="fragment">$\pu{3,2E-1 mol * L-1}$</span></p>
 
 
 ---

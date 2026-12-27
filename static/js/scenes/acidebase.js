@@ -1,9 +1,9 @@
 /* Chapitres « Transformations acide-base », « Force des acides » et « Titrages » */
 import { C, ENCRE, encre, CLAIR, doux, part, large, deux, pleine, trace, bille, lueur, graphe, phase, glisse, becher, titrage as verrerie, rvb, mel, fmt, borne, sci } from './outils.js';
 
-const AC = C.rouge, BA = C.bleu, H = '#D946EF', formule = (s) => s;
+const AC = CLAIR ? C.rouge : C.force, BA = C.bleu, H = CLAIR ? '#D946EF' : '#FFF056', formule = (s) => s;
 function espece(S, x, y, r, nom, col, al) { const k = S.k, c = S.ctx, w = Math.max(r * 1.5, nom.length * r * 0.36); c.save(); c.globalAlpha = al === undefined ? 1 : al; S.rect(x - w, y - r, 2 * w, 2 * r, col, null, r, 0.2 * c.globalAlpha); S.rect(x - w, y - r, 2 * w, 2 * r, null, col, r, c.globalAlpha); S.texte(nom, x, y, r * 0.86 / k, ENCRE, 'center', false); c.restore(); return w; }
-function proton(S, x, y, r) { lueur(S, x, y, r * 2, 'rgba(217,70,239,.5)', 1); bille(S, x, y, r, H); S.texte('H⁺', x, y, r * 1.05 / S.k, '#fff', 'center', false); }
+function proton(S, x, y, r) { lueur(S, x, y, r * 2, 'rgba(255,240,86,.45)', 1); bille(S, x, y, r, H); S.texte('H⁺', x, y, r * 1.05 / S.k, '#10151a', 'center', false); }
 
 /* Acide, base ou les deux */
 function couples() {
@@ -12,23 +12,33 @@ function couples() {
     alt: 'Une espèce peut céder un ion H⁺, en capter un, ou faire les deux', vivant: 1, haut: 14, monde: { w: 10, h: 5 },
     construire(S) { S.choix(S.groupe(), 'e', L.map((q, i) => ({ cle: String(i), html: q[0] })), '0'); },
     dessiner(S, t) {
-      const z = pleine(S, 30), k = S.k, q = L[+S.v.e], lg = large(S), cx = S.W / 2, cy = z.y + z.h * 0.46, r = Math.min(z.w * (lg ? 0.055 : 0.1), z.h * 0.14, 62 * k), D = lg ? z.w * 0.36 : z.h * 0.33, P = (n) => (lg ? [cx + n * D, cy] : [cx, cy + n * D]), u = (ph(t, 0.42)) % 1;
+      const z = pleine(S, 30), k = S.k, q = L[+S.v.e], lg = large(S), D0 = q[1] && q[2] ? 0 : q[2] ? -0.5 : 0.5, cx = S.W / 2 + (lg ? D0 * z.w * 0.36 : 0), cy = z.y + z.h * 0.46 + (lg ? 0 : D0 * z.h * 0.33), r = Math.min(z.w * (lg ? 0.055 : 0.1), z.h * 0.14, 62 * k), D = lg ? z.w * 0.36 : z.h * 0.33, P = (n) => (lg ? [cx + n * D, cy] : [cx, cy + n * D]), u = (ph(t, 0.42)) % 1;
       const lien = (n, col, txt, nom) => { const p = P(n), a = P(n * 0.36), b = P(n * 0.66); S.fleche(a[0], a[1], b[0], b[1], col, 6); espece(S, p[0], p[1], r * 0.86, nom, n < 0 ? AC : BA, 0.95); const m = P(n * 0.5); S.texte(txt, m[0] + (lg ? 0 : 150 * k), m[1] + (lg ? -96 * k : 0), 28, col, 'center', false); const e = doux(u * 1.3), sens = n > 0 ? e : 1 - e, x = m[0] + (lg ? 0 : -110 * k), y = m[1] + (lg ? (30 + 90 * sens) * k : 0), al = Math.min(1, (1 - Math.abs(2 * u - 1)) * 5); S.ctx.save(); S.ctx.globalAlpha = al; proton(S, x + (lg ? 0 : -60 * sens * k), y, r * 0.42); S.ctx.restore(); };
-      if (q[2]) lien(1, AC, 'cède H⁺ : acide', q[2]); if (q[1]) lien(-1, BA, 'capte H⁺ : base', q[1]); espece(S, cx, cy, r, q[0], q[1] && q[2] ? C.violet : q[2] ? AC : BA); if (q[1] && q[2]) S.texte('les deux : espèce amphotère', cx, lg ? cy + r + 90 * k + 60 * k : z.y + z.h - 14 * k, 30, C.violet, 'center', false);
+      if (q[2]) lien(1, AC, 'cède H⁺ : acide', q[2]); if (q[1]) lien(-1, BA, 'capte H⁺ : base', q[1]); espece(S, cx, cy, r, q[0], q[1] && q[2] ? C.violet : q[2] ? AC : BA); if (q[1] && q[2]) S.texte('les deux : espèce amphotère', S.W / 2, lg ? cy + r + 90 * k + 60 * k : z.y + z.h - 14 * k, 30, C.violet, 'center', false);
     }
   };
 }
 
-/* Échange d'un ion H⁺ entre l'acide d'un couple et la base d'un autre */
-function transfert() {
-  const L = [['AH', 'B⁻', 'A⁻', 'BH'], ['CH₃COOH', 'NH₃', 'CH₃COO⁻', 'NH₄⁺'], ['NH₄⁺', 'H₂O', 'NH₃', 'H₃O⁺'], ['CH₃COOH', 'H₂O', 'CH₃COO⁻', 'H₃O⁺']];
+/* L'acide d'un couple réagit avec la base de l'autre : le tableau des couples, la flèche, puis la rencontre */
+function echange() {
+  const T = 9.2, V = C.acc, cr = (P, n) => { const L = []; for (let i = 0; i < P.length - 1; i++) { const a = P[Math.max(0, i - 1)], b = P[i], c = P[i + 1], d = P[Math.min(P.length - 1, i + 2)]; for (let j = 0; j < n; j++) { const u = j / n, f = (m) => 0.5 * (2 * b[m] + (c[m] - a[m]) * u + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * u * u + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * u * u * u); L.push([f(0), f(1)]); } } L.push(P[P.length - 1]); return L; };
   return {
-    alt: 'Un ion H⁺ passe de l\'acide à la base : l\'acide devient sa base conjuguée, la base son acide conjugué', duree: 6, auto: 1, boucle: 1, haut: 14, monde: { w: 10, h: 5 }, sansTemps: 1,
-    construire(S) { S.choix(S.groupe(), 'r', L.map((q, i) => ({ cle: String(i), html: i ? q[0] + ' + ' + q[1] : 'cas général' })), '0'); },
+    alt: 'Deux couples AH/A⁻ et BH/B⁻ : l\'acide AH rencontre la base B⁻ et lui cède un ion H⁺ ; il reste A⁻ et BH', duree: T, auto: 1, boucle: 1, haut: 10, monde: { w: 10, h: 5 }, lectureT: () => '',
+    construire() {},
     dessiner(S, t) {
-      const z = pleine(S, 30), k = S.k, q = L[+S.v.r], lg = large(S), cx = S.W / 2, cy = z.y + z.h * 0.42, D = lg ? z.w * 0.24 : z.h * 0.2, r = Math.min(z.w * (lg ? 0.075 : 0.13), z.h * 0.17), u = doux(part(t, 1.6, 3.4)), ap = 0.62 + 0.38 * (1 - Math.sin(Math.PI * part(t, 0.6, 4.6))), a = lg ? [cx - D * ap, cy] : [cx, cy - D * ap], b = lg ? [cx + D * ap, cy] : [cx, cy + D * ap], fait = u > 0.5;
-      const wa = espece(S, a[0], a[1], r, fait ? q[2] : q[0], fait ? BA : AC), wb = espece(S, b[0], b[1], r, fait ? q[3] : q[1], fait ? AC : BA), pa = lg ? [a[0] + wa * 0.98, a[1] - r * 0.55] : [a[0] + wa * 0.5, a[1] + r], pb = lg ? [b[0] - wb * 0.98, b[1] - r * 0.55] : [b[0] + wb * 0.5, b[1] - r]; proton(S, pa[0] + (pb[0] - pa[0]) * u, pa[1] + (pb[1] - pa[1]) * u - (lg ? Math.sin(Math.PI * u) * r * 1.3 : 0), r * 0.4);
-      const nom = (p, s, c) => S.texte(s, p[0], p[1] + r + 28 * k, 28, c, 'center', false); if (lg) { nom(a, fait ? 'base conjuguée' : 'acide', fait ? BA : AC); nom(b, fait ? 'acide conjugué' : 'base', fait ? AC : BA); } const y = z.y + z.h - 36 * k; S.texte(q[0] + ' + ' + q[1] + '  →  ' + q[2] + ' + ' + q[3], cx, y, lg ? 40 : 27, encre(0.45 + 0.55 * u), 'center', false);
+      const z = S.zone, k = S.k, c = S.ctx, lg = large(S), cx = S.W / 2, dx = Math.min(z.w * 0.13, 118 * k) * (lg ? 1 : 1.35), ty = Math.min(z.h * 0.17, 92 * k), y1 = z.y + ty * 0.72, y2 = y1 + ty * 1.18, f = 58, H1 = '#FFF056';
+      /* tableau des couples */
+      const sigle = (x, y, a, h) => { c.save(); c.font = f * k + 'px "Times New Roman", serif'; const wa = c.measureText(a).width, wh = h ? c.measureText('H').width : 0; c.restore(); S.texte(a, x - (wa + wh) / 2, y, f, ENCRE, 'left', false); if (h) S.texte('H', x - (wa + wh) / 2 + wa, y, f, H1, 'left', false); };
+      sigle(cx - dx, y1, 'A', 1); sigle(cx + dx, y1, 'A⁻'); sigle(cx - dx, y2, 'B', 1); sigle(cx + dx, y2, 'B⁻');
+      /* les cercles se resserrent sur l'acide et sur la base qui réagissent */
+      [[cx - dx, y1, AC, 0.15], [cx + dx, y2, BA, 0.75]].forEach((q) => { const u = doux(part(t, q[3], q[3] + 0.85)); if (!u) return; const r = 54 * k * (1 + 5.5 * Math.pow(1 - u, 2)), P = []; for (let i = 0; i <= 70; i++) { const a = -0.55 - i / 70 * 6.45, e = 1 + 0.035 * (i / 70 - 0.5); P.push([q[0] + r * e * 1.04 * Math.cos(a), q[1] + r * e * Math.sin(a)]); } trace(S, P, q[2], 4.5 + 9 * (1 - u), { alpha: 0.15 + 0.85 * u }); });
+      /* flèche : AH et B⁻ donnent BH et A⁻ */
+      const L = cr([[cx - dx + 56 * k, y1 + 30 * k], [cx + dx * 0.24, y1 + ty * 0.66], [cx + dx - 66 * k, y2 - 2 * k], [cx, y2 + 30 * k], [cx - dx + 62 * k, y2 + 2 * k], [cx - dx * 0.16, y1 + ty * 0.66], [cx + dx - 52 * k, y1 + 14 * k]], 22), u = doux(part(t, 1.75, 3.35)), n = Math.floor(u * (L.length - 1)); if (n > 2) { trace(S, L.slice(0, n + 1), V, 4.2); const a = L[n - 3 < 0 ? 0 : n - 3], b = L[n], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; S.fleche(b[0] - (b[0] - a[0]) / d * 3 * k, b[1] - (b[1] - a[1]) / d * 3 * k, b[0] + (b[0] - a[0]) / d * 13 * k, b[1] + (b[1] - a[1]) / d * 13 * k, V, 4.2); }
+      /* rencontre */
+      const R = Math.min(z.h * 0.135, z.w * 0.12, 74 * k), M = [cx - (lg ? R * 0.4 : 0), z.y + z.h * (lg ? 0.72 : 0.68)], tc = 5.6, av = Math.min(1, part(t, 3.6, tc)), ap = part(t, tc + 0.35, T), cA = [M[0] - R * 0.72, M[1] - R * 0.86], cB = [M[0] + R * 0.6, M[1] + R * 0.8]; let A, B, h; const choc = t >= tc;
+      if (!choc) { A = [cA[0] - (1 - av) * (cA[0] + R * 2), cA[1] - (1 - av) * z.h * 0.24]; B = [cB[0] - (1 - av) * R * 2.2, cB[1] + (1 - av) * (S.H - cB[1] + R * 1.5)]; h = [A[0] + R * 0.98, A[1] + R * (0.1 + 0.7 * doux(part(t, tc - 0.9, tc)))]; }
+      else { const e = ap * ap * 0.35 + ap * 0.65; A = [cA[0] + e * (S.W * 0.62), cA[1] - Math.pow(e, 1.7) * (cA[1] - z.y + R * 1.2)]; B = [cB[0] + e * (S.W * 0.44), cB[1] + e * (S.H - cB[1] + R * 2)]; const s = doux(part(t, tc, tc + 0.4)); h = [cA[0] + R * 0.98 + (B[0] - cB[0]) + (cB[0] - R * 0.06 - cA[0] - R * 0.98) * s, cA[1] + R * 0.8 + (B[1] - cB[1]) + (cB[1] - R * 1.06 - cA[1] - R * 0.8) * s]; }
+      if (t > 3.6) { bille(S, A[0], A[1], R, AC); bille(S, B[0], B[1], R, BA); const e = part(t, tc - 0.05, tc + 0.5); if (e > 0 && e < 1) { const m = [M[0], M[1]], r = R * (0.9 + 0.9 * Math.sin(Math.PI * Math.min(1, e * 1.1))); c.save(); c.globalAlpha = 1 - e * e; c.shadowColor = '#FFF056'; c.shadowBlur = 40 * k; c.fillStyle = '#FFF7A8'; c.beginPath(); for (let i = 0; i < 20; i++) { const a = i * Math.PI / 10 + 0.2, q = i % 2 ? r * 0.55 : r; i ? c.lineTo(m[0] + q * Math.cos(a), m[1] + q * Math.sin(a)) : c.moveTo(m[0] + q * Math.cos(a), m[1] + q * Math.sin(a)); } c.closePath(); c.fill(); c.restore(); } bille(S, h[0], h[1], R * 0.5, H1); const T1 = R * 0.72 / k; S.texte(choc ? 'A⁻' : 'A', A[0], A[1], T1, '#10151a', 'center', false); S.texte(choc ? 'B' : 'B⁻', B[0], B[1], T1, '#10151a', 'center', false); S.texte('H', h[0], h[1], T1 * 0.6, '#10151a', 'center', false); }
     }
   };
 }
@@ -42,7 +52,7 @@ function ph() {
     alt: 'Quand le pH baisse d\'une unité, la concentration en ions oxonium est multipliée par dix', vivant: 1, haut: 14, monde: { w: 10, h: 5 },
     construire(S) { S.curseur(S.groupe(), { cle: 'p', label: 'pH', min: 1, max: 13, pas: 0.1, val: 7, fmt: (x) => fmt(x) }); const q = S.groupe(); S.bouton(q, '− 1', () => S.regler('p', Math.max(1, S.v.p - 1))); S.bouton(q, '+ 1', () => S.regler('p', Math.min(13, S.v.p + 1))); this.s = S.sortie(S.groupe()); this.s.style.minWidth = '24ch'; },
     dessiner(S, t) {
-      const z = pleine(S, 44), k = S.k, p = g(S.v.p, t), c = S.ctx, X = (v) => z.x + v / 14 * z.w, y = z.y + z.h * 0.17, h = z.h * 0.1, G = c.createLinearGradient(z.x, 0, z.x + z.w, 0); for (let i = 0; i <= 28; i++) G.addColorStop(i / 28, rvb(chou(Math.max(1, i / 2)))); S.rect(z.x, y, z.w, h, G, null, h / 2);
+      const z = pleine(S, large(S) ? 74 : 44), k = S.k, p = g(S.v.p, t), c = S.ctx, X = (v) => z.x + v / 14 * z.w, y = z.y + z.h * 0.17, h = z.h * 0.1, G = c.createLinearGradient(z.x, 0, z.x + z.w, 0); for (let i = 0; i <= 28; i++) G.addColorStop(i / 28, rvb(chou(Math.max(1, i / 2)))); S.rect(z.x, y, z.w, h, G, null, h / 2);
       for (let i = 0; i <= 14; i += large(S) ? 1 : 2) { S.texte(String(i), X(i), y - 20 * k, 25, encre(0.95), 'center', false); S.texte('10' + String(-i).replace(/[-0-9]/g, (q) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[q] || '⁻'), X(i), y + h + 22 * k, 21, AC, 'center', false); } S.texte('pH', z.x - 16 * k, y - 20 * k, 25, encre(0.95), 'right'); S.disque(X(p), y + h / 2, h * 0.72, null, ENCRE, 1, 5);
       const w = Math.min(z.w * 0.36, z.h * 0.5), hb = z.h * 0.52, yb = z.y + z.h - 6 * k, m = (q) => Math.round(borne(Math.pow(10, 7 - q) * 3 % 1e9, 0, 1e9)); void m; [[S.W / 2 - w * 0.75, p, 3], [S.W / 2 + w * 0.75, p - 1, 30]].forEach((q) => { becher(S, q[0], yb, w, hb, 0.72, rvb(chou(borne(q[1], 1, 14)), 0.5)); for (let i = 0; i < q[2]; i++) { const a = (i * 0.6180339 + 0.21) % 1, b = (i * 0.7548777 + 0.35) % 1, x = q[0] + (a - 0.5) * w * 0.82 + 5 * k * Math.sin(t * 1.7 + i * 2), yy = yb - 14 * k - b * hb * 0.6 + 5 * k * Math.cos(t * 1.3 + i * 3); bille(S, x, yy, 8.5 * k, AC); } S.texte('pH = ' + fmt(q[1]), q[0], yb - hb - 24 * k, 30, ENCRE, 'center', false); }); S.texte('× 10', S.W / 2, yb - hb * 0.42, 34, AC, 'center', false); this.s.innerHTML = '<b>[H₃O⁺] = ' + sci(Math.pow(10, -S.v.p), 1) + ' mol·L⁻¹</b>';
     }
@@ -167,4 +177,4 @@ function cond() {
     }
   };
 }
-export const SCENES = { couples, transfert, ph, dilution, distrib, diacide, indic, tampon, evol, titrage, tang, cond };
+export const SCENES = { couples, echange, ph, dilution, distrib, diacide, indic, tampon, evol, titrage, tang, cond };
