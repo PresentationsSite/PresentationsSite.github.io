@@ -543,7 +543,7 @@ C'est le 1er acte élémentaire du mécanisme précédent. Ici, la flèche ne po
 
 ---
 
-{{< fleche-courbe n="5" titre=`5. Attaque d'un carbone δ+`
+{{< fleche-courbe n="5" titre=`5. Attaque d'un carbone $δ$+`
     q=`Où est le <b style="color:#7CC7FF">site donneur</b>&nbsp;? Où est le <b style="color:#FF968D">site accepteur</b>&nbsp;?`
     f1=`L'oxygène du groupe C=O, plus électronégatif, rend le carbone δ+&nbsp;: le doublet y arrive.`
     f2=`Ce carbone a déjà quatre liaisons (octet)&nbsp;:<br>un doublet de la liaison double <b>bascule sur l'oxygène</b>.` >}}
