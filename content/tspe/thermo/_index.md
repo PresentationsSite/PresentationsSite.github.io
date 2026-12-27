@@ -116,7 +116,7 @@ L'état gazeux est <span class="imp fragment">dispersé</span> et <span class="i
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-gaz" q="On chauffe un gaz enfermé. Pourquoi la <b>pression</b> augmente-t-elle&nbsp;?" >}}
+{{< scene nom="gaz" q="On chauffe un gaz enfermé. Pourquoi la <b>pression</b> augmente-t-elle&nbsp;?" >}}
 
 ---
 
@@ -255,13 +255,13 @@ $$\Delta U = m\times c \times \Delta T$$
 
 ---
 
-
-Plus la capacité thermique d'un corps est grande,<br>plus il est <span class="fragment strike" data-fragment-index="1" >facile</span> / <span class="fragment highlight-red" data-fragment-index="1" >difficile</span> de modifier sa température.
-
+{{< scene nom="cap" q="Un kilo d'eau, un kilo d'aluminium, la même plaque chauffante. Lequel chauffe <b>le plus vite</b>&nbsp;?" >}}
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-cap" q="Un kilo d'eau, un kilo d'aluminium, la même plaque chauffante. Lequel chauffe <b>le plus vite</b>&nbsp;?" >}}
+
+Plus la capacité thermique d'un corps est grande,<br>plus il est <span class="fragment strike" data-fragment-index="1" >facile</span> / <span class="fragment highlight-red" data-fragment-index="1" >difficile</span> de modifier sa température.
+
 
 ---
 
@@ -416,7 +416,7 @@ Il y a trois modes de transfert thermique :
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-modes" sans="modes" titre="La conduction" >}}
+{{< scene nom="conduction" >}}
 
 ---
 
@@ -444,7 +444,7 @@ Aérogel de silice, polystyrène expansé, laine de roche, laine de verre, lièg
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-modes" sans="modes" regle="tmode:conv" titre="La convection" >}}
+{{< scene nom="convection" >}}
 
 ---
 
@@ -489,7 +489,7 @@ Dissipateur thermique (ou contrintuitivement, radiateur)
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-modes" sans="modes" regle="tmode:ray" titre="Le rayonnement" >}}
+{{< scene nom="rayonnement" >}}
 
 ---
 
@@ -647,7 +647,7 @@ Des résistances en série s'additionnent.
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-mur" q="Dans quelle couche du mur la température chute-t-elle <b>le plus</b>&nbsp;?" >}}
+{{< scene nom="mur" q="Dans quelle couche du mur la température chute-t-elle <b>le plus</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -823,7 +823,7 @@ $$T(t) = \left(T_0-T_\mathrm{ext}\right)\mathrm{e}^{-\frac t \tau} + T_\mathrm{e
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-newton" >}}
+{{< scene nom="refroid" >}}
 
 ---
 
@@ -846,7 +846,7 @@ Et dans tous les cas, lorsque $t\to\infty$<br>(en pratique pour $t>5\tau$), le s
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-equadiff" q="Condensateur, noyaux radioactifs, thé qui refroidit&nbsp;: quel <b>point commun</b>&nbsp;?" >}}
+{{< scene nom="equadiff" q="Condensateur, noyaux radioactifs, thé qui refroidit&nbsp;: quel <b>point commun</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -1045,11 +1045,11 @@ $$T_\mathrm{eq} = \left(\frac{2\left(1-A\right)}{\sigma(2-\alpha)}\varphi_S\righ
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-terre" q="Sans effet de serre, quelle serait la <b>température moyenne</b> sur Terre&nbsp;?" >}}
+{{< scene nom="serre" q="Sans effet de serre, quelle serait la <b>température moyenne</b> sur Terre&nbsp;?" >}}
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-influence" titre="L'influence de l'effet de serre" >}}
+{{< scene nom="influence" >}}
 
 ---
 
@@ -1057,7 +1057,7 @@ Actuellement, la valeur de $\alpha$ est aux alentours de 80%.
 
 ---
 
-{{< anim-cours page="thermo" anim="lab-influence" regle="lab-influence-x:A" titre="L'influence de l'albédo" >}}
+{{< scene nom="influence" var="x=A" >}}
 
 {{%/section%}}
 

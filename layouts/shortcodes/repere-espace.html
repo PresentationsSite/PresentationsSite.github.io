@@ -1,0 +1,13 @@
+{{- /* Shortcode : repere-espace  (pour reveal-hugo) : le repère (O ; i, j, k) et le champ de pesanteur. {{< repere-espace >}}
+     À l'arrivée : les trois axes, puis les vecteurs unitaires ; au clic : le champ g et le point M. Dessin : static/js/conditions-initiales.js */ -}}
+<div class="rhg"></div>
+<span class="fragment tgv-f" aria-hidden="true"></span>
+<style>
+.reveal .rhg { width: 640px; max-width: 100%; margin: .2em auto 0; }
+.reveal .rhg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.reveal .tgv-f { position: absolute; width: 0; height: 0; }
+</style>
+{{ partial "graphe-anime.html" . }}
+{{- if not (.Page.Store.Get "conditions-initiales") }}{{ .Page.Store.Set "conditions-initiales" true }}
+<script src="{{ "js/conditions-initiales.js" | relURL }}" defer></script>
+{{- end }}

@@ -272,7 +272,7 @@ L'énergie est typiquement de l'ordre du MeV<br>($\approx\pu{1E-13 J}$)
 
 ---
 
-{{< anim-cours page="nucleaire" anim="lab-nz" q="Un noyau a <b>trop de neutrons</b>. Comment peut-il s'en sortir&nbsp;?" sans="demivie" >}}
+{{< scene nom="nz" q="Un noyau a <b>trop de neutrons</b>. Comment peut-il s'en sortir&nbsp;?" >}}
 
 ---
 
@@ -296,6 +296,10 @@ L'énergie est typiquement de l'ordre du MeV<br>($\approx\pu{1E-13 J}$)
 {{%section%}}
 
 ## Loi de décroissance radioactive
+
+---
+
+{{< scene nom="decay" q="Peut-on prévoir <b>quel</b> noyau va se désintégrer&nbsp;? Et <b>combien</b> le feront&nbsp;?" >}}
 
 ---
 
@@ -375,10 +379,6 @@ $$N(t)=N_0\,\mathrm{e}^{-\lambda  t} $$
 <li class="fragment fade-up">$t$ en $\pu{s}$ (ou l'inverse de l'unité de $\lambda)$</li>
 </ul>
 
-
----
-
-{{< anim-cours page="nucleaire" anim="lab-decay" q="Peut-on prévoir <b>quel</b> noyau va se désintégrer&nbsp;? Et <b>combien</b> le feront&nbsp;?" sans="demivie" >}}
 
 ---
 
@@ -491,6 +491,10 @@ $$t_{1/2}= \frac{\ln(2)}{\lambda} = \tau\times \ln(2) $$
 
 ---
 
+{{< scene nom="decay" var="demi=1" q="Au bout de <b>deux demi-vies</b>, reste-t-il encore des noyaux&nbsp;? Quelle proportion&nbsp;?" >}}
+
+---
+
 Population restante au bout de <span class="imp">n</span> demi-vies ?
 
 <div class="fragment fade-up" style="position:relative;margin:auto;width:fit-content;border:solid 5px #FF968D;padding:0 50px 0 50px;border-radius:10px">
@@ -498,10 +502,6 @@ Population restante au bout de <span class="imp">n</span> demi-vies ?
 $$\frac{N_0}{2^{\color{#FF968D}n}}$$
 </div>
 </div>
-
----
-
-{{< anim-cours page="nucleaire" anim="lab-decay" titre="Les demi-vies successives" regle="demi:oui" q="Au bout de <b>deux demi-vies</b>, reste-t-il encore des noyaux&nbsp;? Quelle proportion&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -606,11 +606,11 @@ On utilise la loi de décroissance radioactive<br>pour déterminer une date.
 
 ---
 
-{{< anim-cours page="nucleaire" anim="lab-datation" q="Il reste un quart du carbone 14. Quel est l'<b>âge</b> de l'échantillon&nbsp;?" >}}
+{{< scene nom="datation" q="Il reste un quart du carbone 14. Quel est l'<b>âge</b> de l'échantillon&nbsp;?" >}}
 
 ---
 
-{{< anim-cours page="nucleaire" anim="lab-isochrone" q="Pour une roche, on ne connaît pas la composition <b>de départ</b>. Comment la dater quand même&nbsp;?" >}}
+{{< scene nom="isochrone" q="Pour une roche, on ne connaît pas la composition <b>de départ</b>. Comment la dater quand même&nbsp;?" >}}
 
 ---
 
@@ -670,7 +670,7 @@ En bref
 
 ---
 
-{{< anim-cours page="nucleaire" anim="lab-tep" >}}
+{{< scene nom="tep" >}}
 
 ---
 

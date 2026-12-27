@@ -35,5 +35,21 @@
       u = ps(c, 0.58, 0.8); seg('vz', x, M[1], x, y, u); op('nvz', ps(c, 0.74, 0.88)); pos('nvz', x + 16, (M[1] + y) / 2 + 12);
     };
   }
-  grapheAnime('.cig', dessiner, [3600, 2800, 3600, 6500]);
+  /* Repère d'espace (shortcode repere-espace). T : 0→1 les axes x et z, puis y qui s'enfonce dans la feuille, puis i, j, k ; 1→2 le champ g et le point M */
+  function repere(el, n) {
+    var Q = [215, 300], Y1 = [452, 172], Y0 = [96, 364], uy = Math.hypot(Y1[0] - Q[0], Y1[1] - Q[1]), J1 = [Q[0] + (Y1[0] - Q[0]) / uy * 86, Q[1] + (Y1[1] - Q[1]) / uy * 86], Mo = [348, 62], G = '#7FE36A';
+    var trait = function (e, c, l, m, d) { return '<path data-e="' + e + '" fill="none" stroke="' + c + '" stroke-width="' + l + '"' + (m ? ' marker-end="url(#re' + m + n + ')"' : '') + (d ? ' stroke-dasharray="' + d + '"' : '') + '/>'; }, nom = function (e, h, x, y) { return '<g data-e="' + e + '" transform="translate(' + x + ' ' + y + ')">' + h + '</g>'; };
+    el.innerHTML = '<svg viewBox="0 0 640 405" role="img" aria-label="Repère d\'espace d\'origine O et de vecteurs unitaires i, j et k, avec le champ de pesanteur g vertical, vers le bas"><defs>' + pointe('rea' + n, W, 6) + pointe('reb' + n, B) + pointe('reg' + n, G) + '</defs>' +
+      trait('ym', W, 2) + trait('ax', W, 2, 'a') + trait('az', W, 2, 'a') + trait('ay', W, 2, 'a', '3 5') + nom('nx', ecrit([['x', 0.44, 1]], 30, W), 612, 330) + nom('ny', ecrit([['y', 0.44, 1]], 30, W), 470, 200) + nom('nz', ecrit([['z', 0.4, 1]], 30, W), 190, 26) + nom('no', ecrit([['O', 0.72]], 30, W), 194, 334) +
+      trait('i', B, 5, 'b') + trait('j', B, 5, 'b') + trait('k', B, 5, 'b') + nom('ni', ecrit([I], 34, B), 270, 338) + nom('nj', ecrit([['j', 0.28, 1, 1, 0, 0, 0.9, B]], 34, B), 246, 244) + nom('nk', ecrit([K], 34, B), 190, 256) +
+      trait('g', G, 6, 'g') + nom('ng', ecrit([['g', 0.5, 1, 1, 0, 0, 0.66]], 38, G), Mo[0] + 34, Mo[1] + 66) + '<circle data-e="onde" cx="' + Mo[0] + '" cy="' + Mo[1] + '" fill="none" stroke="#fff" stroke-width="2.5"/><circle data-e="m" cx="' + Mo[0] + '" cy="' + Mo[1] + '" fill="#fff"/>' + nom('nm', ecrit([['M', 0.89]], 32, W), Mo[0] - 28, Mo[1] + 2) + '</svg>';
+    var E = {}; Array.prototype.forEach.call(el.querySelectorAll('[data-e]'), function (x) { E[x.dataset.e] = x; });
+    var at = function (e, o) { for (var q in o) { E[e].setAttribute(q, o[q]); } }, op = function (e, v) { at(e, { opacity: v }); }, seg = function (e, x, y, X, Y, u) { at(e, { d: 'M' + x + ' ' + y + 'L' + (x + (X - x) * u) + ' ' + (y + (Y - y) * u) }); op(e, u > 0.04 ? 1 : 0); };
+    return function (T) {
+      var a = Math.min(1, T), b = Math.max(0, T - 1), u; seg('ax', 40, Q[1], 622, Q[1], ps(a, 0, 0.26)); seg('az', Q[0], 395, Q[0], 12, ps(a, 0.08, 0.34)); seg('ym', Y0[0], Y0[1], Q[0], Q[1], ps(a, 0.3, 0.42)); seg('ay', Q[0], Q[1], Y1[0], Y1[1], ps(a, 0.42, 0.6));
+      op('nx', ps(a, 0.2, 0.3)); op('nz', ps(a, 0.28, 0.38)); op('ny', ps(a, 0.55, 0.65)); op('no', ps(a, 0.3, 0.4)); seg('i', Q[0], Q[1], Q[0] + 92, Q[1], ps(a, 0.62, 0.74)); op('ni', ps(a, 0.68, 0.78)); seg('j', Q[0], Q[1], J1[0], J1[1], ps(a, 0.74, 0.86)); op('nj', ps(a, 0.8, 0.9)); seg('k', Q[0], Q[1], Q[0], Q[1] - 92, ps(a, 0.86, 0.96)); op('nk', ps(a, 0.92, 1));
+      u = ps(b, 0, 0.18); at('m', { r: 8 * u }); op('nm', u); u = part(b, 0.1, 0.45); at('onde', { r: 8 + 30 * u }); op('onde', u > 0 && u < 1 ? 1 - u : 0); seg('g', Mo[0], Mo[1] + 14, Mo[0], Mo[1] + 104, ps(b, 0.4, 0.85)); op('ng', ps(b, 0.7, 0.95));
+    };
+  }
+  grapheAnime('.cig', dessiner, [3600, 2800, 3600, 6500]); grapheAnime('.rhg', repere, [4200, 2200]);
 })();

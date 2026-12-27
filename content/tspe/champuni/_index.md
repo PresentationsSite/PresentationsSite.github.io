@@ -138,9 +138,7 @@ $\Leftrightarrow$ situation de <span class="imp fragment">chute libre</span>.
 
 Dans le <span class="imp">référentiel terrestre</span>, supposé <span class="imp">galiléen</span>,<br>le mouvement du centre de masse $\mathrm{M}$ d'un système de masse constante $m$ est étudié dans le repère d'espace $(\mathrm{O};\vec{i},\vec{j},\vec{k})$.
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;">
-<img src="/reperehoraire.png" style="box-shadow:none;background:none;">
-</div>
+{{< repere-espace >}}
 
 
 ---

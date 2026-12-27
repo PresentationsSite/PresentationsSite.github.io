@@ -255,7 +255,7 @@ https://applets.kcvs.ca/photoelectricEffect/PhotoElectric.html
 
 ---
 
-{{< anim-cours page="photons" anim="lab-pe" q="Rien ne se passe en lumière rouge. Et avec une lampe rouge <b>dix fois plus puissante</b>&nbsp;?" >}}
+{{< scene nom="pe" q="Rien ne se passe en lumière rouge. Et avec une lampe rouge <b>dix fois plus puissante</b>&nbsp;?" >}}
 
 ---
 
@@ -483,7 +483,7 @@ En échangeant de place la LDR et la diode, on a une lampe de tiroir.
 
 ---
 
-{{< anim-cours page="photons" anim="lab-ldr" >}}
+{{< scene nom="ldr" >}}
 
 ---
 
@@ -623,7 +623,7 @@ Dans notre modélisation,<br>on trouve $\eta=$<span class="fragment">$18,\\!5\\%
 
 ---
 
-{{< anim-cours page="photons" anim="lab-pv" >}}
+{{< scene nom="pv" >}}
 
 {{%/section%}}
 

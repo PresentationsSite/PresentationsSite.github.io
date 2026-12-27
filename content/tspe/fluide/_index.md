@@ -102,6 +102,10 @@ Cette action est la résultante des forces<br>de pression du fluide sur le corps
 
 ---
 
+{{< scene nom="dyna" q="On plonge dans l'eau un objet suspendu à un dynamomètre. Quel lien entre ce que «&nbsp;perd&nbsp;» le dynamomètre et <b>l'eau qui déborde</b>&nbsp;?" >}}
+
+---
+
 Calculons la résultante des forces de pression sur un cylindre vertical de hauteur $h$ et section $S$ immergé dans un fluide incompressible au repos<br>de masse volumique $\rho$.
 
 ---
@@ -171,10 +175,6 @@ $$\vec{\pi}_A = - \rho \\,  V \\, \vec{g}$$
 Si le corps flotte, <b style="color:#56C1FF">$V$</b> désigne seulement<br>le volume de la partie immergée du corps !
 
 
-
----
-
-{{< anim-cours page="fluide" anim="lab-dyna" q="On plonge dans l'eau un objet suspendu à un dynamomètre. Quel lien entre ce que «&nbsp;perd&nbsp;» le dynamomètre et <b>l'eau qui déborde</b>&nbsp;?" >}}
 
 ---
 
@@ -584,7 +584,7 @@ En régime permanent, les lignes de courant se confondent avec la trajectoire de
 
 ---
 
-{{< anim-cours page="fluide" anim="lab-lignes" q="Un fluide contourne un cylindre. Où va-t-il le plus <b>vite</b>&nbsp;?" >}}
+{{< scene nom="lignes" q="Un fluide contourne un cylindre. Où va-t-il le plus <b>vite</b>&nbsp;?" >}}
 
 {{%/section%}}
 
@@ -659,16 +659,16 @@ si la vitesse de l'écoulement $\color{#FF968D}\nearrow$, alors la pression <spa
 
 ---
 
+{{< scene nom="venturi" q="L'eau traverse un étranglement. Dans quel tube vertical monte-t-elle le <b>moins haut</b>&nbsp;?" >}}
+
+---
+
 On déduit donc que la pression <span class="fragment">$\color{#56C1FF}\searrow$</span><br>dans un étranglement.
 
 <div  class="fragment fade-up" style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;">
 <img src="/illventuri.png" style="box-shadow:none;background:none;">
 </div>
 
-
----
-
-{{< anim-cours page="fluide" anim="lab-venturi" q="L'eau traverse un étranglement. Dans quel tube vertical monte-t-elle le <b>moins haut</b>&nbsp;?" >}}
 
 ---
 

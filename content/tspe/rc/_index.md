@@ -726,7 +726,7 @@ $$
 
 ---
 
-{{< anim-cours page="rc" anim="lab-rc" >}}
+{{< scene nom="rc" >}}
 
 {{%/section%}}
 
@@ -760,7 +760,7 @@ Pour obtenir $\tau$ graphiquement :
 
 ---
 
-{{< anim-cours page="rc" anim="lab-rctau" sans="p63" titre="Lire τ avec la tangente à l'origine" >}}
+{{< scene nom="rctau" var="sans=p63" >}}
 
 ---
 
@@ -778,7 +778,7 @@ On peut prouver qu'on approche le régime permanent<br>($E$ pour la charge ou 0 
 
 ---
 
-{{< anim-cours page="rc" anim="lab-capteur" q="On rapproche les armatures d'un condensateur. Sa capacité augmente-t-elle ou diminue-t-elle&nbsp;? Et la <b>durée de la charge</b>&nbsp;?" >}}
+{{< scene nom="capteur" q="On rapproche les armatures d'un condensateur. Sa capacité augmente-t-elle ou diminue-t-elle&nbsp;? Et la <b>durée de la charge</b>&nbsp;?" >}}
 
 ---
 
@@ -786,11 +786,11 @@ On peut prouver qu'on approche le régime permanent<br>($E$ pour la charge ou 0 
 
 ---
 
-{{< anim-cours page="rc" anim="lab-filtre" q="On remplace le générateur par un signal qui bascule <b>très vite</b> entre 0 et E. Que fait la tension du condensateur&nbsp;?" sans="fc" >}}
+{{< scene nom="filtre" q="On remplace le générateur par un signal qui bascule <b>très vite</b> entre 0 et E. Que fait la tension du condensateur&nbsp;?" >}}
 
 ---
 
-{{< anim-cours page="rc" anim="lab-rctau" >}}
+{{< scene nom="rctau" >}}
 
 {{%/section%}}
 

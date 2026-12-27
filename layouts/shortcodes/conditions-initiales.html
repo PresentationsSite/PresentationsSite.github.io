@@ -8,4 +8,6 @@
 .reveal .tgv-f { position: absolute; width: 0; height: 0; }
 </style>
 {{ partial "graphe-anime.html" . }}
+{{- if not (.Page.Store.Get "conditions-initiales") }}{{ .Page.Store.Set "conditions-initiales" true }}
 <script src="{{ "js/conditions-initiales.js" | relURL }}" defer></script>
+{{- end }}

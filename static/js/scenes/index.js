@@ -12,7 +12,11 @@ const FICHIERS = {
   optique: ['lentille', 'tuto', 'separ', 'oeil'],
   cinetique: ['tangente', 'ordre1', 'chocs', 'boltz'],
   acidebase: ['couples', 'transfert', 'ph', 'dilution', 'distrib', 'diacide', 'indic', 'tampon', 'evol', 'titrage', 'tang', 'cond'],
-  chimie: ['pile', 'forcer', 'cuivre', 'capa', 'dyn', 'sens', 'couleur', 'ir', 'etal', 'kohl', 'rdt']
+  chimie: ['pile', 'forcer', 'cuivre', 'capa', 'dyn', 'sens', 'couleur', 'ir', 'etal', 'kohl', 'rdt'],
+  thermique: ['gaz', 'cap', 'conduction', 'convection', 'rayonnement', 'mur', 'refroid', 'equadiff', 'serre', 'influence'],
+  fluide: ['dyna', 'lignes', 'venturi'],
+  nucleaire: ['nz', 'decay', 'datation', 'isochrone', 'tep'],
+  electricite: ['pe', 'ldr', 'pv', 'rc', 'rctau', 'capteur', 'filtre']
 };
 
 const OU = {};
