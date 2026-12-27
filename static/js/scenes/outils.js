@@ -47,14 +47,23 @@ export function vecteur(S, x, y, dx, dy, col, L, o) {
 const suite = (a, b, p) => { if (Array.isArray(p)) return p; const L = []; for (let x = Math.ceil(a / p - 1e-9) * p; x <= b + 1e-9 * Math.abs(p); x += p) L.push(Math.abs(x) < 1e-12 ? 0 : x); return L; };
 const dec = (p) => (Array.isArray(p) ? 1 : Math.max(0, -Math.floor(Math.log10(p) + 1e-9)));
 /** Graphe : z zone extérieure ; o = { xm, xM, ym, yM, px, py (pas ou liste), nx, ny (noms), fx, fy (écriture des graduations), cy } */
+/** Nom d'un axe : les symboles de grandeurs en italique, les mots et les unités en romain ; uC, E_c : la suite passe en indice ; ² ⁻¹ : en exposant. */
+export function nomAxe(S, txt, x, y, taille, col, ancre) {
+  const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻', L = [], pose = (t, it) => t.split(/([⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+)/).forEach((q, i) => { if (q) L.push(i % 2 ? [q.replace(/./g, (c) => '0123456789+−'[SUP.indexOf(c)]), false, 1] : [q, it, 0]); });
+  const m = /^(.*?)(\s*\([^)]*\))?$/.exec(txt), mots = m[1].split(/( +)/);
+  mots.forEach((g) => { const u = /^u([A-Z])$/.exec(g), e = /^([A-Za-z])_(\w)$/.exec(g); if (u) L.push(['u', true, 0], [u[1], false, -1]); else if (e) L.push([e[1], true, 0], [e[2], false, -1]); else pose(g, /^[A-Za-zλσθτδρνα][⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]*$/.test(g) && !(g === 'a' && mots.length > 1)); });
+  if (m[2]) { if (/\(t\)/.test(m[2])) L.push(['(', false, 0], ['t', true, 0], [')', false, 0]); else pose(m[2], false); } S.morceaux(L, x, y, taille, col, ancre);
+}
+/** Pointe d'axe en (x, y), dirigée vers (ux, uy). */
+export function pointeAxe(S, x, y, ux, uy, col) { const c = S.ctx, l = 13 * S.k, e = 4.8 * S.k; c.save(); c.fillStyle = col || encre(0.9); c.beginPath(); c.moveTo(x + ux * l * 0.45, y + uy * l * 0.45); c.lineTo(x - ux * l * 0.55 - uy * e, y - uy * l * 0.55 + ux * e); c.lineTo(x - ux * l * 0.3, y - uy * l * 0.3); c.lineTo(x - ux * l * 0.55 + uy * e, y - uy * l * 0.55 - ux * e); c.closePath(); c.fill(); c.restore(); }
 export function graphe(S, z, o) {
   const k = S.k, ml = (o.ml === undefined ? 50 : o.ml) * k, mb = (o.mb === undefined ? 34 : o.mb) * k, mt = (o.mt === undefined ? 32 : o.mt) * k, mr = (o.mr === undefined ? 14 : o.mr) * k;
   const x0 = z.x + ml, x1 = z.x + z.w - mr, y1 = z.y + mt, y0 = z.y + z.h - mb, X = (v) => x0 + (v - o.xm) / (o.xM - o.xm) * (x1 - x0), Y = (v) => y0 - (v - o.ym) / (o.yM - o.ym) * (y0 - y1);
   const fx = o.fx || ((v) => fmt(v, dec(o.px))), fy = o.fy || ((v) => fmt(v, dec(o.py))), t = o.taille || 17;
   if (o.px) suite(o.xm, o.xM, o.px).forEach((v) => { S.ligne(X(v), y0, X(v), y1, ENCRE, 1, 0.12); S.texte(fx(v), X(v), y0 + 17 * k, t, encre(0.78), 'center', false); });
   if (o.py) suite(o.ym, o.yM, o.py).forEach((v) => { S.ligne(x0, Y(v), x1, Y(v), ENCRE, 1, 0.12); S.texte(fy(v), x0 - 9 * k, Y(v), t, encre(0.78), 'right', false); });
-  const ya = o.axe0 && o.ym < 0 ? Y(0) : y0; S.ligne(x0, ya, x1, ya, ENCRE, 2, 0.85); S.ligne(x0, y0, x0, y1 - 6 * k, ENCRE, 2, 0.85);
-  if (o.nx) S.texte(o.nx, x1, y0 - 14 * k, 19, encre(0.9), 'right'); if (o.ny) S.texte(o.ny, x0 + 4 * k, y1 - 18 * k, 19, o.cy || encre(0.9), 'left');
+  const ya = o.axe0 && o.ym < 0 ? Y(0) : y0; const xb = x1 + Math.min(14 * k, Math.max(4 * k, mr - 5 * k)), yh = y1 - 15 * k; S.ligne(x0, ya, xb, ya, ENCRE, 2, 0.85); S.ligne(x0, y0, x0, yh, ENCRE, 2, 0.85); pointeAxe(S, xb, ya, 1, 0); pointeAxe(S, x0, yh, 0, -1);
+  if (o.nx) nomAxe(S, o.nx, x1, y0 - 15 * k, 20, encre(0.95), 'right'); if (o.ny) nomAxe(S, o.ny, x0 + 13 * k, y1 - 17 * k, 20, o.cy || encre(0.95), 'left');
   return { X, Y, x0, x1, y0, y1,
     courbe(f, col, ep, a, b, q) { a = a === undefined ? o.xm : a; b = b === undefined ? o.xM : b; const p = [], n = 160; for (let i = 0; i <= n; i++) { const u = a + (b - a) * i / n; p.push([X(u), borne(Y(f(u)), y1 - 4 * k, y0 + 4 * k)]); } if (b > a) trace(S, p, col, ep, q); },
     point(x, y, col, r) { S.disque(X(x), Y(y), (r || 7) * k, col, CLAIR ? '#fff' : '#fff', 1, 2); },

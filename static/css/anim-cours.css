@@ -23,11 +23,11 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   /* les mots montent l'un après l'autre (.ac-m, posés par js/anim-cours.js) ; le mot clé se souligne ; le point d'interrogation oscille */
   .reveal .ac-m { position: relative; font-weight: inherit; }
-  .reveal section.present .ac-q:not(.visible) .ac-m { animation: ac-monte .5s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(.35s + var(--i) * 45ms); }
+  .reveal section.present:not(.stack) .ac-q:not(.visible) .ac-m { animation: ac-monte .5s cubic-bezier(.2, .8, .3, 1) both; animation-delay: calc(.35s + var(--i) * 45ms); }
   .reveal .ac-q b { background: linear-gradient(currentColor, currentColor) 0 100% / 0 .07em no-repeat; }
-  .reveal section.present .ac-q:not(.visible) b { animation: ac-trait .7s ease-out both; animation-delay: calc(.8s + var(--i, 0) * 45ms); }
-  .reveal section.present .ac-q:not(.visible) .ac-tag { animation: ac-monte .5s .1s ease-out both; }
-  .reveal section.present .ac-q:not(.visible) .ac-tag i { animation: ac-pouls 2.6s 1.5s ease-in-out infinite; }
+  .reveal section.present:not(.stack) .ac-q:not(.visible) b { animation: ac-trait .7s ease-out both; animation-delay: calc(.8s + var(--i, 0) * 45ms); }
+  .reveal section.present:not(.stack) .ac-q:not(.visible) .ac-tag { animation: ac-monte .5s .1s ease-out both; }
+  .reveal section.present:not(.stack) .ac-q:not(.visible) .ac-tag i { animation: ac-pouls 2.6s 1.5s ease-in-out infinite; }
   @keyframes ac-monte { from { opacity: 0; top: .6em; } }
   @keyframes ac-trait { to { background-size: 100% .07em; } }
   @keyframes ac-pouls { 0%, 60%, 100% { transform: none; box-shadow: 0 0 0 0 transparent; } 15% { transform: rotate(-14deg) scale(1.12); } 30% { transform: rotate(12deg) scale(1.12); box-shadow: 0 0 0 .5em color-mix(in srgb, var(--ac-c) 14%, transparent); } 45% { transform: rotate(-6deg); } }

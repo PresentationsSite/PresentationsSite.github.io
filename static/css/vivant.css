@@ -1,17 +1,21 @@
 /* Présentations de terminale : cadres qui se dessinent, petite vague sur les mots importants, titres soulignés d'un trait.
-   Le module js/vivant.js repère les cadres et les lettres ; tout le mouvement est ici. Rien ne bouge en impression ni si l'on a demandé moins d'animations. */
+   Le module js/vivant.js repère les cadres et les lettres ; tout le mouvement est ici. Rien ne bouge en impression ni si l'on a demandé moins d'animations.
+   :not(.stack) : dans une section verticale, reveal.js donne aussi la classe « present » à la section entière ; sans cette précision, toutes ses diapos s'animeraient dès l'arrivée dans la section. */
 @media screen and (prefers-reduced-motion: no-preference) {
   /* --- cadre : deux traits partent de deux coins opposés et se rejoignent, puis le cadre luit un instant --- */
   .reveal .vv-cadre { position: relative; border-color: transparent !important; }
   .reveal .vv-trait { position: absolute; inset: calc(-1 * var(--vb)); width: calc(100% + 2 * var(--vb)); height: calc(100% + 2 * var(--vb)); max-width: none; max-height: none; margin: 0; overflow: visible; pointer-events: none; }
-  .reveal .vv-trait rect { x: calc(var(--vb) / 2); y: calc(var(--vb) / 2); width: calc(100% - var(--vb)); height: calc(100% - var(--vb)); rx: var(--vr); fill: none; stroke: var(--vc); stroke-width: var(--vb); stroke-dasharray: 0 1.02; }
-  .reveal section.present .vv-cadre:not(.fragment):not(.fragment:not(.visible) *) > .vv-trait rect,
+  .reveal .vv-trait rect { x: calc(var(--vb) / 2); y: calc(var(--vb) / 2); width: calc(100% - var(--vb)); height: calc(100% - var(--vb)); rx: var(--vr); fill: none; stroke: var(--vc); stroke-width: var(--vb); }   /* tracé complet au repos : le cadre ne disparaît pas quand on quitte la diapo */
+  .reveal .vv-cadre.cadre-apres:has(.fragment:not(.visible)) > .vv-trait rect { stroke-dasharray: 0 1.02; }
+  .reveal section.present:not(.stack) .vv-cadre:not(.fragment):not(.fragment:not(.visible) *) > .vv-trait rect,
   .reveal .vv-cadre.fragment.visible > .vv-trait rect { animation: vv-trace 1s cubic-bezier(.6, .05, .25, 1) .3s both; }
   /* class="cadre-apres" : le cadre ne se dessine qu'une fois tout son contenu affiché */
-  .reveal section.present .vv-cadre.cadre-apres:not(.fragment):has(.fragment:not(.visible)) > .vv-trait, .reveal section.present .vv-cadre.cadre-apres:not(.fragment):has(.fragment:not(.visible)) > .vv-trait rect { animation: none !important; }
+  .reveal section.present:not(.stack) .vv-cadre.cadre-apres:not(.fragment):has(.fragment:not(.visible)) > .vv-trait, .reveal section.present:not(.stack) .vv-cadre.cadre-apres:not(.fragment):has(.fragment:not(.visible)) > .vv-trait rect { animation: none !important; }
+  .reveal section.present:not(.stack) .vv-cadre.cadre-apres:not(.fragment):not(:has(.fragment)) > .vv-trait rect { animation-delay: 1.6s; }   /* texte sans étapes : le cadre attend qu'il soit posé et que la vague des mots importants soit passée */
   @keyframes vv-trace { from { stroke-dasharray: 0 1.02; } to { stroke-dasharray: 1.02 0; } }
-  .reveal section.present .vv-cadre:not(.fragment):not(.fragment:not(.visible) *) > .vv-trait,
+  .reveal section.present:not(.stack) .vv-cadre:not(.fragment):not(.fragment:not(.visible) *) > .vv-trait,
   .reveal .vv-cadre.fragment.visible > .vv-trait { border-radius: calc(var(--vr) + var(--vb) / 2); animation: vv-lueur 1.3s ease-out 1.15s both; }
+  .reveal section.present:not(.stack) .vv-cadre.cadre-apres:not(.fragment):not(:has(.fragment)) > .vv-trait { animation-delay: 2.45s; }
   @keyframes vv-lueur { 0% { box-shadow: 0 0 0 0 transparent; } 35% { box-shadow: 0 0 34px 5px color-mix(in srgb, var(--vc) 60%, transparent); } 100% { box-shadow: 0 0 14px 0 color-mix(in srgb, var(--vc) 22%, transparent); } }
 
   /* --- mots importants : une vague les parcourt, les lettres grossissent légèrement l'une après l'autre ---
@@ -19,14 +23,14 @@
   .reveal .vv-m, .reveal .vv-c { font-weight: inherit; color: inherit; }
   .reveal .vv-m { white-space: nowrap; }
   .reveal span.vv-c { display: inline-block; }
-  .reveal section.present .vv-c:not(.fragment:not(.visible) *) { animation: vv-vague .3s ease-in-out calc(.45s + var(--i) * var(--d)); }
+  .reveal section.present:not(.stack) .vv-c:not(.fragment:not(.visible) *) { animation: vv-vague .3s ease-in-out calc(.45s + var(--i) * var(--d)); }
   .reveal svg.vv-c { --vz: 1.07; }
   @keyframes vv-vague { 45% { transform: scale(var(--vz, 1.16)); } }
 
   /* --- titres de partie : un trait se déroule dessous --- */
-  .reveal section > h2::after { content: ""; display: block; width: 0; height: 4px; margin: .32em auto 0; border-radius: 2px; background: linear-gradient(90deg, transparent, #FF968D 20%, #FFF056 80%, transparent); }
-  .reveal section.present > h2::after { animation: vv-deroule .9s cubic-bezier(.2, .7, .2, 1) .35s both; }
-  @keyframes vv-deroule { to { width: min(12em, 70%); } }
+  .reveal section > h2::after { content: ""; display: block; width: min(12em, 70%); height: 4px; margin: .32em auto 0; border-radius: 2px; background: linear-gradient(90deg, transparent, #FF968D 20%, #FFF056 80%, transparent); }
+  .reveal section.present:not(.stack) > h2::after { animation: vv-deroule .9s cubic-bezier(.2, .7, .2, 1) .35s both; }
+  @keyframes vv-deroule { from { width: 0; } }
 }
 
 /* Intensités qui s'ajoutent (chapitre « Son ») : --n sources posées sur une barre de hauteur proportionnelle à n */
@@ -45,9 +49,9 @@
 .reveal .additif.niveaux .ajout { width: 6em; height: calc(var(--d) * 0.055em); margin: 0 auto; background: #FF7AB8; border-radius: 0.14em 0.14em 0 0; box-shadow: 0 0 0.6em rgba(255, 122, 184, .6); }
 .reveal .additif.niveaux .valeur em { color: #FF7AB8; font-style: normal; font-weight: bold; font-size: 1.15em; }
 @media (prefers-reduced-motion: no-preference) {
-  .reveal section.present .additif:not(.niveaux) .colonne.visible .barre { animation: additif-monte .9s cubic-bezier(.2, .8, .3, 1) both; }
-  .reveal section.present .additif:not(.niveaux) .colonne.visible .sources { animation: additif-pose .9s cubic-bezier(.2, .8, .3, 1) both; }
-  .reveal section.present .niveaux .colonne.visible .ajout { transform-origin: bottom; animation: additif-monte .8s .25s cubic-bezier(.2, .8, .3, 1) both; }
+  .reveal section.present:not(.stack) .additif:not(.niveaux) .colonne.visible .barre { animation: additif-monte .9s cubic-bezier(.2, .8, .3, 1) both; }
+  .reveal section.present:not(.stack) .additif:not(.niveaux) .colonne.visible .sources { animation: additif-pose .9s cubic-bezier(.2, .8, .3, 1) both; }
+  .reveal section.present:not(.stack) .niveaux .colonne.visible .ajout { transform-origin: bottom; animation: additif-monte .8s .25s cubic-bezier(.2, .8, .3, 1) both; }
   @keyframes additif-monte { from { transform: scaleY(0); } }
   @keyframes additif-pose { from { transform: translateY(calc(var(--n) * 0.56em)); } }
 }

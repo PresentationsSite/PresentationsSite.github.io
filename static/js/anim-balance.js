@@ -213,8 +213,8 @@ function graphe(S, r, o) {
     S.ligne(GX(0), GY(v), GX(T_FIN), GY(v), '#fff', 1, 0.14);
     S.texte(o.fmt ? o.fmt(v) : String(v), GX(0) - 8 * k, GY(v), 16, 'rgba(255,255,255,0.85)', 'right', false);
   });
-  S.ligne(GX(0), GY(o.ymin), GX(T_FIN), GY(o.ymin), '#fff', 2, 0.8);
-  S.ligne(GX(0), GY(o.ymin), GX(0), GY(o.ymax), '#fff', 2, 0.8);
+  S.fleche(GX(0), GY(o.ymin), GX(T_FIN) + 15 * k, GY(o.ymin), 'rgba(255,255,255,0.85)', 2);
+  S.fleche(GX(0), GY(o.ymin), GX(0), GY(o.ymax) - 15 * k, 'rgba(255,255,255,0.85)', 2);
   S.texte('t (s)', GX(T_FIN), GY(o.ymin) + 35 * k, 18, 'rgba(255,255,255,0.9)', 'right');
   if (o.repere !== undefined) {
     S.ligne(GX(0), GY(o.repere), GX(T_FIN), GY(o.repere), '#FFFFFF', 1.6, 0.7, 6);

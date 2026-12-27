@@ -86,8 +86,9 @@
     var X = function (v) { return M.g + v / VBMAX * PW; };
 
     // Axes
-    el('line', { x1: M.g, y1: M.h + PH, x2: M.g + PW, y2: M.h + PH, stroke: COUL.secondaire, 'stroke-width': 2 }, svg);
-    el('line', { x1: M.g, y1: M.h + PH, x2: M.g, y2: M.h - 10, stroke: COUL.secondaire, 'stroke-width': 2 }, svg);
+    el('line', { x1: M.g, y1: M.h + PH, x2: M.g + PW + 14, y2: M.h + PH, stroke: COUL.secondaire, 'stroke-width': 2 }, svg);
+    el('line', { x1: M.g, y1: M.h + PH, x2: M.g, y2: M.h - 16, stroke: COUL.secondaire, 'stroke-width': 2 }, svg);
+    [[M.g + PW + 14, M.h + PH, 0], [M.g, M.h - 16, -90]].forEach(function (p) { el('path', { d: 'M10 0L-10 -7L-5 0L-10 7Z', fill: COUL.secondaire, transform: 'translate(' + p[0] + ' ' + p[1] + ') rotate(' + p[2] + ')' }, svg); });
     for (var v = 0; v <= VBMAX + 1e-9; v += 5) {
       el('line', { x1: X(v), y1: M.h + PH, x2: X(v), y2: M.h + PH + 8, stroke: COUL.secondaire, 'stroke-width': 2 }, svg);
       el('text', { x: X(v), y: M.h + PH + 40, fill: COUL.secondaire, 'font-size': 28, 'text-anchor': 'middle' }, svg).textContent = fr(v, 0);
@@ -95,7 +96,7 @@
     el('text', { x: M.g + PW / 2, y: H - 6, fill: COUL.secondaire, 'font-size': 30, 'text-anchor': 'middle' }, svg)
       .textContent = 'Volume de soude versé (mL)';
     var titreY = el('text', { x: M.g - 40, y: M.h - 36, fill: COUL.secondaire, 'font-size': 30, 'text-anchor': 'start' }, svg);
-    titreY.textContent = 'σ (mS·m⁻¹)';
+    el('tspan', { 'font-style': 'italic' }, titreY).textContent = 'σ'; el('tspan', {}, titreY).textContent = ' (mS·m'; el('tspan', { 'font-size': 20, dy: -11 }, titreY).textContent = '−1'; el('tspan', { dy: 11 }, titreY).textContent = ')';
 
     // Équivalence
     el('line', { x1: X(VE), y1: M.h, x2: X(VE), y2: M.h + PH, stroke: COUL.accent, 'stroke-width': 2, 'stroke-dasharray': '6 8', opacity: 0.7 }, svg);

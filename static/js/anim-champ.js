@@ -344,8 +344,8 @@ function sceneEnergies() {
         S.ligne(GX(0), GY(E), GX(T_AXE), GY(E), '#fff', 1, 0.14);
         S.texte(String(E), GX(0) - 8 * k, GY(E), 16, 'rgba(255,255,255,0.85)', 'right', false);
       }
-      S.ligne(GX(0), GY(0), GX(T_AXE), GY(0), '#fff', 2, 0.8);
-      S.ligne(GX(0), GY(0), GX(0), GY(E_MAX), '#fff', 2, 0.8);
+      S.fleche(GX(0), GY(0), GX(T_AXE) + 15 * k, GY(0), 'rgba(255,255,255,0.85)', 2);
+      S.fleche(GX(0), GY(0), GX(0), GY(E_MAX) - 15 * k, 'rgba(255,255,255,0.85)', 2);
       S.texte('t (s)', GX(T_AXE), GY(0) + 35 * k, 18, 'rgba(255,255,255,0.9)', 'right');
       const tf = Math.min(t, T_VOL);
       ctx.save();

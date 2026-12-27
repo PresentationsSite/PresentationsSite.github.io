@@ -285,7 +285,7 @@ L'ajout du volume de titrant dilue la solution,<br>ce qui influe sur la conducti
 ---
 
 <div class="anim-dilution"></div>
-<script src="/js/titrage-dilution.js" defer></script>
+{{< script-versionne "js/titrage-dilution.js" >}}
 
 ---
 

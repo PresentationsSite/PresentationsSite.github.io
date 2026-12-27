@@ -295,8 +295,8 @@ function graphe(S, r, o) {
     dernier = GY(v);
     S.texte(String(v), GX(0) - 8 * k, GY(v), 16, 'rgba(255,255,255,0.85)', 'right', false);
   });
-  S.ligne(GX(0), GY(o.ymin), GX(T_AXE), GY(o.ymin), '#fff', 2, 0.8);
-  S.ligne(GX(0), GY(o.ymin), GX(0), GY(o.ymax), '#fff', 2, 0.8);
+  S.fleche(GX(0), GY(o.ymin), GX(T_AXE) + 15 * k, GY(o.ymin), 'rgba(255,255,255,0.85)', 2);
+  S.fleche(GX(0), GY(o.ymin), GX(0), GY(o.ymax) - 5 * k, 'rgba(255,255,255,0.85)', 2);
   if (o.axeX) S.texte('t (s)', GX(T_AXE), GY(o.ymin) + 35 * k, 18, 'rgba(255,255,255,0.9)', 'right');
   /* courbe */
   const tf = Math.min(o.t, o.tfin);

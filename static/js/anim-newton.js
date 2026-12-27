@@ -53,10 +53,19 @@ function plusLarge(o) {
   for (let i = 0; i <= n; i++) { const x = i === n ? o.max : o.min + Math.round((o.max - o.min) * i / n / o.pas) * o.pas; let t = ''; try { t = String(o.fmt(+x.toFixed(6))); } catch (e) { continue; } const w = regle.measureText(t).width; if (w > l) { l = w; m = t; } }
   return m;
 }
+/* Exposants et indices : les caractères ⁻¹, ⁴, ₂… viennent souvent de polices différentes et s'alignent mal ; on les compose avec les chiffres ordinaires, réduits et décalés */
+const HAUT = { '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁺': '+', '⁻': '−', 'ⁿ': 'n' }, BAS = { '₀': '0', '₁': '1', '₂': '2', '₃': '3', '₄': '4', '₅': '5', '₆': '6', '₇': '7', '₈': '8', '₉': '9', '₊': '+', '₋': '−' };
+const SUITES = /[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ⁿ]+|[₀₁₂₃₄₅₆₇₈₉₊₋]+/g, traduire = (m, T) => m.replace(/./g, (c) => T[c]);
+/** Le même texte en HTML, avec <sup> et <sub>. */
+export function exposants(html) { return String(html).replace(SUITES, (m) => (HAUT[m[0]] ? '<sup>' + traduire(m, HAUT) + '</sup>' : '<sub>' + traduire(m, BAS) + '</sub>')); }
+/** Découpe un texte en morceaux [texte, position] ; position : 1 exposant, -1 indice, 0 ligne. */
+function morceler(txt) { const L = []; let i = 0; txt.replace(SUITES, (m, p) => { if (p > i) L.push([txt.slice(i, p), 0]); L.push(HAUT[m[0]] ? [traduire(m, HAUT), 1] : [traduire(m, BAS), -1]); i = p + m.length; return m; }); if (i < txt.length) L.push([txt.slice(i), 0]); return L; }
+/** Élément dont le contenu écrit par innerHTML passe toujours par exposants(). */
+function soigne(e) { const d = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML'); let v = null; Object.defineProperty(e, 'innerHTML', { get() { return d.get.call(this); }, set(x) { if (x === v) return; v = x; d.set.call(this, exposants(x)); } }); return e; }
 function creer(tag, classe, parent, html) {
   const e = document.createElement(tag);
   if (classe) e.className = classe;
-  if (html !== undefined) e.innerHTML = html;
+  if (html !== undefined) { const h = exposants(html); e.innerHTML = tag === 'button' && h !== html ? '<span>' + h + '</span>' : h; }   // un seul bloc : les boutons espacent leurs éléments
   if (parent) parent.appendChild(e);
   return e;
 }
@@ -172,8 +181,8 @@ function creerScene(hote, fabrique) {
     inp.type = 'range'; inp.min = o.min; inp.max = o.max; inp.step = o.pas; inp.value = o.val;
     inp.setAttribute('aria-label', o.nom || o.cle);
     // un modèle invisible (la valeur la plus large) réserve la place : la barre garde la même taille d'un bout à l'autre du curseur
-    const cadre = creer('span', 'pe-valeur pe-gabarit', w), modele = creer('span', '', cadre), sortie = creer('span', '', cadre); modele.setAttribute('aria-hidden', 'true'); modele.textContent = plusLarge(o);
-    function maj() { S.v[o.cle] = parseFloat(inp.value); sortie.textContent = o.fmt(S.v[o.cle]); }
+    const cadre = creer('span', 'pe-valeur pe-gabarit', w), modele = creer('span', '', cadre), sortie = creer('span', '', cadre); modele.setAttribute('aria-hidden', 'true'); modele.innerHTML = exposants(plusLarge(o));
+    function maj() { S.v[o.cle] = parseFloat(inp.value); sortie.innerHTML = exposants(o.fmt(S.v[o.cle])); }
     inp.addEventListener('input', function () { maj(); S.changement(); });
     rendreFocus(inp);
     maj();
@@ -226,8 +235,8 @@ function creerScene(hote, fabrique) {
   };
   /* modele : texte le plus long que le résultat puisse prendre ; la place est réservée, la barre garde la même taille */
   S.sortie = function (g, modele) {
-    const e = creer('span', 'pe-sortie', g); if (!modele) return e;
-    e.classList.add('pe-gabarit'); creer('span', '', e, modele).setAttribute('aria-hidden', 'true'); return creer('span', '', e);
+    const e = creer('span', 'pe-sortie', g); if (!modele) return soigne(e);
+    e.classList.add('pe-gabarit'); creer('span', '', e, modele).setAttribute('aria-hidden', 'true'); return soigne(creer('span', '', e));
   };
   S.etiquette = function (tex, couleur, taille, repli) {
     const e = new Etiquette(labels, tex, couleur, taille, repli);
@@ -246,7 +255,7 @@ function creerScene(hote, fabrique) {
     e.el.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px) scale(' + echelle.toFixed(3) +
       ') translate(' + ANCRES[ancre || 'c'] + ')';
   };
-  S.aide = function (html) { aide.innerHTML = html; };
+  S.aide = function (html) { aide.innerHTML = exposants(html); };
 
   /* --- dessin : outils (tout en px de slide ; les épaisseurs et tailles sont multipliées par k) --- */
   S.fleche = function (x1, y1, x2, y2, couleur, ep) {
@@ -308,11 +317,18 @@ function creerScene(hote, fabrique) {
     ctx.save();
     ctx.font = (italique === false ? '' : 'italic ') + (taille * S.k) + 'px "Times New Roman", serif';
     ctx.fillStyle = couleur || COUL.texte; ctx.textAlign = ancre || 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(txt, x, y);
+    txt = String(txt); if (txt.search(SUITES) < 0) ctx.fillText(txt, x, y); else S.morceaux(morceler(txt).map((m) => [m[0], italique !== false, m[1]]), x, y, taille, couleur, ancre);
     ctx.restore();
+  };
+  /** Suite de morceaux [texte, italique, position] posée d'un seul tenant ; position : 1 exposant, -1 indice. */
+  S.morceaux = function (L, x, y, taille, couleur, ancre) {
+    ctx.save(); ctx.fillStyle = couleur || COUL.texte; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    const e = taille * S.k, police = (m) => (m[1] ? 'italic ' : '') + (m[2] ? 0.68 * e : e) + 'px "Times New Roman", serif', W = L.map((m) => { ctx.font = police(m); return ctx.measureText(m[0]).width; }), w = W.reduce((a, b) => a + b, 0); let X = ancre === 'left' ? x : ancre === 'right' ? x - w : x - w / 2;
+    L.forEach((m, i) => { ctx.font = police(m); ctx.fillText(m[0], X, y + (m[2] > 0 ? -0.34 * e : m[2] < 0 ? 0.24 * e : 0)); X += W[i]; }); ctx.restore();
   };
 
   /* --- boutons de lecture --- */
+  let lu = null;
   function majBoutons() {
     if (spec.statique) return;
     const D = spec.duree, fini = S.t >= D, debut = S.t <= 0;
@@ -321,7 +337,7 @@ function creerScene(hote, fabrique) {
     else if (debut) bLancer.innerHTML = ICONES.lecture + 'Lancer';
     else bLancer.innerHTML = ICONES.lecture + 'Reprendre';
     curseurT.value = Math.round(S.t / D * 1000);
-    lectureT.textContent = spec.lectureT ? spec.lectureT(S.t) : 't = ' + fmt(S.t) + ' s';   // une scène peut afficher sa propre date (ralenti, autre unité)
+    { const x = spec.lectureT ? spec.lectureT(S.t) : 't = ' + fmt(S.t) + ' s'; if (x !== lu) { lu = x; lectureT.innerHTML = exposants(x); } }   // une scène peut afficher sa propre date (ralenti, autre unité)
   }
   bLancer.addEventListener('click', function () {
     if (enCours) enCours = false;
@@ -646,7 +662,7 @@ function scenePFD() {
       S.curseur(S.groupe(), { cle: 'F', label: 'Force ΣF', nom: 'Force F en newtons', min: 0, max: 5, pas: 0.5, val: 3, fmt: (x) => fmt(x) + ' N' });
       S.curseur(S.groupe(), { cle: 'm', label: 'Masse m', nom: 'Masse m en kilogrammes', min: 1, max: 10, pas: 0.5, val: 2, fmt: (x) => fmt(x) + ' kg' });
       sortie = S.sortie(S.groupe());
-      sortie.textContent = 'a = ΣF/m = 0,00 m·s⁻²  ·  v = 0,0 m·s⁻¹';   // rempli dès le départ : la barre a sa hauteur définitive
+      sortie.innerHTML = 'a = ΣF/m = 0,00 m·s⁻²  ·  v = 0,0 m·s⁻¹';   // rempli dès le départ : la barre a sa hauteur définitive
       L.F = S.etiquette('\\sum\\vec{F}_{\\mathrm{ext}}', COUL.force, 32, 'ΣF');
       L.a = S.etiquette('\\vec{a}', COUL.acc, 34, 'a');
       L.eq = S.etiquette('{\\color{#FF968D}\\sum\\vec{F}_{\\mathrm{ext}}}=m\\,{\\color{#61D836}\\vec{a}}', COUL.texte, 44, 'ΣF = m a');
@@ -718,10 +734,10 @@ function scenePFD() {
         S.ligne(GX(0), GY(v), GX(T_MAX), GY(v), '#fff', 1, 0.13);
         S.texte(String(v), GX(0) - 9 * k, GY(v), 18, 'rgba(255,255,255,0.8)', 'right', false);
       }
-      S.ligne(GX(0), GY(0), GX(T_MAX), GY(0), '#fff', 2, 0.8);
-      S.ligne(GX(0), GY(0), GX(0), GY(V_MAX), '#fff', 2, 0.8);
-      S.texte('t (s)', GX(T_MAX), GY(0) + 37 * k, 19, 'rgba(255,255,255,0.85)', 'right');
-      S.texte('v (m·s⁻¹)', px + 14 * k, py + 20 * k, 19, COUL.vit, 'left');
+      S.fleche(GX(0), GY(0), GX(T_MAX) + 15 * k, GY(0), 'rgba(255,255,255,0.85)', 2);
+      S.fleche(GX(0), GY(0), GX(0), GY(V_MAX) - 15 * k, 'rgba(255,255,255,0.85)', 2);
+      S.morceaux([['t', true, 0], [' (s)', false, 0]], GX(T_MAX), GY(0) + 37 * k, 19, 'rgba(255,255,255,0.85)', 'right');
+      S.morceaux([['v', true, 0], [' (m·s', false, 0], ['−1', false, 1], [')', false, 0]], px + 14 * k, py + 20 * k, 19, COUL.vit, 'left');
       const vFin = Math.min(V_MAX, a * T_MAX), vNow = Math.min(V_MAX, a * t);
       S.ligne(GX(0), GY(0), GX(T_MAX), GY(vFin), COUL.vit, 2, 0.35, 7);          // droite complète
       S.ligne(GX(0), GY(0), GX(t), GY(vNow), COUL.vit, 4);                        // déjà parcourue
@@ -730,7 +746,7 @@ function scenePFD() {
       S.disque(GX(t), GY(vNow), 5.5 * k, COUL.vit, '#fff');
 
       S.place(L.eq, S.W / 2, 42 * k, 'c', true);
-      sortie.textContent = 'a = ΣF/m = ' + fmt(a, 2) + ' m·s⁻²  ·  v = ' + fmt(a * t, 1) + ' m·s⁻¹';
+      sortie.innerHTML = 'a = ΣF/m = ' + fmt(a, 2) + ' m·s⁻²  ·  v = ' + fmt(a * t, 1) + ' m·s⁻¹';
     }
   };
 }

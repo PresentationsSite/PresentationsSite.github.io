@@ -1,5 +1,5 @@
 /* Chapitre « Cinétique chimique » */
-import { C, ENCRE, encre, doux, part, large, deux, pleine, trace, bille, lueur, vecteur, graphe, glisse, becher, rvb, mel, fmt, borne, sci } from './outils.js';
+import { C, ENCRE, encre, doux, part, large, deux, pleine, trace, bille, lueur, vecteur, graphe, nomAxe, glisse, becher, rvb, mel, fmt, borne, sci } from './outils.js';
 
 /* La vitesse est la pente de la tangente : elle diminue au fil de la réaction */
 function tangente() {
@@ -54,7 +54,7 @@ function boltz() {
     alt: 'Répartition de l\'énergie des chocs : la petite part au-delà de l\'énergie d\'activation double quand la température augmente de 10 °C', vivant: 1, haut: 14, monde: { w: 10, h: 5 },
     construire(S) { S.curseur(S.groupe(), { cle: 'T', label: 'Température', min: 273, max: 373, pas: 1, val: 298, fmt: (x) => (x - 273) + ' °C' }); S.bouton(S.groupe(), '+ 10 °C', () => S.regler('T', Math.min(373, S.v.T + 10))); S.curseur(S.groupe(), { cle: 'E', label: 'Seuil Eₐ', min: 25, max: 70, pas: 1, val: 53, fmt: (x) => x + ' kJ·mol⁻¹' }); this.s = S.sortie(S.groupe()); this.s.style.minWidth = '20ch'; },
     dessiner(S, t) {
-      const z = pleine(S), k = S.k, T = gT(S.v.T, t), Ea = S.v.E, xM = Ea + 14, M = f(1.24, 298) * 0.5 / f(Ea, 298), g = graphe(S, z, { xm: 0, xM, ym: 0, yM: f(1.24, 298) * 1.15, px: 10, fx: (v) => String(v), ny: 'proportion de chocs', ml: 16 }); S.texte('énergie du choc (kJ·mol⁻¹)', g.X(Ea * 0.55), g.y0 - 20 * k, 22, encre(0.9), 'center'); g.courbe((E) => f(E, 298), ENCRE, 3, 0.001, xM, { dash: 8, alpha: 0.6 }); g.courbe((E) => f(E, T), C.pos, 5.5, 0.001, Ea - 3);
+      const z = pleine(S), k = S.k, T = gT(S.v.T, t), Ea = S.v.E, xM = Ea + 14, M = f(1.24, 298) * 0.5 / f(Ea, 298), g = graphe(S, z, { xm: 0, xM, ym: 0, yM: f(1.24, 298) * 1.15, px: 10, fx: (v) => String(v), ny: 'proportion de chocs', ml: 16 }); nomAxe(S, 'énergie du choc (kJ·mol⁻¹)', g.X(Ea * 0.55), g.y0 - 20 * k, 21, encre(0.95), 'center'); g.courbe((E) => f(E, 298), ENCRE, 3, 0.001, xM, { dash: 8, alpha: 0.6 }); g.courbe((E) => f(E, T), C.pos, 5.5, 0.001, Ea - 3);
       S.rect(g.X(Ea) , g.y1, g.x1 - g.X(Ea), g.y0 - g.y1, 'rgba(255,180,63,.10)'); S.ligne(g.X(Ea), g.y0, g.X(Ea), g.y1, C.orange, 4); S.texte('Eₐ', g.X(Ea) - 14 * k, g.y1 + 16 * k, 32, C.orange, 'right'); const aire = (q, col, a) => { const P = [[g.X(Ea), g.y0]]; for (let i = 0; i <= 60; i++) { const E = Ea + (xM - Ea) * i / 60; P.push([g.X(E), Math.max(g.y1, g.Y(M * f(E, q)))]); } P.push([g.x1, g.y0]); trace(S, P, col, 3.5, { fond: col, fondAlpha: a }); }; aire(T, C.vit, 0.5); aire(298, ENCRE, 0.12);
       const e = Math.floor(Math.log10(M)); S.texte('partie agrandie ' + sci(Math.pow(10, e), 0).replace('1 × ', '') + ' fois', g.x1 - 6 * k, g.y1 + 46 * k, 21, encre(0.8), 'right', false); this.s.innerHTML = 'chocs efficaces : <b>× ' + fmt(Math.exp(-Ea / R * (1 / T - 1 / 298)), 1) + '</b>';
     }
