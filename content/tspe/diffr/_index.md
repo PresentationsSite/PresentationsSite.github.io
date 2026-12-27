@@ -380,7 +380,7 @@ Lorsque deux ondes se rencontrent en un point,<br>leurs amplitudes en ce point <
 
 ---
 
-<iframe width=800 height=640 src="https://www.edumedia.com/media/frame/fr/244/?auth=b73f310a7e1e909b5e75d9d31bf30a5d/75935" frameborder=0 style="border-radius:10px;"></iframe>
+{{< anim-cours page="diffint" anim="lab-croise" q="Une bosse rencontre un creux. Que voit-on sur la corde <b>au moment du croisement</b>&nbsp;?" >}}
 
 ---
 

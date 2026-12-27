@@ -106,10 +106,6 @@ Graphiquement, la valeur de la vitesse d'apparition<br><span style="color:#FFF05
 
 ---
 
-{{< tangente-vitesse seul="oui" >}}
-
----
-
 Que vaut la vitesse de formation à $t=2$ min ?
 
 ---
