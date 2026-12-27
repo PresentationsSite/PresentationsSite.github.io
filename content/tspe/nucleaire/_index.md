@@ -272,7 +272,7 @@ L'énergie est typiquement de l'ordre du MeV<br>($\approx\pu{1E-13 J}$)
 
 ---
 
-{{< scene nom="nz" q="Un noyau a <b>trop de neutrons</b>. Comment peut-il s'en sortir&nbsp;?" >}}
+{{< scene nom="nz"  >}}
 
 ---
 
@@ -299,7 +299,7 @@ L'énergie est typiquement de l'ordre du MeV<br>($\approx\pu{1E-13 J}$)
 
 ---
 
-{{< scene nom="decay" q="Peut-on prévoir <b>quel</b> noyau va se désintégrer&nbsp;? Et <b>combien</b> le feront&nbsp;?" >}}
+{{< scene nom="decay">}}
 
 ---
 
