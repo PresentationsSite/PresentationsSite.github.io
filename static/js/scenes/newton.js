@@ -1,5 +1,5 @@
 /* Chapitre « Lois de Newton » */
-import { C, ENCRE, encre, doux, part, large, deux, pleine, trace, cercle, bille, vecteur, graphe, fmt, borne } from './outils.js';
+import { C, ENCRE, encre, doux, part, large, deux, pleine, trace, cercle, bille, lueur, vecteur, graphe, fmt, borne } from './outils.js';
 
 /* Marteau lancé en tournoyant : seul le centre de masse décrit une parabole */
 function cdm() {
@@ -68,18 +68,49 @@ function visco(o) {
   };
 }
 
-/* Deux patineurs : forces opposées, vitesses différentes */
+/** Patineur de profil. x : aplomb des hanches ; sens : 1 s'il regarde à droite ; m : masse ; main : [avancée, hauteur] de la paume (unités de scène) ; q : flexion ; b : buste penché ; gl : glisse. */
+function patineur(S, x, sol, s, o) {
+  const c = S.ctx, g = Math.sqrt(o.m / 70), f = 0.7 + 0.3 * Math.cbrt(o.m / 70), U = s * f, P = o.pal;
+  const joint = (a, b, l1, l2, dir) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.min(Math.hypot(dx, dy) || 0.01, l1 + l2 - 0.004), n = Math.hypot(dx, dy) || 0.01, h = (l1 * l1 - l2 * l2 + d * d) / (2 * d), e = Math.sqrt(Math.max(0, l1 * l1 - h * h)); return [a[0] + dx / n * h - dy / n * e * dir, a[1] + dy / n * h + dx / n * e * dir]; };
+  const membre = (Q, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.lineCap = c.lineJoin = 'round'; c.beginPath(); Q.forEach((q, n) => (n ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke(); };
+  const hy = 0.93 - 0.1 * o.q, H = [-0.05 * o.q, hy], N = [H[0] + 0.52 * Math.sin(o.b), hy + 0.52 * Math.cos(o.b)], E = [N[0] - 0.03, N[1] - 0.07], M = [o.main[0] / f, o.main[1] / f], pieds = [[-0.13 - 0.13 * o.gl, 0.115 + 0.035 * o.gl], [0.14, 0.115]];
+  const jambe = (a, fonce) => { const k = joint(H, a, 0.45, 0.42, 1); membre([H, k], 0.185 * g, fonce ? P.pant2 : P.pant); membre([k, a], 0.145 * g, fonce ? P.pant2 : P.pant); /* patin : chaussure et lame */ c.save(); c.translate(a[0], a[1]); c.fillStyle = fonce ? '#C9D2DB' : '#F4F7FA'; c.beginPath(); c.moveTo(-0.07, 0.09); c.lineTo(0.055, 0.09); c.quadraticCurveTo(0.06, 0.02, 0.13, 0.005); c.quadraticCurveTo(0.165, -0.01, 0.155, -0.055); c.lineTo(-0.075, -0.055); c.closePath(); c.fill(); c.strokeStyle = '#DCE6EE'; c.lineWidth = 0.02; c.lineCap = 'round'; c.beginPath(); c.moveTo(-0.09, -0.105); c.lineTo(0.15, -0.105); c.quadraticCurveTo(0.185, -0.1, 0.19, -0.07); c.moveTo(-0.05, -0.055); c.lineTo(-0.05, -0.105); c.moveTo(0.09, -0.055); c.lineTo(0.09, -0.105); c.stroke(); c.restore(); };
+  const bras = (dx, dy, fonce) => { const m = [M[0] + dx, M[1] + dy], k = joint(E, m, 0.33, 0.32, -1), n = Math.hypot(m[0] - E[0], m[1] - E[1]); membre([E, k, n > 0.64 ? [E[0] + (m[0] - E[0]) * 0.64 / n, E[1] + (m[1] - E[1]) * 0.64 / n] : m], 0.115 * Math.sqrt(g), fonce ? P.veste2 : P.veste); c.fillStyle = fonce ? '#C9D2DB' : '#F4F7FA'; c.beginPath(); c.ellipse(m[0] - (o.contact ? 0.025 : 0), m[1], 0.045, 0.07, o.contact ? 0 : 0.5, 0, 7); c.fill(); };
+  const dessin = () => {
+    bras(0, 0.035, true); jambe(pieds[0], true); jambe(pieds[1], false);
+    /* buste */
+    c.save(); c.translate(H[0], H[1]); c.rotate(-o.b); const w = 0.135 * g, v = c.createLinearGradient(-w, 0, w, 0); v.addColorStop(0, P.veste2); v.addColorStop(0.55, P.veste); v.addColorStop(1, P.veste1); c.fillStyle = v; c.beginPath(); c.moveTo(-w * 0.95, -0.1); c.bezierCurveTo(-w * 1.15, 0.15, -w * 1.25, 0.4, -w * 0.62, 0.52); c.quadraticCurveTo(0, 0.58, w * 0.62, 0.5); c.bezierCurveTo(w * 1.15, 0.38, w * (1.05 + 0.5 * Math.max(0, g - 1)), 0.12, w * 1.02, -0.1); c.quadraticCurveTo(0, -0.145, -w * 0.95, -0.1); c.fill(); c.strokeStyle = P.trait; c.lineWidth = 0.028; c.beginPath(); c.moveTo(-w * 0.98, -0.055); c.quadraticCurveTo(0, -0.1, w * 1.03, -0.055); c.stroke(); c.restore();
+    /* tête : écharpe, visage, bonnet */
+    const T = [N[0] + 0.035, N[1] + 0.185], r = 0.128; membre([[N[0] - 0.05, N[1] + 0.03], [N[0] + 0.085, N[1] + 0.03]], 0.085, P.trait); const pe = c.createRadialGradient(T[0] + 0.03, T[1] + 0.03, 0.02, T[0], T[1], r); pe.addColorStop(0, P.peau1); pe.addColorStop(1, P.peau); c.fillStyle = pe; c.beginPath(); c.arc(T[0], T[1], r, 0, 7); c.fill(); c.beginPath(); c.ellipse(T[0] + r * 0.98, T[1] - 0.012, 0.026, 0.02, 0, 0, 7); c.fill();
+    c.fillStyle = '#26313D'; c.beginPath(); c.arc(T[0] + 0.068, T[1] + 0.012, 0.0145, 0, 7); c.fill(); c.strokeStyle = '#8A4B3A'; c.lineWidth = 0.013; c.beginPath(); c.arc(T[0] + 0.062, T[1] - 0.035, 0.036, Math.PI * 1.12, Math.PI * 1.8); c.stroke();
+    c.fillStyle = P.trait; c.beginPath(); c.arc(T[0], T[1] + 0.028, r * 1.05, -0.02, Math.PI + 0.02); c.closePath(); c.fill(); c.strokeStyle = P.veste1; c.lineWidth = 0.044; c.lineCap = 'round'; c.beginPath(); c.moveTo(T[0] - r * 1.02, T[1] + 0.03); c.quadraticCurveTo(T[0], T[1] + 0.05, T[0] + r * 1.02, T[1] + 0.03); c.stroke(); c.fillStyle = P.veste1; c.beginPath(); c.arc(T[0] - 0.01, T[1] + 0.028 + r * 1.12, 0.036, 0, 7); c.fill();
+    bras(0, -0.01, false);
+  };
+  /* reflet dans la glace, puis le patineur */
+  c.save(); c.globalAlpha = 0.16; c.translate(x, sol); c.scale(o.sens * U, U * 0.42); dessin(); c.restore();
+  c.save(); c.translate(x, sol); c.scale(o.sens * U, -U); dessin(); c.restore();
+  return sol - (N[1] + 0.185 + 0.128 * 1.12 + 0.08) * U;   /* sommet du bonnet */
+}
+/* Action et réaction : deux patineurs se repoussent, paume contre paume */
 function react() {
-  const L = {}, TP = 1.5, F = 120;
+  const L = {}, TP = 1.4, F = 120, U0 = 0.8, E = 0.12, HM = 1.27;   /* F : valeur moyenne de la force pendant la poussée */
+  /* la force naît au début de la poussée, culmine aux deux tiers, puis s'annule quand les mains se quittent ; f, v, x : force, vitesse et avancée réduites */
+  const N = 240, forme = (u) => Math.pow(u, 1.6) * Math.pow(1 - u, 0.9), TF = [0], TV = [0], TX = [0]; { let som = 0; for (let n = 0; n < N; n++) som += forme((n + 0.5) / N) / N; for (let n = 1; n <= N; n++) { TF.push(forme(n / N) / som); TV.push(TV[n - 1] + forme((n - 0.5) / N) / som / N); TX.push(TX[n - 1] + (TV[n - 1] + TV[n]) / 2 / N); } }
+  const lire = (T, u) => { const q = borne(u, 0, 1) * N, n = Math.min(N - 1, Math.floor(q)); return T[n] + (T[n + 1] - T[n]) * (q - n); }, FMAX = Math.max(...TF);
+  const PA = { veste: '#3FA9EA', veste1: '#8AD5FF', veste2: '#2376B0', trait: '#1B4F7D', pant: '#34435E', pant2: '#253149', peau: '#E9B48E', peau1: '#FFD9BC' }, PB = { veste: '#F39A2B', veste1: '#FFCF7A', veste2: '#B96A12', trait: '#8A3F1C', pant: '#4A4458', pant2: '#352F42', peau: '#A9714A', peau1: '#CF9468' };
   return {
-    alt: 'Deux patineurs se repoussent : ils exercent l\'un sur l\'autre des forces de même norme ; le plus léger part plus vite', duree: 5, auto: 1, haut: 14, monde: { w: 10, h: 5 },
-    construire(S) { S.curseur(S.groupe(), { cle: 'a', label: 'À gauche', min: 40, max: 120, pas: 5, val: 80, fmt: (x) => x + ' kg' }); S.curseur(S.groupe(), { cle: 'b', label: 'À droite', min: 40, max: 120, pas: 5, val: 40, fmt: (x) => x + ' kg' }); L.fa = S.etiquette('\\vec{F}_{\\mathrm{B/A}}', C.force, 36, 'F B/A'); L.fb = S.etiquette('\\vec{F}_{\\mathrm{A/B}}', C.force, 36, 'F A/B'); L.va = S.etiquette('\\vec{v}_\\mathrm{A}', C.vit, 36, 'vA'); L.vb = S.etiquette('\\vec{v}_\\mathrm{B}', C.vit, 36, 'vB'); },
+    alt: 'Deux patineurs se repoussent, paume contre paume : ils exercent l\'un sur l\'autre des forces de même norme ; le plus léger part plus vite', duree: 5.6, auto: 1, haut: 14, monde: { w: 10, h: 5 },
+    construire(S) { S.curseur(S.groupe(), { cle: 'a', label: 'À gauche', min: 40, max: 120, pas: 5, val: 80, fmt: (x) => x + ' kg' }); S.curseur(S.groupe(), { cle: 'b', label: 'À droite', min: 40, max: 120, pas: 5, val: 40, fmt: (x) => x + ' kg' }); L.fa = S.etiquette('\\vec{F}_{\\mathrm{B/A}}', C.force, 38, 'F B/A'); L.fb = S.etiquette('\\vec{F}_{\\mathrm{A/B}}', C.force, 38, 'F A/B'); L.va = S.etiquette('\\vec{v}_\\mathrm{A}', C.vit, 36, 'vA'); L.vb = S.etiquette('\\vec{v}_\\mathrm{B}', C.vit, 36, 'vB'); },
     dessiner(S, t) {
-      const z = S.zone, k = S.k, c = S.ctx, s = Math.min(z.w / 7, z.h / 2.7), sol = z.y + z.h * 0.86, u0 = 0.6, p = part(t, u0, u0 + TP), d = (m) => { const a = F / m, w = borne(t - u0, 0, TP); return [0.5 * a * w * w * 0.17 + a * TP * Math.max(0, t - u0 - TP) * 0.17, a * w]; }, da = d(S.v.a), db = d(S.v.b), g = c.createLinearGradient(0, sol, 0, S.H); g.addColorStop(0, 'rgba(150,205,240,.35)'); g.addColorStop(1, 'rgba(150,205,240,.05)'); S.rect(0, sol, S.W, S.H - sol, g); S.ligne(0, sol, S.W, sol, '#BFE4FA', 3, 0.8);
-      const xa = S.W / 2 - (0.42 + da[0]) * s, xb = S.W / 2 + (0.42 + db[0]) * s; perso(xa, 1, C.pos, S.v.a, p < 1 ? 1 : 0.4, 'A'); perso(xb, -1, C.orange, S.v.b, p < 1 ? 1 : 0.4, 'B'); const y = sol - 1.32 * s;
-      if (p > 0 && p < 1) { vecteur(S, xa, y, -1.15 * s, 0, C.force, L.fa, { ep: 8, cote: -1, ecart: 34, a: 0.85 }); vecteur(S, xb, y, 1.15 * s, 0, C.force, L.fb, { ep: 8, cote: 1, ecart: 34, a: 0.85 }); }
-      if (t > u0 + 0.15) { vecteur(S, xa, sol + 34 * k, -da[1] * 0.27 * s, 0, C.vit, L.va, { ep: 6 }); vecteur(S, xb, sol + 34 * k, db[1] * 0.27 * s, 0, C.vit, L.vb, { ep: 6 }); }
-      function perso(x, sens, col, m, bras, n) { const f = 0.8 + 0.2 * Math.cbrt(m / 60), e = 0.13 * s * Math.cbrt(m / 60), tr = (P, w) => trace(S, P.map((q) => [x + sens * q[0] * s, sol - q[1] * s * f]), col, w / k, { lueur: 0 }); S.ligne(x - 0.24 * s, sol - 3 * k, x - 0.02 * s, sol - 3 * k, '#fff', 4); S.ligne(x + 0.04 * s, sol - 3 * k, x + 0.26 * s, sol - 3 * k, '#fff', 4); tr([[-0.13, 0.04], [-0.05, 0.45], [0, 0.86]], e); tr([[0.13, 0.04], [0.09, 0.45], [0, 0.86]], e); tr([[0, 0.86], [0.03, 1.42]], e * 1.75); tr([[0.03, 1.36], [0.22 + 0.1 * bras, 1.3 - 0.1 * (1 - bras)], [0.18 + 0.24 * bras, 1.32 - 0.28 * (1 - bras)]], e * 0.75); bille(S, x + sens * 0.05 * s, sol - 1.72 * s * f, 0.17 * s, '#F2C9A5'); S.texte(m + ' kg', x + sens * 0.02 * s, sol - 1.14 * s * f, 19, '#10151a', 'center', false); }
+      const z = S.zone, k = S.k, c = S.ctx, sol = z.y + z.h * 0.865, cx = S.W / 2, w = borne(t - U0, 0, TP), libre = Math.max(0, t - U0 - TP), u1 = w / TP, d = (m) => [(F / m) * E * TP * (TP * lire(TX, u1) + libre), (F / m) * TP * lire(TV, u1)], da = d(S.v.a), db = d(S.v.b), pousse = t > U0 && t < U0 + TP, bout = 0.43 + Math.max(da[0] + da[1] * 0.2, db[0] + db[1] * 0.2) + 88 * k / (z.w / 5), s = Math.min(z.h / 2.52, z.w / 2 / Math.max(1.98, bout));   /* la vue recule quand les patineurs s'éloignent */
+      /* glace */
+      const g = c.createLinearGradient(0, sol, 0, S.H); g.addColorStop(0, 'rgba(176,222,248,.46)'); g.addColorStop(0.5, 'rgba(120,175,210,.20)'); g.addColorStop(1, 'rgba(110,160,200,.05)'); S.rect(0, sol, S.W, S.H - sol, g); S.ligne(0, sol, S.W, sol, '#D8F0FF', 3.4, 0.85);
+      const xa = cx - (0.43 + da[0]) * s, xb = cx + (0.43 + db[0]) * s; [[cx - 0.43 * s, xa], [cx + 0.43 * s, xb]].forEach((q) => { if (Math.abs(q[1] - q[0]) > 4) S.ligne(q[0], sol + 5 * k, q[1], sol + 5 * k, '#FFFFFF', 2.4, 0.5); });
+      const e = lire(TX, u1) / TX[N], l = doux(part(libre, 0, 0.7)), perso = (x, sens, m, dep, pal) => { const main = [0.43 + dep, HM], repos = [0.24, 0.98]; return patineur(S, x, sol, s, { sens, m, pal, contact: l === 0, main: [main[0] + (repos[0] - main[0]) * l, main[1] + (repos[1] - main[1]) * l], q: (1 - 0.75 * e) * (1 - l) + 0.3 * l, b: (0.13 + 0.2 * e) * (1 - l) + 0.03 * l, gl: l }); };
+      const da0 = (F / S.v.a) * E * TP * TP * lire(TX, u1), db0 = (F / S.v.b) * E * TP * TP * lire(TX, u1), ha = perso(xa, 1, S.v.a, da0, PA), hb = perso(xb, -1, S.v.b, db0, PB);
+      const tm = large(S) ? 36 : 30; S.texte(S.v.a + ' kg', xa, ha - 26 * k, tm, '#FFFFFF', 'center', false); S.texte(S.v.b + ' kg', xb, hb - 26 * k, tm, '#FFFFFF', 'center', false);
+      if (pousse) { const y = sol - HM * s, i = lire(TF, u1) / FMAX, A = Math.min(1.45 * s, z.w / 2 - 106 * k) * i; lueur(S, cx, y, (16 + 24 * i) * k, 'rgba(255,150,141,.7)', Math.min(1, 1.4 * i)); vecteur(S, cx - 5 * k, y, -A, 0, C.force, null, { ep: 8 }); vecteur(S, cx + 5 * k, y, A, 0, C.force, null, { ep: 8 }); if (i > 0.03) { const el = Math.max(A, (0.43 + 0.36) * s + Math.max(da0, db0) * s) + 54 * k; S.place(L.fa, cx - el, y, 'c'); S.place(L.fb, cx + el, y, 'c'); } }
+      if (Math.max(da[1], db[1]) > 0.7) { vecteur(S, xa, sol + 38 * k, -da[1] * 0.2 * s, 0, C.vit, L.va, { ep: 6 }); vecteur(S, xb, sol + 38 * k, db[1] * 0.2 * s, 0, C.vit, L.vb, { ep: 6 }); }
     }
   };
 }
