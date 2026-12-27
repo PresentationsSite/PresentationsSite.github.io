@@ -5,7 +5,7 @@ import { creerScene } from '../anim-newton.js';
 const FICHIERS = {
   mouvement: ['ref', 'vmoy', 'chrono', 'espace', 'frenet', 'hodo'],
   newton: ['cdm', 'gal', 'force', 'visco', 'react'],
-  gravitation: ['ellipse', 'aires', 'kepler3', 'circ', 'canon'],
+  gravitation: ['orbite', 'ellipse', 'aires', 'kepler3', 'circ', 'canon'],
   champs: ['tours', 'condo', 'jet', 'accel', 'cyclo'],
   son: ['onde', 'rond', 'src', 'niveaux', 'dist', 'cone', 'fronts', 'bips', 'spectre', 'exo'],
   lumiere: ['fente', 'formes', 'croise', 'anneaux', 'signaux', 'coherence', 'chemins', 'ordres', 'sources', 'cuve', 'young'],

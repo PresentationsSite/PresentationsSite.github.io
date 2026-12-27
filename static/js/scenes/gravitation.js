@@ -7,6 +7,30 @@ const ASTRES = [['Terre', 0.017], ['Mars', 0.093], ['Mercure', 0.206], ['Pluton'
 function soleil(S, x, y, r) { lueur(S, x, y, r * 3.4, 'rgba(255,190,60,.55)', 1); bille(S, x, y, r, '#FFC93C'); }
 function boutonsAstres(S) { const g = S.groupe(); ASTRES.forEach((a) => S.bouton(g, a[0], () => S.regler('e', a[1]))); }
 
+/* Loi des orbites : la planète décrit une ellipse, le Soleil occupe l'un des deux foyers, l'autre est vide */
+function orbite() {
+  const e = 0.52, L = {}, ph = phase(), alea = (n) => { const x = Math.sin(n * 78.233 + 4.7) * 43758.5453; return x - Math.floor(x); };
+  return {
+    alt: 'Une planète parcourt une ellipse autour du Soleil, qui occupe l\'un des deux foyers ; l\'autre foyer est vide. La planète va plus vite quand elle est près du Soleil', vivant: 1, haut: 14, monde: { w: 10, h: 6 },
+    construire(S) { L.P = S.etiquette('\\mathrm{P}(t)', C.pos, 34, 'P(t)'); },
+    dessiner(S, t) {
+      const k = S.k, c = S.ctx, lg = large(S), z = pleine(S, 26), q = Math.sqrt(1 - e * e), a = Math.min(z.w * 0.47, z.h * 0.47 / q), b = a * q, cx = S.W / 2, cy = z.y + z.h / 2, f = e * a, T = 2 * Math.PI, m = ph(t, 0.78), Q = (M) => { const E = exc(M, e); return [cx + a * Math.cos(E), cy - b * Math.sin(E)]; };
+      for (let i = 0; i < 130; i++) S.disque(alea(i) * S.W, alea(i + 200) * S.H, (0.7 + 1.3 * alea(i + 400)) * k, '#fff', null, 0.12 + 0.3 * alea(i + 600) * (0.7 + 0.3 * Math.sin(t * (0.6 + alea(i + 800)) + i)));
+      /* orbite en tirets, puis sillage lumineux derrière la planète */
+      const O = []; for (let i = 0; i <= 200; i++) { const E = i * T / 200; O.push([cx + a * Math.cos(E), cy - b * Math.sin(E)]); } trace(S, O, C.traj, 3.4, { dash: 10, alpha: 0.75 });
+      const lon = Math.min(m, 1.5), n = 40; c.save(); c.lineCap = 'round'; c.strokeStyle = C.traj; for (let i = 0; i < n; i++) { const p0 = Q(m - lon * (1 - i / n)), p1 = Q(m - lon * (1 - (i + 1) / n)); c.globalAlpha = 0.9 * Math.pow((i + 1) / n, 1.6); c.lineWidth = (2 + 5 * i / n) * k; c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke(); } c.restore();
+      /* sens du mouvement */
+      const E1 = 1.75, xs = cx + a * Math.cos(E1), ys = cy - b * Math.sin(E1), dx = -a * Math.sin(E1), dy = -b * Math.cos(E1), dn = Math.hypot(dx, dy); S.fleche(xs - dx / dn * 26 * k, ys - dy / dn * 26 * k, xs + dx / dn * 8 * k, ys + dy / dn * 8 * k, C.traj, 4);
+      /* foyers */
+      const r = (lg ? 30 : 24) * k, X = cx + f, tx = lg ? 27 : 20; lueur(S, X, cy, r * (4.4 + 0.25 * Math.sin(t * 1.3)), 'rgba(255,180,50,.34)', 1); soleil(S, X, cy, r); S.texte('Soleil', X, cy + r + 24 * k, tx, '#FFC93C', 'center', false); S.texte('à un foyer', X, cy + r + (lg ? 54 : 46) * k, tx * 0.8, encre(0.85), 'center', false);
+      c.save(); c.setLineDash([5 * k, 4 * k]); c.strokeStyle = encre(0.8); c.lineWidth = 2 * k; c.beginPath(); c.arc(cx - f, cy, 10 * k, 0, 7); c.stroke(); c.restore(); S.disque(cx - f, cy, 3 * k, encre(0.9)); S.texte('l\'autre foyer', cx - f, cy + r + 24 * k, tx, encre(0.95), 'center', false); S.texte('est vide', cx - f, cy + r + (lg ? 54 : 46) * k, tx * 0.8, encre(0.85), 'center', false);
+      /* planète : le côté tourné vers le Soleil est éclairé */
+      const M = Q(m), rp = (lg ? 19 : 15) * k, d = Math.hypot(X - M[0], cy - M[1]), ux = (X - M[0]) / d, uy = (cy - M[1]) / d; lueur(S, M[0], M[1], rp * 2, 'rgba(86,193,255,.4)', 1); terre(S, M[0], M[1], rp); const g = c.createLinearGradient(M[0] + ux * rp * 0.5, M[1] + uy * rp * 0.5, M[0] - ux * rp, M[1] - uy * rp); g.addColorStop(0, 'rgba(4,10,24,0)'); g.addColorStop(0.55, 'rgba(4,10,24,.72)'); g.addColorStop(1, 'rgba(4,10,24,.88)'); S.disque(M[0], M[1], rp * 1.01, g);
+      const ex = (M[0] - cx) / a, ey = (M[1] - cy) / b, en = Math.hypot(ex, ey) || 1; S.place(L.P, M[0] - ex / en * 58 * k, M[1] - ey / en * 44 * k, 'c');
+    }
+  };
+}
+
 /* Première loi : le Soleil est à un foyer ; la somme MF + MF' ne change pas */
 function ellipse() {
   const L = {}, ph = phase();
@@ -14,10 +38,10 @@ function ellipse() {
     alt: 'Une planète décrit une ellipse dont le Soleil occupe un foyer ; la somme de ses distances aux deux foyers reste constante', duree: 3600, auto: 1, garder: 1, sansTemps: 1, haut: 14, monde: { w: 10, h: 6 },
     construire(S) { S.curseur(S.groupe(), { cle: 'e', label: 'Excentricité', min: 0, max: 0.967, pas: 0.001, val: 0.5, fmt: (x) => fmt(x, 3) }); boutonsAstres(S); S.bascule(S.groupe(), 'f', 'MF + MF′', true); L.F = S.etiquette("\\mathrm{F}'", encre(0.9), 30, 'F′'); L.G = S.etiquette('\\mathrm{F}', C.orange, 30, 'F'); L.a = S.etiquette('2a', C.violet, 32, '2a'); L.M = S.etiquette('\\mathrm{M}', C.pos, 32, 'M'); },
     dessiner(S, t) {
-      const z = pleine(S), k = S.k, e = S.v.e, barre = S.v.f ? 46 * k : 0, a = Math.min(z.w * 0.47, (z.h - barre) * 0.62, (z.h - barre) * 0.48 / Math.max(0.3, Math.sqrt(1 - e * e))), b = a * Math.sqrt(1 - e * e), cx = S.W / 2, cy = z.y + (z.h - barre) / 2, E = exc(ph(t, 1.05), e), f = e * a, M = [cx + a * Math.cos(E), cy - b * Math.sin(E)], P = []; for (let i = 0; i < 180; i++) P.push([cx + a * Math.cos(i * Math.PI / 90), cy - b * Math.sin(i * Math.PI / 90)]);
+      const z = pleine(S), k = S.k, e = S.v.e, barre = S.v.f ? 46 * k : 0, a = Math.min(z.w * 0.47, (z.h - barre) * 0.62, (z.h - barre) * 0.435 / Math.max(0.3, Math.sqrt(1 - e * e))), b = a * Math.sqrt(1 - e * e), cx = S.W / 2, cy = z.y + (z.h - barre) / 2, E = exc(ph(t, 1.05), e), f = e * a, M = [cx + a * Math.cos(E), cy - b * Math.sin(E)], P = []; for (let i = 0; i < 180; i++) P.push([cx + a * Math.cos(i * Math.PI / 90), cy - b * Math.sin(i * Math.PI / 90)]);
       S.ligne(cx - a, cy, cx + a, cy, C.violet, 2, 0.6, 8); S.place(L.a, cx - a * 0.72, cy + 22 * k, 'c'); trace(S, P, C.traj, 5, { ferme: 1 });
       if (S.v.f) { const d1 = Math.hypot(M[0] - cx - f, M[1] - cy), d2 = Math.hypot(M[0] - cx + f, M[1] - cy), x0 = cx - a, y = z.y + z.h - 16 * k; S.ligne(cx + f, cy, M[0], M[1], C.orange, 4); S.ligne(cx - f, cy, M[0], M[1], C.cyan, 4); S.rect(x0, y - 9 * k, d1, 18 * k, C.orange, null, 5 * k); S.rect(x0 + d1, y - 9 * k, d2, 18 * k, C.cyan, null, 5 * k); S.texte('MF', x0 + d1 / 2, y, 16, '#10151a', 'center'); S.texte('MF′', x0 + d1 + d2 / 2, y, 16, '#10151a', 'center'); }
-      soleil(S, cx + f, cy, 17 * k); S.disque(cx - f, cy, 5.5 * k, C.cyan, '#fff', 1, 1.6); if (e > 0.06) S.place(L.F, cx - f, cy + 28 * k, 'c'); S.place(L.G, cx + f, cy + 40 * k, 'c'); bille(S, M[0], M[1], 12 * k, C.pos); S.place(L.M, M[0] + 22 * k * Math.sign(Math.cos(E) || 1), M[1] - 20 * k * Math.sign(Math.sin(E) || 1), 'c');
+      soleil(S, cx + f, cy, 17 * k); S.disque(cx - f, cy, 5.5 * k, C.cyan, '#fff', 1, 1.6); if (e > 0.06) S.place(L.F, cx - f, cy + 28 * k, 'c'); S.place(L.G, cx + f, cy + 40 * k, 'c'); bille(S, M[0], M[1], 12 * k, C.pos); const nx = Math.cos(E) / a, ny = Math.sin(E) / Math.max(b, 0.12 * a), nn = Math.hypot(nx, ny); S.place(L.M, M[0] + 31 * k * nx / nn, M[1] - 28 * k * ny / nn, 'c');   /* étiquette perpendiculaire à l'orbite, vers l'extérieur : elle tourne sans à-coup */
     }
   };
 }
@@ -85,4 +109,4 @@ function canon() {
     }
   };
 }
-export const SCENES = { ellipse, aires, kepler3, circ, canon };
+export const SCENES = { orbite, ellipse, aires, kepler3, circ, canon };
