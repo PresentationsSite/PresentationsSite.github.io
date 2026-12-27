@@ -181,7 +181,7 @@ function tang() {
     alt: 'Méthode des tangentes : deux tangentes parallèles de part et d\'autre du saut, une perpendiculaire, le milieu des deux points d\'intersection, une troisième parallèle par ce milieu ; elle coupe la courbe à l\'équivalence', duree: T, auto: 1, garder: 1, haut: 14, monde: { w: 10, h: 5 }, lectureT: () => '',
     construire(S) { const e = large(S) ? 42 : 34; L.v = S.etiquette('V_\\mathrm{E}', C.vit, e, 'VE'); L.p = S.etiquette('\\mathrm{pH_E}', C.vit, e, 'pHE'); },
     dessiner(S, t) {
-      const z = pleine(S), k = S.k, lg = large(S), c = S.ctx, hp = lg ? 0 : 170 * k, G = graphe(S, { x: z.x, y: z.y + hp, w: z.w, h: z.h - hp - 14 * k }, { xm: 0, xM: 25, ym: 0, yM: 13.2, px: 5, py: 2, fx: (v) => String(v), fy: (v) => String(v), nx: lg ? 'volume de base ajouté (mL)' : 'V ajouté (mL)', ny: 'pH', cy: C.pos, ml: lg ? 84 : 62, mb: 46 }), ex = (G.x1 - G.x0) / 25, ey = (G.y0 - G.y1) / 13.2, m = borne(0.92 * ex / ey, 0.3, 1.05);
+      const z = pleine(S), k = S.k, lg = large(S), c = S.ctx, hp = lg ? 0 : 170 * k, G = graphe(S, { x: z.x, y: z.y + hp, w: z.w, h: z.h - hp - 14 * k }, { xm: 0, xM: 25, ym: 0, yM: 13.2, px: 5, py: 2, fx: (v) => String(v), fy: (v) => String(v), nx: lg ? '' : 'V ajouté (mL)', ny: 'pH', cy: C.pos, ml: lg ? 84 : 62, mb: 46 }), ex = (G.x1 - G.x0) / 25, ey = (G.y0 - G.y1) / 13.2, m = borne(0.92 * ex / ey, 0.3, 1.05);
       let a = 6, b = VE - 0.01; for (let i = 0; i < 50; i++) { const q = (a + b) / 2; if (d(q) < m) a = q; else b = q; } const v1 = a; a = VE + 0.01; b = 20; for (let i = 0; i < 50; i++) { const q = (a + b) / 2; if (d(q) > m) a = q; else b = q; } const v2 = a;
       /* direction des tangentes et de la perpendiculaire, à l'écran */
       const n = Math.hypot(ex, m * ey), D = [ex / n, -m * ey / n], P1 = [G.X(v1), G.Y(f(v1))], P2 = [G.X(v2), G.Y(f(v2))], E = [G.X(VE), G.Y(7)], au = (p, s) => [p[0] + D[0] * s, p[1] + D[1] * s], xv = (p, x) => au(p, (x - p[0]) / D[0]), M0 = xv(E, G.X(VE - (lg ? 0.9 : 2.6))), I1 = au(P1, (M0[0] - P1[0]) * D[0] + (M0[1] - P1[1]) * D[1]), w = (I1[0] - P2[0]) * D[0] + (I1[1] - P2[1]) * D[1], I2 = au(P2, w), M = [(I1[0] + I2[0]) / 2, (I1[1] + I2[1]) / 2], N = [(I2[0] - I1[0]), (I2[1] - I1[1])];
@@ -195,7 +195,8 @@ function tang() {
       /* équivalence */
       const u = e(23.8, 24.3), r = e(24.3, 25.5); if (r) { S.fleche(E[0], E[1], E[0] + (G.x0 - E[0]) * r, E[1], C.vit, 4); S.fleche(E[0], E[1], E[0], E[1] + (G.y0 - E[1]) * r, C.vit, 4); } if (u) { lueur(S, E[0], E[1], (30 + 70 * Math.sin(Math.PI * part(t, 23.8, 25))) * k, 'rgba(255,107,107,.75)', u); S.disque(E[0], E[1], 11 * k, C.rouge, '#fff', u, 2.6); }
       const vu = t > 25.4; [L.v, L.p].forEach((q) => { const o = q.el || q; if (o.style) o.style.visibility = vu ? 'visible' : 'hidden'; }); S.place(L.v, E[0], vu ? G.y0 + 26 * k : -500 * k, 'c'); S.place(L.p, G.x0 - (lg ? 46 : 36) * k, vu ? E[1] : -500 * k, 'c');
-      TX.forEach((q) => phrase(S, q, lg ? G.X(20.4) : S.W / 2, lg ? G.Y(q[2].length > 3 ? 3.6 : 3.1) : z.y + 82 * k, lg ? 35 : 28, t));
+      if (lg) S.texte('volume de base ajouté (mL)', G.x1, G.y0 + 40 * k, 20, encre(0.9), 'right');
+      TX.forEach((q) => { const l = q[2].length, tx = lg ? Math.min(35, 5.9 * ey / k / 1.24 / Math.max(l, 4)) : 28; phrase(S, q, lg ? G.X(20.6) : S.W / 2, lg ? G.Y(0.5) - Math.max(l, 4) * tx * 0.62 * k : z.y + 82 * k, tx, t); });
     }
   };
 }
