@@ -238,13 +238,19 @@ On obtient donc une <span class="imp">équation différentielle<br>du premier or
 
 ---
 
+<div style="color:#56C1FF;">
 
-Une équation différentielle est une équation<br>où les inconnues sont des fonctions et qui<br>lie une fonction et ses dérivées.
+<u>Point maths :</u>
 
-<p class="fragment fade-up">Une équation différentielle du premier ordre fait intervenir une fonction et sa dérivée première.</p>
 
+<p class="fragment fade-up">Une <span class="imp">équation différentielle</span> est une équation<br>où les inconnues sont des fonctions et qui<br>lie une fonction et ses dérivées.</p>
+
+<p class="fragment fade-up">Une équation différentielle du <span class="imp">premier ordre</span> fait intervenir une fonction et sa dérivée première.</p>
+
+</div>
 
 ---
+
 
 La solution d'une telle équation différentielle<br>est de la forme :
 
@@ -256,7 +262,10 @@ $$\color{#FF968D}\ce{[A]}(t)= C\times\mathrm{e}^{-kt}$$
 où $C$ est une constante.
 </p>
 
+
 ---
+
+<div style="color:#56C1FF;">
 
 $\mathrm{e}^x = \exp(x)$ est la fonction exponentielle.
 
@@ -264,6 +273,8 @@ $\mathrm{e}^x = \exp(x)$ est la fonction exponentielle.
 Sa fonction réciproque est le logarithme népérien (logarithme de base $\mathrm{e}$) $\ln(x)$ :
 
 $\ln\left(\mathrm{e}^x\right)=x$
+</div>
+
 </div>
 
 ---
