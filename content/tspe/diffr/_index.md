@@ -311,7 +311,7 @@ C'est une diffraction aux rayons X qui a<br>permis de découvrir (grâce à Rosa
 
 ---
 
-Enfin, la tâche de diffraction correspondant à l'ouverture d'un télescope ou d'une lunette donne<br>la résolution ultime atteignable par l'appareil.
+Enfin, la tache de diffraction correspondant à l'ouverture d'un télescope ou d'une lunette donne<br>la résolution ultime atteignable par l'appareil.
 
 <p class="fragment fade-up"><span class="imp">$\Rightarrow$ Plus l'ouverture est large,<br>meilleure est la résolution.</span></p>
 
@@ -662,7 +662,7 @@ Grâce à l'interférométrie, un réseau de télescopes ou radiotélescopes att
 [Pour aller plus loin sur les télescopes](https://www.canal-u.tv/chaines/cerimes/l-interferometrie-au-service-de-l-astronomie)
 
 {{%note%}}
-Attention, il bug sur le lien entre l'ouverture et la résolution via la tâche d'Airy. Il parle d'interférences alors qu'il s'agit de diffraction !
+Attention, il bug sur le lien entre l'ouverture et la résolution via la tache d'Airy. Il parle d'interférences alors qu'il s'agit de diffraction !
 {{%/note%}}
 
 ---
