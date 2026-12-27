@@ -185,6 +185,11 @@ La première loi définit les référentiels galiléens et postule qu'il en exis
 
 ---
 
+{{< scene nom="force" q="Un palet file vers la droite. On exerce sur lui une force <b>constante, vers le haut</b>. Dessinez sa trajectoire. Et si on augmente sa masse&nbsp;?" >}}
+
+
+---
+
 La deuxième loi de Newton lie la <b style="color:#FFF056">cinématique</b><br>à la <span class="imp">dynamique</span>, le <b style="color:#FFF056">mouvement</b> aux <span class="imp">forces</span>.
 
 ---
@@ -210,19 +215,6 @@ $${\color{#FF968D}\sum \vec{F}_\mathrm{ext}} =  m\,\color{#FFF056}{\vec{a}}$$
 <li class="fragment fade-up">$a$ en <span class="fragment fade-up imp">$\pu{m*s-2}$</span></li>
 </ul>
 
-
----
-
-{{< scene nom="force" q="Un palet file vers la droite. On exerce sur lui une force <b>constante, vers le haut</b>. Dessinez sa trajectoire." >}}
-
----
-
-<!-- Animation : ΣF = m a, graphe v(t) (static/js/anim-newton.js) -->
-<link rel="stylesheet" href="/css/anim-plein-ecran.css">
-
-<div class="anim-pe" data-anim="pfd"></div>
-
-<script type="module" src="/js/anim-newton.js"></script>
 
 ---
 
