@@ -80,9 +80,7 @@ Dans le référentiel héliocentrique,<br>les trajectoires des planètes du syst
 
 ---
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/loidesorbites.png" style="box-shadow:none;background:none;">
-</div>
+{{< scene nom="orbite" >}}
 
 ---
 
@@ -97,7 +95,7 @@ Une <span class="imp">ellipse</span> est une sorte de cercle aplati.
 ---
 
 <ul>
-<li class="fragment fade-up">$e=0 \rightarrow a=b$&nbsp;: un cercle</li>
+<li>$e=0 \rightarrow a=b$&nbsp;: un cercle</li>
 <li class="fragment fade-up" style="margin-top:1em">$ 0 < e < 1 \rightarrow a > b $&nbsp;: une ellipse, d'autant plus aplatie que $e$ est proche de 1</li>
 </ul>
 
@@ -144,13 +142,11 @@ Le segment [SP] qui relie le centre P de la planète au centre S du Soleil balai
 
 ---
 
-<div style="position:relative;margin-left:auto;margin-right:auto;width:700px;max-width:100%;margin-bottom:-1em;margin-top:-1em;">
-<img src="/loidesaires.png" style="box-shadow:none;background:none;">
-</div>
+{{< scene nom="aires" >}}
 
 ---
 
-{{< scene nom="aires" >}}
+{{< scene nom="aires2" >}}
 
 ---
 
@@ -272,11 +268,7 @@ $
 
 ---
 
-On décompose sur le repère de Frenet :
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:500px;max-width:100%;">
-<img src="/repfrenetgrav.png" style="box-shadow:none;background:none;">
-</div>
+{{< scene nom="frenet" >}}
 
 
 ---
@@ -531,9 +523,6 @@ $$T^2 = \frac{3\pi }{G \rho}$$
 
 ---
 
-<img src="https://media1.tenor.com/m/3eIvVsG3yPYAAAAd/the-universe-tim-and-eric-mind-blown.gif" style="width:300px;box-shadow:none;background:none;border-radius:10px;">
-
-
 Le résultat ne dépend plus de $R$ !!
 
 <p class="fragment fade-up">Pour toute boule d'approximativement<br>la même densité, on aura la même période<br>de révolution $T$ près de sa surface !</p>
@@ -555,10 +544,6 @@ En réalité la Lune est un peu moins dense (environ 3) puisque la densité est 
 
 ---
 
-{{< scene nom="canon" q="On lance le javelot de plus en plus fort. Que devient sa <b>trajectoire</b>&nbsp;?" >}}
-
----
-
 Et si Obelix lance le javelot plus fort ?
 
 <p class="fragment fade-up">On change d'orbite (plus circulaire) !</p>
@@ -568,6 +553,10 @@ Et si Obelix lance le javelot plus fort ?
 {{%note%}}
 Bien comprendre qu'une orbite circulaire à un rayon R donné correspond à une et une seule vitesse !!!
 {{%/note%}}
+
+---
+
+{{< scene nom="canon" >}}
 
 {{%/section%}}
 
