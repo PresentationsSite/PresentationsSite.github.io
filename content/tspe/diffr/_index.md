@@ -414,10 +414,6 @@ Conditions d'observation :
 
 ---
 
-{{< scene nom="coherence" q="Deux ampoules identiques éclairent un mur. Y voit-on des <b>interférences</b>&nbsp;?" >}}
-
----
-
 Deux signaux sont dit <span class="imp">en phase</span> s'ils coïncident<br>(les extrema se correspondent).
 
 <p class="fragment fade-up">Si en un point, les signaux des deux ondes sont en phase, on dit que <span class="imp">l'interférence est constructive</span>.
