@@ -156,7 +156,7 @@ Q = C*U -> U = Q/C  = 2 μC / 50 pF = 40 kV
 
 ---
 
-{{< slide background-image="https://upload.wikimedia.org/wikipedia/commons/5/56/Hindenburg_disaster,_1937.jpg" background-size="contain" >}}
+{{< slide background-image="/hindenburg.jpg" background-size="contain" >}}
 
 {{%note%}}
 Le 6 mai 1937 à New York, un câble déchire l'enveloppe en toile d'un des réservoirs du ballon dirigeable LZ 129 Hindenburg, provoquant une fuite de dihydrogène qui se mélange alors à l'air.

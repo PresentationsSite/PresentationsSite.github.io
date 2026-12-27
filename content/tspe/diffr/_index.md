@@ -651,7 +651,7 @@ Ibis chauve
 
 ---
 
-{{< slide  background-image="https://public.nrao.edu/wp-content/uploads/2016/04/vla_panorama_med-1.jpg" background-size="contain" background-transition="concave">}}
+{{< slide  background-image="/vla.jpg" background-size="contain" background-transition="concave">}}
 
 ---
 

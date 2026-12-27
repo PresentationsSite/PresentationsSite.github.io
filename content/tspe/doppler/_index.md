@@ -61,12 +61,6 @@ font-weight:normal;
 
 ---
 
-
-{{< slide background-iframe="/doppler.html" background-size="contain" background-transition="concave" background-interactive="true">}}
-
-
----
-
 {{%section%}}
 
 ## Définition et formule
@@ -134,6 +128,10 @@ On considèrera qu'on a toujours $v<c$.
 
 
 {{% /section %}}
+
+---
+
+{{< scene nom="bips" >}}
 
 ---
 
@@ -241,7 +239,7 @@ En physique, on parle de tension...
 
 ---
 
-{{< slide  background-image="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Horn_Antenna-in_Holmdel,_New_Jersey_-_restoration1.jpg/1920px-Horn_Antenna-in_Holmdel,_New_Jersey_-_restoration1.jpg" background-size="contain" background-transition="concave">}}
+{{< slide  background-image="/antenne-holmdel.jpg" background-size="contain" background-transition="concave">}}
 
 
 {{%note%}}

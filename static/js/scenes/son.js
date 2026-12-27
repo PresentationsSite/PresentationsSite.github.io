@@ -109,6 +109,28 @@ function fronts() {
   };
 }
 
+/* Effet Doppler à l'oreille : un bip à chaque crête qui atteint le récepteur ; la frise compare les crêtes émises et reçues */
+function bips() {
+  const CE = 340, P = 0.5; let ac = null, F = [], recus = [], emis = [], x = 0, prochain = 0, tp = null, eclat = -9, df = 0, sortie;
+  const bip = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime; o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.7, t + 0.01); g.gain.exponentialRampToValueAtTime(0.001, t + 0.1); o.start(t); o.stop(t + 0.11); } catch (e) { /* pas de son sur cet appareil */ } };
+  const ecart = (f, xr) => { const v = f.v * Math.sign(xr - f.x || 1); return v < CE ? v / (CE - v) : Infinity; };
+  return {
+    alt: 'Un émetteur en mouvement envoie des crêtes à intervalles réguliers ; un bip retentit à chaque crête reçue. Les bips se resserrent quand il s\'approche du récepteur et s\'espacent quand il s\'éloigne', duree: 3600, garder: 1, sansTemps: 1, haut: 14, monde: { w: 10, h: 5 },
+    construire(S) { S.curseur(S.groupe(), { cle: 'v', label: 'Vitesse de l\'émetteur', min: -50, max: 500, pas: 5, val: 100, fmt: (u) => fmt(u, 0) + ' m/s' }); S.bascule(S.groupe(), 'son', '♪ Son', true); sortie = S.sortie(S.groupe(), '<b>Δf = −0,00 f</b>'); },
+    dessiner(S, t) {
+      const z = pleine(S, 16), k = S.k, c = S.ctx, lg = large(S), W = lg ? 2560 : 1500, e = S.W / W, xr = W * 0.75, v = S.v.v, hf = (lg ? 118 : 128) * k, y = z.y + (z.h - hf) * 0.5;
+      if (tp === null || t < tp) { x = W * 0.25; F = []; recus = []; emis = []; for (let n = 14; n > 0; n--) { const te = t - n * P, f = { x: x + v * (te - t), t: te, v }; f.recu = te + Math.abs(xr - f.x) / CE <= t; F.push(f); emis.push(te); if (f.recu) { recus.push(te + Math.abs(xr - f.x) / CE); df = ecart(f, xr); } } prochain = t; tp = t; }
+      const dt = Math.min(t - tp, 0.25); if (dt > 0) { x += v * dt; const m = W / 5; if (x > W + m) x = -m; else if (x < -m) x = W + m; while (prochain <= t) { F.push({ x: x - v * (t - prochain), t: prochain, v, recu: false }); emis.push(prochain); prochain += P; } F = F.filter((f) => CE * (t - f.t) < W * 1.5); F.forEach((f) => { const tr = f.t + Math.abs(xr - f.x) / CE; if (!f.recu && tr <= t) { f.recu = true; recus.push(tr); eclat = t; df = ecart(f, xr); if (S.v.son) bip(); } }); emis = emis.filter((u) => u > t - 12); recus = recus.filter((u) => u > t - 12); } tp = t;
+      c.save(); c.beginPath(); c.rect(0, 0, S.W, z.y + z.h - hf); c.clip(); F.forEach((f) => { const r = CE * (t - f.t) * e; if (r > 0) cercle(S, f.x * e, y, r, C.vit, 3.4, { alpha: borne(1.05 - r / (S.W * 0.8), 0.13, 0.9) }); });
+      const X = x * e, XR = xr * e, h = Math.max(0, 1 - (t - eclat) / 0.28); if (h) lueur(S, XR, y, (40 + 46 * h) * k, 'rgba(86,193,255,.85)', h); S.disque(XR, y, (17 + 6 * h) * k, C.pos, '#fff', 1, 2.6); S.texte('récepteur', XR, y + 44 * k, 27, C.pos, 'center', false);
+      if (v) vecteur(S, X, y, Math.sign(v) * (40 + 90 * Math.abs(v) / 340) * k, 0, C.force, null, { ep: 6 }); lueur(S, X, y, 42 * k, 'rgba(255,150,141,.55)', 1); bille(S, X, y, 16 * k, C.force); S.texte('émetteur', X, y - 42 * k, 27, C.force, 'center', false); c.restore();
+      /* frise : une barre par crête, les plus récentes à droite */
+      const y1 = z.y + z.h - hf + 40 * k, x0 = z.x + 92 * k, x1 = z.x + z.w - 6 * k, D = lg ? 9 : 6; [[emis, 'émis', C.force, y1], [recus, 'reçus', C.pos, y1 + 48 * k]].forEach((q) => { S.ligne(x0, q[3], x1, q[3], ENCRE, 1.6, 0.35); S.texte(q[1], x0 - 14 * k, q[3], 25, q[2], 'right', false); q[0].forEach((u) => { const a = (t - u) / D; if (a < 0 || a > 1) return; const xx = x1 - a * (x1 - x0); S.ligne(xx, q[3] - 14 * k, xx, q[3] + 14 * k, q[2], 6, Math.min(1, (1 - a) * 8)); }); });
+      sortie.innerHTML = '<b>Δf ' + (df === Infinity ? ': v > c' : '= ' + (Math.abs(df) < 0.005 ? '0' : (df > 0 ? '+' : '−') + fmt(Math.abs(df), 2) + ' f')) + '</b>';
+    }
+  };
+}
+
 const RAIES = [410.2, 434.0, 486.1, 656.3];
 function bande(S, x, y, w, h, l0, l1, f) { const c = S.ctx, g = c.createLinearGradient(x, 0, x + w, 0); for (let i = 0; i <= 40; i++) g.addColorStop(i / 40, rvb(teinte(l0 + (l1 - l0) * i / 40))); S.rect(x, y, w, h, g, null, 6 * S.k); RAIES.forEach((r) => { const l = r * f; if (l > l0 && l < l1) S.rect(x + (l - l0) / (l1 - l0) * w - 2.5 * S.k, y, 5 * S.k, h, '#05070a'); }); }
 /* Décalage des raies d'une étoile */
@@ -139,4 +161,4 @@ function exo() {
     }
   };
 }
-export const SCENES = { onde, rond, src, niveaux, dist, cone, fronts, spectre, exo };
+export const SCENES = { onde, rond, src, niveaux, dist, cone, fronts, bips, spectre, exo };
