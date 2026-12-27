@@ -52,5 +52,6 @@
     });
     return '<g font-family="\'Times New Roman\', Times, \'Liberation Serif\', serif">' + h + '</g>';
   };
-  window.grapheAnime.pointe = function (id, c, t, r) { return '<marker id="' + id + '" viewBox="0 0 10 10" refX="' + (r || 9) + '" refY="5" markerWidth="' + (t || 4.6) + '" markerHeight="' + (t || 4.6) + '" orient="auto"><path d="M0 0L10 5L0 10L2.6 5Z" fill="' + c + '"/></marker>'; };
+  /* pointe de flèche : t, taille en épaisseurs de trait ; r, abscisse où s'arrête le trait (la pointe finit à 10), toujours assez tôt pour qu'il ne dépasse pas des bords de la pointe */
+  window.grapheAnime.pointe = function (id, c, t, r) { r = Math.min(r || 9, 9.7 - 10 / (t || 4.6)); return '<marker id="' + id + '" viewBox="0 0 10 10" refX="' + r.toFixed(2) + '" refY="5" markerWidth="' + (t || 4.6) + '" markerHeight="' + (t || 4.6) + '" orient="auto"><path d="M0 0L10 5L0 10L2.6 5Z" fill="' + c + '"/></marker>'; };
 })();

@@ -133,7 +133,7 @@ Référentiels usuels :
 
 ---
 
-{{< slide  background-image="/vecposition.png" background-size="contain" background-transition="concave">}}
+{{< vecteur-vitesse g="position" >}}
 
 ---
 
