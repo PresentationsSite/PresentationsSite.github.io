@@ -427,7 +427,7 @@ Si la concentration initiale est nulle, $t_{1/2}$ est la durée au bout de laque
 ---
 
 On modélise une transformation chimique <b style="color:#FFF056">à l’échelle microscopique</b> par un <span class="imp">mécanisme
-réactionnel</span> <span class="fragment">qui propose un ensemble d’<b style="color:#88FA4E">actes élémentaires</b></span> <span class="fragment">a priori réalisés lors de la conversion des entités des réactifs en entités des produits,</span> <span class="fragment">passant éventuellement par une ou plusieurs entités d’<b style="color:#56C1FF">intermédiaires réactionnels</b>.</span> 
+réactionnel</span> qui propose un ensemble d’<b style="color:#88FA4E">actes élémentaires</b> a priori réalisés lors de la conversion des entités des réactifs en entités des produits,passant éventuellement par une ou plusieurs entités d’<b style="color:#56C1FF">intermédiaires réactionnels</b>.
 
 ---
 
@@ -557,7 +557,7 @@ C'est le 1er acte élémentaire du mécanisme précédent. Ici, la flèche ne po
 
 ---
 
-Dans tous les cas, on combine seulement deux mouvements&nbsp;:
+Dans tous les cas,<br>on combine seulement deux mouvements&nbsp;:
 
 <ul>
 <li class="fragment fade-up">un doublet qui <b style="color:#73FDEA">forme une liaison</b>&nbsp;:<br>la flèche va d'un doublet vers un atome&nbsp;;</li>
