@@ -1,5 +1,5 @@
 /* Chapitres « Piles », « Électrolyse », « Équilibre chimique », « Méthodes physiques d'analyse », « Synthèse organique » */
-import { C, ENCRE, encre, CLAIR, doux, part, large, deux, pleine, trace, bille, lueur, vecteur, graphe, phase, glisse, becher, rvb, spectre as teinte, fmt, borne, sci } from './outils.js';
+import { C, ENCRE, encre, CLAIR, doux, part, large, deux, pleine, trace, bille, lueur, vecteur, graphe, phase, glisse, becher, rvb, spectre as teinte, fmt, borne, sci, cercle } from './outils.js';
 
 const CU = '#E8834A', ZN = '#A9B7C6', EL = '#56C1FF';
 /** point à la fraction u (0 à 1) d'une ligne brisée */
@@ -69,15 +69,72 @@ function capa() {
 }
 
 /* Équilibre dynamique : les transformations continuent, les proportions ne changent plus */
+/* A + B ⇌ C + D par chocs (scènes dyn et quotient) : réactifs dans les bleus, produits dans les orangés */
+const ABCD = ['#4C9DFF', '#5FE3E6', '#FFB02E', '#FF7A5C'];
+function melange() {
+  const M = { P: [], F: [], ray: 0.0135 }; let ac = null, sortie = null, voix = [];
+  /* deux timbres : sens direct, une cloche claire et aiguë ; sens inverse, une note de bois grave */
+  const son = (inv) => { try {
+    if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); sortie = ac.createDynamicsCompressor(); sortie.connect(ac.destination); } if (ac.state === 'suspended') ac.resume(); const t = ac.currentTime + 0.01; voix = voix.filter((v) => v > t); if (voix.length >= 8) return; voix.push(t + 0.35);
+    const g = ac.createGain(), q = inv ? [[196, 1], [392, 0.45], [784, 0.12]] : [[1046.5, 1], [2093, 0.3], [2794, 0.12]], fin = inv ? 0.055 : 0.16; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(inv ? 0.3 : 0.11, t + 0.006); g.gain.setTargetAtTime(0, t + 0.006, fin); g.connect(sortie); q.forEach((h) => { const o = ac.createOscillator(), a = ac.createGain(); o.frequency.value = h[0]; a.gain.value = h[1]; o.connect(a); a.connect(g); o.start(t); o.stop(t + fin * 9); });
+  } catch (e) { /* pas de son */ } };
+  M.nombre = (g) => M.P.reduce((a, p) => a + (p.g === g), 0);
+  /* amène les quatre quantités aux valeurs voulues, en ajoutant ou en retirant des entités */
+  M.doser = (Q) => { let ch = false; Q.forEach((q, g) => { let d = q - M.nombre(g); if (d) ch = true; for (; d > 0; d--) { const a = Math.random() * 6.283, v = Math.sqrt(-Math.log(1 - Math.random())); M.P.push({ x: Math.random(), y: Math.random(), u: v * Math.cos(a), v: v * Math.sin(a), g, X: 0, Y: 0 }); } for (let i = M.P.length - 1; d < 0 && i >= 0; i--) if (M.P[i].g === g) { M.P.splice(i, 1); d++; } }); if (ch && M.P.length) { const e = Math.sqrt(M.P.length / M.P.reduce((a, p) => a + p.u * p.u + p.v * p.v, 0)); M.P.forEach((p) => { p.u *= e; p.v *= e; }); } };
+  /* avance de dt ; pa, pb : probabilité qu'un choc A-B, C-D soit efficace, tirée au sort à chaque choc (un seuil net sur l'énergie décalerait l'équilibre d'une quinzaine de pour cent, faute de chocs très énergiques en nombre suffisant) ; rend l'avancement */
+  M.avancer = (S, dt, w, h, pa, pb) => {
+    const P = M.P, G = Math.sqrt(w * h), rb = M.ray * G, vq = 0.27 * G; let dx0 = 0; P.forEach((p) => { p.X = rb + p.x * (w - 2 * rb); p.Y = rb + p.y * (h - 2 * rb); }); if (!dt) return 0;
+    const pas = Math.ceil(dt * 100), dp = dt / pas; for (let e = 0; e < pas; e++) {
+      P.forEach((p) => { p.X += p.u * vq * dp; p.Y += p.v * vq * dp; if (p.X < rb) p.u = Math.abs(p.u); else if (p.X > w - rb) p.u = -Math.abs(p.u); if (p.Y < rb) p.v = Math.abs(p.v); else if (p.Y > h - rb) p.v = -Math.abs(p.v); }); P.sort((a, b) => a.X - b.X);
+      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) { const a = P[i], b = P[j], dx = b.X - a.X; if (dx > 2 * rb) break; const dy = b.Y - a.Y, d2 = dx * dx + dy * dy; if (d2 > 4 * rb * rb || !d2) continue; const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, r = (a.u - b.u) * nx + (a.v - b.v) * ny; if (r <= 0) continue; a.u -= r * nx; a.v -= r * ny; b.u += r * nx; b.v += r * ny;
+        const dir = a.g + b.g === 1 && Math.random() < pa, inv = a.g + b.g === 5 && Math.random() < pb; if (dir || inv) { a.g = (a.g + 2) % 4; b.g = (b.g + 2) % 4; dx0 += dir ? 1 : -1; M.F.push([(a.X + b.X) / 2, (a.Y + b.Y) / 2, 0, inv]); if (S.v.son) son(inv); } }
+    }
+    P.forEach((p) => { p.x = borne((p.X - rb) / (w - 2 * rb), 0, 1); p.y = borne((p.Y - rb) / (h - 2 * rb), 0, 1); }); return dx0;
+  };
+  /* choc efficace : halo de la couleur de ce qui vient de se former */
+  M.dessiner = (S, x0, y0, w, h, dt) => { const k = S.k, rb = M.ray * Math.sqrt(w * h); S.rect(x0, y0, w, h, encre(0.04), encre(0.5), 10 * k); M.F = M.F.filter((f) => (f[2] += dt) < 0.7); S.ctx.save(); S.ctx.beginPath(); S.ctx.rect(x0, y0, w, h); S.ctx.clip(); M.F.forEach((f) => { const u = f[2] / 0.7; lueur(S, x0 + f[0], y0 + f[1], 13 * k * (2.2 + 3 * u), f[3] ? 'rgba(110,205,255,.95)' : 'rgba(255,180,70,.95)', 1 - u); cercle(S, x0 + f[0], y0 + f[1], 13 * k * (1.6 + 3 * u), f[3] ? ABCD[1] : ABCD[2], 3, { alpha: 1 - u, lueur: 0 }); }); S.ctx.restore(); M.P.forEach((p) => bille(S, x0 + p.X, y0 + p.Y, rb, ABCD[p.g])); };
+  return M;
+}
 function dyn() {
-  const N = 72; let P = [], H = [], t0 = 0, tr = 0; const init = () => { P = []; for (let i = 0; i < N; i++) P.push({ s: 0, f: 9, a: Math.random() * 7 }); H = [[0, N]]; tr = 0; };
+  const NOM = ['A', 'B', 'C', 'D'], N0 = [70, 50], M = melange(); let H = [], t0 = 0, tr = 0, x = 0, dep = 0, neuf = true;
+  const init = () => { neuf = false; x = dep * N0[1]; M.P = []; M.F = []; M.doser([N0[0] - x, N0[1] - x, x, x]); H = [[0, x]]; tr = 0; };
   return {
-    alt: 'Des entités A et B se transforment sans cesse l\'une en l\'autre ; à l\'équilibre, leurs proportions ne changent plus', auto: 1, duree: 3600, garder: 1, sansTemps: 1, haut: 14, monde: { w: 10, h: 5 },
-    construire(S) { S.curseur(S.groupe(), { cle: 'a', label: 'A → B', min: 0.05, max: 1, pas: 0.05, val: 0.6, fmt: () => '' }); S.curseur(S.groupe(), { cle: 'b', label: 'B → A', min: 0, max: 1, pas: 0.05, val: 0.3, fmt: () => '' }); S.bouton(S.groupe(), 'Recommencer', init); init(); },
+    alt: 'Des entités A et B, dans les tons bleus, se heurtent et donnent des entités C et D, dans les tons orangés ; les chocs entre C et D redonnent A et B. À l\'équilibre, les quantités ne changent plus mais les chocs efficaces continuent dans les deux sens', auto: 1, duree: 3600, garder: 1, sansTemps: 1, haut: 14, monde: { w: 10, h: 5 },
+    construire(S) { S.curseur(S.groupe(), { cle: 'a', label: 'Sens direct', min: 0, max: 1, pas: 0.05, val: 0.3, fmt: (v) => Math.round(100 * v) + ' %' }); S.curseur(S.groupe(), { cle: 'b', label: 'Sens inverse', min: 0, max: 1, pas: 0.05, val: 0.15, fmt: (v) => Math.round(100 * v) + ' %' }); const q = S.groupe(); S.bouton(q, 'Partir de A et B', () => { dep = 0; neuf = true; }); S.bouton(q, 'Partir de C et D', () => { dep = 1; neuf = true; }); S.bascule(q, 'son', 'Son', false); },
     dessiner(S, t) {
-      const [A, B] = deux(S, 0.44, 34), k = S.k, dt = borne(t - t0, 0, 0.06); t0 = t; if (dt) { tr += dt; P.forEach((p) => { p.f += dt; if (Math.random() < (p.s ? S.v.b : S.v.a) * 0.6 * dt) { p.s = 1 - p.s; p.f = 0; } }); if (tr - H[H.length - 1][0] > 0.1) { H.push([tr, P.filter((p) => !p.s).length]); if (H.length > 400) H.shift(); } }
-      const col = large(S) ? 9 : 12, lig = N / col, d = Math.min(A.w / col, A.h / lig), x0 = A.x + (A.w - d * col) / 2, y0 = A.y + (A.h - d * lig) / 2; P.forEach((p, i) => { const x = x0 + (i % col + 0.5) * d + d * 0.1 * Math.sin(t * 1.6 + p.a), y = y0 + (Math.floor(i / col) + 0.5) * d + d * 0.1 * Math.cos(t * 1.3 + p.a * 2); if (p.f < 0.7) lueur(S, x, y, d * (0.45 + p.f * 0.6), 'rgba(255,240,86,.9)', 1 - p.f / 0.7); bille(S, x, y, d * 0.33, p.s ? C.orange : C.pos); });
-      const T1 = Math.max(16, tr), g = graphe(S, B, { xm: T1 - 16, xM: T1, ym: 0, yM: N, py: 18, fy: (v) => String(v), nx: 'temps', ny: 'population' }); const V = H.filter((h) => h[0] >= T1 - 16); [[0, C.pos, 'A'], [1, C.orange, 'B']].forEach((q) => { const F = (n) => (q[0] ? N - n : n); trace(S, V.map((h) => [g.X(h[0]), g.Y(F(h[1]))]), q[1], 5); const e = V[V.length - 1]; if (e) { g.point(e[0], F(e[1]), q[1], 8); S.texte(q[2], g.X(e[0]) - 24 * k, g.Y(F(e[1])) - 24 * k, 32, q[1], 'center', false); } });
+      if (neuf) init(); const [A, B] = deux(S, 0.56, 30), k = S.k, lg = large(S), w = A.w, h = Math.min(A.h, A.w * 1.3), x0 = A.x, y0 = A.y + (A.h - h) / 2, dt = borne(t - t0, 0, 0.05); t0 = t; tr += dt; x += M.avancer(S, dt, w, h, S.v.a, S.v.b); if (tr - H[H.length - 1][0] > 0.1) { H.push([tr, x]); if (H.length > 400) H.shift(); } M.dessiner(S, x0, y0, w, h, dt);
+      /* équation, puis quantités au cours du temps */
+      const T1 = Math.max(16, tr), ty = lg ? 40 : 32, eq = [['A', ABCD[0]], ['+', '#fff'], ['B', ABCD[1]], ['⇌', '#fff'], ['C', ABCD[2]], ['+', '#fff'], ['D', ABCD[3]]], hq = (lg ? 62 : 46) * k, le = ty * 1.12 * k; eq.forEach((q, i) => S.texte(q[0], B.x + B.w / 2 + (i - 3) * le, B.y + ty * 0.55 * k, i % 2 ? ty * 0.9 : ty, q[1], 'center', false));
+      const g = graphe(S, { x: B.x, y: B.y + hq, w: B.w, h: B.h - hq }, { xm: T1 - 16, xM: T1, ym: 0, yM: 76, py: 20, fy: (v) => String(v), nx: 'temps', ny: 'quantités', mr: 34 }), V = H.filter((q) => q[0] >= T1 - 16).concat([[tr, x]]), Q = [(n) => N0[0] - n, (n) => N0[1] - n, (n) => n, (n) => n], Yb = (v) => Math.min(g.Y(v), g.y0 - 1.5 * k);
+      [0, 1, 2, 3].forEach((i) => trace(S, V.map((q) => [g.X(q[0]), Yb(Q[i](q[1]))]), ABCD[i], i === 3 ? 5.5 : 5, i === 3 ? { dash: 11 } : undefined));
+      const X = g.X(tr); [0, 1, 2].forEach((i) => { const y = Yb(Q[i](x)); S.disque(X, y, 7.5 * k, ABCD[i], '#fff', 1, 1.8); if (i < 2) S.texte(NOM[i], X + 20 * k, y, 27, ABCD[i], 'center', false); else { S.texte('C', X + 17 * k, y - (Math.abs(Q[1](x) - x) < 9 && x < Q[1](x) ? -17 : Math.abs(Q[1](x) - x) < 9 ? 17 : 0) * k, 27, ABCD[2], 'center', false); S.texte('D', X + 36 * k, y - (Math.abs(Q[1](x) - x) < 9 && x < Q[1](x) ? -17 : Math.abs(Q[1](x) - x) < 9 ? 17 : 0) * k, 27, ABCD[3], 'center', false); } });
+    }
+  };
+}
+
+/* Quotient de réaction et constante d'équilibre : quatre barres à faire glisser ; Q se rapproche de K */
+function quotient() {
+  const M = melange(), MAX = 200, Q0 = [150, 60, 0, 0], NOM = ['A', 'B', 'C', 'D']; M.ray = 0.0098; M.doser(Q0); let t0 = 0, R = null, pris = -1, gl = glisse(5), aide = true, voulu = null;
+  const lx = (v) => (Math.log10(borne(v, 0.05, 20)) + Math.log10(20)) / (2 * Math.log10(20)), barre = (S, x, y) => { if (!R) return -1; if (y < R.y1 - 34 * S.k || y > R.y0 + 40 * S.k) return -1; for (let i = 0; i < 4; i++) if (Math.abs(x - R.x[i]) < R.p / 2) return i; return -1; };
+  return {
+    alt: 'Des entités A et B se heurtent et donnent C et D, et inversement. Le quotient de réaction, calculé à chaque instant à partir des quantités, se rapproche de la constante d\'équilibre K et fluctue autour d\'elle ; on peut ajouter ou retirer des entités', auto: 1, duree: 3600, garder: 1, sansTemps: 1, haut: 14, monde: { w: 10, h: 5 },
+    glisser: { prise(S, x, y, survol) { const i = barre(S, x, y); if (!survol) pris = i; return i >= 0; }, deplacer(S, x, y) { if (pris < 0) return; aide = false; voulu = [pris, Math.round(borne((R.y0 - y) / (R.y0 - R.y1), 0, 1) * MAX)]; } },
+    construire(S) { S.curseur(S.groupe(), { cle: 'K', label: 'Constante K', min: 0.2, max: 5, pas: 0.1, val: 1, fmt: (v) => fmt(v, 1) }); const q = S.groupe(); S.bouton(q, 'Recommencer', () => { M.P = []; M.F = []; M.doser(Q0); }); S.bascule(q, 'son', 'Son', false); },
+    dessiner(S, t) {
+      if (voulu) { const q = [0, 1, 2, 3].map(M.nombre); q[voulu[0]] = voulu[1]; M.doser(q); voulu = null; }
+      const [A, B] = deux(S, 0.56, 34), k = S.k, lg = large(S), w = A.w, h = Math.min(A.h, A.w * 1.3), x0 = A.x, y0 = A.y + (A.h - h) / 2, dt = borne(t - t0, 0, 0.05), K = S.v.K; if (lg && window.innerHeight < 520) B.w -= 62 * S.W / window.innerWidth;   /* téléphone couché : on laisse sa place à la croix de navigation */ t0 = t; M.avancer(S, dt, w, h, 0.24 * Math.sqrt(K), 0.24 / Math.sqrt(K)); M.dessiner(S, x0, y0, w, h, dt);
+      const n = [0, 1, 2, 3].map(M.nombre), Q = n[0] * n[1] ? n[2] * n[3] / (n[0] * n[1]) : n[2] * n[3] ? Infinity : NaN;
+      /* axe commun à Q et K, logarithmique, 1 au milieu */
+      const gx = B.x + 22 * k, gw = B.w - 44 * k, gy = B.y + (lg ? 82 : 62) * k, gh = 13 * k, X = (u) => gx + gw * u, uK = lx(K), uQ = gl(isNaN(Q) ? uK : lx(Q), t), gd = S.ctx.createLinearGradient(gx, 0, gx + gw, 0); gd.addColorStop(0, ABCD[2]); gd.addColorStop(Math.max(0.01, uK - 0.02), 'rgba(255,176,46,.12)'); gd.addColorStop(Math.min(0.99, uK + 0.02), 'rgba(95,227,230,.12)'); gd.addColorStop(1, ABCD[1]); S.rect(gx, gy, gw, gh, gd, encre(0.55), gh / 2);
+      [0.1, 1, 10].forEach((v) => { S.ligne(X(lx(v)), gy + gh, X(lx(v)), gy + gh + 6 * k, '#fff', 1.6, 0.7); });
+      const fl = (u, haut, col) => { const c = S.ctx, y = haut ? gy - 3 * k : gy + gh + 3 * k, d = haut ? -1 : 1; c.save(); c.fillStyle = col; c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 5 * k; c.beginPath(); c.moveTo(X(u), y); c.lineTo(X(u) - 9 * k, y + d * 16 * k); c.lineTo(X(u) + 9 * k, y + d * 16 * k); c.closePath(); c.fill(); c.restore(); }, te = lg ? 29 : 23, bx = (u) => borne(X(u), B.x + 62 * k, B.x + B.w - 62 * k);
+      fl(uK, true, C.vit); S.morceaux([['K', true, 0], [' = ' + fmt(K, 1), false, 0]], bx(uK), gy - 36 * k, te, C.vit, 'center'); fl(uQ, false, '#fff'); S.morceaux([['Q', true, 0], ['r', true, -1], [' = ' + (isNaN(Q) ? '?' : isFinite(Q) ? fmt(Q, 2) : '∞'), false, 0]], bx(uQ), gy + gh + 37 * k, te, '#fff', 'center');
+      /* sens d'évolution, de Q vers K */
+      const ec = (uK - uQ) * gw; if (Math.abs(ec) > 46 * k) { const s = Math.sign(ec); S.fleche(X(uQ) + s * 14 * k, gy + gh / 2, X(uK) - s * 12 * k, gy + gh / 2, '#fff', 3.2); }
+      /* barres : à faire glisser */
+      const yb0 = B.y + B.h - (lg ? 46 : 38) * k, yb1 = gy + gh + (lg ? 112 : 100) * k, p = B.w / 4, lb = Math.min(p * 0.56, 74 * k), xs = [0, 1, 2, 3].map((i) => B.x + p * (i + 0.5)); R = { x: xs, p, y0: yb0, y1: yb1 };
+      n.forEach((q, i) => { const hb = (yb0 - yb1) * Math.min(1, q / MAX), y = yb0 - hb; S.rect(xs[i] - lb / 2, yb1, lb, yb0 - yb1, encre(0.05), encre(0.28), 7 * k); if (hb > 1) S.rect(xs[i] - lb / 2, y, lb, hb, ABCD[i], null, Math.min(7 * k, hb / 2), 0.88); S.rect(xs[i] - lb * 0.62, y - 4.5 * k, lb * 1.24, 9 * k, '#fff', null, 4.5 * k, 0.95); S.texte(String(q), xs[i], y - 21 * k, lg ? 25 : 21, '#fff', 'center', false); S.texte(NOM[i], xs[i], yb0 + 23 * k, lg ? 33 : 27, ABCD[i], 'center', false); if (i < 3) S.texte(['+', '⇌', '+'][i], xs[i] + p / 2, yb0 + 23 * k, lg ? 30 : 25, '#fff', 'center', false); });
+      if (aide) { const u = 0.55 + 0.35 * Math.sin(t * 3); S.ctx.save(); S.ctx.globalAlpha = u; S.texte('faites glisser les barres', B.x + B.w / 2, yb1 - (lg ? 31 : 27) * k, lg ? 21 : 17, '#fff', 'center'); S.ctx.restore(); }
     }
   };
 }
@@ -166,4 +223,4 @@ function rdt() {
     }
   };
 }
-export const SCENES = { pile, forcer, cuivre, capa, dyn, sens, couleur, ir, etal, kohl, rdt };
+export const SCENES = { pile, forcer, cuivre, capa, dyn, quotient, sens, couleur, ir, etal, kohl, rdt };
