@@ -544,10 +544,6 @@ En réalité la Lune est un peu moins dense (environ 3) puisque la densité est 
 
 ---
 
-{{< scene nom="canon" q="On lance le javelot de plus en plus fort. Que devient sa <b>trajectoire</b>&nbsp;?" >}}
-
----
-
 Et si Obelix lance le javelot plus fort ?
 
 <p class="fragment fade-up">On change d'orbite (plus circulaire) !</p>
@@ -557,6 +553,10 @@ Et si Obelix lance le javelot plus fort ?
 {{%note%}}
 Bien comprendre qu'une orbite circulaire à un rayon R donné correspond à une et une seule vitesse !!!
 {{%/note%}}
+
+---
+
+{{< scene nom="canon" >}}
 
 {{%/section%}}
 

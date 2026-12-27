@@ -1,5 +1,5 @@
 /* Chapitre « Mouvement dans un champ de gravitation » */
-import { C, ENCRE, encre, doux, part, large, deux, pleine, trace, cercle, bille, lueur, vecteur, graphe, phase, fmt, borne, sci } from './outils.js';
+import { C, ENCRE, encre, doux, part, large, deux, pleine, trace, cercle, bille, lueur, vecteur, graphe, phase, fmt, borne, sci, glisse } from './outils.js';
 
 /** Anomalie excentrique (équation de Kepler). */
 function exc(M, e) { let E = M; for (let i = 0; i < 12; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return E; }
@@ -121,7 +121,16 @@ function kepler3(o) {
 }
 const sup = (e) => String(e).replace(/[-0-9]/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c] || '⁻');
 
-function terre(S, x, y, r) { const c = S.ctx; lueur(S, x, y, r * 1.22, 'rgba(90,170,255,.55)', 1); const g = c.createRadialGradient(x - r * 0.4, y - r * 0.4, r * 0.1, x, y, r); g.addColorStop(0, '#8FD0FF'); g.addColorStop(0.5, '#2E7FD0'); g.addColorStop(1, '#123B78'); S.disque(x, y, r, g); c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); c.fillStyle = 'rgba(110,190,120,.75)'; [[-0.35, -0.35, 0.42, 0.3], [0.3, -0.15, 0.3, 0.42], [-0.1, 0.45, 0.28, 0.34], [0.55, 0.5, 0.3, 0.2]].forEach((q) => { c.beginPath(); c.ellipse(x + q[0] * r, y + q[1] * r, q[2] * r, q[3] * r, q[0] * 2, 0, 7); c.fill(); }); const o = c.createLinearGradient(x - r, y - r, x + r, y + r); o.addColorStop(0.45, 'rgba(0,0,0,0)'); o.addColorStop(1, 'rgba(0,0,0,.6)'); c.fillStyle = o; c.fillRect(x - r, y - r, 2 * r, 2 * r); c.restore(); }
+/* Globe terrestre : la carte /textures/terre.jpg enroulée une fois pour toutes sur une sphère vue de face (Afrique et Europe), éclairée en haut à gauche ; un dessin simple la remplace tant qu'elle n'est pas chargée */
+let globe = null, globeEn = false;
+function chargerGlobe() {
+  if (globeEn) return; globeEn = true; const im = new Image(); im.onload = () => { try {
+    const w = 2048, h = 1024, n = 900, R = n / 2 - 1, src = document.createElement('canvas'); src.width = w; src.height = h; const sx = src.getContext('2d', { willReadFrequently: true }); sx.drawImage(im, 0, 0, w, h); const T = sx.getImageData(0, 0, w, h).data, m = document.createElement('canvas'); m.width = m.height = n; const x = m.getContext('2d'), I = x.createImageData(n, n), D = I.data, la = 0.38, lo = 0.2, ca = Math.cos(la), sa = Math.sin(la), Lx = -0.48, Ly = 0.5, Lz = 0.72;
+    for (let v = 0, q = 0; v < n; v++) for (let u = 0; u < n; u++, q += 4) { const X = (u - n / 2 + 0.5) / R, Y = -(v - n / 2 + 0.5) / R, d = X * X + Y * Y; if (d >= 1) continue; const Z = Math.sqrt(1 - d), y2 = Y * ca + Z * sa, z2 = Z * ca - Y * sa, lat = Math.asin(borne(y2, -1, 1)), lon = lo + Math.atan2(X, z2), a = Math.floor(((lon / (2 * Math.PI) + 1.5) % 1) * w), b = Math.min(h - 1, Math.floor((0.5 - lat / Math.PI) * h)), s = (b * w + a) * 4, ec = Math.max(0, X * Lx + Y * Ly + Z * Lz), f = 0.2 + 1.12 * Math.pow(ec, 0.8), br = Math.pow(1 - Z, 3) * (0.25 + ec), sp = T[s + 2] > T[s + 1] ? 70 * Math.pow(Math.max(0, 2 * ec * Z - Lz), 14) : 0; D[q] = T[s] * f + 110 * br + sp; D[q + 1] = T[s + 1] * f + 170 * br + sp; D[q + 2] = T[s + 2] * f + 255 * br + sp; D[q + 3] = 255 * Math.min(1, (1 - Math.sqrt(d)) * R); }
+    x.putImageData(I, 0, 0); globe = m; } catch (e) { /* on garde le dessin simple */ } }; im.src = '/textures/terre.jpg';
+}
+function terre(S, x, y, r) { chargerGlobe(); if (!globe) return terreSimple(S, x, y, r); const c = S.ctx, g = c.createRadialGradient(x, y, r * 0.97, x, y, r * 1.13); g.addColorStop(0, 'rgba(120,195,255,.75)'); g.addColorStop(0.35, 'rgba(90,170,255,.26)'); g.addColorStop(1, 'rgba(90,170,255,0)'); c.save(); c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 1.13, 0, 7); c.fill(); c.imageSmoothingQuality = 'high'; c.drawImage(globe, x - r, y - r, 2 * r, 2 * r); c.restore(); }
+function terreSimple(S, x, y, r) { const c = S.ctx; lueur(S, x, y, r * 1.22, 'rgba(90,170,255,.55)', 1); const g = c.createRadialGradient(x - r * 0.4, y - r * 0.4, r * 0.1, x, y, r); g.addColorStop(0, '#8FD0FF'); g.addColorStop(0.5, '#2E7FD0'); g.addColorStop(1, '#123B78'); S.disque(x, y, r, g); c.save(); c.beginPath(); c.arc(x, y, r, 0, 7); c.clip(); c.fillStyle = 'rgba(110,190,120,.75)'; [[-0.35, -0.35, 0.42, 0.3], [0.3, -0.15, 0.3, 0.42], [-0.1, 0.45, 0.28, 0.34], [0.55, 0.5, 0.3, 0.2]].forEach((q) => { c.beginPath(); c.ellipse(x + q[0] * r, y + q[1] * r, q[2] * r, q[3] * r, q[0] * 2, 0, 7); c.fill(); }); const o = c.createLinearGradient(x - r, y - r, x + r, y + r); o.addColorStop(0.45, 'rgba(0,0,0,0)'); o.addColorStop(1, 'rgba(0,0,0,.6)'); c.fillStyle = o; c.fillRect(x - r, y - r, 2 * r, 2 * r); c.restore(); }
 const RT = 6371, GM = 398600;
 
 /* Satellite : plus il est haut, plus il est lent */
@@ -141,15 +150,37 @@ function circ() {
 
 /* Lancer de plus en plus fort : chute, orbite, évasion */
 function canon() {
-  const V = [['5', 5], ['7,9', 7.9], ['9,5', 9.5], ['11,2', 11.2]]; let memo = '', P = [], R = 1;
-  const calc = (v0) => { if (memo === v0) return; memo = v0; P = []; let x = 0, y = RT * 1.03, vx = v0, vy = 0, dt = 6; for (let i = 0; i < 26000; i++) { const r = Math.hypot(x, y); if (r < RT && i > 5) { R = 1; P.fin = 1; break; } P.fin = 0; const a = -GM / (r * r * r); vx += a * x * dt; vy += a * y * dt; x += vx * dt; y += vy * dt; if (i % 6 === 0) P.push([x, y]); if (r > RT * 9 || (i > 300 && Math.abs(x) < 200 && y > 0 && vx > 0 && i * dt > 4000)) break; } };
+  /* Unités : rayon de lancement r0 = 1, vitesse circulaire à r0 = 1. La montagne est exagérée (0,16 rayon terrestre) pour que l'on distingue les trajectoires ; les vitesses affichées sont celles au ras du sol : 7,9 km/s pour l'orbite circulaire, 11,2 km/s pour la libération */
+  const H0 = 1.16, RS = 1 / H0, VC = 7.9, V = [3, 5, 6.5, 7.9, 9.5, 11.2], mem = {}; let t0 = 0, dep = 0, tir = null, anciens = [], vu = null, chg = 0, gs = glisse(3), gx = glisse(3), gy = glisse(3), T = 0;
+  /* trajectoire : points à intervalles de temps égaux ; fin : 'sol' (retombe), 'orbite' ou 'libre' */
+  const calc = (v) => {
+    if (mem[v]) return mem[v]; const u = v / VC, h = 0.004, saut = 5, P = [[0, 1]]; let x = 0, y = 1, vx = u, vy = 0, fin = u * u >= 2 - 0.012 ? 'libre' : 'orbite', a = 1 / Math.max(1e-6, 2 - u * u), per = fin === 'orbite' ? 2 * Math.PI * Math.pow(a, 1.5) : 0; const f = () => { const q = -1 / Math.pow(x * x + y * y, 1.5); return [q * x, q * y]; }; let A = f();
+    for (let i = 1; i < 60000; i++) { vx += A[0] * h / 2; vy += A[1] * h / 2; x += vx * h; y += vy * h; A = f(); vx += A[0] * h / 2; vy += A[1] * h / 2; const r = Math.hypot(x, y); if (r <= RS) { P.push([x * RS / r, y * RS / r]); fin = 'sol'; break; } if (i % saut === 0) P.push([x, y]); if (fin === 'orbite' ? i * h > per : r > 14) break; }
+    const pas = h * saut, D = (P.length - 1) * pas, vit = fin === 'sol' ? Math.min(0.62, D / 2.4) : fin === 'libre' ? 0.62 : 0.62 * Math.max(1, Math.pow(per / 6.283, 0.55)); let b = [-RS, RS, -RS, 1.13]; P.forEach((p) => { if (Math.hypot(p[0], p[1]) < 5.2) b = [Math.min(b[0], p[0]), Math.max(b[1], p[0]), Math.min(b[2], p[1]), Math.max(b[3], p[1])]; });
+    return (mem[v] = { v, P, pas, D, fin, vit, b, circ: Math.abs(v - VC) < 0.06 });
+  };
+  const COUL = { sol: C.orange, orbite: C.vert, libre: C.violet }, en = (q, tau) => { let i = q.fin === 'orbite' ? (tau % q.D) / q.pas : Math.min(tau, q.D) / q.pas; const n = Math.min(q.P.length - 2, Math.floor(i)), f = Math.min(1, i - n), a = q.P[n], b = q.P[n + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, Math.atan2(b[1] - a[1], b[0] - a[0]), n]; };
+  const lancer = () => { if (tir) { anciens = anciens.filter((q) => q.v !== tir.v); anciens.push(tir); if (anciens.length > 6) anciens.shift(); } tir = null; dep = -1; };
   return {
-    alt: 'Un javelot lancé horizontalement de plus en plus vite : il retombe, se met en orbite, puis s\'échappe', duree: 7, auto: 1, haut: 14, monde: { w: 10, h: 6 }, lectureT: () => '',
-    construire(S) { S.curseur(S.groupe(), { cle: 'v', label: 'Vitesse de lancement', min: 3, max: 12, pas: 0.1, val: 5, fmt: (x) => fmt(x) + ' km·s⁻¹' }); const g = S.groupe(); V.forEach((b) => S.bouton(g, b[0], () => { S.regler('v', b[1]); S.relancer(); })); },
+    alt: 'Du haut d\'une montagne, on lance un javelot horizontalement de plus en plus vite : il retombe de plus en plus loin, puis se met en orbite circulaire à 7,9 km/s, en orbite elliptique au-delà, et s\'échappe à partir de 11,2 km/s', duree: 3600, auto: 1, garder: 1, sansTemps: 1, haut: 14, monde: { w: 10, h: 6 },
+    construire(S) { S.curseur(S.groupe(), { cle: 'v', label: 'Vitesse', min: 2, max: 12, pas: 0.1, val: 3, fmt: (x) => fmt(x) + ' km·s⁻¹' }); const g = S.groupe(); V.forEach((v) => S.bouton(g, fmt(v, v % 1 ? 1 : 0), () => { S.regler('v', v); vu = v; lancer(); })); S.bouton(S.groupe(), 'Effacer', () => { anciens = []; tir = null; dep = -1; }); },
     dessiner(S, t) {
-      calc(S.v.v); const z = S.zone, k = S.k; let m = 1.35 * RT; P.forEach((p) => { m = Math.max(m, Math.min(5.2 * RT, Math.hypot(p[0], p[1]))); }); const s = Math.min(z.w, z.h) / 2 / m * 0.97, bas = P.reduce((q, p) => Math.min(q, p[1]), 0), cy = z.y + z.h / 2 + (m > 1.6 * RT && z.h <= z.w ? -(z.h * 0.5 - RT * s * 1.25) * 0.8 : 0), cx = S.W / 2;
-      for (let i = 0; i < 80; i++) S.disque((i * 0.618034 % 1) * S.W, (i * 0.754878 % 1) * S.H * 0.88, (0.8 + (i % 3) * 0.5) * k, '#fff', null, 0.2 + (i % 4) * 0.08); terre(S, cx, cy, RT * s); const n = Math.max(1, Math.floor(part(t, 0, 6.6) * (P.length - 1))), W = (p) => [cx + p[0] * s, cy - p[1] * s]; trace(S, P.slice(0, n + 1).map(W), C.traj, 5);
-      const p = W(P[n] || P[P.length - 1]), q = W(P[Math.max(0, n - 1)]), an = Math.atan2(p[1] - q[1], p[0] - q[0]); trace(S, [[p[0] - 13 * k * Math.cos(an), p[1] - 13 * k * Math.sin(an)], [p[0] + 13 * k * Math.cos(an), p[1] + 13 * k * Math.sin(an)]], C.vit, 6);
+      const k = S.k, c = S.ctx, lg = large(S), v = Math.round(S.v.v * 10) / 10; T = t; if (vu === null) vu = v; if (v !== vu) { vu = v; chg = t; if (tir) lancer(); tir = null; dep = t + 0.45; }   /* curseur : on prévisualise, puis on lance dès qu'il s'arrête */
+      if (dep < 0) dep = t + 0.25; const q = calc(v); if (!tir && t >= dep) { tir = q; t0 = t; } const z = pleine(S), hT = lg ? 0 : 74 * k, zw = z.w - (lg ? 2 * 200 * k : 10 * k), zh = z.h - hT, b = q.b, s = gs(Math.min(zw / (b[1] - b[0] + 0.12), zh / (b[3] - b[2] + 0.1), zh / (RS * 2 + 0.36)), t), cx = S.W / 2 - gx((b[0] + b[1]) / 2, t) * s, cy = z.y + hT + zh / 2 + gy((b[2] + b[3]) / 2, t) * s, W = (p) => [cx + p[0] * s, cy - p[1] * s];
+      for (let i = 0; i < 120; i++) S.disque((i * 0.618034 % 1) * S.W, (i * 0.754878 % 1) * S.H, (0.7 + (i % 3) * 0.5) * k, '#fff', null, 0.16 + (i % 4) * 0.08);
+      terre(S, cx, cy, RS * s);
+      /* montagne */
+      const yb = cy - RS * s * 0.985, yh = cy - s + 1 * k, lm = (yb - yh) * 0.62, gm = c.createLinearGradient(cx - lm, 0, cx + lm, 0); gm.addColorStop(0, '#B9A58C'); gm.addColorStop(0.5, '#8C765E'); gm.addColorStop(0.52, '#6B5846'); gm.addColorStop(1, '#4A3C30'); c.fillStyle = gm; c.beginPath(); c.moveTo(cx - lm, yb + 0.02 * s); c.lineTo(cx - lm * 0.5, yh + (yb - yh) * 0.42); c.lineTo(cx - lm * 0.16, yh); c.lineTo(cx + lm * 0.16, yh); c.lineTo(cx + lm * 0.42, yh + (yb - yh) * 0.34); c.lineTo(cx + lm, yb + 0.02 * s); c.closePath(); c.fill(); c.fillStyle = '#F2F7FB'; c.beginPath(); c.moveTo(cx - lm * 0.16, yh); c.lineTo(cx + lm * 0.16, yh); c.lineTo(cx + lm * 0.33, yh + (yb - yh) * 0.25); c.lineTo(cx + lm * 0.1, yh + (yb - yh) * 0.17); c.lineTo(cx - lm * 0.05, yh + (yb - yh) * 0.29); c.lineTo(cx - lm * 0.36, yh + (yb - yh) * 0.27); c.closePath(); c.fill();
+      /* essais précédents */
+      const nom = (e, al) => { if (e.fin !== 'sol') return; const p = e.P[e.P.length - 1], n = Math.hypot(p[0], p[1]), r = RS - 25 * k / s, w = W([p[0] / n * r, p[1] / n * r]); c.save(); c.globalAlpha = al; c.shadowColor = '#000'; c.shadowBlur = 7 * k; S.texte(fmt(e.v, e.v % 1 ? 1 : 0), w[0], w[1], lg ? 25 : 21, '#fff', 'center', false); c.restore(); };
+      anciens.forEach((e) => { if (tir && e.v === tir.v) return; trace(S, e.P.map(W), COUL[e.fin], 3, { alpha: 0.42 }); nom(e, 0.75); });
+      /* essai en cours */
+      const col = COUL[q.fin]; if (!tir) trace(S, q.P.map(W), col, 2.6, { dash: 8, alpha: 0.55 }); let p = [0, 1, 0, 0], fini = false;
+      if (tir) { const tau = (t - t0) * q.vit; fini = tau >= q.D; p = en(q, tau); const L = (fini ? q.P : q.P.slice(0, p[3] + 1).concat([p])).map(W); trace(S, L, col, 5.5); if (q.fin === 'sol' && fini) { const w = W(q.P[q.P.length - 1]), u = part(t, t0 + q.D / q.vit, t0 + q.D / q.vit + 0.7); if (u < 1) lueur(S, w[0], w[1], (16 + 46 * u) * k, 'rgba(255,225,170,.95)', 1 - u); nom(q, 1); } }
+      /* javelot : hampe, pointe d'acier */
+      if (!(q.fin === 'libre' && fini)) { const w = W(p), an = -p[2], l = (lg ? 30 : 24) * k; c.save(); c.translate(w[0], w[1]); c.rotate(an); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 5 * k; c.lineCap = 'round'; c.strokeStyle = '#F3C969'; c.lineWidth = 5 * k; c.beginPath(); c.moveTo(-l, 0); c.lineTo(l * 0.55, 0); c.stroke(); c.strokeStyle = '#C0392B'; c.beginPath(); c.moveTo(-l * 0.25, 0); c.lineTo(l * 0.05, 0); c.stroke(); c.fillStyle = '#F4F8FB'; c.beginPath(); c.moveTo(l * 1.05, 0); c.lineTo(l * 0.5, -5.5 * k); c.lineTo(l * 0.5, 5.5 * k); c.closePath(); c.fill(); c.restore(); }
+      /* bilan */
+      const B = { sol: ['il retombe'], orbite: q.circ ? ['orbite', 'circulaire'] : v < VC ? ['orbite basse', 'elliptique'] : ['orbite', 'elliptique'], libre: ['il s\'échappe', 'pour toujours'] }[q.fin]; if (lg) { S.texte(fmt(v, 1) + ' km·s⁻¹', z.x + 10 * k, z.y + 34 * k, 42, '#fff', 'left', false); B.forEach((x, i) => S.texte(x, z.x + 10 * k, z.y + (84 + 38 * i) * k, 33, col, 'left', false)); } else { S.texte(fmt(v, 1) + ' km·s⁻¹', S.W / 2, z.y + 16 * k, 32, '#fff', 'center', false); S.texte(B.join(' '), S.W / 2, z.y + 50 * k, 27, col, 'center', false); }
     }
   };
 }
