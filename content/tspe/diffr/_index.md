@@ -603,7 +603,7 @@ Prévoir les lieux d’interférences constructives et les lieux d’interféren
 
 ---
 
-{{< slide  background-iframe="/interf.html" background-size="contain" background-transition="concave" background-interactive="true">}}
+{{< scene nom="cuve" >}}
 
 ---
 

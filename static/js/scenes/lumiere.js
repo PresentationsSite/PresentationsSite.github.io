@@ -175,6 +175,35 @@ function ordres() {
   };
 }
 
+/* Cuve à ondes complète : sources que l'on allume ou éteint, distances jusqu'à M et signaux reçus en M */
+function cuve() {
+  const F = 0.95, mem = {}, B = [], I = { cle: '' }; let M = [0.29, 0.3], X = null, H = null, tp = 0; const NS = ['S₁', 'S₂'], COL = [C.pos, C.force], actif = (E, x) => { let i = E.length - 1; while (i > 0 && E[i].s > x) i--; return E[i].on; };
+  return {
+    alt: 'Cuve à ondes avec deux sources que l\'on peut allumer ou éteindre, un point M mobile, ses distances aux sources et les signaux qu\'il reçoit', auto: 1, duree: 3600, garder: 1, sansTemps: 1, haut: 10, monde: { w: 10, h: 5 },
+    glisser: {
+      prise(S, x, y, survol) { if (!X) return false; if (Math.hypot(x - X.m[0], y - X.m[1]) < 46 * S.k) { X.tire = true; return true; } const i = X.s.findIndex((q) => Math.hypot(x - q[0], y - q[1]) < 34 * S.k); if (i < 0) return false; if (!survol) { X.tire = false; B[i].click(); } return true; },
+      deplacer(S, x, y) { if (!X || !X.tire) return; M = [borne((x - X.z.x) / X.z.w, 0.03, 0.97), borne((y - X.z.y) / X.z.h, 0.04, 0.96)]; }
+    },
+    construire(S) { const g = S.groupe(); ['s1', 's2'].forEach((n, i) => { B[i] = S.bascule(g, n, NS[i], true) || g.lastElementChild; }); S.curseur(S.groupe(), { cle: 'a', label: 'a', min: 50, max: 400, pas: 5, val: 200, fmt: (x) => fmt(x, 0) + ' mm' }); S.curseur(S.groupe(), { cle: 'l', label: 'λ', min: 20, max: 128, pas: 1, val: 50, fmt: (x) => fmt(x, 0) + ' mm' }); this.s = S.sortie(S.groupe(), '<b>δ = 00,00 λ</b>'); },
+    dessiner(S, t) {
+      if (!H || t < tp) H = [S.v.s1, S.v.s2].map((on) => [{ s: -1e9, on }]); tp = t; [S.v.s1, S.v.s2].forEach((on, i) => { const E = H[i]; if (E[E.length - 1].on !== on) { E.push({ s: t, on }); if (E.length > 30) E.shift(); } });
+      const Z = S.zone, k = S.k, c = S.ctx, lg = large(S), hp = lg ? 0 : 150 * k, z = { x: 0, y: Z.y + hp, w: S.W, h: Z.h - hp }, u = lg ? S.W / 1280 : S.W / 640, l = S.v.l * u, cel = l * F, w0 = 2 * Math.PI * F, cx = S.W / 2, y0 = z.y + z.h * (lg ? 0.58 : 0.55), s = [[cx - S.v.a * u / 2, y0], [cx + S.v.a * u / 2, y0]], m = [z.x + M[0] * z.w, z.y + M[1] * z.h], d = s.map((q) => Math.hypot(m[0] - q[0], m[1] - q[1])); X = { z, m, s, tire: X ? X.tire : false };
+      const onde = (i, r, x) => (actif(H[i], x - r / cel) ? Math.cos(w0 * (x - r / cel)) : 0), R = Math.hypot(S.W, z.h), nb = 1400, V = [0, 1].map((i) => { const L = new Float32Array(nb + 2); for (let j = 0; j <= nb + 1; j++) L[j] = onde(i, j / nb * R, t); return L; });
+      const w = lg ? 400 : 240, h = Math.round(w * z.h / z.w), f = z.w / w, cle = [w, h, z.w, z.y, s[0][0], y0].join(); if (I.cle !== cle) { I.cle = cle; I.n = s.map((q) => { const T = new Uint16Array(w * h); for (let j = 0, n = 0; j < h; j++) for (let i = 0; i < w; i++, n++) T[n] = Math.hypot(i * f - q[0], z.y + j * f - y0) / R * nb; return T; }); }   /* distances aux sources, recalculées seulement si la géométrie change */
+      image(S, mem, w, h, z.x, z.y, z.w, z.h, (i, j, D, q) => { const n = j * w + i, v = (V[0][I.n[0][n]] + V[1][I.n[1][n]]) / 2, e = 0.5 + 0.5 * v; D[q] = 12 + 150 * e * e; D[q + 1] = 34 + 190 * Math.pow(e, 1.4); D[q + 2] = 78 + 172 * Math.pow(e, 0.8); D[q + 3] = 235; });
+      /* distances */
+      s.forEach((q, i) => { S.ligne(q[0], q[1], m[0], m[1], '#0d1a33', 7, 0.55); S.ligne(q[0], q[1], m[0], m[1], COL[i], 4, H[i][H[i].length - 1].on ? 1 : 0.45); });
+      s.forEach((q, i) => { if (d[i] < 95 * k) return; let an = Math.atan2(m[1] - q[1], m[0] - q[0]); if (an > Math.PI / 2 || an < -Math.PI / 2) an += Math.PI; const o = s[1 - i], X0 = (q[0] + m[0]) / 2, Y0 = (q[1] + m[1]) / 2, nx = -(m[1] - q[1]) / d[i], ny = (m[0] - q[0]) / d[i], sg = nx * (o[0] - q[0]) + ny * (o[1] - q[1]) > 0 ? -1 : 1, T = lg ? 27 : 22, txt = (i ? 'd₂ = ' : 'd₁ = ') + Math.round(d[i] / u) + ' mm'; c.save(); c.translate(X0 + nx * sg * T * 0.95 * k, Y0 + ny * sg * T * 0.95 * k); c.rotate(an); c.font = 'bold ' + T * k + 'px "Times New Roman", serif'; const L = c.measureText(txt).width + 18 * k; c.textAlign = 'center'; c.textBaseline = 'middle'; S.rect(-L / 2, -T * 0.62 * k, L, T * 1.24 * k, 'rgba(13,24,46,.78)', null, T * 0.6 * k); c.fillStyle = COL[i]; c.fillText(txt, 0, 1 * k); c.restore(); });
+      s.forEach((q, i) => { const on = H[i][H[i].length - 1].on, r = (14 + (on ? 2.5 * Math.cos(w0 * t) : 0)) * k; if (on) bille(S, q[0], q[1], r, COL[i]); else S.disque(q[0], q[1], r, '#26324a', COL[i], 1, 3); S.texte(NS[i], q[0], q[1] + 36 * k, 27, '#fff', 'center', false); });
+      /* signaux reçus en M */
+      const P = lg ? { w: Math.min(400 * k, S.W * 0.33), h: 150 * k } : { w: S.W - 20 * k, h: hp - 14 * k }; P.x = lg ? S.W - P.w - 14 * k : 10 * k; P.y = lg ? z.y + 12 * k : Z.y; S.rect(P.x, P.y, P.w, P.h, 'rgba(12,20,36,.86)', encre(0.25), 10 * k); const gx = P.x + 14 * k, gw = P.w - 30 * k, my = P.y + P.h * 0.56, A = P.h * 0.185; S.ligne(gx, my, gx + gw, my, ENCRE, 1.4, 0.3); S.texte('en M', P.x + 14 * k, P.y + 17 * k, 20, encre(0.9), 'left', false);
+      const val = [(x) => onde(0, d[0], x), (x) => onde(1, d[1], x)]; [[val[0], COL[0], 2.8, 0.9], [val[1], COL[1], 2.8, 0.9], [(x) => val[0](x) + val[1](x), C.vit, 5, 1]].forEach((q) => { const L = []; for (let j = 0; j <= 220; j++) L.push([gx + gw * j / 220, my - A * q[0](t - (1 - j / 220) * 5 / F)]); trace(S, L, q[1], q[2], { lueur: 0, alpha: q[3] }); }); S.disque(gx + gw, my - A * (val[0](t) + val[1](t)), 6 * k, C.vit, '#fff', 1, 1.6);
+      S.disque(m[0], m[1], (12 + 3.5 * (val[0](t) + val[1](t))) * k, C.orange, '#fff', 1, 2.6); S.texte('M', m[0] + (m[0] < cx ? -30 : 30) * k, m[1] - 20 * k, 29, '#fff', 'center', false);
+      this.s.innerHTML = '<b>δ = ' + fmt(Math.abs(d[1] - d[0]) / l, 2) + ' λ</b>';
+    }
+  };
+}
+
 /* Cuve à ondes : deux sources synchrones */
 function sources() {
   const mem = {}, ph = phase(); let M = [0.3, 0.3]; const L = {};
@@ -189,4 +218,4 @@ function sources() {
     }
   };
 }
-export const SCENES = { fente, young, formes, croise, anneaux, signaux, coherence, chemins, ordres, sources };
+export const SCENES = { fente, young, formes, croise, anneaux, signaux, coherence, chemins, ordres, sources, cuve };
