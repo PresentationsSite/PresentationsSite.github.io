@@ -181,7 +181,7 @@ L'utilisation d'un indicateur coloré d'acidité peut permettre de repérer le s
 
 ---
 
-{{< scene nom="titrage" q="Acide fort ou acide faible&nbsp;: quelle courbe part du pH <b>le plus bas</b>&nbsp;?" >}}
+{{< scene nom="titrage" >}}
 
 ---
 
