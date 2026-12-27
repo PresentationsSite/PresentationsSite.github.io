@@ -1,0 +1,17 @@
+{{- /*
+  Shortcode : tdemi-graphe  (pour reveal-hugo) : lire un temps de demi-réaction, étape par étape.
+    {{< tdemi-graphe g="x" >}}   avancement        {{< tdemi-graphe g="r" >}}   réactif limitant        {{< tdemi-graphe g="p" >}}   produit
+  À l'arrivée, la courbe se trace et sa valeur de référence se lit ; au clic, cette valeur est partagée en deux, puis on lit t1/2.
+  l : largeur en unités de diapositive (1000 par défaut). Dessin : static/js/tdemi-graphe.js
+*/ -}}
+{{- $l := int (.Get "l" | default "1000") -}}
+<div class="tdg" data-g="{{ .Get "g" | default "x" }}" style="width:{{ $l }}px; margin:0 calc((100% - {{ $l }}px) / 2)"></div>
+<span class="fragment tgv-f" aria-hidden="true"></span>
+{{- if not (.Page.Store.Get "tdemi-graphe") }}{{ .Page.Store.Set "tdemi-graphe" true }}
+<style>
+.reveal .tdg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.reveal .tgv-f { position: absolute; width: 0; height: 0; }
+</style>
+{{ partial "graphe-anime.html" . }}
+<script src="{{ "js/tdemi-graphe.js" | relURL }}" defer></script>
+{{- end }}

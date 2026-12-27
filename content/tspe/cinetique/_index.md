@@ -106,7 +106,7 @@ Graphiquement, la valeur de la vitesse d'apparition<br><span style="color:#FFF05
 
 ---
 
-{{< slide  background-image="/cinetch1.png" background-size="contain" background-transition="concave">}}
+{{< tangente-vitesse seul="oui" >}}
 
 ---
 
@@ -316,7 +316,7 @@ $\ln\left(\ce{[A]}(t)\right) = \ln(\ce{[A]}_0) -k\times t$
 
 ---
 
-{{< slide  background-image="/loidordre1.png" background-size="contain" background-transition="concave">}}
+{{< ordre1-graphe >}}
 
 
 {{% /section %}}
@@ -366,21 +366,13 @@ Durée au bout de laquelle l’avancement<br>a atteint la moitié de sa valeur f
 
 ---
 
-{{< slide  background-image="/tdemi1.png" background-size="contain" background-transition="concave-in fade-out">}}
-
----
-
-{{< slide  background-image="/tdemi2.png" background-size="contain" background-transition="fade-in concave-out">}}
+{{< tdemi-graphe g="x" >}}
 
 ---
 
 Si $\ce{R}$ est le réactif limitant d'une transformation :
 
-<br>
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:90%;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/tdemi3.png" style="box-shadow:none;background:none;">
-</div>
+{{< tdemi-graphe g="r" l="1060" >}}
 
 ---
 
@@ -394,11 +386,7 @@ $t_{1/2}$ est alors la durée au bout de laquelle la concentration initiale est 
 
 Et pour un produit : 
 
-<br>
-
-<div style="position:relative;margin-left:auto;margin-right:auto;width:90%;max-width:100%;margin-bottom:-40px;margin-top:-40px;">
-<img src="/tdemi4.png" style="box-shadow:none;background:none;">
-</div>
+{{< tdemi-graphe g="p" l="1060" >}}
 
 ---
 

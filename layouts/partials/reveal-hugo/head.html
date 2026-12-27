@@ -1,4 +1,6 @@
 <link rel="stylesheet" href="/css/styles.css">
+{{- /* terminale : cadres, mots importants et titres animés */ -}}
+{{ if in .RelPermalink "/tspe/" }}<link rel="stylesheet" href="/css/vivant.css"><script src="/js/vivant.js" defer></script>{{ end }}
 
 {{- /* Plotly (3,5 Mo) : seulement pour une présentation qui trace elle-même un graphique, avec « Plotly = true » dans son en-tête (même réglage que sur le site de cours).
        Inutile pour un graphique placé dans un <iframe> : son fichier .html charge déjà sa propre version. */ -}}

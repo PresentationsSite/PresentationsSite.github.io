@@ -1,0 +1,24 @@
+/* Présentations de terminale : cadres qui se dessinent, surligneur sur les mots importants, titres soulignés d'un trait.
+   Le module js/vivant.js repère les cadres ; tout le mouvement est ici. Rien ne bouge en impression ni si l'on a demandé moins d'animations. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* --- cadre : deux traits partent de deux coins opposés et se rejoignent, puis le cadre luit un instant --- */
+  .reveal .vv-cadre { position: relative; border-color: transparent !important; }
+  .reveal .vv-trait { position: absolute; inset: calc(-1 * var(--vb)); width: calc(100% + 2 * var(--vb)); height: calc(100% + 2 * var(--vb)); max-width: none; max-height: none; margin: 0; overflow: visible; pointer-events: none; }
+  .reveal .vv-trait rect { x: calc(var(--vb) / 2); y: calc(var(--vb) / 2); width: calc(100% - var(--vb)); height: calc(100% - var(--vb)); rx: var(--vr); fill: none; stroke: var(--vc); stroke-width: var(--vb); stroke-dasharray: 0 1.02; }
+  .reveal section.present .vv-cadre:not(.fragment):not(.fragment:not(.visible) *) > .vv-trait rect,
+  .reveal .vv-cadre.fragment.visible > .vv-trait rect { animation: vv-trace 1s cubic-bezier(.6, .05, .25, 1) .3s both; }
+  @keyframes vv-trace { from { stroke-dasharray: 0 1.02; } to { stroke-dasharray: 1.02 0; } }
+  .reveal section.present .vv-cadre:not(.fragment):not(.fragment:not(.visible) *) > .vv-trait,
+  .reveal .vv-cadre.fragment.visible > .vv-trait { border-radius: calc(var(--vr) + var(--vb) / 2); animation: vv-lueur 1.3s ease-out 1.15s both; }
+  @keyframes vv-lueur { 0% { box-shadow: 0 0 0 0 transparent; } 35% { box-shadow: 0 0 34px 5px color-mix(in srgb, var(--vc) 60%, transparent); } 100% { box-shadow: 0 0 14px 0 color-mix(in srgb, var(--vc) 22%, transparent); } }
+
+  /* --- mots importants : un trait de surligneur passe, puis s'efface --- */
+  .reveal .imp { background: linear-gradient(transparent 58%, color-mix(in srgb, currentColor 42%, transparent) 58%, color-mix(in srgb, currentColor 42%, transparent) 94%, transparent 94%) 0 0 / 0 100% no-repeat; }
+  .reveal section.present .imp:not(.fragment):not(.fragment:not(.visible) *), .reveal .imp.fragment.visible { animation: vv-surligne 1.7s cubic-bezier(.5, 0, .2, 1) .55s; }
+  @keyframes vv-surligne { 0% { background-size: 0 100%; background-position: 0 0; } 42%, 60% { background-size: 100% 100%; background-position: 0 0; } 60.01% { background-size: 100% 100%; background-position: 100% 0; } 100% { background-size: 0 100%; background-position: 100% 0; } }
+
+  /* --- titres de partie : un trait se déroule dessous --- */
+  .reveal section > h2::after { content: ""; display: block; width: 0; height: 4px; margin: .32em auto 0; border-radius: 2px; background: linear-gradient(90deg, transparent, #FF968D 20%, #FFF056 80%, transparent); }
+  .reveal section.present > h2::after { animation: vv-deroule .9s cubic-bezier(.2, .7, .2, 1) .35s both; }
+  @keyframes vv-deroule { to { width: min(12em, 70%); } }
+}

@@ -1,0 +1,2 @@
+{{- /* Charge une seule fois par page le moteur des graphiques animés (static/js/graphe-anime.js) */ -}}
+{{- if not (.Page.Store.Get "graphe-anime") }}{{ .Page.Store.Set "graphe-anime" true }}<script src="{{ "js/graphe-anime.js" | relURL }}" defer></script>{{ end -}}

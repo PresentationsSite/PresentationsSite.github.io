@@ -7,11 +7,12 @@
 
     {{< tangente-vitesse t="120" >}}            apparition d'un produit (t = 0, 120 ou 180)
     {{< tangente-vitesse t="30" sens="disparition" >}}
+    {{< tangente-vitesse seul="oui" >}}        la courbe seule
 
   Courbe, triangles et valeurs : static/js/tangente-vitesse.js
 */ -}}
-<div class="tgv" data-t="{{ .Get "t" }}" data-sens="{{ .Get "sens" | default "apparition" }}"></div>
-<span class="fragment tgv-f" aria-hidden="true"></span><span class="fragment tgv-f" aria-hidden="true"></span>
+<div class="tgv" data-t="{{ .Get "t" | default "120" }}" data-sens="{{ .Get "sens" | default "apparition" }}"></div>
+{{- if not (.Get "seul") }}<span class="fragment tgv-f" aria-hidden="true"></span><span class="fragment tgv-f" aria-hidden="true"></span>{{ end }}
 {{- if not (.Page.Store.Get "tangente-vitesse") }}{{ .Page.Store.Set "tangente-vitesse" true }}
 <style>
 .reveal .tgv { width: 1000px; margin: 0 -20px; }
@@ -19,5 +20,6 @@
 .reveal .tgv text { font-family: inherit; }
 .reveal .tgv-f { position: absolute; width: 0; height: 0; }
 </style>
+{{ partial "graphe-anime.html" . }}
 <script src="{{ "js/tangente-vitesse.js" | relURL }}" defer></script>
 {{- end }}
