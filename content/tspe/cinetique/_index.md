@@ -628,7 +628,7 @@ Par conséquent, le <b style="color:#FFF056">catalyseur</b> n'est pas nécessair
 {{< scene nom="chocs" q="Qu'est-ce qui accélère le plus la réaction&nbsp;: <b>ajouter</b> des molécules, ou les <b>chauffer</b>&nbsp;?" >}}
 
 {{%note%}}
-Bouton « Son » : un tac pour un choc sans effet, une note pour un choc efficace. Le bouton « Trempe » permet d'expliquer la technique expérimentale des trempes.
+Bouton « Son » : une note pour chaque choc efficace, un souffle pour la trempe. Le bouton « Trempe » permet d'expliquer la technique expérimentale des trempes.
 {{%/note%}}
 
 ---
@@ -646,7 +646,7 @@ Cela explique pourquoi la <b style="color:#56C1FF">concentration</b> et la <b st
 
 ---
 
-{{< scene nom="boltz" q="Avec 10&nbsp;°C de plus, les molécules ne vont que 2&nbsp;% plus vite. Pourquoi la réaction va-t-elle <b>deux fois</b> plus vite&nbsp;?" >}}
+{{< scene nom="boltz" q="Avec 10&nbsp;°C de plus, l'énergie des chocs n'augmente que de 3&nbsp;% en moyenne. Pourquoi la réaction va-t-elle <b>deux fois</b> plus vite&nbsp;?" >}}
 
 
 
