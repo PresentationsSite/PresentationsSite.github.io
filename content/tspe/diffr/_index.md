@@ -384,6 +384,10 @@ Lorsque deux ondes se rencontrent en un point,<br>leurs amplitudes en ce point <
 
 ---
 
+{{< anim-cours page="diffint" anim="lab-anneaux" >}}
+
+---
+
 {{< slide  background-image="/ripples.jpg" background-size="contain" background-transition="concave">}}
 
 ---
