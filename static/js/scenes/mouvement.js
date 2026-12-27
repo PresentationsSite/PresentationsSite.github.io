@@ -48,18 +48,25 @@ function ref() {
 
 /* De la vitesse moyenne à la vitesse : Δt diminue pendant la lecture */
 function vmoy() {
-  const L = {}, D0 = 1.3, D1 = 0.02, f = (x) => [x, 1.15 * Math.sin(0.95 * x) + 0.32 * Math.sin(2.1 * x + 0.6)], X = (t) => 0.4 + 2.55 * t;
+  /* trajectoire : spline cubique passant par PTS à intervalles de temps égaux (PAS), donc vitesse et courbure continues */
+  const PTS = [[0, -0.2], [0.42, 0.78], [1.4, 1.22], [2.42, 0.72], [3.2, -0.36], [4.25, -1.02], [5.48, -0.68], [6.34, 0.28], [6.16, 1.32], [5.16, 1.6]], PAS = 0.52, N = PTS.length, TF = PAS * (N - 1), D0 = 1.3, D1 = 0.05, D2 = 0.001, L = {};
+  const M = [0, 1].map((c) => { const a = [], b = [], m = Array(N).fill(0); a[0] = b[0] = 0; for (let i = 1; i < N - 1; i++) { const w = 4 - (i > 1 ? a[i - 1] : 0); a[i] = 1 / w; b[i] = (6 * (PTS[i + 1][c] - 2 * PTS[i][c] + PTS[i - 1][c]) - (i > 1 ? b[i - 1] : 0)) / w; } for (let i = N - 2; i > 0; i--) m[i] = b[i] - a[i] * m[i + 1]; return m; });
+  const lire = (t, der) => { const x = borne(t, 0, TF) / PAS, i = Math.min(N - 2, Math.floor(x)), v = x - i, u = 1 - v; return [0, 1].map((c) => { const p = PTS[i][c], q = PTS[i + 1][c], a = M[c][i], b = M[c][i + 1]; return der ? (q - p + (-(3 * u * u - 1) * a + (3 * v * v - 1) * b) / 6) / PAS : u * p + v * q + ((u * u * u - u) * a + (v * v * v - v) * b) / 6; }); };
+  /* Δt : diminue régulièrement jusqu'à 0,05 s, puis de plus en plus finement jusqu'à 0,001 s */
+  const ecart = (t) => (t < 5 ? D0 + (D1 - D0) * doux(t / 5) : D1 * Math.pow(D2 / D1, part(t, 5, 6.6))); let S0 = null; const delta = (t) => Math.min(ecart(t), TF - (S0 ? S0.v.a : 0));
   return {
-    alt: 'Quand la durée Δt diminue, la corde M(t)M(t+Δt) se rapproche de la tangente : le vecteur vitesse moyenne devient le vecteur vitesse', duree: 6, auto: 1, garder: 1, haut: 14, monde: { w: 10, h: 5 },
-    lectureT(t) { return 'Δt = ' + fmt(D0 + (D1 - D0) * doux(t / 5.4), 2) + ' s'; },
-    construire(S) { S.curseur(S.groupe(), { cle: 'a', label: 'Date t', min: 0.2, max: 1.3, pas: 0.02, val: 0.62, fmt: () => '' }); L.m1 = S.etiquette('\\mathrm{M}(t)', C.traj, 30, 'M(t)'); L.m2 = S.etiquette('\\mathrm{M}(t+\\Delta t)', C.traj, 28, 'M(t+Δt)'); L.v = S.etiquette('\\vec{v}', C.vit, 38, 'v'); L.vm = S.etiquette('\\vec{v}_m=\\dfrac{\\overrightarrow{\\mathrm{M}(t)\\mathrm{M}(t+\\Delta t)}}{\\Delta t}', C.pos, 30, 'vm'); },
+    alt: 'Quand la durée Δt diminue, la corde M(t)M(t+Δt) se rapproche de la tangente : le vecteur vitesse moyenne devient le vecteur vitesse', duree: 7.4, auto: 1, garder: 1, haut: 14, monde: { w: 10, h: 5 },
+    lectureT(t) { const d = delta(t); return 'Δt = ' + fmt(d, d < 0.0995 ? 3 : 2) + ' s'; },
+    construire(S) { S0 = S; S.curseur(S.groupe(), { cle: 'a', label: 'Date t', min: 0.1, max: TF - 0.18, pas: 0.02, val: 0.7, fmt: (x) => fmt(x, 2) + ' s' }); L.m1 = S.etiquette('\\mathrm{M}(t)', C.traj, 30, 'M(t)'); L.m2 = S.etiquette('\\mathrm{M}(t+\\Delta t)', C.traj, 28, 'M(t+Δt)'); L.v = S.etiquette('\\vec{v}(t)', C.vit, 38, 'v(t)'); L.vm = S.etiquette('\\vec{v}_m=\\dfrac{\\overrightarrow{\\mathrm{M}(t)\\mathrm{M}(t+\\Delta t)}}{\\Delta t}', C.pos, 30, 'vm'); },
     dessiner(S, t) {
-      const z = pleine(S), k = S.k, u = doux(t / 5.4), d = D0 + (D1 - D0) * u, s = Math.min(z.w / 7.2, z.h / 3.9), ox = S.W / 2 - 3.5 * s, oy = z.y + z.h * 0.56, W = (p) => [ox + p[0] * s, oy - p[1] * s], P = []; for (let i = 0; i <= 160; i++) P.push(W(f(0.15 + 6.8 * i / 160)));
-      trace(S, P, C.traj, 5.5); const a = X(S.v.a), A = f(a), B = f(X(S.v.a + d)), pA = W(A), pB = W(B), e = 1e-3, T = f(a + e), tv = [(T[0] - A[0]) / e * 2.55, (T[1] - A[1]) / e * 2.55], q = 0.72 * s, vm = [(B[0] - A[0]) / d, (B[1] - A[1]) / d], n = Math.hypot(tv[0], tv[1]);
-      S.ligne(pA[0] - tv[0] / n * 1.9 * s, pA[1] + tv[1] / n * 1.9 * s, pA[0] + tv[0] / n * 3.4 * s, pA[1] - tv[1] / n * 3.4 * s, C.vit, 2, 0.45, 9);
-      trace(S, [pA, pB], ENCRE, 2, { dash: 7, alpha: 0.7 }); vecteur(S, pA[0], pA[1], vm[0] * q, vm[1] * q, C.pos, null, { ep: 6 }); S.place(L.vm, large(S) ? S.W / 2 - 3.3 * s : 24 * k, z.y + z.h * 0.84, 'l');
-      if (u > 0.96) { vecteur(S, pA[0], pA[1], tv[0] * q, tv[1] * q, C.vit, L.v, { ep: 6 }); }
-      S.disque(pB[0], pB[1], 8 * k, C.traj, '#fff', 1, 2.4); S.disque(pA[0], pA[1], 9 * k, C.traj, '#fff', 1, 2.4); S.place(L.m1, pA[0] - 16 * k, pA[1] - 26 * k, 'r'); if (u < 0.85) S.place(L.m2, pB[0] + 4 * k, pB[1] - 34 * k, 'l');
+      const z = pleine(S), k = S.k, lg = large(S), d = delta(t), a = S.v.a, s = Math.min(z.w / 7.1, z.h / 3.55), ox = S.W / 2 - 3.2 * s, oy = z.y + z.h * (lg ? 0.56 : 0.45), W = (p) => [ox + p[0] * s, oy - p[1] * s], P = []; for (let i = 0; i <= 260; i++) P.push(W(lire(TF * i / 260))); trace(S, P, C.traj, 5.5);
+      const A = lire(a), B = lire(a + d), pA = W(A), pB = W(B), tv = lire(a, 1), q = 0.62 * s, vm = d < 0.004 ? tv : [(B[0] - A[0]) / d, (B[1] - A[1]) / d], n = Math.hypot(tv[0], tv[1]), fin = part(t, 5.6, 6.4);
+      /* les noms des points se placent du côté opposé à la corde */
+      const cote = (tv[0] * (B[1] - A[1]) - tv[1] * (B[0] - A[0])) > 0 ? -1 : 1, nom = (e, p, g, r) => { const m = Math.hypot(g[0], g[1]) || 1, nx = -g[1] / m * cote, ny = g[0] / m * cote; S.place(e, p[0] + nx * r * k * (1 + 0.55 * Math.abs(nx)), p[1] - ny * r * k, 'c'); };
+      S.ligne(pA[0] - tv[0] / n * 1.7 * s, pA[1] + tv[1] / n * 1.7 * s, pA[0] + tv[0] / n * 2.9 * s, pA[1] - tv[1] / n * 2.9 * s, C.vit, 2, 0.45, 9);
+      trace(S, [pA, pB], ENCRE, 2, { dash: 7, alpha: 0.7 }); vecteur(S, pA[0], pA[1], vm[0] * q, vm[1] * q, C.pos, null, { ep: 6 }); S.place(L.vm, lg ? S.W / 2 - 3.2 * s : 24 * k, lg ? z.y + z.h * 0.86 : z.y + z.h * 0.8, 'l');
+      if (fin) { S.ctx.save(); S.ctx.globalAlpha = fin; vecteur(S, pA[0], pA[1], tv[0] * q, tv[1] * q, C.vit, null, { ep: 6 }); S.ctx.restore(); } const vu = fin > 0.5, ev = L.v.el || L.v; if (ev.style) ev.style.visibility = vu ? 'visible' : 'hidden'; if (vu) { const nx = tv[1] / n * cote, ny = -tv[0] / n * cote; S.place(L.v, pA[0] + tv[0] * q * 0.92 + nx * 34 * k, pA[1] - tv[1] * q * 0.92 - ny * 34 * k, 'c'); }
+      S.disque(pB[0], pB[1], 8 * k, C.traj, '#fff', 1, 2.4); S.disque(pA[0], pA[1], 9 * k, C.traj, '#fff', 1, 2.4); nom(L.m1, pA, tv, 38); const loin = Math.hypot(pB[0] - pA[0], pB[1] - pA[1]) > 95 * k, e2 = L.m2.el || L.m2; if (e2.style) e2.style.visibility = loin ? 'visible' : 'hidden'; if (loin) nom(L.m2, pB, lire(a + d, 1), 46);
     }
   };
 }
