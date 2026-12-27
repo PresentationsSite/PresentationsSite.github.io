@@ -194,7 +194,7 @@ $$\theta\approx\frac{\lambda}{a}$$
 
 ---
 
-{{< scene nom="fente" var="sans=L" q="On <b>rétrécit</b> la fente. Que devient la tache centrale&nbsp;?" >}}
+{{< scene nom="fente" var="sans=L" q="Comment les différents paramètres <b>a</b>, <b>D</b> et <b>λ</b> influent-ils sur la taille de la <b>tache centrale</b>&nbsp;?" >}}
 
 ---
 
@@ -272,7 +272,7 @@ La figure de diffraction nous renseigne sur la forme géométrique de l'obstacle
 
 ---
 
-{{< scene nom="formes" q="Quelle figure donne une ouverture <b>carrée</b>&nbsp;? <b>hexagonale</b>&nbsp;?" >}}
+{{< scene nom="formes">}}
 
 ---
 
