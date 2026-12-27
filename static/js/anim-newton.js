@@ -46,6 +46,13 @@ const ICONES = {
 const fmt = (x, n) => x.toFixed(n === undefined ? 1 : n).replace('.', ',').replace('-', '−');
 const borne = (x, a, b) => Math.max(a, Math.min(b, x));
 
+const regle = document.createElement('canvas').getContext('2d');
+/** Texte le plus large que puisse afficher un curseur. */
+function plusLarge(o) {
+  let m = '', l = 0; const n = Math.min(160, Math.max(1, Math.round((o.max - o.min) / o.pas))); regle.font = '16px Arial, sans-serif';
+  for (let i = 0; i <= n; i++) { const x = i === n ? o.max : o.min + Math.round((o.max - o.min) * i / n / o.pas) * o.pas; let t = ''; try { t = String(o.fmt(+x.toFixed(6))); } catch (e) { continue; } const w = regle.measureText(t).width; if (w > l) { l = w; m = t; } }
+  return m;
+}
 function creer(tag, classe, parent, html) {
   const e = document.createElement(tag);
   if (classe) e.className = classe;
@@ -164,7 +171,8 @@ function creerScene(hote, fabrique) {
     const inp = creer('input', '', w);
     inp.type = 'range'; inp.min = o.min; inp.max = o.max; inp.step = o.pas; inp.value = o.val;
     inp.setAttribute('aria-label', o.nom || o.cle);
-    const sortie = creer('span', 'pe-valeur', w);
+    // un modèle invisible (la valeur la plus large) réserve la place : la barre garde la même taille d'un bout à l'autre du curseur
+    const cadre = creer('span', 'pe-valeur pe-gabarit', w), modele = creer('span', '', cadre), sortie = creer('span', '', cadre); modele.setAttribute('aria-hidden', 'true'); modele.textContent = plusLarge(o);
     function maj() { S.v[o.cle] = parseFloat(inp.value); sortie.textContent = o.fmt(S.v[o.cle]); }
     inp.addEventListener('input', function () { maj(); S.changement(); });
     rendreFocus(inp);
@@ -216,7 +224,11 @@ function creerScene(hote, fabrique) {
     b.addEventListener('click', function () { S.v[cle] = !S.v[cle]; maj(); dirty = true; });
     rendreFocus(b);
   };
-  S.sortie = function (g) { return creer('span', 'pe-sortie', g); };
+  /* modele : texte le plus long que le résultat puisse prendre ; la place est réservée, la barre garde la même taille */
+  S.sortie = function (g, modele) {
+    const e = creer('span', 'pe-sortie', g); if (!modele) return e;
+    e.classList.add('pe-gabarit'); creer('span', '', e, modele).setAttribute('aria-hidden', 'true'); return creer('span', '', e);
+  };
   S.etiquette = function (tex, couleur, taille, repli) {
     const e = new Etiquette(labels, tex, couleur, taille, repli);
     etiquettes.push(e);

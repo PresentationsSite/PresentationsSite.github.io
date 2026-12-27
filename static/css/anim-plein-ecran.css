@@ -257,6 +257,11 @@
 .reveal .anim-pe .pe-lancer { white-space: nowrap; }
 .reveal .anim-pe .pe-groupe { flex-wrap: wrap; justify-content: center; }
 .reveal .anim-pe .pe-sortie { display: inline-block; min-width: 36ch; text-align: center; }
+/* résultat de taille fixe : un modèle invisible occupe la place du texte le plus long */
+.reveal .anim-pe .pe-gabarit { display: inline-grid; align-items: center; }
+.reveal .anim-pe .pe-sortie.pe-gabarit { min-width: 0; }
+.reveal .anim-pe .pe-gabarit > span { grid-area: 1 / 1; }
+.reveal .anim-pe .pe-gabarit > span:first-child { visibility: hidden; }
 /* rien ne dépasse de la barre : le résultat passe à la ligne, en lignes équilibrées (les largeurs minimales posées par les scènes ne valent que sur grand écran) */
 .reveal .anim-pe .pe-groupe, .reveal .anim-pe .pe-sortie, .reveal .anim-pe .pe-curseur { max-width: 100%; }
 @media (max-width: 700px) {

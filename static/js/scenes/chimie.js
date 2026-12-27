@@ -34,7 +34,7 @@ function forcer() {
   const ph = phase(), g = glisse(6);
   return {
     alt: 'On augmente la tension d\'un générateur branché contre la pile : le courant diminue, s\'annule à 1,10 V, puis change de sens', vivant: 1, haut: 10, monde: { w: 10, h: 5 },
-    construire(S) { S.curseur(S.groupe(), { cle: 'U', label: 'Tension du générateur', min: 0, max: 2.2, pas: 0.05, val: 0.3, fmt: (x) => fmt(x, 2) + ' V' }); S.bascule(S.groupe(), 'I', 'Courant I', true); S.v.e = true; this.s = S.sortie(S.groupe()); this.s.style.minWidth = '15ch'; },
+    construire(S) { S.curseur(S.groupe(), { cle: 'U', label: 'Tension du générateur', min: 0, max: 2.2, pas: 0.05, val: 0.3, fmt: (x) => fmt(x, 2) + ' V' }); S.bascule(S.groupe(), 'I', 'Courant I', true); S.v.e = true; this.s = S.sortie(S.groupe(), '<b>sens forcé : électrolyse</b>'); },
     dessiner(S, t) { const U = g(S.v.U, t), i = Math.abs(1.1 - U) < 0.02 ? 0 : (1.1 - U) / 1.1; cellule(S, pleine(S, 20), i, ph, t, (x, y, r) => { S.rect(x - r * 0.5, y - r * 1.2, r, r * 2.4, '#2b3035'); S.ligne(x - r * 0.35, y - r * 1.15, x - r * 0.35, y + r * 1.15, ENCRE, 4); S.ligne(x + r * 0.35, y - r * 0.6, x + r * 0.35, y + r * 0.6, ENCRE, 9); S.texte('+', x - r * 0.9, y - r * 0.8, 26, C.rouge, 'center', false); S.texte('−', x + r * 0.9, y - r * 0.8, 28, C.bleu, 'center', false); S.texte(fmt(U, 2) + ' V', x, y + r * 1.75, 28, C.vit, 'center', false); }, S.v); this.s.innerHTML = '<b>' + (i > 0 ? 'la pile débite' : i < 0 ? 'sens forcé : électrolyse' : 'aucun courant') + '</b>'; }
   };
 }
