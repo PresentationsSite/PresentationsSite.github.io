@@ -56,3 +56,16 @@
 .reveal .calcul { width: fit-content; margin: 0 auto; text-align: left; }
 .reveal .calcul .ligne { display: flex; align-items: center; gap: 0.28em; margin: 0.32em 0; white-space: nowrap; }
 .reveal .calcul .g { width: 1em; text-align: right; }
+
+/* Trompettes que l'on entend (js/trompettes.js) */
+.reveal .additif[data-son] { position: relative; }
+.reveal .additif[data-son] .sources { cursor: pointer; }
+.reveal .additif-son { position: absolute; top: -2.6em; right: 0.2em; width: 1.9em; height: 1.9em; padding: 0; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .55); background: rgba(0, 0, 0, .25); color: #fff; font-size: 0.62em; line-height: 1; cursor: pointer; }
+.reveal .additif-son[aria-pressed="false"] { opacity: 0.5; text-decoration: line-through; }
+.reveal .additif-son:focus-visible { outline: 3px solid #FFF056; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal .additif .sonne .sources img { animation: trompette-souffle .16s ease-in-out infinite alternate; transform-origin: 20% 60%; }
+  .reveal .additif .sonne .sources img:nth-child(2n) { animation-delay: -.07s; }
+  .reveal .additif .sonne .sources img:nth-child(3n) { animation-delay: -.11s; }
+  @keyframes trompette-souffle { from { transform: rotate(-2.5deg) scale(1); } to { transform: rotate(-5deg) scale(1.05); } }
+}

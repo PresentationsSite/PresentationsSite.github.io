@@ -1,0 +1,2 @@
+{{- /* Charge un script de static/ avec l'empreinte de son contenu : {{< script-versionne "js/trompettes.js" >}} */ -}}
+<script src="{{ partialCached "empreinte.html" (.Get 0) (.Get 0) }}" defer></script>

@@ -131,8 +131,8 @@ $$I=\frac{P}{S}$$
 
 L'intensité sonore est <span class="imp">additive</span> :
 
-<div class="additif">
-<div class="colonne" style="--n:1;">
+<div class="additif" data-son="trompettes">
+<div class="colonne fragment" style="--n:1;">
 <div class="sources s1"><img src="/trompette.png" alt=""></div>
 <div class="barre"></div>
 <div class="valeur"><span>$I$</span><br>$\pu{1E-4 W*m-2}$</div>
@@ -150,6 +150,8 @@ L'intensité sonore est <span class="imp">additive</span> :
 </div>
 
 <p class="fragment fade-up">2 ou 10 fois plus de sources identiques<br>(à la même distance) : intensité <span class="imp">× 2</span> ou <span class="imp">× 10</span>.</p>
+
+{{< script-versionne "js/trompettes.js" >}}
 
 ---
 
