@@ -519,7 +519,7 @@ Inutile ici car placé dans le CSS global
 
 Lors d'un choc, si l'énergie cinétique dépasse<br> un seuil d'activation, la réaction se fait. 
 
-Sinon, il y a collision élastique.
+<p class="fragment fade-up">Sinon, il y a collision élastique.</p>
 
 <p class="fragment fade-up">$K$ mesure combien de fois la réaction est plus probable dans le sens direct que dans le sens indirect.</p>
 
