@@ -551,11 +551,11 @@ $(\text{proba que les produits réagissent})$</p>
 
 Ce qui peut se réécrire&nbsp;:
 
-<p class="fragment fade-up">
-$\frac{\text{proba que deux produits se rencontrent}}{\text{proba que deux réactifs se rencontrent}}$<br>
-$=$<br>
-$\frac{\text{proba que les réactifs réagissent}}{\text{proba que les produits réagissent}}$
-</p>
+<p class="fragment fade-up" style="margin-bottom:0;">$\frac{\text{proba que deux produits se rencontrent}}{\text{proba que deux réactifs se rencontrent}}$</p>
+
+<p class="fragment fade-up" style="margin:0;">$=$</p>
+
+<p class="fragment fade-up" style="margin-top:0;">$\frac{\text{proba que les réactifs réagissent}}{\text{proba que les produits réagissent}}$</p>
 
 <div class="fragment fade-up">
 On a retrouvé 
