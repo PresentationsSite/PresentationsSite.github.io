@@ -580,3 +580,15 @@ body:has(.tr) #son-dock { display: none; } /* la boîte à outils de classe reco
 .reveal .tr-eq { font-weight: 600; color: var(--mut); } .reveal .tr-carac .tr-eq { font-size: 1.45em; color: #ff7bc0; } .reveal .tr-eq.on { white-space: nowrap; } .reveal .tr-etalonnage .tr-eq.on { color: #ff8a5c; }
 .reveal .tr-lec { white-space: nowrap; } .reveal .tr-lec input { width: 120px; }
 @media (prefers-reduced-motion: reduce) { .reveal .tr-g * { animation: none !important; } }
+
+/* Correction de l'activité sur la thermistance (js/elec/thermistance.js), présentation correc-elecact1 */
+.reveal .th canvas { display: block; margin: 0 auto; }
+.reveal .th-bar { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 14px; font-size: .62em; } .reveal .th-bar .w-btn { font-size: 1em; } .reveal .th-bar input[type=range].w-range { width: 460px; }
+.reveal .th-l { font-size: 1.5em; font-weight: 800; font-style: italic; } .reveal .th-sep { width: 40px; }
+.reveal .th-txt { max-width: 860px; min-height: 2.6em; margin: .6em auto 0; font-size: .7em; }
+.reveal .th-tab { margin: 8px auto 0; border-collapse: separate; border-spacing: 5px; font-size: .56em; font-variant-numeric: tabular-nums; } .reveal .th-tab th, .reveal .th-tab td { padding: .22em .5em; border: 0; text-align: center; } .reveal .th-tab th { width: 80px; }
+.reveal .th-tab td { min-width: 54px; border-radius: 10px; background: rgba(255, 255, 255, .06); color: transparent; transition: color .3s, background .3s; } .reveal .th-tab td.on { color: #fff; background: rgba(255, 255, 255, .15); }
+.reveal .th-q { display: block; margin-bottom: .1em; font-size: .52em; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--mut); }
+.reveal .th-2 { display: grid; grid-template-columns: 600px minmax(0, 1fr); gap: 20px; align-items: center; } .reveal .th-2 > div:last-child { font-size: .74em; text-align: left; }
+.reveal .th-eq { display: inline-grid; grid-template-columns: repeat(5, auto); gap: 14px 22px; align-items: center; justify-items: center; font-size: 1.5em; font-weight: 700; } .reveal .th-eq i { font-style: italic; }
+.reveal .th-chaine { display: flex; align-items: stretch; justify-content: center; gap: 12px; font-size: .66em; } .reveal .th-chaine > * { display: flex; align-items: center; justify-content: center; width: 218px; min-height: 120px; padding: .5em .7em; border-radius: 18px; background: rgba(12, 16, 44, .82); border: 1.5px solid rgba(255, 255, 255, .18); }

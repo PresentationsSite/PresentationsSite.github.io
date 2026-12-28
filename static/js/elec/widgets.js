@@ -583,4 +583,7 @@
     }
   });
 
+  /* briques réutilisées par les autres scripts d'électricité (thermistance.js) */
+  SonW.elec = { COL: COL, CARAC: CARAC, $: $, $$: $$, fr: fr, ease: ease, canvas: canvas, horloge: horloge, chemin: chemin, fil: fil, trait: trait, charges: charges, texte: texte,
+    rrect: rrect, etiquette: etiquette, generateurG: generateurG, resistance: resistance, appareil: appareil, courant: courant };
 })();

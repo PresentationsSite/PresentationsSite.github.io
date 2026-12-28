@@ -4,6 +4,8 @@
   avec un numéro de version qui change à chaque construction du site (pas de vieux fichiers en cache).
     {{< elec-scripts >}}
     {{< elec-scripts "traceur" >}}   js/elec/traceur.js à la place des widgets (présentations tpelec1 et tpelec2)
+    {{< elec-scripts "widgets" "thermistance" >}}   plusieurs scripts, dans l'ordre (correction correc-elecact1)
 */ -}}
 <script src="{{ "js/son/core.js" | relURL }}?v={{ now.Unix }}"></script>
-<script src="{{ printf "js/elec/%s.js" (.Get 0 | default "widgets") | relURL }}?v={{ now.Unix }}"></script>
+{{ range (.Params | default (slice "widgets")) }}<script src="{{ printf "js/elec/%s.js" . | relURL }}?v={{ now.Unix }}"></script>
+{{ end }}
