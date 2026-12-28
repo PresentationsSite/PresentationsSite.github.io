@@ -521,13 +521,13 @@ Lors d'un choc, si l'énergie cinétique dépasse<br> un seuil d'activation, la 
 
 <p class="fragment fade-up">Sinon, il y a collision élastique.</p>
 
-<p class="fragment fade-up">$K$ mesure combien de fois la réaction est plus probable dans le sens direct que dans le sens indirect.</p>
+<p class="fragment fade-up" style="color:#FFF056;">$K$ mesure combien de fois la réaction est plus probable dans le sens direct que dans le sens indirect.</p>
 
 <p class="fragment fade-up">Pour $K=3$ par exemple, un choc entre deux réactifs<br>a 3 fois plus de chance de donner lieu à une réaction qu'un choc entre deux produits.</p>
 
 ---
 
-Le quotient de réaction mesure, lui, combien de fois<br>il est plus probable de se rencontrer pour les produits que pour les réactifs.
+<p style="color:#56C1FF;">Le quotient de réaction mesure, lui, combien de fois<br>il est plus probable de se rencontrer pour les produits que pour les réactifs.</p>
 
 <p class="fragment fade-up">Pour $Q_r=3$ par exemple, deux réactifs ont 3 fois moins de chance de s'entrechoquer que deux produits.</p>
 
@@ -536,31 +536,31 @@ Le quotient de réaction mesure, lui, combien de fois<br>il est plus probable de
 À l'équilibre, la réaction directe et la réaction inverse doivent se faire au même rythme.
 
 <p class="fragment fade-up" style="margin-bottom:0;">Donc :<br>
-$(\text{proba que deux réactifs se rencontrent}) $</p>
+$\color{#56C1FF}(\text{proba que deux réactifs se rencontrent}) $</p>
 
 <p class="fragment fade-up" style="margin:0;">$\times$<br>
-$(\text{proba que les réactifs réagissent})$</p>
+$\color{#FFF056}(\text{proba que les réactifs réagissent})$</p>
 
 <p class="fragment fade-up" style="margin:0;">$=$<br>
-$(\text{proba que deux produits se rencontrent})$</p>
+$\color{#56C1FF}(\text{proba que deux produits se rencontrent})$</p>
 
 <p class="fragment fade-up" style="margin:0;">$\times$<br>
-$(\text{proba que les produits réagissent})$</p>
+$\color{#FFF056}(\text{proba que les produits réagissent})$</p>
 
 ---
 
 Ce qui peut se réécrire&nbsp;:
 
-<p class="fragment fade-up" style="margin-bottom:0;">$\frac{\text{proba que deux produits se rencontrent}}{\text{proba que deux réactifs se rencontrent}}$</p>
+<p class="fragment fade-up" style="margin-bottom:0;">$\color{#56C1FF}\frac{\text{proba que deux produits se rencontrent}}{\text{proba que deux réactifs se rencontrent}}$</p>
 
 <p class="fragment fade-up" style="margin:0;">$=$</p>
 
-<p class="fragment fade-up" style="margin-top:0;">$\frac{\text{proba que les réactifs réagissent}}{\text{proba que les produits réagissent}}$</p>
+<p class="fragment fade-up" style="margin-top:0;">$\color{#FFF056}\frac{\text{proba que les réactifs réagissent}}{\text{proba que les produits réagissent}}$</p>
 
 <div class="fragment fade-up">
 On a retrouvé 
 
-$Q_{r,\mathrm{eq}} = K$
+${\color{#56C1FF}Q_{r,\mathrm{eq}}} = \color{#FFF056}K$
 </div>
 
 {{%/section%}}
