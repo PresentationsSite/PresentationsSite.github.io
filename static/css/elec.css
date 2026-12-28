@@ -550,3 +550,33 @@ body::after {
 .reveal .qd { display: block; }
 .reveal .qd canvas { margin: -.4em auto 0; }
 .reveal .qd .qcm { font-size: .85em; }
+
+/* Traceur de graphique (js/elec/traceur.js), présentations tpelec1 et tpelec2 */
+.reveal .tr { width: 1060px; max-width: 100%; } .reveal .tr i { font-style: italic; }
+body:has(.tr) #son-dock { display: none; } /* la boîte à outils de classe recouvrirait les commandes */
+.reveal .tr-titre { margin: 0 0 .35em; font-size: 1em; }
+.reveal .tr-tab { display: flex; align-items: center; gap: 10px; }
+.reveal .tr-tab table { flex: 1; table-layout: fixed; width: 100%; margin: 0; border-collapse: separate; border-spacing: 4px; font-size: .56em; }
+.reveal .tr-tab th, .reveal .tr-tab td { padding: 0; border: 0; text-align: center; vertical-align: middle; }
+.reveal .tr-tab th { width: 92px; font-weight: 600; white-space: nowrap; color: var(--acc2); } .reveal .tr-tab tr:last-child th { color: var(--acc); }
+.reveal .tr input { box-sizing: border-box; width: 100%; height: 42px; padding: 0 3px; border: 1.5px solid rgba(255, 255, 255, .22); border-radius: 10px; background: rgba(255, 255, 255, .07); color: #fff; font: inherit; font-weight: 600; text-align: center; outline: none; transition: border-color .2s, background .2s; }
+.reveal .tr input:focus { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 18%, transparent); }
+.reveal .tr input.faux { border-color: var(--c-red); background: rgba(255, 100, 78, .25); }
+.reveal .tr td.vise input { border-color: #fff; background: rgba(255, 255, 255, .24); }
+.reveal .tr.dense .tr-tab table { font-size: .48em; border-spacing: 2px 4px; } .reveal .tr.dense .tr-tab th { width: 70px; } .reveal .tr.plein .tr-plus { display: none; }
+.reveal .tr-plus { flex: none; font-size: .6em; }
+.reveal .tr-g { display: block; width: 100%; height: auto; margin: .35em 0 0; border-radius: 22px; background: rgba(6, 8, 22, .8); border: 1px solid rgba(255, 255, 255, .12); }
+.reveal .tr-g path { fill: none; } .reveal .tr-g .g1 { stroke: rgba(255, 255, 255, .1); } .reveal .tr-g .g2 { stroke: rgba(255, 255, 255, .26); }
+.reveal .tr-g .ax { stroke: #fff; stroke-width: 2.4; } .reveal .tr-g .ap { fill: #fff; }
+.reveal .tr-g text { fill: #fff; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 400; } .reveal .tr-g .mi, .reveal .tr-g .vide, .reveal .tr-g .bulle text { text-anchor: middle; } .reveal .tr-g .fi { text-anchor: end; }
+.reveal .tr-g .no { font-size: 21px; font-weight: 600; } .reveal .tr-g .it { font-style: italic; } .reveal .tr-g .vide { font-size: 23px; fill: var(--mut); }
+.reveal .tr-g .pt path { stroke: #ffd23a; stroke-width: 3.6; stroke-linecap: round; } .reveal .tr-g .pt circle { fill: transparent; } .reveal .tr-g .pt { cursor: pointer; }
+.reveal .tr-g .pt.neuf path { animation: tr-pose .5s var(--ease); } @keyframes tr-pose { from { transform: scale(3.2); opacity: 0; } }
+.reveal .tr-g .mo { stroke: #ff7bc0; stroke-width: 3.4; stroke-dasharray: 1; animation: tr-trait .9s var(--ease); } @keyframes tr-trait { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.reveal .tr-g .co { stroke: var(--acc); stroke-width: 3; } .reveal .tr-g .le { stroke: #ff8a5c; stroke-width: 3; stroke-dasharray: 9 7; } .reveal .tr-g .lp, .reveal .tr-g .lc { fill: #ff8a5c; }
+.reveal .tr-g .bulle { pointer-events: none; } .reveal .tr-g .bulle rect { fill: #10142f; stroke: rgba(255, 255, 255, .5); }
+.reveal .tr-bar { display: flex; align-items: center; gap: 24px; min-height: 48px; margin-top: 10px; font-size: .62em; }
+.reveal .tr-bar .w-btn { flex: none; font-size: 1em; } .reveal .tr-bar .w-btn:disabled { opacity: .35; pointer-events: none; } .reveal .tr-eff { margin-left: auto; }
+.reveal .tr-eq { font-weight: 600; color: var(--mut); } .reveal .tr-carac .tr-eq { font-size: 1.45em; color: #ff7bc0; } .reveal .tr-eq.on { white-space: nowrap; } .reveal .tr-etalonnage .tr-eq.on { color: #ff8a5c; }
+.reveal .tr-lec { white-space: nowrap; } .reveal .tr-lec input { width: 120px; }
+@media (prefers-reduced-motion: reduce) { .reveal .tr-g * { animation: none !important; } }
