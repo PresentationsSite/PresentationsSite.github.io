@@ -1,0 +1,8 @@
+{{- /* Shortcode : image-lignes (pour reveal-hugo) : une image de tableau dévoilée ligne à ligne, de haut en bas.
+     {{< image-lignes src="/tabavhf.png" n="4" largeur="700px" alt="…" >}} : n lignes de même hauteur ; la première est là dès l'arrivée, un clic pour chacune des suivantes. */ -}}
+{{- $n := int (.Get "n") -}}{{- $h := div 100.0 $n -}}{{- $src := .Get "src" | relURL -}}
+<div style="position:relative;margin:auto;width:{{ .Get "largeur" | default "700px" }};max-width:100%;">
+{{- range $i := seq 0 (sub $n 1) }}{{ $haut := cond (eq $i 0) 0.0 (sub (mul $h $i) 0.5) }}{{ $bas := cond (eq $i (sub $n 1)) 0.0 (add (sub 100.0 (mul $h (add $i 1))) 0.35) }}
+<img src="{{ $src }}" alt="{{ if eq $i 0 }}{{ $.Get "alt" }}{{ end }}"{{ if $i }} class="fragment"{{ end }} style="display:block;width:100%;max-width:none;max-height:none;margin:0;box-shadow:none;background:none;{{ if $i }}position:absolute;left:0;top:0;{{ end }}clip-path:inset({{ printf "%.2f" $haut }}% 0 {{ printf "%.2f" $bas }}% 0);">
+{{- end }}
+</div>
