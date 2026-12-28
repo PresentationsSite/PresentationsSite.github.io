@@ -516,7 +516,7 @@ html {
 
 /* ------------------------------------------------------------ tableaux (ordres de grandeur) */
 .reveal table.tbl { border-collapse: separate; border-spacing: 0; margin: .4em auto; font-size: .78em; overflow: hidden; border-radius: 16px; box-shadow: 0 14px 36px rgba(0, 0, 0, .5); }
-.reveal table.tbl th, .reveal table.tbl td { padding: .3em .9em; text-align: center; border: 1px solid rgba(255, 255, 255, .14); }
+.reveal table.tbl th, .reveal table.tbl td { padding: .3em .9em; text-align: center; vertical-align: middle; border: 1px solid rgba(255, 255, 255, .14); }
 .reveal table.tbl th { background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 55%, #10143a), color-mix(in srgb, var(--acc2) 38%, #0a0d2b)); font-weight: 600; }
 .reveal table.tbl td { background: rgba(255, 255, 255, .045); }
 

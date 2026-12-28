@@ -119,7 +119,7 @@ Calculer le taux d'avancement final $\tau$<br>de cette transformation et en déd
 Dressons le tableau d'avancement de la réaction :
 </p>
 
-{{< tableau-avancement reactifs=`\ce{HF}|\ce{H2O}` produits=`\ce{F-}|\ce{H3O+}` initial="n_0|-|0|0" variation="-x_f||+x_f|+x_f" final="n_0-x_f|-|x_f|x_f" >}}
+{{< image-lignes src="/tabavhf.png" n="4" alt="Tableau d'avancement de la réaction entre HF et l'eau" >}}
 
 ---
 
@@ -535,27 +535,27 @@ Le quotient de réaction mesure, lui, combien de fois<br>il est plus probable de
 
 À l'équilibre, la réaction directe et la réaction inverse doivent se faire au même rythme.
 
-<div class="fragment fade-up">
-Donc :
+<p class="fragment fade-up" style="margin-bottom:0;">Donc :<br>
+$(\text{proba que deux réactifs se rencontrent}) $</p>
 
-$(\text{proba que deux réactifs se rencontrent}) $<br>
-$\times$<br>
-$(\text{proba que les réactifs réagissent})$<br>
-$=$<br>
-$(\text{proba que deux produits se rencontrent})$<br> 
-$\times$<br>
-$(\text{proba que les produits réagissent})$
-</div>
+<p class="fragment fade-up" style="margin:0;">$\times$<br>
+$(\text{proba que les réactifs réagissent})$</p>
+
+<p class="fragment fade-up" style="margin:0;">$=$<br>
+$(\text{proba que deux produits se rencontrent})$</p>
+
+<p class="fragment fade-up" style="margin:0;">$\times$<br>
+$(\text{proba que les produits réagissent})$</p>
 
 ---
 
 Ce qui peut se réécrire&nbsp;:
 
-<p class="fragment fade-up">
-$\frac{\text{proba que deux produits se rencontrent}}{\text{proba que deux réactifs se rencontrent}}$<br>
-$=$<br>
-$\frac{\text{proba que les réactifs réagissent}}{\text{proba que les produits réagissent}}$
-</p>
+<p class="fragment fade-up" style="margin-bottom:0;">$\frac{\text{proba que deux produits se rencontrent}}{\text{proba que deux réactifs se rencontrent}}$</p>
+
+<p class="fragment fade-up" style="margin:0;">$=$</p>
+
+<p class="fragment fade-up" style="margin-top:0;">$\frac{\text{proba que les réactifs réagissent}}{\text{proba que les produits réagissent}}$</p>
 
 <div class="fragment fade-up">
 On a retrouvé 

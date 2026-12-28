@@ -1,20 +1,23 @@
 /* Présentations de terminale : cadres qui se dessinent, petite vague sur les mots importants, titres soulignés d'un trait.
    Le module js/vivant.js repère les cadres et les lettres ; tout le mouvement est ici. Rien ne bouge en impression ni si l'on a demandé moins d'animations.
-   :not(.stack) : dans une section verticale, reveal.js donne aussi la classe « present » à la section entière ; sans cette précision, toutes ses diapos s'animeraient dès l'arrivée dans la section. */
+   :not(.stack) : dans une section verticale, reveal.js donne aussi la classe « present » à la section entière ; sans cette précision, toutes ses diapos s'animeraient dès l'arrivée dans la section.
+   .grow, .shrink, .strike… : ces étapes mettent en valeur un élément déjà visible ; elles ne le cachent pas avant le clic, et leur clic ne doit rien relancer. */
 @media screen and (prefers-reduced-motion: no-preference) {
   /* --- cadre : deux traits partent de deux coins opposés et se rejoignent, puis le cadre luit un instant --- */
   .reveal .vv-cadre { position: relative; border-color: transparent !important; }
   .reveal .vv-trait { position: absolute; inset: calc(-1 * var(--vb)); width: calc(100% + 2 * var(--vb)); height: calc(100% + 2 * var(--vb)); max-width: none; max-height: none; margin: 0; overflow: visible; pointer-events: none; }
   .reveal .vv-trait rect { x: calc(var(--vb) / 2); y: calc(var(--vb) / 2); width: calc(100% - var(--vb)); height: calc(100% - var(--vb)); rx: var(--vr); fill: none; stroke: var(--vc); stroke-width: var(--vb); }   /* tracé complet au repos : le cadre ne disparaît pas quand on quitte la diapo */
-  .reveal .vv-cadre.cadre-apres:has(.fragment:not(.visible)) > .vv-trait rect { stroke-dasharray: 0 1.02; }
-  .reveal section.present:not(.stack) .vv-cadre:not(.fragment):not(.fragment:not(.visible) *) > .vv-trait rect,
-  .reveal .vv-cadre.fragment.visible > .vv-trait rect { animation: vv-trace 1s cubic-bezier(.6, .05, .25, 1) .3s both; }
+  .reveal .vv-cadre.cadre-apres:has(.fragment:not(.visible, .grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"])) > .vv-trait rect { stroke-dasharray: 0 1.02; }
+  .reveal section.present:not(.stack) .vv-cadre:not(.fragment):not(.fragment:not(.visible, .grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"]) *) > .vv-trait rect,
+  .reveal section.present:not(.stack) .vv-cadre.fragment:is(.grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"]):not(.fragment:not(.visible, .grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"]) *) > .vv-trait rect,   /* mise en valeur : le cadre est là dès l'arrivée ; le clic ne le retrace pas */
+  .reveal .vv-cadre.fragment.visible:not(.grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"]) > .vv-trait rect { animation: vv-trace 1s cubic-bezier(.6, .05, .25, 1) .3s both; }
   /* class="cadre-apres" : le cadre ne se dessine qu'une fois tout son contenu affiché */
-  .reveal section.present:not(.stack) .vv-cadre.cadre-apres:not(.fragment):has(.fragment:not(.visible)) > .vv-trait, .reveal section.present:not(.stack) .vv-cadre.cadre-apres:not(.fragment):has(.fragment:not(.visible)) > .vv-trait rect { animation: none !important; }
+  .reveal section.present:not(.stack) .vv-cadre.cadre-apres:not(.fragment):has(.fragment:not(.visible, .grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"])) > .vv-trait, .reveal section.present:not(.stack) .vv-cadre.cadre-apres:not(.fragment):has(.fragment:not(.visible, .grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"])) > .vv-trait rect { animation: none !important; }
   .reveal section.present:not(.stack) .vv-cadre.cadre-apres:not(.fragment):not(:has(.fragment)) > .vv-trait rect { animation-delay: 1.6s; }   /* texte sans étapes : le cadre attend qu'il soit posé et que la vague des mots importants soit passée */
   @keyframes vv-trace { from { stroke-dasharray: 0 1.02; } to { stroke-dasharray: 1.02 0; } }
-  .reveal section.present:not(.stack) .vv-cadre:not(.fragment):not(.fragment:not(.visible) *) > .vv-trait,
-  .reveal .vv-cadre.fragment.visible > .vv-trait { border-radius: calc(var(--vr) + var(--vb) / 2); animation: vv-lueur 1.3s ease-out 1.15s both; }
+  .reveal section.present:not(.stack) .vv-cadre:not(.fragment):not(.fragment:not(.visible, .grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"]) *) > .vv-trait,
+  .reveal section.present:not(.stack) .vv-cadre.fragment:is(.grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"]):not(.fragment:not(.visible, .grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"]) *) > .vv-trait,
+  .reveal .vv-cadre.fragment.visible:not(.grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"]) > .vv-trait { border-radius: calc(var(--vr) + var(--vb) / 2); animation: vv-lueur 1.3s ease-out 1.15s both; }
   .reveal section.present:not(.stack) .vv-cadre.cadre-apres:not(.fragment):not(:has(.fragment)) > .vv-trait { animation-delay: 2.45s; }
   @keyframes vv-lueur { 0% { box-shadow: 0 0 0 0 transparent; } 35% { box-shadow: 0 0 34px 5px color-mix(in srgb, var(--vc) 60%, transparent); } 100% { box-shadow: 0 0 14px 0 color-mix(in srgb, var(--vc) 22%, transparent); } }
 
@@ -23,7 +26,7 @@
   .reveal .vv-m, .reveal .vv-c { font-weight: inherit; color: inherit; }
   .reveal .vv-m { white-space: nowrap; }
   .reveal span.vv-c { display: inline-block; }
-  .reveal section.present:not(.stack) .vv-c:not(.fragment:not(.visible) *) { animation: vv-vague .3s ease-in-out calc(.45s + var(--i) * var(--d)); }
+  .reveal section.present:not(.stack) .vv-c:not(.fragment:not(.visible, .grow, .shrink, .strike, .fade-out, .semi-fade-out, [class*="highlight"]) *) { animation: vv-vague .3s ease-in-out calc(.45s + var(--i) * var(--d)); }
   .reveal svg.vv-c { --vz: 1.07; }
   @keyframes vv-vague { 45% { transform: scale(var(--vz, 1.16)); } }
 
