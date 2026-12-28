@@ -535,17 +535,17 @@ Le quotient de réaction mesure, lui, combien de fois<br>il est plus probable de
 
 À l'équilibre, la réaction directe et la réaction inverse doivent se faire au même rythme.
 
-<div class="fragment fade-up">
-Donc :
+<p class="fragment fade-up" style="margin-bottom:0;">Donc :<br>
+$(\text{proba que deux réactifs se rencontrent}) $</p>
 
-$(\text{proba que deux réactifs se rencontrent}) $<br>
-$\times$<br>
-$(\text{proba que les réactifs réagissent})$<br>
-$=$<br>
-$(\text{proba que deux produits se rencontrent})$<br> 
-$\times$<br>
-$(\text{proba que les produits réagissent})$
-</div>
+<p class="fragment fade-up" style="margin:0;">$\times$<br>
+$(\text{proba que les réactifs réagissent})$</p>
+
+<p class="fragment fade-up" style="margin:0;">$=$<br>
+$(\text{proba que deux produits se rencontrent})$</p>
+
+<p class="fragment fade-up" style="margin:0;">$\times$<br>
+$(\text{proba que les produits réagissent})$</p>
 
 ---
 
