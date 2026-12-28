@@ -96,18 +96,18 @@ function melange() {
   return M;
 }
 function dyn() {
-  const NOM = ['A', 'B', 'C', 'D'], N0 = [70, 50], M = melange(); let H = [], t0 = 0, tr = 0, x = 0, dep = 0, neuf = true;
-  const init = () => { neuf = false; x = dep * N0[1]; M.P = []; M.F = []; M.doser([N0[0] - x, N0[1] - x, x, x]); H = [[0, x]]; tr = 0; };
+  const NOM = ['A', 'B', 'C', 'D'], N0 = [75, 50, 30, 5], M = melange(); let H = [], t0 = 0, tr = 0, x = 0, dep = 0, neuf = true;
+  const init = () => { neuf = false; x = dep * 48; M.P = []; M.F = []; M.doser([N0[0] - x, N0[1] - x, N0[2] + x, N0[3] + x]);   /* quatre quantités de départ différentes : les quatre courbes restent distinctes */ H = [[0, x]]; tr = 0; };
   return {
     alt: 'Des entités A et B, dans les tons bleus, se heurtent et donnent des entités C et D, dans les tons orangés ; les chocs entre C et D redonnent A et B. À l\'équilibre, les quantités ne changent plus mais les chocs efficaces continuent dans les deux sens', auto: 1, duree: 3600, garder: 1, sansTemps: 1, haut: 14, monde: { w: 10, h: 5 },
-    construire(S) { S.curseur(S.groupe(), { cle: 'a', label: 'Sens direct', min: 0, max: 1, pas: 0.05, val: 0.3, fmt: (v) => Math.round(100 * v) + ' %' }); S.curseur(S.groupe(), { cle: 'b', label: 'Sens inverse', min: 0, max: 1, pas: 0.05, val: 0.15, fmt: (v) => Math.round(100 * v) + ' %' }); const q = S.groupe(); S.bouton(q, 'Partir de A et B', () => { dep = 0; neuf = true; }); S.bouton(q, 'Partir de C et D', () => { dep = 1; neuf = true; }); S.bascule(q, 'son', 'Son', false); },
+    construire(S) { S.curseur(S.groupe(), { cle: 'a', label: 'Sens direct', min: 0, max: 1, pas: 0.05, val: 0.3, fmt: (v) => Math.round(100 * v) + ' %' }); S.curseur(S.groupe(), { cle: 'b', label: 'Sens inverse', min: 0, max: 1, pas: 0.05, val: 0.15, fmt: (v) => Math.round(100 * v) + ' %' }); const q = S.groupe(); S.bouton(q, 'Plus de réactifs', () => { dep = 0; neuf = true; }); S.bouton(q, 'Plus de produits', () => { dep = 1; neuf = true; }); S.bascule(q, 'son', 'Son', false); },
     dessiner(S, t) {
       if (neuf) init(); const [A, B] = deux(S, 0.56, 30), k = S.k, lg = large(S), w = A.w, h = Math.min(A.h, A.w * 1.3), x0 = A.x, y0 = A.y + (A.h - h) / 2, dt = borne(t - t0, 0, 0.05); t0 = t; tr += dt; x += M.avancer(S, dt, w, h, S.v.a, S.v.b); if (tr - H[H.length - 1][0] > 0.1) { H.push([tr, x]); if (H.length > 400) H.shift(); } M.dessiner(S, x0, y0, w, h, dt);
       /* équation, puis quantités au cours du temps */
       const T1 = Math.max(16, tr), ty = lg ? 40 : 32, eq = [['A', ABCD[0]], ['+', '#fff'], ['B', ABCD[1]], ['⇌', '#fff'], ['C', ABCD[2]], ['+', '#fff'], ['D', ABCD[3]]], hq = (lg ? 62 : 46) * k, le = ty * 1.12 * k; eq.forEach((q, i) => S.texte(q[0], B.x + B.w / 2 + (i - 3) * le, B.y + ty * 0.55 * k, i % 2 ? ty * 0.9 : ty, q[1], 'center', false));
-      const g = graphe(S, { x: B.x, y: B.y + hq, w: B.w, h: B.h - hq }, { xm: T1 - 16, xM: T1, ym: 0, yM: 76, py: 20, fy: (v) => String(v), nx: 'temps', ny: 'quantités', mr: 34 }), V = H.filter((q) => q[0] >= T1 - 16).concat([[tr, x]]), Q = [(n) => N0[0] - n, (n) => N0[1] - n, (n) => n, (n) => n], Yb = (v) => Math.min(g.Y(v), g.y0 - 1.5 * k);
-      [0, 1, 2, 3].forEach((i) => trace(S, V.map((q) => [g.X(q[0]), Yb(Q[i](q[1]))]), ABCD[i], i === 3 ? 5.5 : 5, i === 3 ? { dash: 11 } : undefined));
-      const X = g.X(tr); [0, 1, 2].forEach((i) => { const y = Yb(Q[i](x)); S.disque(X, y, 7.5 * k, ABCD[i], '#fff', 1, 1.8); if (i < 2) S.texte(NOM[i], X + 20 * k, y, 27, ABCD[i], 'center', false); else { S.texte('C', X + 17 * k, y - (Math.abs(Q[1](x) - x) < 9 && x < Q[1](x) ? -17 : Math.abs(Q[1](x) - x) < 9 ? 17 : 0) * k, 27, ABCD[2], 'center', false); S.texte('D', X + 36 * k, y - (Math.abs(Q[1](x) - x) < 9 && x < Q[1](x) ? -17 : Math.abs(Q[1](x) - x) < 9 ? 17 : 0) * k, 27, ABCD[3], 'center', false); } });
+      const g = graphe(S, { x: B.x, y: B.y + hq, w: B.w, h: B.h - hq }, { xm: T1 - 16, xM: T1, ym: 0, yM: 86, py: 20, fy: (v) => String(v), nx: 'temps', ny: 'quantités', mr: 34 }), V = H.filter((q) => q[0] >= T1 - 16).concat([[tr, x]]), Q = [(n) => N0[0] - n, (n) => N0[1] - n, (n) => N0[2] + n, (n) => N0[3] + n], Yb = (v) => Math.min(g.Y(v), g.y0 - 1.5 * k);
+      [0, 1, 2, 3].forEach((i) => trace(S, V.map((q) => [g.X(q[0]), Yb(Q[i](q[1]))]), ABCD[i], 5));
+      const X = g.X(tr); const E = [0, 1, 2, 3].map((i) => ({ i, y: Yb(Q[i](x)) })).sort((a, b) => a.y - b.y); E.forEach((e, n) => { e.l = n ? Math.max(e.y, E[n - 1].l + 24 * k) : e.y; }); const trop = E[3].l - Math.max(E[3].y, g.y0 - 6 * k); if (trop > 0) for (let n = 3, lim = 1e9; n >= 0; n--) { E[n].l = Math.min(E[n].l, n === 3 ? E[3].l - trop : lim); lim = E[n].l - 24 * k; } E.forEach((e) => { S.disque(X, e.y, 7.5 * k, ABCD[e.i], '#fff', 1, 1.8); S.texte(NOM[e.i], X + 21 * k, e.l, 27, ABCD[e.i], 'center', false); });   /* lettres écartées quand les courbes se touchent */
     }
   };
 }
