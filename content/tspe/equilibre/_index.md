@@ -119,7 +119,7 @@ Calculer le taux d'avancement final $\tau$<br>de cette transformation et en déd
 Dressons le tableau d'avancement de la réaction :
 </p>
 
-{{< tableau-avancement reactifs=`\ce{HF}|\ce{H2O}` produits=`\ce{F-}|\ce{H3O+}` initial="n_0|-|0|0" variation="-x_f||+x_f|+x_f" final="n_0-x_f|-|x_f|x_f" >}}
+{{< image-lignes src="/tabavhf.png" n="4" alt="Tableau d'avancement de la réaction entre HF et l'eau" >}}
 
 ---
 
