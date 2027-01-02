@@ -330,7 +330,7 @@ Comment pourrait-on trouver la valeur de la puissance que nous envoie le Soleil 
 
 On remarque que l’énergie solaire reçue par la Terre en un an est environ <span class="imp fragment">$6\\,000$</span> fois supérieure à la consommation énergétique mondiale annuelle&nbsp;! 
 
-<p class="fragment fade-up">Le 1<sup>er</sup> janvier à 1 h 30 du matin, la Terre a déjà reçu du Soleil autant d'énergie que l'humanité en consomme en une année entière...</p>
+<p class="fragment fade-up">Le 1<sup>er</sup> janvier à 1 h 30 du matin, la Terre a déjà<br>reçu du Soleil autant d'énergie que l'humanité en consomme en une année entière...</p>
 
 ---
 
@@ -340,8 +340,8 @@ Parmi les différentes sources d'énergie utilisées par l'humanité, la plupart
 
 ---
 
-<h3>Irradiance et distance</h3>
-<p class="fragment fade-up" style="font-size:.7em">L’<span class="imp">irradiance</span> du Soleil (la puissance du rayonnement reçue sur un panneau d’un mètre carré orienté face à lui) varie en raison inverse du carré<br>de la distance au Soleil.</p>
+<h3>Irradiance et distance au Soleil</h3>
+<p class="fragment fade-up" style="font-size:.7em">L’<span class="imp">irradiance</span> du Soleil (la puissance du rayonnement reçue sur un panneau d’un mètre carré orienté face à lui) varie <br>en raison inverse du carré de la distance au Soleil.</p>
 <div class="formule fragment fade-up">$$I\propto \frac{1}{d^2}$$</div>
 
 ---
@@ -372,7 +372,7 @@ Parmi les différentes sources d'énergie utilisées par l'humanité, la plupart
 
 ---
 
-<p><b class="imp">On ne peut pas expliquer les saisons par la variation de la distance Terre-Soleil !</b></p>
+<p><b class="imp">On ne peut donc pas expliquer les saisons par la variation de la distance Terre-Soleil !</b></p>
 <p class="fragment fade-up">Comment les expliquer alors ?</p>
 <p class="fragment fade-up">Les saisons sont dues à l’<span class="imp">inclinaison de l'axe de rotation de la Terre</span> !</p>
 
@@ -383,7 +383,7 @@ Parmi les différentes sources d'énergie utilisées par l'humanité, la plupart
 Pourquoi fait-il plus froid aux pôles qu'à l'équateur ?
 
 
-<p class="fragment fade-up">Les rayons du Soleil y sont plus <span class="imp">rasants</span> (le Soleil est moins haut dans le ciel)&nbsp;!</p>
+<p class="fragment fade-up">Les rayons du Soleil y sont en moyenne plus <span class="imp">rasants</span> (le Soleil est moins haut dans le ciel)&nbsp;!</p>
 
 ---
 
