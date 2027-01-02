@@ -301,7 +301,7 @@ Comment pourrait-on trouver la valeur de la puissance que nous envoie le Soleil 
 
 On remarque que l’énergie solaire reçue par la Terre en un an est environ <span class="imp fragment">$6\\,000$</span> fois supérieure à la consommation énergétique mondiale annuelle&nbsp;! 
 
-<p class="fragment fade-up">Le 1<sup>er</sup> Janvier à 1h30 du matin, la Terre a déjà reçu autant d'énergie du Soleil qu'elle n'en consomme en une année entière...</p>
+<p class="fragment fade-up">Le 1<sup>er</sup> janvier à 1 h 30 du matin, la Terre a déjà reçu du Soleil autant d'énergie que l'humanité en consomme en une année entière...</p>
 
 ---
 
@@ -379,7 +379,7 @@ Pourquoi fait-il plus froid aux pôles qu'à l'équateur ?
 
 ---
 
-<p>Sans surprise, on retrouve <span class="imp">maximum</span> d’énergie reçue au niveau de l’équateur et un <span class="imp">minimum</span><br>au niveau des pôles.</p>
+<p>Sans surprise, on retrouve un <span class="imp">maximum</span> d’énergie reçue au niveau de l’équateur et un <span class="imp">minimum</span><br>au niveau des pôles.</p>
 <p class="fragment fade-up">Les températures moyennes au sol suivent logiquement (mais pas parfaitement)<br>ce gradient de l’équateur aux pôles.</p>
 
 ---
@@ -434,7 +434,7 @@ Pôle Sud le 21 décembre : environ 559 W/m², davantage que le pôle Nord en ju
 
 ---
 
-Ce que l'</span>inclinaison de l'axe de rotation</span> ajoute, c'est une <span class="imp">variation</span> de l'élévation du midi solaire <span class="imp">au cours de l'année</span> et la variation s'oppose d'un hémisphère à l'autre.
+Ce que l'<span class="imp">inclinaison de l'axe de rotation</span> ajoute, c'est une <span class="imp">variation</span> de l'élévation du Soleil à midi <span class="imp">au cours de l'année</span>, et cette variation est opposée d'un hémisphère à l'autre.
 
 ---
 
