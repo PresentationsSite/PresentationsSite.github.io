@@ -383,6 +383,20 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 <h3>L’éclairement au fil de l’année</h3>
 <div class="sw" data-w="globe-insol" data-play="1" data-prevent-swipe></div>
 
+{{% note %}}
+Question probable : pourquoi l’éclairement monte-t-il autant aux pôles, bien au-delà du double de la moyenne annuelle (pointillés) ?
+
+Le facteur 2 est juste, mais pour la moyenne des six mois de jour. Au pôle, l’élévation du Soleil reste presque constante pendant 24 h, égale à la déclinaison δ : l’éclairement moyen du jour vaut S₀ × sin δ. Sur l’année, c’est à peu près une sinusoïde dont on ne garde que la partie positive (redressement simple alternance). Pour un maximum M : moyenne sur les six mois de jour = 2M/π, moyenne annuelle = M/π. Le maximum vaut donc environ π fois la moyenne annuelle.
+
+Pôle Nord : moyenne annuelle 172 W/m² ; moyenne des six mois de jour 338 W/m² (× 2) ; 21 juin 524 W/m² (× 3).
+
+Le 21 juin, le pôle Nord dépasse même l’équateur (385 W/m²) : Soleil à 23,4° seulement, mais pendant 24 h, contre 12 h à l’équateur avec un maximum de 66,6°.
+
+Pourquoi fait-il froid quand même ? Ces valeurs sont prises au sommet de l’atmosphère. Au sol, les rayons rasants traversent plus d’air, la glace en réfléchit une grande partie, et il y a six mois de nuit.
+
+Pôle Sud le 21 décembre : environ 559 W/m², davantage que le pôle Nord en juin, car la Terre est alors plus proche du Soleil (périhélie début janvier).
+{{% /note %}}
+
 ---
 
 <p>Comment expliquer ces variations saisonnières ?</p>
