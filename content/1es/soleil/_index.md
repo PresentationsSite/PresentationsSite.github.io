@@ -266,6 +266,12 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 
 ---
 
+Comment pourrait-on trouver la valeur de la puissance que nous envoie le Soleil à tout moment&nbsp;?
+
+<p class="fragment fade-up">Rappel : un panneau d'$\pu{1 m2}$ face au Soleil reçoit 1361 W en dehors de l'atmosphère (constante solaire $K$).</p>
+
+---
+
 <h3>La Terre intercepte un disque de rayons</h3>
 <div class="sw" data-w="disque" data-prevent-swipe></div>
 
@@ -275,16 +281,17 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 <div class="formule fragment fade-up">$\displaystyle 70\%\times K\times\pi R_T^2\approx \pu{1,2E17 W}$</div>
 <p class="fragment fade-up">En un an, on peut donc récupérer une énergie de :</p>
 <div class="fragment fade-up formule">$\pu{3,8E24 J}=\pu{3,8 YJ}$</div>
-<p class="fragment fade-up" style="font-size:.7em">Comparons aux autres sources d’énergie.</p>
+
+---
+
+À votre avis, comment se compare cette valeur de l'énergie reçue du Soleil en un an par rapport aux autres sources d'énergie ?
+
 
 ---
 
 <h3>Le Soleil face aux autres sources</h3>
 <div class="sw" data-w="energies" data-prevent-swipe></div>
 
----
-
-<iframe src="https://ourworldindata.org/grapher/energy-consumption-by-source-and-country?tab=chart" loading="lazy" style="width:100%;height:600px;border:0;border-radius:18px;box-shadow:0 0 50px -10px rgba(92,200,255,.5)" allow="web-share; clipboard-write"></iframe>
 
 ---
 
@@ -292,15 +299,15 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 
 ---
 
-{{< qcm
-    q=`L’énergie solaire reçue par la Terre en un an ($3{,}8\times10^{24}$ J) est, par rapport à la consommation énergétique mondiale annuelle ($6\times10^{20}$ J), environ…`
-    a1=`6 fois plus grande`
-    a2=`60 fois plus grande`
-    a3=`600 fois plus grande`
-    a4=`6 000 fois plus grande`
-    bonne="4"
-    expl=`$\dfrac{3{,}8\times10^{24}}{6\times10^{20}}\approx6\,000$ : en une heure, la Terre reçoit du Soleil plus d’énergie que l’humanité n’en consomme en une année.` >}}
+On remarque que l’énergie solaire reçue par la Terre en un an est environ <span class="imp fragment">$6\\,000$</span> fois supérieure à la consommation énergétique mondiale annuelle&nbsp;! 
 
+<p class="fragment fade-up">Le 1<sup>er</sup> Janvier à 1h30 du matin, la Terre a déjà reçu autant d'énergie du Soleil qu'elle n'en consomme en une année entière...</p>
+
+---
+
+Parmi les différentes sources d'énergie utilisées par l'humanité, la plupart sont en fait une conversion de l'énergie solaire. 
+
+<p class="fragment fade-up">Pour lesquelles n'est-ce pas le cas ?</p>
 
 ---
 
@@ -338,7 +345,16 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 
 <p><b class="imp">On ne peut pas expliquer les saisons par la variation de la distance Terre-Soleil !</b></p>
 <p class="fragment fade-up">Comment les expliquer alors ?</p>
-<p class="fragment fade-up">Les saisons sont dues à l’<span class="imp">inclinaison de la Terre</span> !</p>
+<p class="fragment fade-up">Les saisons sont dues à l’<span class="imp">inclinaison de l'axe de rotation de la Terre</span> !</p>
+
+<p class="fragment fade-up">Mais n'allons pas trop vite... Étudions d'abord l'effet de la sphéricité de la Terre sur le rayonnement solaire.</p>
+
+---
+
+Pourquoi fait-il plus froid aux pôles qu'à l'équateur ?
+
+
+<p class="fragment fade-up">Les rayons du Soleil y sont plus <span class="imp">rasants</span> (le Soleil est moins haut dans le ciel)&nbsp;!</p>
 
 ---
 
@@ -355,10 +371,6 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 <p>Quand le Soleil est à <span class="imp">30°</span> au-dessus de l’horizon,<br>un faisceau de 1 m² de section éclaire au sol<br>une surface de <span class="imp">2 m²</span>, alors que la même section<br>n’éclaire que 1 m² lorsque le Soleil est à la verticale.</p>
 <p class="fragment fade-up">Conséquence : plus le Soleil est <span class="imp">bas</span>, plus son énergie s’étale sur le sol, et <span class="imp">moins le sol est chauffé</span>.</p>
 
----
-
-<p>Cela permet de comprendre pourquoi il fait<br>plus froid aux pôles qu’à l’équateur :</p>
-<p class="fragment fade-up">les rayons du Soleil y sont plus <span class="imp">rasants</span><br>(le Soleil est moins haut dans le ciel).</p>
 
 ---
 
@@ -399,18 +411,23 @@ Le bouton « Fenêtre 350–850 nm » reproduit cette situation. Le maximum vers
 
 ---
 
+<p>Au cours d’une journée, l’élévation du Soleil<br>est bien sûr maximale à <span class="fragment" style="font-weight:normal">midi</span>.</p>
+<p class="fragment fade-up">On parle ici du <span class="imp">midi solaire</span> qui peut être décalé<br>par rapport au midi administratif.</p>
+
+---
+
+<p>Et on l'a vu, <span class="imp">l’élévation du Soleil à midi</span><br>dépend de la <span class="imp">latitude</span> : plus on s’approche<br>des pôles, plus elle est faible.</p>
+
+---
+
+Ce que l'</span>inclinaison de l'axe de rotation</span> ajoute, c'est une <span class="imp">variation</span> de l'élévation du midi solaire <span class="imp">au cours de l'année</span> et la variation s'oppose d'un hémisphère à l'autre.
+
+---
+
+
 <h3>Trajectoire du Soleil et élévation</h3>
 <div class="sw" data-w="trajectoire" data-prevent-swipe></div>
 
----
-
-<p>Au cours d’une journée, l’élévation du Soleil<br>est bien sûr maximale à <span class="fragment" style="font-weight:normal">midi</span>.</p>
-<p class="fragment fade-up">On parle ici du <span class="imp">midi solaire</span> (moment où le Soleil<br>est à son zénith) qui peut être décalé<br>par rapport au midi administratif.</p>
-
----
-
-<p>Comme on l’a déjà vu, <span class="imp">l’élévation du Soleil à midi</span><br>dépend de la <span class="imp">latitude</span> : plus on s’approche<br>des pôles, plus elle est faible.</p>
-<p class="fragment fade-up">Mais en un lieu donné, elle varie aussi<br>selon le <span class="imp">moment de l’année</span>, à cause<br>de l’<span class="imp">inclinaison de l’axe de rotation</span>.</p>
 
 ---
 
