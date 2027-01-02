@@ -318,3 +318,11 @@ body::after {
   .reveal .present .energies .sp { animation: ecl-pop .7s cubic-bezier(.2, 1.3, .4, 1) both; } .reveal .present .energies .sol { animation: ecl-sol 1.1s ease-out both; } .reveal .present .energies .halo { animation: ecl-halo 6s ease-in-out infinite; }
 }
 @keyframes ecl-pop { from { transform: scale(0); opacity: 0; } } @keyframes ecl-sol { from { transform: scale(.9); opacity: 0; } } @keyframes ecl-halo { 50% { transform: scale(1.03); opacity: .8; } }
+/* irradiance et distance : cartes « prévoir puis vérifier » (diapo 3/10) */
+.reveal .irr-def { font-size: .66em; margin: 0 0 .5em; }
+.reveal .irr-cartes { display: flex; gap: 12px; justify-content: center; padding: 10px 2px 4px; }
+.reveal .irr-carte { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 4px; font: 500 17px Outfit, sans-serif; color: #eef1ff; white-space: nowrap; border-radius: 16px; cursor: pointer; background: rgba(255, 255, 255, .07); border: 1.5px solid rgba(255, 255, 255, .22); transition: background .25s, border-color .25s, box-shadow .25s; }
+.reveal .irr-carte:hover { background: rgba(255, 255, 255, .14); } .reveal .irr-carte.on { border-color: #ffd166; box-shadow: 0 0 20px -6px #ffd166; }
+.reveal .irr-carte .f { color: var(--mut); } .reveal .irr-carte b { font-weight: 800; } .reveal .irr-carte .r b { display: inline-block; min-width: 1.9em; text-align: left; color: var(--mut); font-size: 1.15em; } .reveal .irr-carte.vu .r b { color: #ffd166; }
+.reveal .irr-carte.terre { flex: 0 0 auto; padding: 9px 16px; color: #8fd0ff; }
+.reveal .irr-loi { display: flex; align-items: center; justify-content: center; gap: 28px; margin-top: 12px; font-size: .66em; line-height: 1.3; } .reveal .irr-loi .formule { margin: 0; padding: .3em 1em; font-size: 1.15em; }

@@ -358,8 +358,19 @@ Réponse à la question précédente : le nucléaire (noyaux d’uranium, formé
 ---
 
 <h3>Irradiance et distance</h3>
-<p class="fragment fade-up" style="font-size:.7em">L’<span class="imp">irradiance</span> du Soleil (la puissance du rayonnement reçue sur un panneau d’un mètre carré orienté face à lui) varie en raison inverse du carré<br>de la distance au Soleil.</p>
-<div class="formule fragment fade-up">$$I\propto \frac{1}{d^2}$$</div>
+<p class="irr-def"><b class="imp">Irradiance $I$</b> : puissance reçue par un panneau de <b>1 m²</b> orienté face au Soleil (en W/m²).</p>
+<div class="sw" data-w="irradiance-distance" data-prevent-swipe></div>
+<div class="irr-loi fragment fade-up"><span>L’irradiance est <b class="imp">inversement proportionnelle<br>au carré de la distance</b> au Soleil :</span><span class="formule">$\displaystyle I\propto\frac{1}{d^2}$</span></div>
+
+{{% note %}}
+Faire prévoir avant de cliquer : « si on double la distance, que devient la puissance reçue par le panneau ? » (beaucoup répondent ÷ 2). Chaque carte déplace le panneau puis affiche la réponse ; on peut aussi faire glisser le panneau.
+
+Valeurs hors atmosphère : 1 u.a. → 1361 W ; 2 u.a. → 340 W (÷ 4) ; 3 u.a. → 151 W (÷ 9) ; 0,5 u.a. → 5444 W (× 4).
+
+Vignette de droite : deux fois plus loin, le Soleil paraît deux fois moins large et deux fois moins haut, donc sa surface apparente est divisée par 4, comme l’irradiance. L’explication par l’étalement de la lumière est sur la diapositive suivante.
+
+1 u.a. (unité astronomique) = distance moyenne Terre-Soleil, environ 150 millions de km.
+{{% /note %}}
 
 ---
 
@@ -743,7 +754,7 @@ Glisser le point P directement sur le globe, ou utiliser les boutons.
 <script src="/js/soleil/astro1.js"></script>
 <script src="/js/soleil/astro2.js"></script>
 <script src="/js/soleil/spectre.js"></script>
-<script src="/js/soleil/terre.js?v=20261227"></script>
+<script src="/js/soleil/terre.js?v=20270102"></script>
 <script src="/js/soleil/terre2.js?v=20261219"></script>
 <script src="/js/soleil/terre3.js?v=20261219"></script>
 <script src="/js/soleil/climat.js"></script>

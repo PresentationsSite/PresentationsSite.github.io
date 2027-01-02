@@ -99,6 +99,50 @@
   });
 
   /* ======================================================= Irradiance en 1/d² */
+  /* Un panneau de 1 m² que l'on éloigne ou rapproche du Soleil : puissance reçue, cartes « prévoir puis vérifier » */
+  S.register('irradiance-distance', function (root) {
+    var W = 900, Hh = 284, st = S.stage(root, W, Hh), g = st.g, K = A.K, d = 1, but = null, dep = 1, tps = 0, carte = null, X0 = 74, UA = 205, YA = 246, YP = 162;
+    var box = S.el('div', 'irr-cartes'), C = [[2, 'Distance <b>× 2</b>', '÷ 4'], [3, 'Distance <b>× 3</b>', '÷ 9'], [.5, 'Distance <b>÷ 2</b>', '× 4']].map(function (c) {
+      var b = S.el('button', 'irr-carte', '<span class="q">' + c[1] + '</span><span class="f">→</span><span class="r">irradiance <b>?</b></span>'); b.type = 'button'; b.dataset.r = c[2];
+      b.addEventListener('click', function (e) { e.stopPropagation(); carte = b; dep = d; but = c[0]; tps = 0; C.forEach(function (k) { k.classList.toggle('on', k === b); }); });
+      ['keydown', 'keyup'].forEach(function (k) { b.addEventListener(k, function (e) { e.stopPropagation(); }); }); box.appendChild(b); return b;
+    });
+    var bt = S.el('button', 'irr-carte terre', '↺ Terre'); bt.type = 'button'; bt.addEventListener('click', function (e) { e.stopPropagation(); carte = null; dep = d; but = 1; tps = 0; C.forEach(function (k) { k.classList.remove('on'); }); }); box.appendChild(bt); root.appendChild(box);
+    var ETO = []; for (var i = 0; i < 70; i++) ETO.push([(i * 137.5) % W, (i * 71.3) % Hh, .5 + (i % 4) * .25]);
+    function px(v) { return X0 + v * UA; }
+    function glisse(x) { but = null; carte = null; C.forEach(function (k) { k.classList.remove('on'); }); d = U.clamp((x - X0) / UA, .45, 3.2); [1, 2, 3, .5].forEach(function (v) { if (Math.abs(d - v) < .035) d = v; }); }
+    S.pointer(st, { down: glisse, drag: glisse }); st.cv.style.cursor = 'ew-resize';
+    function panneau(x, k, a) { // panneau solaire tourné vers le Soleil, vu en perspective ; k : éclat
+      var l = 15, h = 47, e = 15; g.save(); g.globalAlpha = a; function P(u, v) { return [x - l + 2 * l * u, YP - h + 2 * h * v + e * (.5 - u) * (1 - 2 * v) * -1 + e * (u - .5)]; }
+      function quad(u0, v0, u1, v1) { g.beginPath(); [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].forEach(function (q, i) { var p = P(q[0], q[1]); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); }); g.closePath(); }
+      g.strokeStyle = '#8d97b3'; g.lineWidth = 4; g.beginPath(); g.moveTo(x, YP + h - 2); g.lineTo(x, YA); g.stroke();
+      quad(0, 0, 1, 1); g.shadowColor = 'rgba(255,205,90,' + Math.min(1, .25 + .5 * k) + ')'; g.shadowBlur = 10 + 34 * Math.min(1.6, k); g.fillStyle = '#dfe6f7'; g.fill(); g.shadowBlur = 0;
+      for (var i = 0; i < 2; i++) for (var j = 0; j < 4; j++) { quad(.07 + i * .45, .035 + j * .24, .48 + i * .45, .245 + j * .24); g.fillStyle = '#123a86'; g.fill(); g.fillStyle = 'rgba(255,214,90,' + Math.min(.92, .5 * Math.sqrt(k)) + ')'; g.fill(); }
+      g.restore();
+    }
+    return {
+      hide: function () { d = 1; but = carte = null; C.forEach(function (k) { k.classList.remove('on', 'vu'); k.querySelector('.r').innerHTML = 'irradiance <b>?</b>'; }); },
+      frame: function (t, dt) {
+        if (!st.fit()) return; var i, x;
+        if (but != null) { tps = Math.min(1, tps + dt / 1.5); d = U.lerp(dep, but, U.ease(tps)); if (tps >= 1) { d = but; but = null; if (carte) { carte.classList.add('vu'); carte.querySelector('.r').innerHTML = 'irradiance <b>' + carte.dataset.r + '</b>'; } } }
+        var I = K / (d * d); x = px(d); g.clearRect(0, 0, W, Hh);
+        ETO.forEach(function (e) { g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(e[0], e[1], e[2], e[2]); });
+        // lumière qui s'étale en s'éloignant
+        var q = g.createRadialGradient(X0, YP, 20, X0, YP, 640); q.addColorStop(0, 'rgba(255,196,70,.62)'); q.addColorStop(.12, 'rgba(255,186,60,.3)'); q.addColorStop(.3, 'rgba(255,180,60,.1)'); q.addColorStop(1, 'rgba(255,180,60,0)'); g.fillStyle = q; g.fillRect(0, 0, 760, Hh);
+        g.save(); g.beginPath(); g.rect(0, 0, 748, YA); g.clip(); for (i = 0; i < 11; i++) { var r = 30 + ((i / 11 + t * .07) % 1) * 680; g.strokeStyle = 'rgba(255,222,130,' + Math.min(.6, 26 / r) * (1 - r / 720) + ')'; g.lineWidth = 2; g.beginPath(); g.arc(X0, YP, r, -1.2, 1.2); g.stroke(); } g.restore();
+        S.drawSun(g, X0, YP, 34, t, { halo: 2.2 });
+        // axe des distances
+        g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(X0, YA); g.lineTo(px(3.25), YA); g.stroke();
+        [0, 1, 2, 3].forEach(function (v) { g.beginPath(); g.moveTo(px(v), YA - 5); g.lineTo(px(v), YA + 5); g.stroke(); txt(g, v === 0 ? 'Soleil' : v === 1 ? 'Terre : 1 u.a.' : v + ' u.a.', px(v), YA + 24, v === 1 ? '#8fd0ff' : '#c9d1f5', 15, 'center', v === 1 ? 700 : 500); });
+        var pr = U.clamp(Math.abs(d - 1) / .3, 0, 1); if (pr > 0) { panneau(px(1), 1, .3 * pr); txt(g, '1 361 W', px(1), YP - 72, 'rgba(201,209,245,' + .75 * pr * (Math.abs(x - px(1)) > 130 ? 1 : 0) + ')', 15, 'center', 600); }
+        panneau(x, K / I > 0 ? I / K : 0, 1);
+        txt(g, U.fr(I, 0) + ' W', x, YP - 92, '#ffd166', 34, 'center', 800); txt(g, 'sur 1 m²', x, YP - 72, '#eef1ff', 15, 'center', 600);
+        // le Soleil vu depuis le panneau : sa surface apparente varie aussi en 1/d²
+        g.fillStyle = 'rgba(8,12,38,.85)'; g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1.4; g.beginPath(); g.roundRect(766, 22, 124, 168, 16); g.fill(); g.stroke(); S.drawSun(g, 828, 90, 24 / d, t, { halo: 1.5, noProm: true }); txt(g, 'Soleil vu', 828, 164, '#c9d1f5', 14, 'center', 600); txt(g, 'du panneau', 828, 181, '#c9d1f5', 14, 'center', 600);
+      }
+    };
+  });
+
   S.register('carre-inverse', function (root) {
     var W = 900, Hh = 400, st = S.stage(root, W, Hh), g = st.g;
     var mode = 'cases', d = 1, K = A.K;
