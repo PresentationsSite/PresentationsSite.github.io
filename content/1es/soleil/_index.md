@@ -284,7 +284,7 @@ Comment pourrait-on trouver la valeur de la puissance que nous envoie le Soleil 
 
 ---
 
-À votre avis, comment se compare cette valeur de l'énergie reçue du Soleil en un an par rapport aux autres sources d'énergie ?
+À votre avis, comment se compare cette valeur par rapport aux autres sources d'énergie ?
 
 
 ---
