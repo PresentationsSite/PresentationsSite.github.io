@@ -277,9 +277,9 @@ Comment pourrait-on trouver la valeur de la puissance que nous envoie le Soleil 
 
 ---
 
-<p>La puissance solaire totale arrivant<br>sur le sol terrestre vaut alors :</p>
+<p>La puissance solaire totale absorbée<br>par la Terre (sol et atmosphère) vaut alors :</p>
 <div class="formule fragment fade-up">$\displaystyle 70\%\times K\times\pi R_T^2\approx \pu{1,2E17 W}$</div>
-<p class="fragment fade-up">En un an, on peut donc récupérer une énergie de :</p>
+<p class="fragment fade-up">En un an, la Terre reçoit donc une énergie de :</p>
 <div class="fragment fade-up formule">$\pu{3,8E24 J}=\pu{3,8 YJ}$</div>
 
 ---
@@ -347,7 +347,7 @@ Parmi les différentes sources d'énergie utilisées par l'humanité, la plupart
 <p class="fragment fade-up">Comment les expliquer alors ?</p>
 <p class="fragment fade-up">Les saisons sont dues à l’<span class="imp">inclinaison de l'axe de rotation de la Terre</span> !</p>
 
-<p class="fragment fade-up">Mais n'allons pas trop vite... Étudions d'abord l'effet de la sphéricité de la Terre sur le rayonnement solaire.</p>
+<p class="fragment fade-up">Mais n'allons pas trop vite... Étudions d'abord l'effet de la sphéricité de la Terre sur la répartition du rayonnement solaire.</p>
 
 ---
 
@@ -430,7 +430,7 @@ Pôle Sud le 21 décembre : environ 559 W/m², davantage que le pôle Nord en ju
 
 ---
 
-<p>Et on l'a vu, <span class="imp">l’élévation du Soleil à midi</span><br>dépend de la <span class="imp">latitude</span> : plus on s’approche<br>des pôles, plus elle est faible.</p>
+<p>Et on l'a vu, <span class="imp">l’élévation du Soleil à midi</span><br>dépend de la <span class="imp">latitude</span> : en moyenne sur l’année,<br>plus on s’approche des pôles, plus elle est faible.</p>
 
 ---
 
