@@ -277,9 +277,9 @@ Comment pourrait-on trouver la valeur de la puissance que nous envoie le Soleil 
 
 ---
 
-<p>La puissance solaire totale arrivant<br>sur le sol terrestre vaut alors :</p>
+<p>La puissance solaire totale absorbée<br>par la Terre (sol et atmosphère) vaut alors :</p>
 <div class="formule fragment fade-up">$\displaystyle 70\%\times K\times\pi R_T^2\approx \pu{1,2E17 W}$</div>
-<p class="fragment fade-up">En un an, on peut donc récupérer une énergie de :</p>
+<p class="fragment fade-up">En un an, la Terre reçoit donc une énergie de :</p>
 <div class="fragment fade-up formule">$\pu{3,8E24 J}=\pu{3,8 YJ}$</div>
 
 ---
@@ -295,13 +295,42 @@ Comment pourrait-on trouver la valeur de la puissance que nous envoie le Soleil 
 
 ---
 
-{{< slide  background-image="/compsol.png" background-size="100%" background-transition="concave">}}
+<div class="energies">
+<svg viewBox="0 0 960 650" role="img" aria-label="Sphères de volume proportionnel à l’énergie : énergie solaire reçue en un an 3 800 ZJ ; charbon 26, pétrole 11, gaz naturel 6,9, uranium 5,8 (réserves totales estimées) ; vent 3,2, biomasse 0,13, hydraulique 0,11, marées 0,09 (par an) ; consommation mondiale annuelle 0,6 ZJ">
+<defs><radialGradient id="ecl-halo"><stop offset=".62" stop-color="#ffab3a" stop-opacity=".62"/><stop offset=".72" stop-color="#ff8a24" stop-opacity=".26"/><stop offset=".86" stop-color="#ff7a1a" stop-opacity=".08"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient></defs>
+<circle class="halo" cx="165" cy="325" r="455" fill="url(#ecl-halo)"/>
+<image class="sol" href="/soleil/energies/soleil.webp" x="-135" y="25" width="600" height="600"/>
+<g class="s"><text x="165" y="250" font-size="25">Énergie solaire reçue<tspan x="165" dy="31">par la Terre en un an</tspan></text><text x="165" y="350" font-size="62" font-weight="800">3 800 ZJ</text><text x="165" y="396" font-size="25">= 3,8 × 10<tspan font-size="17" dy="-9">24</tspan><tspan dy="9"> J = 3,8 YJ</tspan></text></g>
+<text class="t" x="505" y="34">Réserves totales estimées</text>
+<image class="sp" style="animation-delay:0.24s" href="/soleil/energies/charbon.webp" x="506.0" y="61.0" width="113.9" height="113.9"/>
+<text class="n" x="563" y="204">charbon</text><text class="v" x="563" y="228">26 ZJ</text>
+<image class="sp" style="animation-delay:0.33s" href="/soleil/energies/petrole.webp" x="647.2" y="75.2" width="85.5" height="85.5"/>
+<text class="n" x="690" y="204">pétrole</text><text class="v" x="690" y="228">11 ZJ</text>
+<image class="sp" style="animation-delay:0.42s" href="/soleil/energies/gaz.webp" x="762.4" y="81.4" width="73.2" height="73.2"/>
+<text class="n" x="799" y="204">gaz naturel</text><text class="v" x="799" y="228">6,9 ZJ</text>
+<image class="sp" style="animation-delay:0.51s" href="/soleil/energies/uranium.webp" x="868.5" y="83.5" width="69.1" height="69.1"/>
+<text class="n" x="903" y="204">uranium</text><text class="v" x="903" y="228">5,8 ZJ</text>
+<text class="t" x="505" y="302">Ressources renouvelables, par an</text>
+<image class="sp" style="animation-delay:0.60s" href="/soleil/energies/vent.webp" x="534.7" y="323.7" width="56.7" height="56.7"/>
+<text class="n" x="563" y="406">vent</text><text class="v" x="563" y="430">3,2 ZJ</text>
+<image class="sp" style="animation-delay:0.69s" href="/soleil/energies/biomasse.webp" x="680.3" y="342.3" width="19.5" height="19.5"/>
+<text class="n" x="690" y="406">biomasse</text><text class="v" x="690" y="430">0,13 ZJ</text>
+<image class="sp" style="animation-delay:0.78s" href="/soleil/energies/hydro.webp" x="789.8" y="342.8" width="18.4" height="18.4"/>
+<text class="n" x="799" y="406">hydraulique</text><text class="v" x="799" y="430">0,11 ZJ</text>
+<image class="sp" style="animation-delay:0.87s" href="/soleil/energies/marees.webp" x="894.4" y="343.4" width="17.2" height="17.2"/>
+<text class="n" x="903" y="406">marées</text><text class="v" x="903" y="430">0,09 ZJ</text>
+<rect class="c" x="505" y="480" width="455" height="84" rx="20"/>
+<image class="sp" style="animation-delay:0.96s" href="/soleil/energies/terre.webp" x="536.8" y="505.8" width="32.4" height="32.4"/>
+<text class="v g" x="592" y="515">Consommation mondiale en un an</text><text class="v g b" x="592" y="545">0,6 ZJ</text>
+<text class="p" x="505" y="606">Le volume de chaque sphère est proportionnel à l’énergie.<tspan x="505" dy="22">1 ZJ (zettajoule) = 10<tspan font-size="11" dy="-6">21</tspan><tspan dy="6"> J</tspan></tspan></text>
+</svg>
+</div>
 
 ---
 
 On remarque que l’énergie solaire reçue par la Terre en un an est environ <span class="imp fragment">$6\\,000$</span> fois supérieure à la consommation énergétique mondiale annuelle&nbsp;! 
 
-<p class="fragment fade-up">Le 1<sup>er</sup> Janvier à 1h30 du matin, la Terre a déjà reçu autant d'énergie du Soleil qu'elle n'en consomme en une année entière...</p>
+<p class="fragment fade-up">Le 1<sup>er</sup> janvier à 1 h 30 du matin, la Terre a déjà reçu du Soleil autant d'énergie que l'humanité en consomme en une année entière...</p>
 
 ---
 
@@ -347,7 +376,7 @@ Parmi les différentes sources d'énergie utilisées par l'humanité, la plupart
 <p class="fragment fade-up">Comment les expliquer alors ?</p>
 <p class="fragment fade-up">Les saisons sont dues à l’<span class="imp">inclinaison de l'axe de rotation de la Terre</span> !</p>
 
-<p class="fragment fade-up">Mais n'allons pas trop vite... Étudions d'abord l'effet de la sphéricité de la Terre sur le rayonnement solaire.</p>
+<p class="fragment fade-up">Mais n'allons pas trop vite... Étudions d'abord l'effet de la sphéricité de la Terre sur la répartition du rayonnement solaire.</p>
 
 ---
 
@@ -379,7 +408,7 @@ Pourquoi fait-il plus froid aux pôles qu'à l'équateur ?
 
 ---
 
-<p>Sans surprise, on retrouve <span class="imp">maximum</span> d’énergie reçue au niveau de l’équateur et un <span class="imp">minimum</span><br>au niveau des pôles.</p>
+<p>Sans surprise, on retrouve un <span class="imp">maximum</span> d’énergie reçue au niveau de l’équateur et un <span class="imp">minimum</span><br>au niveau des pôles.</p>
 <p class="fragment fade-up">Les températures moyennes au sol suivent logiquement (mais pas parfaitement)<br>ce gradient de l’équateur aux pôles.</p>
 
 ---
@@ -430,11 +459,11 @@ Pôle Sud le 21 décembre : environ 559 W/m², davantage que le pôle Nord en ju
 
 ---
 
-<p>Et on l'a vu, <span class="imp">l’élévation du Soleil à midi</span><br>dépend de la <span class="imp">latitude</span> : plus on s’approche<br>des pôles, plus elle est faible.</p>
+<p>Et on l'a vu, <span class="imp">l’élévation du Soleil à midi</span><br>dépend de la <span class="imp">latitude</span> : en moyenne sur l’année,<br>plus on s’approche des pôles, plus elle est faible.</p>
 
 ---
 
-Ce que l'</span>inclinaison de l'axe de rotation</span> ajoute, c'est une <span class="imp">variation</span> de l'élévation du midi solaire <span class="imp">au cours de l'année</span> et la variation s'oppose d'un hémisphère à l'autre.
+Ce que l'<span class="imp">inclinaison de l'axe de rotation</span> ajoute, c'est une <span class="imp">variation</span> de l'élévation du Soleil à midi <span class="imp">au cours de l'année</span>, et cette variation est opposée d'un hémisphère à l'autre.
 
 ---
 
