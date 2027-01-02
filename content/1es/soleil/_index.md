@@ -340,6 +340,23 @@ Parmi les différentes sources d'énergie utilisées par l'humanité, la plupart
 
 ---
 
+<h3>Le Soleil, source cachée de nos énergies</h3>
+<div class="sw" data-w="origine-solaire" data-prevent-swipe></div>
+
+{{% note %}}
+Film d’environ 1 min 25, sans son. Pause : bouton ou clic sur l’image. Les boutons mènent directement à chaque partie ; la barre du bas permet d’avancer ou de reculer.
+
+Biomasse : la photosynthèse ne stocke qu’une petite part de l’énergie lumineuse reçue (de l’ordre de 1 % pour les cultures).
+
+Énergies fossiles : le charbon vient surtout de végétaux terrestres (beaucoup datent du Carbonifère, il y a environ 300 millions d’années), le pétrole et le gaz surtout de plancton marin, souvent plus récent (quelques dizaines à quelques centaines de millions d’années). L’horloge du film est donc un ordre de grandeur. La fossilisation est bien trop lente pour que ces énergies se renouvellent à notre échelle.
+
+Éolien : l’exemple est la brise de mer (le jour). À grande échelle, le moteur est le même (équateur plus chauffé que les pôles), mais la rotation de la Terre dévie les vents (effet de Coriolis).
+
+Réponse à la question précédente : le nucléaire (noyaux d’uranium, formés dans des étoiles avant la naissance du Soleil), la géothermie (chaleur interne de la Terre, en grande partie d’origine radioactive) et les marées (gravitation de la Lune et du Soleil : le Soleil y participe, mais pas par son rayonnement).
+{{% /note %}}
+
+---
+
 <h3>Irradiance et distance</h3>
 <p class="fragment fade-up" style="font-size:.7em">L’<span class="imp">irradiance</span> du Soleil (la puissance du rayonnement reçue sur un panneau d’un mètre carré orienté face à lui) varie en raison inverse du carré<br>de la distance au Soleil.</p>
 <div class="formule fragment fade-up">$$I\propto \frac{1}{d^2}$$</div>
@@ -730,3 +747,4 @@ Glisser le point P directement sur le globe, ou utiliser les boutons.
 <script src="/js/soleil/terre2.js?v=20261219"></script>
 <script src="/js/soleil/terre3.js?v=20261219"></script>
 <script src="/js/soleil/climat.js"></script>
+<script src="/js/soleil/origine.js?v=20270102a"></script>
