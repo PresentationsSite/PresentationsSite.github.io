@@ -307,3 +307,14 @@ body::after {
 /* ------------------------------------------------------------- passages à la ligne
    Lignes de longueurs voisines ; les espaces insécables après les articles sont posées par U.typo (static/js/soleil/core.js). */
 .reveal :is(h1, h2, h3, p, li, .sub, .encadre, .citation, .qcm-q, .qcm-t, .qcm-expl, .raf-q, .raf-q > div, .raf-e, .sw-read, .recap b, .recap span) { text-wrap: balance; }
+/* énergies : sphères à l’échelle (diapo 3/6) */
+.reveal .energies svg { display: block; width: 960px; height: 650px; margin: 0 auto; overflow: visible; font-family: Outfit, sans-serif; }
+.energies text { fill: #eef1ff; text-anchor: middle; } .energies .n { font-size: 19px; fill: #c9d1f5; } .energies .v { font-size: 21px; font-weight: 700; }
+.energies .t, .energies .p, .energies .g { text-anchor: start; } .energies .t { font-size: 20px; font-weight: 600; fill: #ffd166; } .energies .p { font-size: 16px; fill: #a9b2d6; } .energies .b { font-size: 26px; fill: #5cc8ff; }
+.energies .c { fill: rgba(92, 200, 255, .1); stroke: rgba(92, 200, 255, .55); stroke-width: 1.5; }
+.energies .s text { fill: #fff; font-weight: 600; paint-order: stroke; stroke: rgba(110, 28, 0, .35); stroke-width: 3px; stroke-linejoin: round; filter: drop-shadow(0 0 7px rgba(90, 20, 0, .95)); }
+.energies image, .energies .halo { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal .present .energies .sp { animation: ecl-pop .7s cubic-bezier(.2, 1.3, .4, 1) both; } .reveal .present .energies .sol { animation: ecl-sol 1.1s ease-out both; } .reveal .present .energies .halo { animation: ecl-halo 6s ease-in-out infinite; }
+}
+@keyframes ecl-pop { from { transform: scale(0); opacity: 0; } } @keyframes ecl-sol { from { transform: scale(.9); opacity: 0; } } @keyframes ecl-halo { 50% { transform: scale(1.03); opacity: .8; } }
